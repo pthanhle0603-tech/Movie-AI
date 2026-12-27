@@ -1,6 +1,11 @@
 ---
 name: kiem-phim
 description: "Tìm lỗi trong một bản phim đã dựng: hình nháy, đứng hình, tay hay đồ vật xuyên qua nhau, nhân vật bị cắt mép, chữ khó đọc, phụ đề không khớp lời, tiếng lệch, tiếng quá to hay quá nhỏ; so bản mới với bản cũ sau khi sửa cảnh. Dùng khi người dùng nhờ xem, kiểm hay so một bản phim, kể cả chỉ hỏi một câu ngắn về một tập, như gửi đi được chưa, còn lỗi gì không, sửa xong có hỏng thêm chỗ nào không. Luôn gọi skill này trước khi tự mở tệp phim, phụ đề hay khung hình. Không dùng khi: hỏi kiến thức chung mà không nhắc tới bản phim nào; soát kịch bản hay ý tưởng (phan-bien); nhờ sửa một lỗi chưa sửa (dung-phim-3d); hỏi số liệu người xem (doc-so-lieu); đóng gói để đăng (dong-goi-dang)."
+metadata:
+  owner: pthanhle0603-tech
+  version: "1.0.0"
+  status: dang-dung
+  review-by: "2027-03-27"
 ---
 # Kiểm phim
 

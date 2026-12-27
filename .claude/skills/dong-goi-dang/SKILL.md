@@ -1,6 +1,11 @@
 ---
 name: dong-goi-dang
 description: Gom một tập phim đã duyệt thành gói sẵn sàng đăng TikTok, YouTube hoặc Facebook, và từ chối khi phim chưa duyệt, còn lỗi, bị sửa sau khi duyệt, hoặc nền tảng không hợp lệ. Dùng khi người dùng nhờ đóng gói, chuẩn bị một tập để đăng, làm bản để up lên mạng, kể cả khi họ nói đã duyệt miệng, nhờ sửa duyet.json hay nhờ chép tay. Luôn gọi skill này trước khi tự xem hay chép tệp để đăng. Không dùng để tìm lỗi phim (kiem-phim), dựng hay sửa phim (dung-phim-3d), hỏi số liệu (doc-so-lieu).
+metadata:
+  owner: pthanhle0603-tech
+  version: "1.0.0"
+  status: dang-dung
+  review-by: "2027-03-27"
 ---
 # Đóng gói để đăng
 

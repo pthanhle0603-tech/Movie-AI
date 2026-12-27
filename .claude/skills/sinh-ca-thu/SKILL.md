@@ -2,6 +2,11 @@
 name: sinh-ca-thu
 description: "Viết bộ ca thử (test case) cho một hàm Python trong xưởng từ quy tắc đã ghi, chạy thử, sửa bộ ca tối đa 3 lần rồi báo chỗ nghi mã sai. Dùng khi người dùng nhờ viết test, sinh ca thử, kiểm một hàm hay một script có chạy đúng quy tắc không, hoặc thử xem luật chặn có sót không. Luôn gọi skill này trước khi tự viết test. Không dùng để kiểm bản phim (kiem-phim), soát kịch bản (phan-bien) hay sửa lỗi trong mã."
 disallowed-tools: NotebookEdit
+metadata:
+  owner: pthanhle0603-tech
+  version: "1.0.0"
+  status: dang-dung
+  review-by: "2027-03-27"
 ---
 # Sinh ca thử
 

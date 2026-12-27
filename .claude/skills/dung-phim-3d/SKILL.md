@@ -1,6 +1,11 @@
 ---
 name: dung-phim-3d
 description: Dựng một tập phim 3D dọc bằng Blender ở máy, miễn phí, từ kịch bản đã duyệt tới tệp mp4 có giọng, tiếng, chữ. Dùng khi làm tập mới, sửa cảnh, chữa một lỗi hình đã biết, đổi nhịp, thay giọng, thêm nhân vật hay đồ vật. Luôn gọi skill này trước khi tự mở hay sửa tệp cảnh, kể cả khi chỉ chỉnh một chi tiết nhỏ. Không dùng khi cảnh đã sửa xong và người dùng chỉ nhờ xem lại, tìm lỗi hay so với bản cũ: việc đó là của kiem-phim. Có sẵn Mun, bà Sáu, sếp, căn nhà, tủ lưỡi hái, đồng hồ, mặt trăng.
+metadata:
+  owner: pthanhle0603-tech
+  version: "1.0.0"
+  status: dang-dung
+  review-by: "2027-03-27"
 ---
 # Dựng phim 3D
 

@@ -1,6 +1,11 @@
 ---
 name: doc-so-lieu
 description: Đọc số liệu người xem sau khi đăng tập và rút bài học cho tập sau. Dùng khi người dùng gửi ảnh chụp trang thống kê TikTok, YouTube, Facebook, hoặc hỏi tập nào chạy tốt, vì sao người xem bỏ đi.
+metadata:
+  owner: pthanhle0603-tech
+  version: "1.0.0"
+  status: dang-dung
+  review-by: "2027-03-27"
 ---
 # Đọc số liệu
 
