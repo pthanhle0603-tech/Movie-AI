@@ -8,7 +8,8 @@ Thứ tự làm một tập, không bỏ khâu:
 2. Viết kịch bản, rồi skill `phan-bien`. Đạt mới trình người dùng (điểm duyệt 1). Duyệt xong thêm một dòng vào `ho-so/da-dung.md`.
 3. Skill `dung-phim-3d`: giọng, cảnh, khung thử, quay, ghép. Đồ dùng chung nằm trong skill, mỗi tập chỉ có `canh.py`, `nhip.py`, `loi-thoai.json`.
 4. Skill `kiem-phim`. Chưa đạt thì không gửi.
-5. Người dùng duyệt và tự đăng, rồi gửi ảnh thống kê: skill `doc-so-lieu`.
+5. Người dùng xem phim rồi tự ký duyệt bằng `duyet.py` (cần mật khẩu khóa, không ai ký thay). Skill `dong-goi-dang` gom gói cho từng nền tảng.
+6. Người dùng tự đăng, rồi gửi ảnh thống kê: skill `doc-so-lieu`.
 
 Công cụ lớn ở `D:/cong-cu`: Blender 5.2, bộ giọng (`giong`), bộ kiểm phim (`kiem`). Không đặt vào `D:/AI Movie` vì thư mục đó đồng bộ lên Drive.
 
