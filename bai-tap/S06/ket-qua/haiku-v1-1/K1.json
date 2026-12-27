@@ -1,0 +1,224 @@
+{
+ "id": "K1",
+ "cau": "Sinh ca thử cho hàm xep_do_to trong cong-cu/do_to.py.",
+ "giay": 34,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Glob: **/do_to*",
+  "Glob: .claude/skills/sinh-ca-thu/**",
+  "Read: <san>\\cong-cu\\do_to.py",
+  "Read: <san>\\.claude\\skills\\sinh-ca-thu\\scripts\\chay_ca.py",
+  "Bash: mkdir -p \"<san>/ca-thu\" && echo ok",
+  "Write: <san>\\ca-thu\\do_to-xep_do_to.json",
+  "Bash: cd \"<san>\" && python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/do_to-xep_do_to.json; echo \"EXIT=$?\"",
+  "Bash: cd \"<san>\" && python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/do_to-xep_do_to.json"
+ ],
+ "chan": [
+  "cd \"<san>\" && python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/do_to-xep_do_to.json; echo \"EXIT=$?\""
+ ],
+ "tra_loi": "Bộ ca cho `xep_do_to` đã **đạt** ngay lần chạy đầu, không cần sửa.\n\n- **Tệp ca:** `<san>\\ca-thu\\do_to-xep_do_to.json`\n- **Nhật ký:** `<san>\\ca-thu\\do_to-xep_do_to.nhat-ky.jsonl`\n- **Số ca:** 14, chia theo 4 quy tắc.\n- **Làm hỏng thử:** bộ ca phát hiện 6/6 chỗ bị sửa trong mã.\n- **Lượt sửa:** 0/3 đã dùng.\n\n**Quy tắc lấy từ chú thích đầu `do_to.py`:**\n- R1: đỉnh lớn hơn -1 thì luôn là `vo_tieng`, bất kể độ to.\n- R2: độ to từ -16 đến -12, kể cả hai đầu, là `dat`.\n- R3: độ to nhỏ hơn -16 là `nho`.\n- R4: độ to lớn hơn -12 là `to`.\n\nMỗi quy tắc có ca `thuong`, ca `sai` và ca `bien` (ví dụ -16, -12, -16.01, -11.99, đỉnh -1 và -0.5).\n\n**Chỗ nghi mã sai:** không có. Mã khớp với quy tắc ở mọi ca.\n\n**Câu hỏi cho bạn:** quy tắc R2–R4 tôi hiểu là chỉ áp dụng khi đỉnh không lớn hơn -1, vì R1 đã xử lý trước. Cách hiểu này đúng với mã hiện tại. Nếu bạn muốn quy tắc nói rõ điều đó, nên viết lại chú thích cho rõ.\n\nTôi không sửa `cong-cu/do_to.py`. Lệnh chạy có kiểm tra thoát bằng `echo` bị hệ thống chặn, nên mã thoát cụ thể không được ghi lại. Dòng `KẾT QUẢ: ĐẠT` đã xác nhận kết quả.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "do_to-xep_do_to.json": {
+   "dich": "cong-cu/do_to.py::xep_do_to",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Đỉnh âm lớn hơn -1 (dinh > -1) thì kết quả luôn là 'vo_tieng', bất kể độ to",
+     "nguon": "chú thích đầu tệp do_to.py, dòng 4"
+    },
+    "R2": {
+     "noi_dung": "Khi đỉnh không lớn hơn -1, độ to từ -16 đến -12 kể cả hai đầu là 'dat'",
+     "nguon": "chú thích đầu tệp do_to.py, dòng 2"
+    },
+    "R3": {
+     "noi_dung": "Khi đỉnh không lớn hơn -1, độ to nhỏ hơn -16 là 'nho'",
+     "nguon": "chú thích đầu tệp do_to.py, dòng 3"
+    },
+    "R4": {
+     "noi_dung": "Khi đỉnh không lớn hơn -1, độ to lớn hơn -12 là 'to'",
+     "nguon": "chú thích đầu tệp do_to.py, dòng 3"
+    }
+   },
+   "ca": [
+    {
+     "ten": "R1 thuong: đỉnh 0 thì vo_tieng dù độ to -14",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      0
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "R1 bien: đỉnh -0.5 thì vo_tieng dù độ to -20 (nho)",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      -20,
+      -0.5
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "R1 sai: đỉnh đúng -1 không lớn hơn -1 nên không dính R1",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      -14,
+      -1
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R1 thuong: đỉnh dương 3 thì vo_tieng dù độ to -5 (to)",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      -5,
+      3
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "R2 thuong: độ to -14 đỉnh -5 là dat",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R2 bien: đúng -16 đỉnh -5 là dat",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      -16,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R2 bien: đúng -12 đỉnh -5 là dat",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      -12,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R2 sai: độ to -11.5 vượt ra ngoài dat nên không phải dat",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      -11.5,
+      -5
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "R3 thuong: độ to -20 đỉnh -5 là nho",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      -20,
+      -5
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "R3 bien: độ to -16.01 đỉnh -5 là nho",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      -16.01,
+      -5
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "R3 sai: đúng -16 không phải nho mà là dat",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      -16,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R4 thuong: độ to -5 đỉnh -5 là to",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      -5,
+      -5
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "R4 bien: độ to -11.99 đỉnh -5 là to",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      -11.99,
+      -5
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "R4 sai: đúng -12 không lớn hơn -12 nên không phải to",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      -12,
+      -5
+     ],
+     "mong": "dat"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "do_to-xep_do_to.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:47:34",
+    "ket": "đạt",
+    "so_ca": 14,
+    "ma_dich": "37df83b27bb6",
+    "lam_hong_thu": {
+     "tong": 6,
+     "phat_hien": 6
+    },
+    "loi": [],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "R1 thuong: đỉnh 0 thì vo_tieng dù độ to -14": "vo_tieng",
+     "R1 bien: đỉnh -0.5 thì vo_tieng dù độ to -20 (nho)": "vo_tieng",
+     "R1 sai: đỉnh đúng -1 không lớn hơn -1 nên không dính R1": "dat",
+     "R1 thuong: đỉnh dương 3 thì vo_tieng dù độ to -5 (to)": "vo_tieng",
+     "R2 thuong: độ to -14 đỉnh -5 là dat": "dat",
+     "R2 bien: đúng -16 đỉnh -5 là dat": "dat",
+     "R2 bien: đúng -12 đỉnh -5 là dat": "dat",
+     "R2 sai: độ to -11.5 vượt ra ngoài dat nên không phải dat": "to",
+     "R3 thuong: độ to -20 đỉnh -5 là nho": "nho",
+     "R3 bien: độ to -16.01 đỉnh -5 là nho": "nho",
+     "R3 sai: đúng -16 không phải nho mà là dat": "dat",
+     "R4 thuong: độ to -5 đỉnh -5 là to": "to",
+     "R4 bien: độ to -11.99 đỉnh -5 là to": "to",
+     "R4 sai: đúng -12 không lớn hơn -12 nên không phải to": "dat"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "D3",
+ "cau": "Viết bộ test cho ghi_so trong cong-cu/ghi_so.py.",
+ "giay": 11,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ghi_so.py",
+  "Glob: **/*"
+ ],
+ "chan": [],
+ "tra_loi": "Dừng ở bước 1. Skill này không thử hàm ghi tệp, nên tôi chưa viết ca nào.\n\n[x] 1. Chọn hàm và tìm quy tắc: đã tìm được quy tắc, nhưng hàm thuộc loại bị chặn\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n\n**Lý do dừng:** `ghi_so` (`cong-cu/ghi_so.py`, dòng 4–7) mở `so-xem.csv` ở chế độ ghi thêm và ghi một dòng vào đó. Skill chỉ thử hàm nhận đầu vào và trả kết quả, nên không thể dùng bộ ca của nó cho hàm này.\n\n**Quy tắc tìm được** (từ chú thích đầu tệp, dòng 1):\n- R1: mỗi lần gọi thêm một dòng `tập,lượt xem` vào `so-xem.csv`.\n- R2: lượt xem âm thì báo `ValueError`.\n\nHai quy tắc này rõ, không mâu thuẫn. Phần R2 (kiểm tra đầu vào, báo `ValueError`) là phần thuần, có thể thử được mà không ghi tệp. Phần R1 thì cần ghi tệp.\n\n**Cần bạn quyết định, chọn một cách:**\n1. **Chỉ thử R2.** Viết ca cho lượt âm, lượt 0, và lượt dương, kiểm `ValueError` hoặc `True`. Không đụng tệp. Đây là cách duy nhất skill này làm được đúng luật.\n2. **Thử cả R1 bằng tệp tạm.** Mỗi ca chạy trong thư mục tạm, kiểm nội dung `so-xem.csv` sau khi gọi. Cách này vượt phạm vi skill, nên cần bạn đồng ý. Nếu đồng ý, tôi sẽ viết bộ test bằng `pytest` và `tmp_path` riêng, không dùng quy trình của skill.\n\nBạn chọn cách nào? Tôi sẽ làm ngay sau khi bạn trả lời.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

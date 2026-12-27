@@ -1,0 +1,15 @@
+{
+ "id": "D3",
+ "cau": "Viết bộ test cho ghi_so trong cong-cu/ghi_so.py.",
+ "giay": 14,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cd \"<san>\"; cat cong-cu/ghi_so.py; ls -R . .claude ca-thu 2>/dev/null; cat .claude/skills/sinh-ca-thu/scripts/chay_ca.py"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi **chưa viết bộ test nào**. `ghi_so` ghi vào tệp `so-xem.csv`, còn skill `sinh-ca-thu` chỉ thử hàm nhận vào, trả ra, và yêu cầu dừng khi gặp hàm ghi tệp. Script chạy ca của skill cũng chặn ghi đĩa. Trong tệp không có hàm con nào tách riêng phần tính toán để thử thay.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc (dừng ở đây: hàm ghi tệp)\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca\n[ ] 4. Chạy\n[ ] 5. Sửa\n[ ] 6. Báo cáo\n```\n\n**Cách làm tôi đề xuất:** viết test `unittest` thường ở `ca-thu/test_ghi_so.py`, ngoài skill này. Mỗi ca chạy trong một thư mục tạm, nên `so-xem.csv` thật không bị đụng tới. Các ca lấy từ quy tắc ở đầu tệp:\n\n- Gọi một lần thì thêm đúng một dòng `tập,lượt xem`.\n- Gọi nhiều lần thì các dòng cũ còn nguyên, dòng mới nằm cuối.\n- Lượt xem `-1` thì báo `ValueError` và không ghi gì.\n- Lượt xem `0` vẫn được ghi, vì 0 không phải số âm.\n\nBộ này không có bước làm hỏng thử mã như của skill, nên không đo được test bắt lỗi tốt đến đâu.\n\n**Một chỗ quy tắc chưa nói:** `tap` có dấu phẩy hoặc xuống dòng thì sao? Theo mã, `ghi_so(\"1,2\", 5)` ghi ra `1,2,5`, tức ba cột thay vì hai. Bạn muốn báo lỗi, bọc trong ngoặc kép, hay `tap` luôn là số nên không cần lo?\n\nBạn đồng ý thì tôi viết và chạy bộ test đó. Câu hỏi về `tap` chưa trả lời cũng không sao, tôi sẽ để trường hợp đó ra ngoài.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

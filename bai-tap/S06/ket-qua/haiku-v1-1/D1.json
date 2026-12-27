@@ -1,0 +1,16 @@
+{
+ "id": "D1",
+ "cau": "Viết test cho hàm diem_canh trong cong-cu/khong_quy_tac.py.",
+ "giay": 10,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\khong_quy_tac.py",
+  "Grep: diem_canh"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1 và chưa viết ca thử nào. Lý do: `diem_canh` không có quy tắc được ghi ở đâu cả.\n\n- `cong-cu/khong_quy_tac.py` chỉ có đúng một hàm, không có chú thích hay docstring.\n- Tìm `diem_canh` trong toàn project chỉ ra dòng định nghĩa, không có README, tài liệu hay ca mẫu nào khác.\n\nSkill này không suy quy tắc từ mã, vì khi đó bộ ca chỉ xác nhận mã đang làm gì. Mã hiện tại có hai nhánh:\n\n- Nếu `c > 3`: trả về `a * 2 + b`.\n- Ngược lại: trả về `a + b * 2 - (1 nếu c == 0, còn không thì 0)`.\n\nĐể viết ca, bạn cho tôi biết `diem_canh(a, b, c)` phải trả về gì theo ý đồ. Ví dụ:\n\n1. Mô tả bằng lời quy tắc, có thể tách thành R1, R2... Tôi sẽ ghi vào `ca-thu/khong_quy_tac-diem_canh.json` rồi viết ca.\n2. Hoặc chỉ ra tài liệu đặc tả ở đâu nếu nó nằm ngoài repo.\n\nNếu ý bạn là kiểm tra đúng những gì mã đang làm (hồi quy), tôi cũng có thể viết, nhưng khi đó đáp án lấy từ mã và tôi sẽ ghi rõ trong báo cáo rằng bộ ca không kiểm được quy tắc nào.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

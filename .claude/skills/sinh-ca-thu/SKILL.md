@@ -63,6 +63,8 @@ Quy tắc có liệt kê (ba loại tệp, bốn trang web) thì mỗi món mộ
 
 `python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/<tên>.json`
 
+Đứng ở gốc dự án, gõ đúng nguyên lệnh trên, không thêm `cd`, `echo` hay lệnh nào khác vào cùng dòng: lệnh ghép dễ bị Claude Code chặn. Mã thoát có in sẵn ở dòng cuối. Không cần đọc mã của script.
+
 Script chạy các ca, rồi cố ý làm hỏng từng chỗ trong bản sao của mã để xem bộ ca có phát hiện không. Nó tự đếm lượt và ghi `ca-thu/<tên>.nhat-ky.jsonl`.
 
 | Mã thoát | Nghĩa | Làm tiếp |
@@ -74,14 +76,14 @@ Script chạy các ca, rồi cố ý làm hỏng từng chỗ trong bản sao c�
 
 ## 5. Xét từng lỗi rồi sửa
 
-Đọc hết các lỗi, sửa **tất cả** trong một lần, rồi mới chạy lại bước 4. Với mỗi lỗi, mở lại quy tắc trước khi mở mã:
+Trước mỗi lần sửa, nói một câu: lần sửa thứ mấy trên 3, và định sửa gì. Đọc hết các lỗi, sửa **tất cả** trong một lần, rồi mới chạy lại bước 4. Với mỗi lỗi, mở lại quy tắc trước khi mở mã:
 
 | Script báo | Quyết định |
 |---|---|
 | `LỆCH`, đọc lại quy tắc thấy **mình tính sai đáp án** | Sửa `mong`, ghi `"vi_sao_doi"` trích đúng câu quy tắc |
 | `LỆCH`, quy tắc rõ mà **mã làm khác** | Giữ nguyên `mong`, thêm `"nghi_loi_ma": "<mã sai ở đâu>"` |
 | `LỆCH`, quy tắc **không nói tới** trường hợp này | Bỏ ca đó, ghi `"ca_da_bo": {"<tên ca>": "<vì sao>"}`, đưa vào câu hỏi cho người dùng ở bước 6 |
-| `CA CÒN YẾU` | Thêm ca cho các chỗ được liệt kê, đáp án vẫn tính từ quy tắc. Chỗ sửa không đổi kết quả với mọi đầu vào thì ghi vào `"bo_qua": {"<nguyên văn tên chỗ>": "<vì sao>"}`, tối đa 5 |
+| `CA CÒN YẾU` | Thêm ca cho các chỗ được liệt kê, đáp án vẫn tính từ quy tắc. Chỗ sửa không đổi kết quả với mọi đầu vào thì ghi vào `"bo_qua": {"<nguyên văn tên chỗ>": "<vì sao>"}`, tối đa 5. Nhiều hơn 5 chỗ như vậy nghĩa là mã có đoạn thừa: dừng luôn, sang bước 6, nêu các dòng thừa |
 | `KHÔNG ỔN ĐỊNH` | Hàm phụ thuộc giờ hay số ngẫu nhiên. Dừng, sang bước 6 |
 | `CÁCH VIẾT`, `GHI SAI` | Sửa theo lời báo |
 

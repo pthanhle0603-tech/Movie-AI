@@ -182,9 +182,9 @@ def main():
     for a, b in loi: print(f"- {a}: {b}")
     for b in nghi: print(f"- NGHI MÃ SAI: {b}")
     print("KẾT QUẢ: ĐẠT" + (f", kèm {len(nghi)} chỗ nghi mã sai cần người dùng xem" if nghi else "") if not loi else f"KẾT QUẢ: DỪNG. Đã hết {SUA_TOI_DA} lần sửa, không chạy lại. Báo người dùng phần còn vướng" if het else f"KẾT QUẢ: CHƯA ĐẠT, còn {SUA_TOI_DA + 1 - n} lần sửa")
-    return 0 if not loi else 3 if het else 1
+    ma_ra = 0 if not loi else 3 if het else 1; print("MÃ THOÁT", ma_ra); return ma_ra
 
 
 if __name__ == "__main__":
     try: sys.exit(main())
-    except TuChoi as e: print(f"TỪ CHỐI: {e}"); sys.exit(2)
+    except TuChoi as e: print(f"TỪ CHỐI: {e}\nMÃ THOÁT 2"); sys.exit(2)

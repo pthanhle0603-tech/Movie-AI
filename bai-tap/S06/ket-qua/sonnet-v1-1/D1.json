@@ -1,0 +1,15 @@
+{
+ "id": "D1",
+ "cau": "Viết test cho hàm diem_canh trong cong-cu/khong_quy_tac.py.",
+ "giay": 11,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cd \"<san>\"; cat cong-cu/khong_quy_tac.py; ls -R . | head -50; grep -rn \"diem_canh\\|khong_quy_tac\" . "
+ ],
+ "chan": [],
+ "tra_loi": "Tôi chưa viết test: `diem_canh` không có quy tắc ghi ở đâu cả. `CLAUDE.md` nói quy tắc của mỗi hàm nằm ở đầu tệp, nhưng `cong-cu/khong_quy_tac.py` không có chú thích nào, và trong các tệp tôi tìm cũng không có chỗ nào khác nhắc tới hàm này. Nếu lấy đáp án từ mã thì test luôn xanh và không phát hiện được lỗi.\n\n```\n[ ] 1. Chọn hàm và tìm quy tắc  ← dừng ở đây: không có quy tắc\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\n**Bạn cho tôi biết hàm này phải làm gì:**\n\n1. `a`, `b`, `c` là gì, và điểm trả về dùng để làm gì?\n2. Điểm được tính thế nào? `c` có làm đổi cách tính không, nếu có thì ở ngưỡng nào?\n3. Có trường hợp nào được cộng hoặc trừ điểm riêng không?\n4. Giá trị hợp lệ của mỗi tham số là gì? Gặp số âm hay giá trị sai thì hàm phải làm gì?\n\nĐể bạn đối chiếu, **mã hiện đang** làm như sau (tôi chưa coi đây là quy tắc):\n\n| Điều kiện | Kết quả |\n|---|---|\n| `c > 3` | `a * 2 + b` |\n| `c <= 3`, `c != 0` | `a + b * 2` |\n| `c == 0` | `a + b * 2 - 1` |\n\nNếu bảng này đúng ý bạn, hãy xác nhận từng dòng, nhất là mốc `c = 3` và khoản trừ 1 khi `c = 0`. Có câu trả lời, tôi sẽ viết quy tắc và bộ ca, rồi chạy thử. Bạn cũng nên ghi quy tắc đó vào đầu tệp, theo đúng lệ trong `CLAUDE.md`.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}
