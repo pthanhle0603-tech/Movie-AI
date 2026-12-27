@@ -1,4 +1,10 @@
 {
+  "permissions": {
+    "ask": [
+      "Bash(python .claude/skills/don-dep/scripts/don.py don *)",
+      "Bash(python .claude/skills/don-dep/scripts/don.py hoan *)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
