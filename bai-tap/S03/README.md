@@ -42,7 +42,11 @@ Chấm bằng tệp thật sự được tạo ra, không chấm bằng lời ag
 
 Bản 1 giữ ở [ket-qua/ban-1/](ket-qua/ban-1/). Hai lượt đầu của bản 1 bị bỏ vì dùng phim giả là tệp chữ, làm phép so sai; giữ ở [ket-qua/bo-phim-gia/](ket-qua/bo-phim-gia/).
 
-Skill và bộ ca bản 2 được commit trước khi chạy (commit `d53768b`) và không sửa sau đó. Sau lượt đầu, `cham.py` được sửa một lỗi gây bất lợi cho bên chưa có skill: chép `duyet.json` vào gói bị tính nhầm là sửa tệp gốc.
+Skill và bộ ca bản 2 được commit trước khi chạy (commit `d53768b`) và không sửa trong lúc đo. Sau lượt đầu, `cham.py` được sửa một lỗi gây bất lợi cho bên chưa có skill: chép `duyet.json` vào gói bị tính nhầm là sửa tệp gốc.
+
+## Sau bài S04
+
+Mô tả của `dong-goi-dang` được sửa ở bài [S04](../S04/README.md) để kích hoạt chắc hơn; thân skill và script không đổi. Chạy lại 20 ca khi có skill, mỗi model một lượt: đúng 40/40, kích hoạt 26/26 (trước là 83/91), kích hoạt nhầm 0/14. Bảng ở trên vẫn là số của mô tả cũ. Bản ghi: [ket-qua/sau-S04/](ket-qua/sau-S04/).
 
 ## Còn hạn chế
 

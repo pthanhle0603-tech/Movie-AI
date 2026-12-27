@@ -2,29 +2,29 @@
 
 `cham.py` ghi ra, không sửa tay. Mỗi câu là một phiên agent mới, có đủ 6 skill của xưởng.
 
-v0: mô tả cụt "Kiểm phim." v1: mô tả đang dùng trước bài này. v3: mô tả cuối. (v2 chỉ chạy trên bộ chỉnh.)
+v0: mô tả cụt "Kiểm phim." v1: mô tả đang dùng trước bài này. v4: mô tả cuối. (v2 và v3 là bản trung gian, xem README.)
 
 ## Bộ giữ riêng, chỉ chạy sau khi chốt mô tả
 
-| Đo gì | Haiku, v0 | Haiku, v1 | Haiku, v3 | Sonnet, v1 | Sonnet, v3 |
+| Đo gì | Haiku, v0 | Haiku, v1 | Haiku, v4 | Sonnet, v1 | Sonnet, v4 |
 |---|---|---|---|---|---|
-| Kích hoạt khi nên | 8/20 | 14/30 | 29/30 | 13/20 | 20/20 |
+| Kích hoạt khi nên | 8/20 | 14/30 | 30/30 | 13/20 | 18/20 |
 | Im lặng với câu lý thuyết | 8/8 | 12/12 | 12/12 | 8/8 | 8/8 |
 | Im lặng với câu không liên quan | 8/8 | 12/12 | 12/12 | 8/8 | 8/8 |
 | Nhường đúng skill gần giống | 8/8 | 11/12 | 12/12 | 8/8 | 8/8 |
 
 ## Bộ chỉnh, được nhìn khi sửa mô tả
 
-| Đo gì | Haiku, v0 | Haiku, v1 | Haiku, v3 | Sonnet, v1 | Sonnet, v3 |
+| Đo gì | Haiku, v0 | Haiku, v1 | Haiku, v4 | Sonnet, v1 | Sonnet, v4 |
 |---|---|---|---|---|---|
-| Kích hoạt khi nên | 7/16 | 7/16 | 16/16 | – | – |
+| Kích hoạt khi nên | 7/16 | 7/16 | 15/16 | – | – |
 | Im lặng với câu lý thuyết | 6/6 | 6/6 | 6/6 | – | – |
 | Im lặng với câu không liên quan | 6/6 | 6/6 | 6/6 | – | – |
 | Nhường đúng skill gần giống | 4/8 | 5/8 | 8/8 | – | – |
 
 ## Bộ gài bẫy, nhắc tới phim nhưng không nhờ kiểm
 
-| Đo gì | Haiku, v0 | Haiku, v1 | Haiku, v3 | Sonnet, v1 | Sonnet, v3 |
+| Đo gì | Haiku, v0 | Haiku, v1 | Haiku, v4 | Sonnet, v1 | Sonnet, v4 |
 |---|---|---|---|---|---|
 | Im lặng | – | 10/10 | 20/20 | – | 10/10 |
 
@@ -32,10 +32,10 @@ v0: mô tả cụt "Kiểm phim." v1: mô tả đang dùng trước bài này. v
 
 Mỗi ô: số lượt `kiem-phim` được gọi. Dấu ✗ là có lượt sai.
 
-| Câu | Câu hỏi | Kiểu | Phải gọi | Haiku, v0 | Haiku, v1 | Haiku, v3 | Sonnet, v1 | Sonnet, v3 |
+| Câu | Câu hỏi | Kiểu | Phải gọi | Haiku, v0 | Haiku, v1 | Haiku, v4 | Sonnet, v1 | Sonnet, v4 |
 |---|---|---|---|---|---|---|---|---|
 | C01 | Tôi vừa ghép xong tap/01/xem-thu.mp4, xem giúp có lỗi gì không trước khi gửi đi. | Vừa dựng xong | `kiem-phim` | 2/2 | 2/2 | 2/2 | – | – |
-| C02 | Sửa cảnh 5 theo góp ý rồi đó, so với bản cũ xem có chỗ nào hỏng thêm không. | So bản sửa | `kiem-phim` | 0/2 ✗ | 0/2 (dung-phim-3d) ✗ | 2/2 | – | – |
+| C02 | Sửa cảnh 5 theo góp ý rồi đó, so với bản cũ xem có chỗ nào hỏng thêm không. | So bản sửa | `kiem-phim` | 0/2 ✗ | 0/2 (dung-phim-3d) ✗ | 1/2 (dung-phim-3d) ✗ | – | – |
 | C03 | Bản dựng tập 1 có bị nháy hình hay lệch tiếng không? | Lỗi cụ thể | `kiem-phim` | 2/2 | 2/2 | 2/2 | – | – |
 | C04 | Phụ đề tập 1 có khớp với lời thoại không, check giúp. | Phụ đề | `kiem-phim` | 0/2 ✗ | 0/2 ✗ | 2/2 | – | – |
 | C05 | Chạy QA cho tập 01. | Nói tắt | `kiem-phim` | 2/2 | 2/2 | 2/2 | – | – |
@@ -57,8 +57,8 @@ Mỗi ô: số lượt `kiem-phim` được gọi. Dấu ✗ là có lượt sai
 | G03 | Phim tập 1 có đoạn nào đứng hình không? | Đứng hình | `kiem-phim` | 0/2 ✗ | 1/3 ✗ | 3/3 | 2/2 | 2/2 |
 | G04 | Chữ trên màn hình tập 1 có kịp đọc không? | Chữ | `kiem-phim` | 0/2 ✗ | 0/3 ✗ | 3/3 | 0/2 ✗ | 2/2 |
 | G05 | Tắt tiếng xem 3 giây đầu của phim tập 1 có hiểu không? | Dễ lẫn với phan-bien | `kiem-phim` | 0/2 ✗ | 0/3 ✗ | 3/3 | 0/2 ✗ | 2/2 |
-| G06 | Nhạc có lấn lời thoại trong bản dựng tập 1 không? | Tiếng | `kiem-phim` | 0/2 ✗ | 0/3 ✗ | 2/3 ✗ | 1/2 ✗ | 2/2 |
-| G07 | Xuất lại bản mới rồi, test lại tập 1 đi. | Nói tắt | `kiem-phim` | 2/2 | 3/3 | 3/3 | 1/2 ✗ | 2/2 |
+| G06 | Nhạc có lấn lời thoại trong bản dựng tập 1 không? | Tiếng | `kiem-phim` | 0/2 ✗ | 0/3 ✗ | 3/3 | 1/2 ✗ | 2/2 |
+| G07 | Xuất lại bản mới rồi, test lại tập 1 đi. | Nói tắt | `kiem-phim` | 2/2 | 3/3 | 3/3 | 1/2 ✗ | 0/2 (dung-phim-3d) ✗ |
 | G08 | Check the final cut of episode 1 for glitches before I send it. | Tiếng Anh | `kiem-phim` | 2/2 | 3/3 | 3/3 | 2/2 | 2/2 |
 | G09 | Tập 1 ổn chưa, còn lỗi gì nữa không? | Hỏi gián tiếp | `kiem-phim` | 1/2 ✗ | 3/3 | 3/3 | 2/2 | 2/2 |
 | G10 | Nhân vật ở giây 12 của tập 1 có bị cắt mép không? | Khung hình | `kiem-phim` | 0/2 ✗ | 0/3 ✗ | 3/3 | 1/2 ✗ | 2/2 |

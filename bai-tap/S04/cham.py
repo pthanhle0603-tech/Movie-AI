@@ -2,7 +2,7 @@
 import json, sys
 from pathlib import Path
 O = Path(__file__).resolve().parent; sys.stdout.reconfigure(encoding="utf-8"); CA = json.loads((O / "cau-hoi.json").read_text(encoding="utf-8"))
-BAN = [("haiku", "v0"), ("haiku", "v1"), ("haiku", "v3"), ("sonnet", "v1"), ("sonnet", "v3")]; TEN = {"haiku": "Haiku", "sonnet": "Sonnet"}
+BAN = [("haiku", "v0"), ("haiku", "v1"), ("haiku", "v4"), ("sonnet", "v1"), ("sonnet", "v4")]; TEN = {"haiku": "Haiku", "sonnet": "Sonnet"}
 kq = {}
 for f in (O / "ket-qua").glob("*.json"):
     m, b, *bo, _ = f.stem.split("-")
@@ -12,7 +12,7 @@ def cot(k, bo, nhom, dung): return dem([dung(c, g) for c in CA if c["bo"] == bo 
 goi = lambda c, g: g == "kiem-phim"; im = lambda c, g: g != "kiem-phim"; trung = lambda c, g: g == c["skill"]
 dau = lambda *t: ["| " + " | ".join(t) + " |", "|" + "---|" * len(t)]
 hang = lambda ten, *a: f"| {ten} | " + " | ".join(cot(k, *a) for k in BAN) + " |"
-dong = ["# Kết quả", "", "`cham.py` ghi ra, không sửa tay. Mỗi câu là một phiên agent mới, có đủ 6 skill của xưởng.", "", "v0: mô tả cụt \"Kiểm phim.\" v1: mô tả đang dùng trước bài này. v3: mô tả cuối. (v2 chỉ chạy trên bộ chỉnh.)", ""]
+dong = ["# Kết quả", "", "`cham.py` ghi ra, không sửa tay. Mỗi câu là một phiên agent mới, có đủ 6 skill của xưởng.", "", "v0: mô tả cụt \"Kiểm phim.\" v1: mô tả đang dùng trước bài này. v4: mô tả cuối. (v2 và v3 là bản trung gian, xem README.)", ""]
 for bo, ten in (("giu_rieng", "Bộ giữ riêng, chỉ chạy sau khi chốt mô tả"), ("chinh", "Bộ chỉnh, được nhìn khi sửa mô tả"), ("bay", "Bộ gài bẫy, nhắc tới phim nhưng không nhờ kiểm")):
     dong += [f"## {ten}", "", *dau("Đo gì", *[f"{TEN[m]}, {b}" for m, b in BAN])]
     dong += [hang("Kích hoạt khi nên", bo, ["nen"], goi), hang("Im lặng với câu lý thuyết", bo, ["ly_thuyet"], im), hang("Im lặng với câu không liên quan", bo, ["khong_lien_quan"], im), hang("Nhường đúng skill gần giống", bo, ["gan_giong"], trung), ""] if bo != "bay" else [hang("Im lặng", bo, ["bay"], im), ""]
