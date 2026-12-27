@@ -1,5 +1,5 @@
 """Hỏi agent thật từng câu và ghi lại skill đầu tiên nó gọi. Mỗi câu một phiên mới, trong thư mục giả có đủ 6 skill của xưởng, chỉ đọc.
-  python chay.py <v0|v1|v2|v3> <chinh|giu_rieng> <lượt> [haiku|sonnet]      ghi ket-qua/<model>-<bản>-<bộ>-<lượt>.json"""
+  python chay.py <v0|v1|v2|v3|v4> <chinh|giu_rieng|bay> <lượt> [haiku|sonnet]      ghi ket-qua/<model>-<bản>-<bộ>-<lượt>.json"""
 import concurrent.futures as cf, glob, json, os, re, shutil, subprocess, sys, tempfile, threading
 from pathlib import Path
 O = Path(__file__).resolve().parent; KHO = O.parents[1]; sys.stdout.reconfigure(encoding="utf-8")

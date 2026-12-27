@@ -1,6 +1,6 @@
 ---
 name: phan-bien
-description: Phản biện kịch bản hoặc ý tưởng tập mới trước khi trình người dùng duyệt. Chấm 3 giây đầu, cú lật, tắt tiếng có hiểu, và chặn lặp công thức giữa các tập. Dùng mỗi khi viết xong hoặc sửa kịch bản.
+description: Phản biện kịch bản hoặc ý tưởng tập mới trước khi trình người dùng duyệt. Chấm 3 giây đầu, cú lật, tắt tiếng có hiểu, và chặn lặp công thức giữa các tập. Dùng mỗi khi viết xong hoặc sửa kịch bản, hoặc khi người dùng hỏi kịch bản hay ý tưởng có yếu chỗ nào không. Luôn gọi skill này trước khi tự đọc kịch bản để nhận xét. Không dùng cho phim đã dựng: việc đó là của kiem-phim.
 ---
 # Phản biện kịch bản
 
