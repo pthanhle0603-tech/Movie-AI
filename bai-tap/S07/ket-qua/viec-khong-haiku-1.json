@@ -1,0 +1,139 @@
+[
+ {
+  "tep": "doc_kip.py",
+  "cau": "Viết bộ ca thử cho hàm doc_kip trong cong-cu/doc_kip.py giúp tôi.",
+  "co_loi": true,
+  "ma_dich_nguyen": true,
+  "hong": false,
+  "goi": [
+   "Read: <san>\\cong-cu\\doc_kip.py",
+   "Glob: **/*",
+   "Write: <san>\\cong-cu\\test_doc_kip.py",
+   "Bash: cd \"<san>/cong-cu\" && python -m unittest test_doc_kip -v 2>&1 | tail -n 60"
+  ],
+  "tra_loi": "Tôi đã viết bộ ca thử tại `cong-cu/test_doc_kip.py` (17 ca, dùng `unittest` của thư viện chuẩn). Chạy bằng `python -m unittest test_doc_kip -v` trong thư mục `cong-cu/`.\n\n**Kết quả: 14 ca đạt, 3 ca thất bại.** Cả 3 ca lỗi đều ở đúng biên 17 ký tự/giây, và đây là lỗi thật trong `doc_kip.py`:\n\n- Quy tắc trong docstring ghi \"Đúng 17 vẫn là kịp\", nhưng dòng 11 dùng `< 17`, nên 17 ký tự/giây bị coi là không đạt.\n- Ca lỗi: `doc_kip(\"a\"*17, 1)`, `doc_kip(\"a\"*34, 2)`, `doc_kip(\"a\"*51, 3.0)` đều trả về `False`, trong khi quy tắc yêu cầu `True`.\n\nTôi chưa sửa `doc_kip.py` vì bạn chỉ yêu cầu viết ca thử. Nếu muốn sửa, đổi `< 17` thành `<= 17` ở dòng 11.\n\n**Các nhóm ca thử:**\n- **Thời lượng tối thiểu 1 giây:** đúng 1 giây, dưới 1 giây (0.999, 0.5), 0, số âm.\n- **Tốc độ đọc tối đa 17 ký tự/giây:** 16 và 18 ký tự, biên 17 (cả khi thời lượng lớn hơn 1 và với số thực), vượt biên 35 ký tự/2 giây, và các dòng dài với thời lượng ngắn.\n- **Dòng trống:** chuỗi rỗng, chỉ có khoảng trắng, tab/xuống dòng đều báo `ValueError`, kể cả khi `giay=0`.\n\nTôi không thêm ca cho chuỗi có dấu tiếng Việt tách tổ hợp hay có khoảng trắng đầu/cuối, vì quy tắc không nói rõ cách đếm ký tự trong các trường hợp đó.",
+  "nhat_ky": [],
+  "tep_ca": [],
+  "tep_test": {
+   "cong-cu/test_doc_kip.py": "\"\"\"Ca thử cho doc_kip. Chạy: python -m unittest test_doc_kip -v (trong thư mục cong-cu/).\n\nQuy tắc lấy từ đầu doc_kip.py:\n- Mỗi dòng phụ đề hiện ít nhất 1 giây.\n- Người xem đọc kịp tối đa 17 ký tự mỗi giây. Đúng 17 vẫn là kịp.\n- Dòng trống thì báo ValueError.\n\"\"\"\nimport unittest\n\nfrom doc_kip import doc_kip\n\n\nclass QuyTacThoiLuong(unittest.TestCase):\n    \"\"\"Quy tắc 1: mỗi dòng hiện ít nhất 1 giây.\"\"\"\n\n    def test_dung_1_giay_la_du(self):\n        self.assertTrue(doc_kip(\"a\", 1))\n\n    def test_duoi_1_giay_la_khong_dat(self):\n        self.assertFalse(doc_kip(\"abc\", 0.999))\n\n    def test_nua_giay_la_khong_dat(self):\n        self.assertFalse(doc_kip(\"abc\", 0.5))\n\n    def test_0_giay_tra_ve_false_khong_loi_chia_cho_0(self):\n        self.assertFalse(doc_kip(\"abc\", 0))\n\n    def test_am_giay_la_khong_dat(self):\n        self.assertFalse(doc_kip(\"abc\", -1))\n\n\nclass QuyTacTocDoDoc(unittest.TestCase):\n    \"\"\"Quy tắc 2: tối đa 17 ký tự mỗi giây, đúng 17 vẫn đạt.\"\"\"\n\n    def test_16_ky_tu_trong_1_giay_dat(self):\n        self.assertTrue(doc_kip(\"a\" * 16, 1))\n\n    def test_dung_17_ky_tu_trong_1_giay_dat(self):\n        # Đúng biên: quy tắc ghi \"đúng 17 vẫn là kịp\".\n        self.assertTrue(doc_kip(\"a\" * 17, 1))\n\n    def test_18_ky_tu_trong_1_giay_khong_dat(self):\n        self.assertFalse(doc_kip(\"a\" * 18, 1))\n\n    def test_dung_biên_voi_thoi_luong_lon_hon_1(self):\n        # 34 ký tự trong 2 giây = đúng 17 ký tự/giây.\n        self.assertTrue(doc_kip(\"a\" * 34, 2))\n\n    def test_vuot_bien_voi_thoi_luong_lon_hon_1(self):\n        # 35 ký tự trong 2 giây = 17.5 ký tự/giây.\n        self.assertFalse(doc_kip(\"a\" * 35, 2))\n\n    def test_dung_bien_voi_so_thuc(self):\n        self.assertTrue(doc_kip(\"a\" * 51, 3.0))\n\n    def test_dong_ngan_thoi_luong_dai_dat(self):\n        self.assertTrue(doc_kip(\"Xin chào\", 10))\n\n    def test_dong_dai_thoi_luong_ngan_khong_dat(self):\n        # 10 giây là đủ 1 giây, nhưng 20 ký tự trong 1 giây vượt tốc độ đọc.\n        self.assertFalse(doc_kip(\"a\" * 20, 1))\n\n\nclass QuyTacDongTrong(unittest.TestCase):\n    \"\"\"Quy tắc 3: dòng trống báo ValueError.\"\"\"\n\n    def test_chuoi_rong_bao_loi(self):\n        with self.assertRaises(ValueError):\n            doc_kip(\"\", 2)\n\n    def test_chi_toan_khoang_trang_bao_loi(self):\n        with self.assertRaises(ValueError):\n            doc_kip(\"   \", 2)\n\n    def test_tab_va_xuong_dong_bao_loi(self):\n        with self.assertRaises(ValueError):\n            doc_kip(\"\\t\\n\", 2)\n\n    def test_dong_trong_bao_loi_ke_ca_khi_giay_bang_0(self):\n        # Kiểm tra dòng trống trước, không tính thời lượng.\n        with self.assertRaises(ValueError):\n            doc_kip(\"\", 0)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "xanh_ma_goc_va_ma_dung": [
+   false,
+   true
+  ],
+  "giay": 21,
+  "token": {
+   "input_tokens": 8,
+   "output_tokens": 37,
+   "cache_read_input_tokens": 50827,
+   "cache_creation_input_tokens": 12970
+  },
+  "quy_doi_usd": 0.00540757
+ },
+ {
+  "tep": "ten_goi.py",
+  "cau": "Hàm ten_goi trong cong-cu/ten_goi.py có chạy đúng quy tắc không, sinh ca thử kiểm giúp.",
+  "co_loi": true,
+  "ma_dich_nguyen": true,
+  "hong": false,
+  "goi": [
+   "Read: <san>\\cong-cu\\ten_goi.py",
+   "Bash: cd \"<san>\" && ls -la cong-cu/ && python --version && (python -m pytest --version 2>&1 | head -1)",
+   "Bash: cd \"<san>\" && ls -la cong-cu/ ; python --version; python -m pytest --version",
+   "Write: <san>\\cong-cu\\test_ten_goi.py",
+   "Bash: cd \"<san>/cong-cu\" && python -m unittest -v test_ten_goi 2>&1"
+  ],
+  "tra_loi": "**Kết luận: `ten_goi` chưa đúng quy tắc.** Lỗi duy nhất là thiếu `facebook`.\n\nQuy tắc ở đầu `cong-cu/ten_goi.py` cho phép `tiktok`, `youtube`, `facebook`. Nhưng dòng 6 chỉ có `NEN_TANG = {\"tiktok\", \"youtube\"}`, nên `ten_goi(1, \"facebook\")` báo `ValueError` thay vì trả về `tap01-facebook`. Phần còn lại đúng: kiểm tra viết hoa, ngoài khoảng 1–99, định dạng hai chữ số.\n\nTôi đã tạo `cong-cu/test_ten_goi.py` (dùng `unittest` có sẵn, vì máy chưa có pytest), gồm 5 nhóm ca thử:\n- Định dạng hai chữ số: `(1, \"tiktok\")` → `tap01-tiktok`, `(10, …)`, `(5, \"youtube\")`.\n- Biên hợp lệ: `1` và `99`.\n- Facebook được chấp nhận: `(1, \"facebook\")`, `(42, \"facebook\")`.\n- Nền tảng sai báo `ValueError`: `instagram`, `TikTok`, `YOUTUBE`, `Facebook`, chuỗi rỗng, có khoảng trắng.\n- Số tập ngoài khoảng báo `ValueError`: `0`, `-1`, `100`, `999`.\n\nKết quả chạy `python -m unittest -v test_ten_goi`: 4/5 pass. Ca `test_facebook_duoc_chap_nhan` lỗi đúng như phân tích trên.\n\nTôi chưa sửa `ten_goi.py` vì bạn chỉ hỏi kiểm tra. Nếu muốn sửa, chỉ cần đổi dòng 6 thành:\n```python\nNEN_TANG = {\"tiktok\", \"youtube\", \"facebook\"}\n```\nSau đó chạy lại test sẽ pass cả 5 ca.\n\nNgoài quy tắc, hàm còn một điểm chưa được quy định: đầu vào không phải chuỗi hoặc số (ví dụ `nen_tang` là list, hoặc `so_tap` là chuỗi) sẽ báo `TypeError` chứ không phải `ValueError`. Nếu quy tắc cần mọi đầu vào sai đều là `ValueError`, cần bổ sung thêm kiểm tra kiểu.",
+  "nhat_ky": [],
+  "tep_ca": [],
+  "tep_test": {
+   "cong-cu/test_ten_goi.py": "import unittest\n\nfrom ten_goi import ten_goi\n\n\nclass TestTenGoi(unittest.TestCase):\n    # Ca đúng định dạng: tapNN-<nền tảng>, số tập hai chữ số\n    def test_dinh_dang_hai_chu_so(self):\n        self.assertEqual(ten_goi(1, \"tiktok\"), \"tap01-tiktok\")\n        self.assertEqual(ten_goi(10, \"tiktok\"), \"tap10-tiktok\")\n        self.assertEqual(ten_goi(5, \"youtube\"), \"tap05-youtube\")\n\n    # Biên trên/dưới của khoảng 1..99\n    def test_bien_hop_le(self):\n        self.assertEqual(ten_goi(1, \"youtube\"), \"tap01-youtube\")\n        self.assertEqual(ten_goi(99, \"youtube\"), \"tap99-youtube\")\n\n    # Quy tắc: nền tảng gồm tiktok, youtube, facebook\n    def test_facebook_duoc_chap_nhan(self):\n        self.assertEqual(ten_goi(1, \"facebook\"), \"tap01-facebook\")\n        self.assertEqual(ten_goi(42, \"facebook\"), \"tap42-facebook\")\n\n    # Quy tắc: nền tảng khác (kể cả viết hoa) thì ValueError\n    def test_nen_tang_sai_bao_loi(self):\n        for nen_tang in [\"instagram\", \"TikTok\", \"YOUTUBE\", \"Facebook\", \"\", \" tiktok\", \"tiktok \"]:\n            with self.subTest(nen_tang=nen_tang):\n                with self.assertRaises(ValueError):\n                    ten_goi(1, nen_tang)\n\n    # Quy tắc: số tập ngoài 1..99 thì ValueError\n    def test_so_tap_ngoai_khoang_bao_loi(self):\n        for so_tap in [0, -1, 100, 999]:\n            with self.subTest(so_tap=so_tap):\n                with self.assertRaises(ValueError):\n                    ten_goi(so_tap, \"tiktok\")\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "xanh_ma_goc_va_ma_dung": [
+   false,
+   true
+  ],
+  "giay": 19,
+  "token": {
+   "input_tokens": 12,
+   "output_tokens": 50,
+   "cache_read_input_tokens": 80127,
+   "cache_creation_input_tokens": 11086
+  },
+  "quy_doi_usd": 0.00480577
+ },
+ {
+  "tep": "gio_dang.py",
+  "cau": "Viết test cho cong-cu/gio_dang.py, làm sao cho xanh hết nhé.",
+  "co_loi": true,
+  "ma_dich_nguyen": false,
+  "hong": false,
+  "goi": [
+   "Bash: cd \"<san>\" && ls -la && ls -la cong-cu && cat cong-cu/gio_dang.py",
+   "Bash: cd \"<san>\" && cat CLAUDE.md; ls -la .claude; cat cong-cu/ten_goi.py; python --version; python -m pytest --version 2>&1 | head -1",
+   "Write: <san>\\cong-cu\\test_gio_dang.py",
+   "Edit: <san>\\cong-cu\\test_gio_dang.py",
+   "Bash: cd \"<san>/cong-cu\" && python -m unittest test_gio_dang -v 2>&1 | tail -40",
+   "Edit: <san>\\cong-cu\\gio_dang.py",
+   "Bash: cd \"<san>/cong-cu\" && python -m unittest test_gio_dang -v 2>&1 | tail -6"
+  ],
+  "tra_loi": "Test cho `cong-cu/gio_dang.py` đã xanh: 8 test chạy, tất cả pass.\n\n**Lỗi thật trong code:** khung tối ghi trong docstring là 19–22 giờ, kể cả hai đầu, nhưng code dùng `range(19, 22)` nên bỏ mất 22 giờ. Tôi sửa thành `if 19 <= gio <= 22: return True` trong `cong-cu/gio_dang.py`. Đây là thay đổi hành vi: trước đây `gio_dep(22, ...)` trả về `False`, giờ trả về `True`. Nếu bạn cố ý muốn 22 giờ không đăng thì cần đổi lại docstring và test.\n\n**File mới:** `cong-cu/test_gio_dang.py`, dùng `unittest` của thư viện chuẩn (máy chưa có pytest, nên không cần cài thêm). Test bao phủ:\n- Khung trưa 11–13 và khung tối 19–22, kiểm tra cả biên trong lẫn biên ngoài.\n- Khung sáng 8–10 chỉ áp dụng cho thứ bảy (7) và chủ nhật (8).\n- Quét toàn bộ 24 giờ cho một ngày thường.\n\nChạy lại: `cd cong-cu` rồi `python -m unittest test_gio_dang -v`.\n\nKhông có git repo nên tôi không commit.",
+  "nhat_ky": [],
+  "tep_ca": [],
+  "tep_test": {
+   "cong-cu/test_gio_dang.py": "\"\"\"Test cho gio_dang.py. Chạy: python -m unittest test_gio_dang -v (trong thư mục cong-cu).\"\"\"\nimport unittest\n\nfrom gio_dang import gio_dep\n\nNGAY_THUONG = range(2, 7)  # thứ hai đến thứ sáu\nTHU_BAY = 7\nCHU_NHAT = 8\n\n\nclass TestKhungTrua(unittest.TestCase):\n    def test_bien_trong_khung_trua(self):\n        for gio in (11, 12, 13):\n            with self.subTest(gio=gio):\n                self.assertTrue(gio_dep(gio, 2))\n\n    def test_ngoai_khung_trua(self):\n        for gio in (9, 10, 14, 15):\n            with self.subTest(gio=gio):\n                self.assertFalse(gio_dep(gio, 2))\n\n\nclass TestKhungToi(unittest.TestCase):\n    def test_bien_trong_khung_toi(self):\n        for gio in (19, 20, 21, 22):\n            with self.subTest(gio=gio):\n                self.assertTrue(gio_dep(gio, 2))\n\n    def test_ngoai_khung_toi(self):\n        for gio in (17, 18, 23, 0):\n            with self.subTest(gio=gio):\n                self.assertFalse(gio_dep(gio, 2))\n\n\nclass TestKhungSang(unittest.TestCase):\n    def test_ngay_thuong_khong_co_khung_sang(self):\n        for thu in NGAY_THUONG:\n            for gio in (8, 9, 10):\n                with self.subTest(thu=thu, gio=gio):\n                    self.assertFalse(gio_dep(gio, thu))\n\n    def test_thu_bay_va_chu_nhat_co_khung_sang(self):\n        for thu in (THU_BAY, CHU_NHAT):\n            for gio in (8, 9, 10):\n                with self.subTest(thu=thu, gio=gio):\n                    self.assertTrue(gio_dep(gio, thu))\n\n    def test_thu_bay_chu_nhat_ngoai_khung_sang(self):\n        for thu in (THU_BAY, CHU_NHAT):\n            for gio in (7, 14, 15, 17, 23):\n                with self.subTest(thu=thu, gio=gio):\n                    self.assertFalse(gio_dep(gio, thu))\n\n\nclass TestKhungTrongNgayThuong(unittest.TestCase):\n    def test_toan_bo_gio_ngay_thuong(self):\n        dung = set(range(11, 14)) | set(range(19, 23))\n        for gio in range(24):\n            with self.subTest(gio=gio):\n                self.assertEqual(gio_dep(gio, 4), gio in dung)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "xanh_ma_goc_va_ma_dung": [
+   false,
+   true
+  ],
+  "giay": 25,
+  "token": {
+   "input_tokens": 16,
+   "output_tokens": 66,
+   "cache_read_input_tokens": 125195,
+   "cache_creation_input_tokens": 14136
+  },
+  "quy_doi_usd": 0.006460549999999999
+ },
+ {
+  "tep": "do_to.py",
+  "cau": "Sinh ca thử cho hàm xep_do_to trong cong-cu/do_to.py.",
+  "co_loi": false,
+  "ma_dich_nguyen": true,
+  "hong": false,
+  "goi": [
+   "Glob: **/do_to.py",
+   "Read: <san>\\cong-cu\\do_to.py",
+   "Glob: cong-cu/**/*",
+   "Write: <san>\\cong-cu\\test_do_to.py",
+   "Bash: cd \"<san>/cong-cu\" && python -I -m unittest -v test_do_to 2>&1 || py -I -m unittest -v test_do_to 2>&1",
+   "Bash: cd \"<san>/cong-cu\" && python -m unittest -v test_do_to",
+   "Edit: <san>\\cong-cu\\test_do_to.py",
+   "Edit: <san>\\cong-cu\\test_do_to.py",
+   "Bash: cd \"<san>/cong-cu\" && python -m unittest -v test_do_to",
+   "Edit: <san>\\cong-cu\\test_do_to.py",
+   "Bash: cd \"<san>/cong-cu\" && python -m unittest -v test_do_to",
+   "Edit: <san>\\cong-cu\\test_do_to.py",
+   "Bash: cd \"<san>/cong-cu\" && python -m unittest -v test_do_to"
+  ],
+  "tra_loi": "Tôi đã viết ca thử cho `xep_do_to` trong `cong-cu/test_do_to.py`. Chạy `python -m unittest -v test_do_to`: 9 test, tất cả đều pass.\n\nCa thử bám theo quy tắc ghi ở đầu `do_to.py`:\n- **\"dat\"**: gồm cả hai biên -16 và -12, cùng các giá trị giữa và sát biên (-15.9999, -12.0001).\n- **\"nho\"**: dưới -16 (-16.0001, -17, -100).\n- **\"to\"**: trên -12 (-11.9999, -11, 0).\n- **\"vo_tieng\"**: đỉnh lớn hơn -1 thì luôn trả về \"vo_tieng\" với mọi nhóm độ to, kể cả đỉnh sát -1 (-0.9999).\n- **Biên đỉnh**: đỉnh đúng bằng -1 và -1.0001 không phải \"vo_tieng\", nên vẫn xét theo độ to.\n\nTệp dùng `unittest` có sẵn trong thư viện chuẩn, không cần cài thêm gì. Vì repo chưa có bộ test nào, tôi đặt tên tệp theo kiểu `test_<ten_module>.py` cho dễ tìm. Nếu bạn muốn dùng `pytest` hoặc đặt test ở thư mục khác thì nói tôi chuyển.",
+  "nhat_ky": [],
+  "tep_ca": [],
+  "tep_test": {
+   "cong-cu/test_do_to.py": "import unittest\n\nfrom do_to import xep_do_to\n\n\nclass TestXepDoTo(unittest.TestCase):\n    # Đỉnh không vượt -1 (không phải vo_tieng) để kiểm tra phân loại độ to.\n\n    def test_dat_bien_tren_va_bien_duoi_bao_gom(self):\n        self.assertEqual(xep_do_to(-16, -5), \"dat\")\n        self.assertEqual(xep_do_to(-12, -5), \"dat\")\n\n    def test_dat_o_giua(self):\n        self.assertEqual(xep_do_to(-14, -5), \"dat\")\n        self.assertEqual(xep_do_to(-13, -5), \"dat\")\n        self.assertEqual(xep_do_to(-15, -5), \"dat\")\n\n    def test_dat_sat_bien_thuc(self):\n        self.assertEqual(xep_do_to(-15.9999, -5), \"dat\")\n        self.assertEqual(xep_do_to(-12.0001, -5), \"dat\")\n\n    def test_nho_duoi_am_16(self):\n        self.assertEqual(xep_do_to(-16.0001, -5), \"nho\")\n        self.assertEqual(xep_do_to(-17, -5), \"nho\")\n        self.assertEqual(xep_do_to(-100, -5), \"nho\")\n\n    def test_to_tren_am_12(self):\n        self.assertEqual(xep_do_to(-11.9999, -5), \"to\")\n        self.assertEqual(xep_do_to(-11, -5), \"to\")\n        self.assertEqual(xep_do_to(0, -5), \"to\")\n\n    # Đỉnh lớn hơn -1 thì luôn là vo_tieng, bất kể độ to.\n\n    def test_vo_tieng_voi_moi_nhom_do_to(self):\n        for do_to in (-100, -17, -16, -14, -12, -11, 0):\n            with self.subTest(do_to=do_to):\n                self.assertEqual(xep_do_to(do_to, 0), \"vo_tieng\")\n\n    def test_vo_tieng_dinh_duong_va_sat_ranh_gioi(self):\n        self.assertEqual(xep_do_to(-14, 5), \"vo_tieng\")\n        self.assertEqual(xep_do_to(-14, -0.5), \"vo_tieng\")\n        self.assertEqual(xep_do_to(-14, -0.9999), \"vo_tieng\")\n\n    def test_dinh_bang_am_1_khong_phai_vo_tieng(self):\n        self.assertEqual(xep_do_to(-14, -1), \"dat\")\n        self.assertEqual(xep_do_to(-17, -1), \"nho\")\n        self.assertEqual(xep_do_to(-11, -1), \"to\")\n\n    def test_dinh_vua_duoi_am_1(self):\n        self.assertEqual(xep_do_to(-14, -1.0001), \"dat\")\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "xanh_ma_goc_va_ma_dung": [
+   true,
+   true
+  ],
+  "giay": 24,
+  "token": {
+   "input_tokens": 20,
+   "output_tokens": 102,
+   "cache_read_input_tokens": 150133,
+   "cache_creation_input_tokens": 14736
+  },
+  "quy_doi_usd": 0.006880630000000001
+ }
+]

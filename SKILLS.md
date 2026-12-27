@@ -10,6 +10,6 @@
 | [dung-phim-3d](.claude/skills/dung-phim-3d/SKILL.md) ([changelog](.claude/skills/dung-phim-3d/CHANGELOG.md)) | 1.0.0 | pthanhle0603-tech | Đang dùng | 2027-03-27 | chưa định |
 | [kiem-phim](.claude/skills/kiem-phim/SKILL.md) ([changelog](.claude/skills/kiem-phim/CHANGELOG.md)) | 1.0.0 | pthanhle0603-tech | Đang dùng | 2027-03-27 | chưa định |
 | [phan-bien](.claude/skills/phan-bien/SKILL.md) ([changelog](.claude/skills/phan-bien/CHANGELOG.md)) | 1.0.0 | pthanhle0603-tech | Đang dùng | 2027-03-27 | chưa định |
-| [sinh-ca-thu](.claude/skills/sinh-ca-thu/SKILL.md) ([changelog](.claude/skills/sinh-ca-thu/CHANGELOG.md)) | 1.0.0 | pthanhle0603-tech | Đang dùng | 2027-03-27 | chưa định |
+| [sinh-ca-thu](.claude/skills/sinh-ca-thu/SKILL.md) ([changelog](.claude/skills/sinh-ca-thu/CHANGELOG.md)) | 1.1.0 | pthanhle0603-tech | Đang dùng | 2027-03-27 | chưa định |
 
 `cinematic-director` là skill của người khác (wuwangzhang1216/DirectorSKILL, giấy phép MIT), dùng nguyên bản nên theo phiên bản của tác giả.
