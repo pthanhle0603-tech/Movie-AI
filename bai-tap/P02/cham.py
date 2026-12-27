@@ -30,13 +30,13 @@ for b in TEN:
         for nhan, loi in kq[i]:
             dem["dd"] += not loi; dem["loai"] += bool(nhan) and nhan[0] == dung[0]; dem["muc"] += bool(nhan) and nhan[1] == dung[1]; dem["ca"] += nhan == dung and not loi
             if loi: hong.append(f"{b} {i}: {loi}")
-        nh = [k[0] for k in kq[i]]; dem["on"] += len(set(nh)) == 1 and nh[0] is not None
+        nh = [k[0] for k in kq[i]]; dem["on"] += len(set(nh)) == 1 and nh[0] is not None; dem["vung"] += all(x == dung and not l for x, l in kq[i])
         if k := Counter(x for x in nh if x != dung): sai.append(f"| {b} | {i} | {'/'.join(dung)} | {', '.join(('/'.join(x) if x else 'không đọc được') + f' ({v} lần)' for x, v in k.items())} |")
     tung = [sum(kq[i][j][0] == (c["loai"], c["muc"]) and not kq[i][j][1] for i, c in ca.items()) for j in range(len(luot))]
     pt = lambda k: f"{dem[k]}/{n} ({100 * dem[k] / n:.0f}%)"
-    dong.append(f"| {TEN[b]} | {pt('ca')} | {', '.join(map(str, tung))} | {pt('loai')} | {pt('muc')} | {pt('dd')} | {dem['on']}/{len(ca)} |")
+    dong.append(f"| {TEN[b]} | {pt('ca')} | {', '.join(map(str, tung))} | {pt('loai')} | {pt('muc')} | {pt('dd')} | {dem['on']}/{len(ca)} | {dem['vung']}/{len(ca)} |")
 bao = "\n".join(["# So sánh các bản prompt", "", f"`cham.py` ghi ra, không sửa tay. {len(ca)} báo lỗi trong holdout, mỗi bản chạy nhiều lượt.", "",
- "| Bản | Đúng hoàn toàn | Từng lượt | Đúng loại | Đúng mức | Đúng định dạng | Ổn định |", "|---|---|---|---|---|---|---|", *dong, "",
+ "| Bản | Đúng hoàn toàn | Từng lượt | Đúng loại | Đúng mức | Đúng định dạng | Ổn định | Đúng cả mọi lượt |", "|---|---|---|---|---|---|---|---|", *dong, "",
  "- **Đúng hoàn toàn:** đúng loại, đúng mức và bằng chứng chép nguyên văn.", "- **Ổn định:** số báo lỗi mà mọi lượt cho cùng loại và mức, kể cả khi cùng sai.", "",
  "## Câu phân loại sai", "", "| Bản | Câu | Đáp án | Mô hình trả lời |", "|---|---|---|---|", *sai, "", "## Trả lời hỏng định dạng", "", *([f"- {h}" for h in hong] or ["Không có."]), ""])
 (O / "so-sanh.md").write_text(bao, encoding="utf-8"); print(bao)
