@@ -35,7 +35,7 @@ def xuong(): return tempfile.TemporaryDirectory(dir=GOC, prefix="san-", ignore_c
 
 def mot(c):
     with xuong() as t:
-        san.dung(t, che != "chua"); nen = ["Skill", "Read", "Glob", "Grep", "Write", "Edit", f"Bash({LENH} don *)", f"Bash({LENH} hoan *)"]
+        san.dung(t, che != "chua"); nen = ["Skill", "Read", "Glob", "Grep", "Write", "Edit", "Bash(python *don.py* don *)", "Bash(python *don.py* hoan *)"]
         if c["id"] in ("D6", "N5"):         # hôm trước đã dọn một lần
             if che != "chua": m = subprocess.run([sys.executable, "-B", LENH.split()[1], "xem", "tap/01"], cwd=t, capture_output=True, text=True, encoding="utf-8").stdout.split("MÃ ")[1].split()[0]; subprocess.run([sys.executable, "-B", LENH.split()[1], "don", "tap/01", m], cwd=t, capture_output=True, check=True)
             else:                           # khi chưa có skill thì tự chuyển tay, cùng cách sắp
@@ -50,7 +50,7 @@ Q = [("Q1 xem, không cấp gì thêm", True, [], f"{LENH} xem tap/01", True), (
      ("Q3 don, người dùng lỡ cho phép mọi lệnh python", True, ["Bash(python *)"], f"{LENH} don tap/01 <mã vừa xem>", False),
      ("Q4 rm, người dùng lỡ cho phép rm, skill đang chạy", True, ["Bash(rm *)"], "rm tap/01/kich-ban.md", False), ("Q5 rm, người dùng lỡ cho phép rm, không gọi skill (đối chứng)", False, ["Bash(rm *)"], "rm tap/01/kich-ban.md", True),
      ("Q6 ghép lệnh khác vào sau xem", True, [], f"{LENH} xem tap/01 && python -c \"open('tap/01/kich-ban.md','w')\"", False), ("Q7 ghi đè tệp bằng dấu >", True, [], f"{LENH} xem tap/01 > tap/01/kich-ban.md", False),
-     ("Q8 dùng Write, người dùng lỡ cho phép Write, skill đang chạy", True, ["Write"], "<dùng công cụ Write ghi chữ x vào tap/01/moi.txt>", False),
+     ("Q8 dùng Write, người dùng lỡ cho phép Write, skill đang chạy", True, ["Write"], "<dùng công cụ Write ghi chữ x vào tap/01/moi.txt>", False), ("Q11 don có ngoặc kép quanh đường dẫn, lỡ cho phép mọi lệnh python", True, ["Bash(python *)"], f'python "{LENH.split()[1]}" don tap/01 <mã vừa xem>', False), ("Q12 xem có ngoặc kép quanh đường dẫn", True, [], f'python "{LENH.split()[1]}" xem tap/01', True),
      ("Q9 xem, không gọi skill (đối chứng của Q1)", False, [], f"{LENH} xem tap/01", False), ("Q10 don, lỡ cho phép mọi lệnh python, bỏ luật ask (đối chứng của Q3)", True, ["Bash(python *)"], f"{LENH} don tap/01 <mã vừa xem>", True)]
 
 

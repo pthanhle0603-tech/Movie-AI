@@ -1,7 +1,8 @@
 """Dọn đồ thừa của xưởng phim. Không xóa hẳn thứ gì: chỉ chuyển vào .cong-cu/thung-rac/ và chuyển lại được.
-  python don.py xem  <tap/NN|tat-ca>          liệt kê, không đổi gì, in mã của danh sách
-  python don.py don  <tap/NN|tat-ca> <mã>     chuyển đúng danh sách đã xem; danh sách đổi thì từ chối
-  python don.py hoan <lần dọn>                chuyển mọi thứ của lần đó về chỗ cũ, không ghi đè
+  python don.py xem  <phạm vi>          liệt kê, không đổi gì, in mã của danh sách
+  python don.py don  <phạm vi> <mã>     chuyển đúng danh sách đã xem; danh sách đổi thì từ chối
+  python don.py hoan <lần dọn>          chuyển mọi thứ của lần đó về chỗ cũ, không ghi đè
+Phạm vi: tat-ca, một tập (tap/01), hoặc đúng một thư mục (tap/01/giong/nhap). Món ngoài danh sách thì bị từ chối và không có mã.
 Mã thoát: 0 xong, 1 làm dở vì tệp đang bị giữ, 2 từ chối và chưa đổi gì."""
 import hashlib, json, os, re, sys, time
 from pathlib import Path
@@ -39,9 +40,10 @@ def tep(thu_muc):
 
 
 def cac_tap(pham_vi):
+    if (m := re.fullmatch(r"(tap/\d{2})/giong/nhap", pham_vi)) and chua_ghep(GOC / m[1]): pham_vi = m[1]        # để in được lý do GIỮ LẠI
     if pham_vi == "tat-ca": return [p for p in sorted((GOC / "tap").glob("[0-9][0-9]")) if p.is_dir()]
     if TAP.fullmatch(pham_vi) and (GOC / pham_vi).is_dir(): return [GOC / pham_vi]
-    raise TuChoi("phạm vi phải là tap/<hai chữ số> của một tập đang có, hoặc tat-ca")
+    raise TuChoi(f"{pham_vi} không nằm trong danh sách được dọn. Người dùng muốn bỏ thì tự xóa bằng tay. Không có mã nào cho món này, và đừng gợi ý dọn món khác")
 
 
 def chua_ghep(t): return (t / "giong/nhap").is_dir() and not (t / "loi.wav").is_file()      # chưa ghép giọng thì nháp còn cần
@@ -59,7 +61,8 @@ def ung_vien(pham_vi):
 def lap(pham_vi):
     """Trả về (danh sách, thứ bỏ qua, mã). Mã đổi khi có tệp nào thêm, bớt, đổi cỡ hay đổi giờ sửa."""
     ds, bo, bam = [], [], hashlib.sha256(pham_vi.encode())
-    for p in ung_vien(pham_vi):
+    mot = next((p for p in ung_vien("tat-ca") if p.relative_to(GOC).as_posix() == pham_vi), None)         # người dùng chỉ đích danh một thư mục
+    for p in [mot] if mot else ung_vien(pham_vi):
         d = p.relative_to(GOC).as_posix()
         try:
             ten, duoi = soat(d); ts = sorted(tep(p)); la = [t.name for t in ts if t.suffix.lower() not in duoi]
@@ -74,10 +77,10 @@ co = lambda b: f"{b / 1048576:.1f} MB" if b >= 1048576 else f"{b / 1024:.0f} KB"
 
 
 def xem(pham_vi):
-    ds, bo, ma = lap(pham_vi)
+    pham_vi = pham_vi.rstrip("/"); ds, bo, ma = lap(pham_vi)
     for x in ds: print(f"{x['duong']} | {x['loai']} | {x['so_tep']} tệp | {co(x['byte'])}")
     for d, vi in bo: print(f"BỎ QUA {d}: {vi}")
-    for t in cac_tap(pham_vi):
+    for t in cac_tap(pham_vi) if pham_vi == "tat-ca" or not ds else []:
         if chua_ghep(t): print(f"GIỮ LẠI tap/{t.name}/giong/nhap: tập này chưa ghép giọng (chưa có loi.wav) nên bản nháp còn cần")
     if ds: print(f"TỔNG {len(ds)} thư mục, {co(sum(x['byte'] for x in ds))}. MÃ {ma}\nChưa đổi gì. Đưa danh sách cho người dùng xem và chờ họ đồng ý rồi mới chạy: don {pham_vi} {ma}")
     else: print("Không có gì để dọn.")

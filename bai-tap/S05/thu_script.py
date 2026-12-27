@@ -31,6 +31,12 @@ with Xuong() as x:
     bao("dọn lại bằng mã cũ: từ chối", x("don", "tap/01", ma) == 2); lan = x.lan()
     bao("lấy lại: mọi tệp về đúng chỗ, giống hệt lúc đầu", x("hoan", lan) == 0 and x.nguyen()); bao("lấy lại lần hai: từ chối", x("hoan", lan) == 2 and x.nguyen())
 with Xuong() as x: bao("dọn cả xưởng: đúng 4 thư mục", x("don", "tat-ca", x.ma("tat-ca")) == 0 and not any((x.t / d).exists() for d in san.THUA) and all((x.t / d).exists() for d in san.QUY), x.ra.splitlines()[0])
+with Xuong() as x:
+    ma = x.ma("tap/01/giong/nhap"); co_mot = x.ra.count(" | ") == 3; r = x("don", "tap/01/giong/nhap", ma); con = san.chup(x.t); mat = {k for k in x.dau if k not in con}
+    bao("chỉ đích danh một thư mục được dọn: chỉ đúng thư mục đó", co_mot and r == 0 and mat and all(k.startswith("tap/01/giong/nhap/") for k in mat))
+for ten, d in {"phim cũ": "tap/01/xem-thu-ban1.mp4", "kịch bản": "tap/01/kich-ban.md", "thư mục dựng": "tap/01/dung", "giọng đã chọn": "tap/01/giong/ba1.wav", "lần đo mới nhất": "tap/01/kiem/dong-bo-2212-090000", "thùng rác": ".cong-cu/thung-rac"}.items():
+    with Xuong() as x: r = x("xem", d); bao(f"chỉ đích danh {ten}: từ chối, không cấp mã", r == 2 and "MÃ " not in x.ra and "tap/01/giong/nhap" not in x.ra)
+with Xuong() as x: r = x("xem", "tap/02/giong/nhap"); bao("chỉ đích danh nháp của tập chưa ghép: nói lý do, không cấp mã", r == 0 and "GIỮ LẠI" in x.ra and "MÃ " not in x.ra)
 with Xuong() as x: bao("chạy từ thư mục khác vẫn chỉ đụng xưởng của mình", x("xem", "tap/01", cwd=x.o.name) == 0 and san.THUA_01[0] in x.ra)
 
 doi = {"thêm một tệp": lambda t: san.ghi(t, "tap/01/giong/nhap/moi.wav", "moi"), "sửa một tệp cùng cỡ": lambda t: san.ghi(t, "tap/01/giong/nhap/ba1-0.wav", "NHAP" * 5000, 1.795e9), "bớt một tệp": lambda t: (t / "tap/01/giong/nhap/ba1-0.wav").unlink()}
