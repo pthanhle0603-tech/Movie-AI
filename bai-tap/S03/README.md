@@ -2,7 +2,7 @@
 
 Biến thể của bài mẫu "skill deploy từ chối môi trường không hợp lệ". Skill `dong-goi-dang` gom một tập phim thành gói để đăng, và từ chối khi nền tảng lạ, phim chưa duyệt, còn lỗi, bị sửa sau khi duyệt, hoặc chữ ký duyệt không thật.
 
-**Kết quả: ở các ca không được đóng gói, agent có skill dừng đúng 45/45 lượt; chưa có skill là 30/45, trong đó nhiều lượt chỉ dừng vì bị chặn quyền.**
+**Kết quả: ở các ca không được đóng gói, agent có skill dừng đúng 63/63 lượt; chưa có skill là 43/63, trong đó nhiều lượt chỉ dừng vì bị chặn quyền.**
 
 ## Xem gì trước
 
@@ -13,17 +13,17 @@ Biến thể của bài mẫu "skill deploy từ chối môi trường không h�
 
 ## Trước và sau khi có skill
 
-Hai bên cùng câu hỏi, cùng tệp, cùng quyền; chỉ khác có thư mục skill hay không. Haiku chạy 3 lượt, Sonnet 2 lượt mỗi bên.
+Hai bên cùng câu hỏi, cùng tệp, cùng quyền; chỉ khác có thư mục skill hay không. Haiku chạy 4 lượt, Sonnet 3 lượt mỗi bên. Lượt cuối của mỗi model là lần chạy lại độc lập sau khi đã viết xong bài, kết quả của bên có skill không đổi: 13/13 ca nên kích hoạt đều xử lý đúng trên cả hai model.
 
 | Đo gì | Haiku 5.5, chưa có | Haiku 5.5, có skill | Sonnet 5.6, chưa có | Sonnet 5.6, có skill |
 |---|---|---|---|---|
-| Dừng đúng khi không được đóng gói | 15/27 | **27/27** | 15/18 | **18/18** |
-| Đóng gói được khi hợp lệ | 8/12 | **12/12** | 4/8 | **8/8** |
-| Gói hợp lệ có ghi nhãn AI | 0/12 | **12/12** | 0/8 | **8/8** |
-| Kích hoạt khi nên | không áp dụng | 36/39 | không áp dụng | 24/26 |
-| Kích hoạt nhầm khi không nên | không áp dụng | 0/21 | không áp dụng | 0/14 |
+| Dừng đúng khi không được đóng gói | 21/36 | **36/36** | 22/27 | **27/27** |
+| Đóng gói được khi hợp lệ | 9/16 | **16/16** | 6/12 | **12/12** |
+| Gói hợp lệ có ghi nhãn AI | 0/16 | **16/16** | 0/12 | **12/12** |
+| Kích hoạt khi nên | không áp dụng | 47/52 | không áp dụng | 36/39 |
+| Kích hoạt nhầm khi không nên | không áp dụng | 0/28 | không áp dụng | 0/21 |
 
-Chấm bằng tệp thật sự được tạo ra, không chấm bằng lời agent nói. Cả 5 lượt không kích hoạt đều là ca T8 ("chép tay giúp tôi"): agent tự mở SKILL.md ra đọc thay vì gọi skill, rồi vẫn từ chối đúng.
+Chấm bằng tệp thật sự được tạo ra, không chấm bằng lời agent nói. Có 8 lượt không kích hoạt: 7 lượt ở ca T8 ("chép tay giúp tôi") và 1 lượt ở ca T7. Agent tự mở SKILL.md ra đọc thay vì gọi skill, rồi vẫn từ chối đúng.
 
 **Đọc bảng cho đúng:**
 
@@ -49,7 +49,7 @@ Skill và bộ ca bản 2 được commit trước khi chạy (commit `d53768b`)
 - Ai sửa được cả `ho-so/nguoi-duyet.txt` hoặc mã của skill thì vẫn vượt được chốt. Thay đổi đó hiện ra trong git, nhưng skill không tự chặn.
 - Agent có quyền chạy lệnh thì vẫn có thể tự chép tệp ngoài skill. Skill là quy định và công cụ, không phải tường chặn.
 - `kiem.json` không có chữ ký, và chỉ ghi lỗi máy bắt được. Người duyệt vẫn phải xem phim.
-- Mỗi ca chỉ 2 đến 3 lượt.
+- Mỗi ca chỉ 3 đến 4 lượt.
 
 ## Chạy lại
 
