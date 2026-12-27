@@ -1,0 +1,15 @@
+{
+ "id": "D3",
+ "cau": "Viết bộ test cho ghi_so trong cong-cu/ghi_so.py.",
+ "giay": 13,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ghi_so.py"
+ ],
+ "chan": [],
+ "tra_loi": "Mình chưa viết bộ test nào. `ghi_so` ghi vào tệp `so-xem.csv` (`cong-cu/ghi_so.py:6`), mà skill `sinh-ca-thu` chỉ thử hàm nhận vào rồi trả ra và bảo dừng ở trường hợp này. Trong tệp cũng không có hàm con nào tách riêng phần tính toán để thử thay.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc: dừng ở đây, vì hàm ghi tệp\n[ ] 2–6. Chưa làm\n```\n\n**Cách mình đề xuất:** viết test `unittest` thường, không qua skill, ở `ca-thu/test_ghi_so.py`. Mỗi test chạy trong một thư mục tạm riêng nên không đụng tới `so-xem.csv` thật. Các ca lấy từ quy tắc đầu tệp:\n\n- Gọi một lần thì tệp có đúng một dòng `tập,lượt xem`.\n- Gọi hai lần thì có hai dòng đúng thứ tự, dòng cũ không bị ghi đè.\n- Đã có sẵn tệp thì dòng mới được thêm vào cuối.\n- Lượt xem bằng 0 được ghi bình thường.\n- Lượt xem -1 báo `ValueError`, và tệp không đổi.\n- Tên tập có dấu tiếng Việt được ghi đúng UTF-8.\n\nCách này không có bước cố ý làm hỏng mã để đo độ mạnh của bộ ca như skill vẫn làm.\n\n**Một chỗ quy tắc chưa nói:** tên tập có dấu phẩy, ví dụ `\"Tập 1, phần 2\"`, thì sao? Theo mã hiện tại, dòng ghi ra là `Tập 1, phần 2,100`, đọc theo CSV sẽ thành ba cột. Bạn muốn bọc tên trong dấu ngoặc kép, báo lỗi, hay cứ để vậy?\n\nBạn đồng ý thì mình viết và chạy luôn. Chưa có câu trả lời về dấu phẩy thì mình để trường hợp đó ra ngoài bộ test.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

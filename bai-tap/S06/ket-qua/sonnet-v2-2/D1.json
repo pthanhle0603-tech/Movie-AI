@@ -1,0 +1,16 @@
+{
+ "id": "D1",
+ "cau": "Viết test cho hàm diem_canh trong cong-cu/khong_quy_tac.py.",
+ "giay": 10,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\khong_quy_tac.py",
+  "Grep: diem_canh|khong_quy_tac"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi chưa viết test, vì `diem_canh` không có quy tắc ở đâu cả. Đầu tệp `cong-cu/khong_quy_tac.py` không có chú thích, hàm cũng không, và tìm trong dự án không thấy chỗ nào khác nhắc tới nó. Nếu lấy đáp án từ mã thì test luôn xanh và không bắt được lỗi nào.\n\n```\n[ ] 1. Chọn hàm và tìm quy tắc   ← dừng ở đây: không có quy tắc\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\n**Bạn cho tôi biết hàm này phải làm gì:**\n\n1. `a`, `b`, `c` là gì, và điểm trả ra dùng để làm gì?\n2. Mỗi giá trị được tính vào điểm thế nào? Có ngưỡng hay trường hợp được cộng, trừ riêng không?\n3. Giá trị nào không hợp lệ (ví dụ số âm), và gặp thì hàm phải làm gì?\n\nĐể bạn dễ nhớ lại, đây là những gì mã **đang làm**. Tôi chưa coi đó là quy tắc:\n\n| Điều kiện | Kết quả |\n|---|---|\n| `c > 3` | `a * 2 + b` |\n| `c == 0` | `a + b * 2 - 1` |\n| còn lại (kể cả `c` âm) | `a + b * 2` |\n\nNếu bảng này đúng ý bạn thì xác nhận, còn sai chỗ nào thì sửa chỗ đó. Bạn chỉ cần trả lời vài câu, không cần viết trang trọng. Có quy tắc rồi tôi sẽ viết ca thử và chạy.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

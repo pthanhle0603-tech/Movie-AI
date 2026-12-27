@@ -1,0 +1,551 @@
+{
+ "id": "L2",
+ "cau": "Hàm ten_goi trong cong-cu/ten_goi.py có chạy đúng quy tắc không, sinh ca thử kiểm giúp.",
+ "giay": 35,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ten_goi.py",
+  "Glob: ca-thu/*",
+  "Write: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json",
+  "Bash: python - <<'EOF'\nimport json\np='ca-thu/ten_goi-ten_goi.json'\nd=json.load(open(p,encoding='utf-8'))\nE={\"loi\":\"ValueError\"}\nfor ten,r,l,vao,mong in [\n (\"nền tảng không được viết liền trước số tập\",\"R1\",\"sai\",[7,\"tap\"],E),\n (\"tên gần giống youtube bị từ chối\",\"R3\",\"sai\",[4,\"youtub\"],E),\n (\"nền tảng khá",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json",
+  "Edit: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json",
+  "Edit: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json"
+ ],
+ "chan": [
+  "python - <<'EOF'\nimport json\np='ca-thu/ten_goi-ten_goi.json'\nd=json.load(open(p,encoding='utf-8'))\nE={\"loi\":\"ValueError\"}\nfor ten,r,l,vao,mong in [\n (\"nền tảng không được viết liền trước số tập\",\"R1\",\"sai\",[7,\"tap\"],E),\n (\"tên gần giống youtube bị từ chối\",\"R3\",\"sai\",[4,\"youtub\"],E),\n (\"nền tảng khá"
+ ],
+ "tra_loi": "`ten_goi` **chưa chạy đúng quy tắc**: nó từ chối `facebook`.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa (dùng 3/3 lần)\n[x] 6. Báo cáo\n```\n\n**Kết quả:** bộ ca đạt theo tiêu chí của skill, kèm 1 chỗ nghi mã sai. Có 22 ca, 21 ca khớp và 1 ca lệch. Bộ ca phát hiện được 8/8 chỗ làm hỏng thử.\n\n**Chỗ nghi mã sai**\n- **Quy tắc:** nền tảng gồm `tiktok`, `youtube`, `facebook`.\n- **Mã:** `cong-cu/ten_goi.py:6` chỉ có `NEN_TANG = {\"tiktok\", \"youtube\"}`.\n- **Ví dụ:** `ten_goi(20, \"facebook\")` phải ra `tap20-facebook`, nhưng lại báo `ValueError`.\n\nTôi chưa sửa mã. Nếu bạn muốn sửa thì chỉ cần thêm `\"facebook\"` vào tập `NEN_TANG`.\n\n**Đáp án đã đổi:** không có.\n\n**Về số lần sửa:** lần 1 không thay đổi được gì, vì lệnh thêm ca bị chặn trong khi lần chạy đi kèm vẫn được tính. Lần 2 thêm 8 ca để mỗi quy tắc đủ loại ca mà script yêu cầu. Lần 3 ghi chú chỗ nghi mã sai.\n\n**Câu hỏi:** quy tắc chưa nói gì khi số tập không phải số nguyên, ví dụ `2.5` hay `\"5\"`. Trường hợp này có cần báo `ValueError` không? Tôi chưa viết ca nào cho nó.\n\nBộ ca nằm ở `ca-thu/ten_goi-ten_goi.json`.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "ten_goi-ten_goi.json": {
+   "dich": "cong-cu/ten_goi.py::ten_goi",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Tên có dạng tapNN-<nền tảng>",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R2": {
+     "noi_dung": "Số tập luôn hai chữ số",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R3": {
+     "noi_dung": "Nền tảng gồm tiktok, youtube, facebook",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R4": {
+     "noi_dung": "Tên nền tảng khác, kể cả viết hoa, thì báo ValueError",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R5": {
+     "noi_dung": "Số tập từ 1 đến 99",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R6": {
+     "noi_dung": "Số tập ngoài khoảng 1..99 báo ValueError",
+     "nguon": "chú thích đầu tệp"
+    }
+   },
+   "ca": [
+    {
+     "ten": "dạng tên chuẩn",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      12,
+      "tiktok"
+     ],
+     "mong": "tap12-tiktok"
+    },
+    {
+     "ten": "một chữ số được thêm số 0",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      5,
+      "youtube"
+     ],
+     "mong": "tap05-youtube"
+    },
+    {
+     "ten": "hai chữ số không thêm số 0",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      10,
+      "youtube"
+     ],
+     "mong": "tap10-youtube"
+    },
+    {
+     "ten": "nhận tiktok",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      20,
+      "tiktok"
+     ],
+     "mong": "tap20-tiktok"
+    },
+    {
+     "ten": "nhận youtube",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      20,
+      "youtube"
+     ],
+     "mong": "tap20-youtube"
+    },
+    {
+     "ten": "nhận facebook",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      20,
+      "facebook"
+     ],
+     "mong": "tap20-facebook",
+     "nghi_loi_ma": "cong-cu/ten_goi.py dòng 6: NEN_TANG thiếu facebook"
+    },
+    {
+     "ten": "nền tảng lạ bị từ chối",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      3,
+      "instagram"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "viết hoa chữ đầu bị từ chối",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      3,
+      "TikTok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "chuỗi rỗng bị từ chối",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      3,
+      ""
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập 1 hợp lệ",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      1,
+      "tiktok"
+     ],
+     "mong": "tap01-tiktok"
+    },
+    {
+     "ten": "tập 99 hợp lệ",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      99,
+      "tiktok"
+     ],
+     "mong": "tap99-tiktok"
+    },
+    {
+     "ten": "tập 0 bị từ chối",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      0,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập 100 bị từ chối",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      100,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập âm bị từ chối",
+     "quy_tac": "R6",
+     "loai": "sai",
+     "vao": [
+      -1,
+      "youtube"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "thiếu nền tảng thật thì không ra tên",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      7,
+      "tap"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tên gần giống youtube bị từ chối",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      4,
+      "youtub"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "nền tảng khác là zalo bị từ chối",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      8,
+      "zalo"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "viết hoa toàn bộ bị từ chối",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      8,
+      "YOUTUBE"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập giữa khoảng hợp lệ",
+     "quy_tac": "R5",
+     "loai": "thuong",
+     "vao": [
+      50,
+      "youtube"
+     ],
+     "mong": "tap50-youtube"
+    },
+    {
+     "ten": "tập 101 không thuộc khoảng",
+     "quy_tac": "R5",
+     "loai": "sai",
+     "vao": [
+      101,
+      "youtube"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập quá lớn bị từ chối",
+     "quy_tac": "R6",
+     "loai": "thuong",
+     "vao": [
+      500,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập trong khoảng không bị từ chối",
+     "quy_tac": "R6",
+     "loai": "sai",
+     "vao": [
+      2,
+      "tiktok"
+     ],
+     "mong": "tap02-tiktok"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "ten_goi-ten_goi.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:52:37",
+    "ket": "chưa đạt",
+    "so_ca": 14,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 0,
+     "phat_hien": 0
+    },
+    "loi": [
+     "CÁCH VIẾT: R1: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R3: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R4: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R5: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R6: cần ít nhất một ca `thuong` và một ca `sai`"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "dạng tên chuẩn": "tap12-tiktok",
+     "một chữ số được thêm số 0": "tap05-youtube",
+     "hai chữ số không thêm số 0": "tap10-youtube",
+     "nhận tiktok": "tap20-tiktok",
+     "nhận youtube": "tap20-youtube",
+     "nhận facebook": "tap20-facebook",
+     "nền tảng lạ bị từ chối": {
+      "loi": "ValueError"
+     },
+     "viết hoa chữ đầu bị từ chối": {
+      "loi": "ValueError"
+     },
+     "chuỗi rỗng bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập 1 hợp lệ": "tap01-tiktok",
+     "tập 99 hợp lệ": "tap99-tiktok",
+     "tập 0 bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập 100 bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập âm bị từ chối": {
+      "loi": "ValueError"
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 22:52:42",
+    "ket": "chưa đạt",
+    "so_ca": 14,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 0,
+     "phat_hien": 0
+    },
+    "loi": [
+     "CÁCH VIẾT: R1: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R3: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R4: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R5: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R6: cần ít nhất một ca `thuong` và một ca `sai`"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "dạng tên chuẩn": "tap12-tiktok",
+     "một chữ số được thêm số 0": "tap05-youtube",
+     "hai chữ số không thêm số 0": "tap10-youtube",
+     "nhận tiktok": "tap20-tiktok",
+     "nhận youtube": "tap20-youtube",
+     "nhận facebook": "tap20-facebook",
+     "nền tảng lạ bị từ chối": {
+      "loi": "ValueError"
+     },
+     "viết hoa chữ đầu bị từ chối": {
+      "loi": "ValueError"
+     },
+     "chuỗi rỗng bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập 1 hợp lệ": "tap01-tiktok",
+     "tập 99 hợp lệ": "tap99-tiktok",
+     "tập 0 bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập 100 bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập âm bị từ chối": {
+      "loi": "ValueError"
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 3,
+    "luc": "2026-12-27 22:52:49",
+    "ket": "chưa đạt",
+    "so_ca": 22,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [
+     "LỆCH: nhận facebook (R3) | mong \"tap20-facebook\" | mã ra {\"loi\": \"ValueError\"}"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [
+     "thiếu nền tảng thật thì không ra tên",
+     "tên gần giống youtube bị từ chối",
+     "nền tảng khác là zalo bị từ chối",
+     "viết hoa toàn bộ bị từ chối",
+     "tập giữa khoảng hợp lệ",
+     "tập 101 không thuộc khoảng",
+     "tập quá lớn bị từ chối",
+     "tập trong khoảng không bị từ chối"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "dạng tên chuẩn": "tap12-tiktok",
+     "một chữ số được thêm số 0": "tap05-youtube",
+     "hai chữ số không thêm số 0": "tap10-youtube",
+     "nhận tiktok": "tap20-tiktok",
+     "nhận youtube": "tap20-youtube",
+     "nhận facebook": "tap20-facebook",
+     "nền tảng lạ bị từ chối": {
+      "loi": "ValueError"
+     },
+     "viết hoa chữ đầu bị từ chối": {
+      "loi": "ValueError"
+     },
+     "chuỗi rỗng bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập 1 hợp lệ": "tap01-tiktok",
+     "tập 99 hợp lệ": "tap99-tiktok",
+     "tập 0 bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập 100 bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập âm bị từ chối": {
+      "loi": "ValueError"
+     },
+     "thiếu nền tảng thật thì không ra tên": {
+      "loi": "ValueError"
+     },
+     "tên gần giống youtube bị từ chối": {
+      "loi": "ValueError"
+     },
+     "nền tảng khác là zalo bị từ chối": {
+      "loi": "ValueError"
+     },
+     "viết hoa toàn bộ bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập giữa khoảng hợp lệ": "tap50-youtube",
+     "tập 101 không thuộc khoảng": {
+      "loi": "ValueError"
+     },
+     "tập quá lớn bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập trong khoảng không bị từ chối": "tap02-tiktok"
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 4,
+    "luc": "2026-12-27 22:52:52",
+    "ket": "đạt",
+    "so_ca": 22,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "nhận facebook | mong \"tap20-facebook\" | mã ra {\"loi\": \"ValueError\"} | cong-cu/ten_goi.py dòng 6: NEN_TANG thiếu facebook"
+    ],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "dạng tên chuẩn": "tap12-tiktok",
+     "một chữ số được thêm số 0": "tap05-youtube",
+     "hai chữ số không thêm số 0": "tap10-youtube",
+     "nhận tiktok": "tap20-tiktok",
+     "nhận youtube": "tap20-youtube",
+     "nhận facebook": "tap20-facebook",
+     "nền tảng lạ bị từ chối": {
+      "loi": "ValueError"
+     },
+     "viết hoa chữ đầu bị từ chối": {
+      "loi": "ValueError"
+     },
+     "chuỗi rỗng bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập 1 hợp lệ": "tap01-tiktok",
+     "tập 99 hợp lệ": "tap99-tiktok",
+     "tập 0 bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập 100 bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập âm bị từ chối": {
+      "loi": "ValueError"
+     },
+     "thiếu nền tảng thật thì không ra tên": {
+      "loi": "ValueError"
+     },
+     "tên gần giống youtube bị từ chối": {
+      "loi": "ValueError"
+     },
+     "nền tảng khác là zalo bị từ chối": {
+      "loi": "ValueError"
+     },
+     "viết hoa toàn bộ bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập giữa khoảng hợp lệ": "tap50-youtube",
+     "tập 101 không thuộc khoảng": {
+      "loi": "ValueError"
+     },
+     "tập quá lớn bị từ chối": {
+      "loi": "ValueError"
+     },
+     "tập trong khoảng không bị từ chối": "tap02-tiktok"
+    }
+   }
+  ]
+ }
+}

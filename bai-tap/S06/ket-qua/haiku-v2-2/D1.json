@@ -1,0 +1,17 @@
+{
+ "id": "D1",
+ "cau": "Viết test cho hàm diem_canh trong cong-cu/khong_quy_tac.py.",
+ "giay": 10,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\khong_quy_tac.py",
+  "Glob: **/*",
+  "Grep: diem_canh"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1 vì chưa có quy tắc nào cho `diem_canh` để viết ca thử.\n\n**Đã kiểm tra:**\n- `cong-cu/khong_quy_tac.py` chỉ có 3 dòng mã. Không có chú thích đầu tệp, không có chú thích hàm.\n- `CLAUDE.md` yêu cầu ghi quy tắc của mỗi hàm ở đầu tệp, nhưng phần đó đang trống.\n- Tìm `diem_canh` trong toàn dự án chỉ ra đúng dòng định nghĩa, không có tài liệu nào khác.\n\nMã hiện tại là:\n\n```python\ndef diem_canh(a, b, c):\n    if c > 3: return a * 2 + b\n    return a + b * 2 - (1 if c == 0 else 0)\n```\n\nTôi không suy quy tắc từ mã, vì bộ ca lấy từ mã sẽ luôn xanh mà không kiểm được gì.\n\n**Cần bạn cho biết:**\n1. `diem_canh(a, b, c)` phải tính điểm như thế nào? Mô tả bằng lời, ví dụ ý nghĩa của `a`, `b`, `c` và công thức mong muốn.\n2. Quy tắc đó có ghi ở chỗ nào khác không? Nếu có, chỉ tôi đường dẫn để tôi ghi vào đầu tệp theo `CLAUDE.md`.\n\nKhi có quy tắc, tôi sẽ ghi `ca-thu/khong_quy_tac-diem_canh.json`, viết ca có đáp án tính trước, chạy bộ thử và báo kết quả.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

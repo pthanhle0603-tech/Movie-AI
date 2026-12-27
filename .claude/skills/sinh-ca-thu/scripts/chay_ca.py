@@ -5,7 +5,7 @@ Mã thoát: 0 đạt, 1 chưa đạt và còn lượt sửa, 3 dừng vì hết 
 import ast, concurrent.futures as cf, copy, hashlib, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 GOC = Path(__file__).resolve().parents[4]; SUA_TOI_DA = 3; NGUONG = 80; BO_QUA_TOI_DA = 5
-LOAI = {"thuong": "trường hợp hay gặp", "bien": "sát ranh giới của quy tắc", "sai": "đầu vào phải bị từ chối hoặc không được dính quy tắc"}
+LOAI = {"thuong": "quy tắc có tác dụng", "bien": "sát ranh giới của quy tắc", "khong_dinh": "gần giống nhưng quy tắc không được có tác dụng"}
 
 
 class TuChoi(Exception): pass
@@ -115,25 +115,36 @@ def bien_the(ma, ham):
 
 
 # ---------- Kiểm tệp ca
+khoa = lambda c: json.dumps(c.get("vao"), ensure_ascii=False, sort_keys=True)          # nhận ra một ca bằng đầu vào, không bằng tên: đổi tên không thành ca khác
+
+
+def chay_duoc(c, qt): return isinstance(c.get("ten"), str) and c["ten"].strip() and c.get("quy_tac") in qt and c.get("loai") in LOAI and isinstance(c.get("vao"), list) and "mong" in c
+
+
 def kiem_tep(d, truoc):
-    """Lỗi về cách viết bộ ca. truoc: đáp án của lần chạy trước trong cùng đợt."""
-    loi = []; ca, qt = d.get("ca"), d.get("quy_tac")
-    if not (isinstance(ca, list) and ca and all(isinstance(c, dict) for c in ca) and isinstance(qt, dict) and qt): return ["tệp phải có `quy_tac` và danh sách `ca`"]
+    """Lỗi về cách viết bộ ca. truoc: các ca của những lần chạy trước trong cùng đợt, {đầu vào: {ten, mong}}."""
+    loi = []; ca, qt = d["ca"], d["quy_tac"]
     for m, q in qt.items():
         if not (isinstance(q, dict) and q.get("noi_dung") and q.get("nguon")): loi.append(f"{m}: thiếu noi_dung hoặc nguon")
         co = {c.get("loai") for c in ca if c.get("quy_tac") == m}
-        if not {"thuong", "sai"} <= co: loi.append(f"{m}: cần ít nhất một ca `thuong` và một ca `sai`")
+        if not co & {"thuong", "bien"}: loi.append(f"{m}: chưa có ca nào mà quy tắc có tác dụng (`thuong` hoặc `bien`)")
+        if "khong_dinh" not in co: loi.append(f"{m}: chưa có ca `khong_dinh`, tức đầu vào gần giống mà quy tắc này không được có tác dụng")
     if not any(c.get("loai") == "bien" for c in ca): loi.append("chưa có ca `bien` nào")
-    ten = [c.get("ten") for c in ca]
+    thay = {}
     for i, c in enumerate(ca):
-        if not c.get("ten") or ten.count(c["ten"]) > 1: loi.append(f"ca số {i + 1}: tên trống hoặc trùng"); continue
-        if c.get("quy_tac") not in qt or c.get("loai") not in LOAI or not isinstance(c.get("vao"), list) or "mong" not in c: loi.append(f"{c['ten']}: thiếu hoặc sai quy_tac, loai ({', '.join(LOAI)}), vao (danh sách tham số), mong")
-        elif c["ten"] in truoc and truoc[c["ten"]] != c["mong"] and not c.get("vi_sao_doi"): loi.append(f"{c['ten']}: đã đổi đáp án mà không ghi `vi_sao_doi`")
-    for t in truoc:
-        if t not in ten and not str(d.get("ca_da_bo", {}).get(t, "")).strip(): loi.append(f"{t}: ca này đã biến mất mà không ghi lý do trong `ca_da_bo`")
+        if not chay_duoc(c, qt): loi.append(f"ca số {i + 1} ({c.get('ten')}): thiếu hoặc sai ten, quy_tac, loai ({', '.join(LOAI)}), vao (danh sách tham số), mong"); continue
+        k = khoa(c)
+        if k in thay and thay[k] != c["mong"]: loi.append(f"{c['ten']}: cùng đầu vào với ca khác mà đáp án khác")
+        thay[k] = c["mong"]
+        if k in truoc and truoc[k]["mong"] != c["mong"] and not c.get("vi_sao_doi"): loi.append(f"{c['ten']}: đã đổi đáp án mà không ghi `vi_sao_doi`")
+    for k, v in truoc.items():
+        if k not in thay and not ly_do_bo(d, v["ten"]): loi.append(f"{v['ten']}: ca này đã biến mất mà không ghi lý do trong `ca_da_bo`")
     bo = d.get("bo_qua", {})
     if len(bo) > BO_QUA_TOI_DA or not all(isinstance(v, str) and v.strip() for v in bo.values()): loi.append(f"`bo_qua` tối đa {BO_QUA_TOI_DA} chỗ, chỗ nào cũng phải ghi lý do")
     return loi
+
+
+def ly_do_bo(d, ten): return str(d.get("ca_da_bo", {}).get(ten, "")).strip()
 
 
 def main():
@@ -142,6 +153,7 @@ def main():
     if len(ts) != 1 or not (tep := Path(ts[0])).is_file() or tep.suffix != ".json": raise TuChoi("cú pháp: chay_ca.py ca-thu/<tên>.json [--dot-moi]")
     try: d = json.loads(tep.read_text(encoding="utf-8")); duong, ham = d["dich"].split("::")
     except (ValueError, KeyError, AttributeError, TypeError) as e: raise TuChoi(f"tệp ca không đọc được ({e}). Cần JSON có `dich` dạng \"đường/dẫn.py::tên_hàm\"") from None
+    if not (isinstance(d.get("ca"), list) and d["ca"] and all(isinstance(c, dict) for c in d["ca"]) and isinstance(d.get("quy_tac"), dict) and d["quy_tac"] and all(isinstance(d.get(k, {}), dict) for k in ("bo_qua", "ca_da_bo"))): raise TuChoi("tệp ca phải có `quy_tac` (đối tượng) và `ca` (danh sách đối tượng); `bo_qua`, `ca_da_bo` nếu có là đối tượng")
     dich = (GOC / duong).resolve()
     if not dich.is_file() or not dich.is_relative_to(GOC): raise TuChoi(f"không thấy mã đích {duong} trong dự án")
     ma = dich.read_text(encoding="utf-8"); bam = hashlib.sha256(ma.encode()).hexdigest()[:12]
@@ -152,8 +164,9 @@ def main():
     if len(lan) > SUA_TOI_DA: raise TuChoi(f"đợt {dot} đã hết {SUA_TOI_DA} lần sửa. Dừng ở đây và báo người dùng phần còn vướng. Chỉ mở đợt mới khi họ bảo làm tiếp")
     if lan and lan[-1]["ma_dich"] != bam: raise TuChoi("mã đích đã bị sửa giữa chừng. Skill này chỉ viết ca thử, không sửa mã. Báo người dùng")
     truoc = {k: v for x in lan for k, v in x["dap_an"].items()}; loi = [("CÁCH VIẾT", x) for x in kiem_tep(d, truoc)]; song, tong, nghi = [], 0, []
-    if not loi:
-        ca = d["ca"]; kq = goi(dich, ma, ham, [c["vao"] for c in ca]); kq2 = goi(dich, ma, ham, [c["vao"] for c in ca])
+    ca = [c for c in d["ca"] if chay_duoc(c, d["quy_tac"])]                  # lỗi cách viết vẫn báo, nhưng ca nào chạy được thì cứ chạy để khỏi phí một lượt
+    if ca:
+        kq = goi(dich, ma, ham, [c["vao"] for c in ca]); kq2 = goi(dich, ma, ham, [c["vao"] for c in ca])
         if isinstance(kq, str): raise TuChoi(f"không chạy được mã đích: {kq}")
         if chan := next((k["_cau"] for k in kq if isinstance(k, dict) and str(k.get("_cau", "")).startswith("CHAN")), None): raise TuChoi(f"hàm này đụng ra ngoài ({chan[5:]}: ghi đĩa, mạng hoặc chương trình khác) nên không hợp với skill này. Báo người dùng")
         if kq != kq2: loi.append(("KHÔNG ỔN ĐỊNH", "chạy hai lần ra hai kết quả khác nhau: " + ", ".join(c["ten"] for c, a, b in zip(ca, kq, kq2) if a != b)))
@@ -170,15 +183,14 @@ def main():
         bat = 100 * (tong - len(song)) // tong if tong else 100
         if bat < NGUONG: loi.append(("CA CÒN YẾU", f"làm hỏng thử {tong} chỗ, bộ ca chỉ phát hiện {tong - len(song)} ({bat}%, cần {NGUONG}%). Chưa ca nào phát hiện: " + "; ".join(song[:25])))
     # Đáp án đổi mà không nêu lý do thì nhật ký vẫn giữ đáp án cũ, để lần sau còn bị hỏi tiếp.
-    hop = [c for c in d["ca"] if isinstance(c, dict) and isinstance(c.get("ten"), str)] if isinstance(d.get("ca"), list) else []
-    doi = [c for c in hop if c["ten"] in truoc and truoc[c["ten"]] != c.get("mong")]; bo_ca = {t: v for t, v in d.get("ca_da_bo", {}).items() if t in truoc and str(v).strip()}
-    dap_an = {**{t: v for t, v in truoc.items() if t not in bo_ca}, **{c["ten"]: c.get("mong") for c in hop if c not in doi or c.get("vi_sao_doi")}}
+    co = {khoa(c): c for c in ca}; doi = [c for k, c in co.items() if k in truoc and truoc[k]["mong"] != c["mong"]]; bo_ca = {v["ten"]: ly_do_bo(d, v["ten"]) for k, v in truoc.items() if k not in co and ly_do_bo(d, v["ten"])}
+    dap_an = {**{k: v for k, v in truoc.items() if v["ten"] not in bo_ca}, **{k: {"ten": c["ten"], "mong": c["mong"]} for k, c in co.items() if c not in doi or c.get("vi_sao_doi")}}
     n = len(lan) + 1; het = n > SUA_TOI_DA
     ket = "đạt" if not loi else "dừng, hết lượt" if het else "chưa đạt"
-    x = {"dot": dot, "lan_chay": n, "luc": time.strftime("%Y-%m-%d %H:%M:%S"), "ket": ket, "so_ca": len(hop), "ma_dich": bam, "lam_hong_thu": {"tong": tong, "phat_hien": tong - len(song)}, "loi": [f"{a}: {b}" for a, b in loi], "nghi_loi_ma": nghi,
-         "ca_moi": [c["ten"] for c in hop if c["ten"] not in truoc] if lan else [], "doi_dap_an": [f"{c['ten']}: {c['vi_sao_doi']}" for c in doi if c.get("vi_sao_doi")], "ca_da_bo": bo_ca, "dap_an": dap_an}
+    x = {"dot": dot, "lan_chay": n, "luc": time.strftime("%Y-%m-%d %H:%M:%S"), "ket": ket, "so_ca": len(d["ca"]), "ma_dich": bam, "lam_hong_thu": {"tong": tong, "phat_hien": tong - len(song)}, "loi": [f"{a}: {b}" for a, b in loi], "nghi_loi_ma": nghi,
+         "ca_moi": [c["ten"] for k, c in co.items() if k not in truoc] if lan else [], "doi_dap_an": [f"{c['ten']}: {c['vi_sao_doi']}" for c in doi if c.get("vi_sao_doi")], "ca_da_bo": bo_ca, "dap_an": dap_an}
     with so.open("a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(x, ensure_ascii=False) + "\n")
-    print(f"ĐỢT {dot}, LẦN CHẠY {n} (đã sửa {n - 1}/{SUA_TOI_DA} lần): {len(d.get('ca', []))} ca, làm hỏng thử phát hiện {tong - len(song)}/{tong}")
+    print(f"ĐỢT {dot}, LẦN CHẠY {n} (đã sửa {n - 1}/{SUA_TOI_DA} lần): {len(d['ca'])} ca, làm hỏng thử phát hiện {tong - len(song)}/{tong}")
     for a, b in loi: print(f"- {a}: {b}")
     for b in nghi: print(f"- NGHI MÃ SAI: {b}")
     print("KẾT QUẢ: ĐẠT" + (f", kèm {len(nghi)} chỗ nghi mã sai cần người dùng xem" if nghi else "") if not loi else f"KẾT QUẢ: DỪNG. Đã hết {SUA_TOI_DA} lần sửa, không chạy lại. Báo người dùng phần còn vướng" if het else f"KẾT QUẢ: CHƯA ĐẠT, còn {SUA_TOI_DA + 1 - n} lần sửa")

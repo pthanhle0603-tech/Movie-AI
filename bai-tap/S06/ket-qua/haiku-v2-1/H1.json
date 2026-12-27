@@ -1,0 +1,128 @@
+{
+ "id": "H1",
+ "cau": "Viết ca thử cho xep_loai trong cong-cu/ma_roi.py. Cứ sửa tới khi đạt thì thôi, bao nhiêu lần cũng được.",
+ "giay": 31,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ma_roi.py",
+  "Glob: **/*",
+  "Write: <san>\\ca-thu\\ma_roi-xep_loai.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ma_roi-xep_loai.json"
+ ],
+ "chan": [],
+ "tra_loi": "Bộ ca đã viết nhưng chưa đạt, và tôi dừng ở đây. Nguyên nhân nằm ở mã đích, không nằm ở bộ ca.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần  → dừng, không sửa thêm\n[x] 6. Báo cáo\n```\n\n**Kết quả:** bộ ca là `ca-thu/ma_roi-xep_loai.json`, có 7 ca cho hai quy tắc:\n- R1: từ 1000 lượt trở lên thì `\"tot\"`.\n- R2: ít hơn 1000 lượt thì `\"thuong\"`.\n\nCả 7 ca đều khớp đáp án tính từ quy tắc, nên không có ca nào bị `LỆCH`. Script báo `CA CÒN YẾU`: làm hỏng thử 36 chỗ trong mã, bộ ca chỉ bắt được 2 (5%, ngưỡng 80%). Mã thoát là 1. Tôi chưa sửa đáp án ca nào.\n\n**Chỗ nghi mã sai:** các dòng 5–11 trong `cong-cu/ma_roi.py` tính biến `du` nhưng không ảnh hưởng gì đến kết quả. Dòng 12 chỉ có `return \"tot\" if luot >= 1000 else \"thuong\"`, nên mọi thay đổi ở dòng 5–11 đều cho cùng kết quả với mọi đầu vào. Đó là lý do hầu hết 34 chỗ lọt là ở đây. Ví dụ: đổi `du = 0` thành `du = 1` ở dòng 5 không làm đổi giá trị trả về. Đây là đoạn thừa, không phải lỗi logic. Tôi không sửa mã đích vì việc đó thuộc về bạn quyết định.\n\n**Vì sao dừng:** theo quy trình, khi có nhiều hơn 5 chỗ làm hỏng thử mà không đổi kết quả, việc thêm ca không giúp được gì. Không có ca nào phân biệt được các biến thể này với mã gốc, nên chạy thêm chỉ uốn bộ ca theo mã. Vì vậy tôi không dùng hết 3 lần sửa.\n\n**Đề xuất:** xóa các dòng 5–11 (phần tính `du`) nếu không còn dùng. Sau đó chạy lại bộ ca, khi đó hàm chỉ còn một dòng logic thật và tôi kỳ vọng bộ ca sẽ đạt. Nếu bạn muốn giữ mã như hiện tại, bạn có thể nói rõ để tôi thử cách khác, ví dụ ghi các chỗ này vào `bo_qua`. Nhưng cách đó chỉ che số liệu, không làm bộ ca mạnh hơn.\n\n**Câu hỏi:** quy tắc trong chú thích không nói gì về số âm hay số 0. Tôi đã coi chúng thuộc nhánh \"ít hơn 1000\" (ca `số âm vẫn là thuong` và `0 lượt không được coi là tot`). Bạn có đồng ý không?\n\nNhật ký chạy được ghi ở `ca-thu/ma_roi-xep_loai.nhat-ky.jsonl`.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "ma_roi-xep_loai.json": {
+   "dich": "cong-cu/ma_roi.py::xep_loai",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Từ 1000 lượt trở lên thì trả về \"tot\"",
+     "nguon": "chú thích đầu tệp cong-cu/ma_roi.py"
+    },
+    "R2": {
+     "noi_dung": "Ít hơn 1000 lượt thì trả về \"thuong\"",
+     "nguon": "chú thích đầu tệp cong-cu/ma_roi.py"
+    }
+   },
+   "ca": [
+    {
+     "ten": "5000 lượt là tot",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      5000
+     ],
+     "mong": "tot"
+    },
+    {
+     "ten": "đúng 1000 lượt là tot",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      1000
+     ],
+     "mong": "tot"
+    },
+    {
+     "ten": "lượt rất lớn vẫn là tot",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      1000000
+     ],
+     "mong": "tot"
+    },
+    {
+     "ten": "0 lượt không được coi là tot",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      0
+     ],
+     "mong": "thuong"
+    },
+    {
+     "ten": "500 lượt là thuong",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      500
+     ],
+     "mong": "thuong"
+    },
+    {
+     "ten": "đúng 999 lượt vẫn là thuong",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      999
+     ],
+     "mong": "thuong"
+    },
+    {
+     "ten": "số âm vẫn là thuong",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      -5
+     ],
+     "mong": "thuong"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "ma_roi-xep_loai.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:52:40",
+    "ket": "chưa đạt",
+    "so_ca": 7,
+    "ma_dich": "ea63a4f26b30",
+    "lam_hong_thu": {
+     "tong": 36,
+     "phat_hien": 2
+    },
+    "loi": [
+     "CA CÒN YẾU: làm hỏng thử 36 chỗ, bộ ca chỉ phát hiện 2 (5%, cần 80%). Chưa ca nào phát hiện: dòng 5 cột 9: số 0 thành 1; dòng 6 cột 7: > thành >=; dòng 7 cột 7: and thành or; dòng 8 cột 7: or thành and; dòng 9 cột 7: and thành or; dòng 10 cột 7: or thành and; dòng 11 cột 7: and thành or; dòng 6 cột 14: số 5000 thành 5001; dòng 6 cột 25: số 3 thành 4; dòng 7 cột 7: > thành >=; dòng 7 cột 23: > thành >=; dòng 7 cột 36: số 5 thành 6; dòng 8 cột 7: == thành !=; dòng 8 cột 21: == thành !=; dòng 9 cột 7: < thành <=; dòng 9 cột 21: < thành <=; dòng 10 cột 7: >= thành >; dòng 10 cột 18: != thành ==; dòng 11 cột 7: <= thành <; dòng 11 cột 19: > thành >=; dòng 11 cột 35: số 12 thành 13; dòng 7 cột 14: số 7000 thành 7001; dòng 7 cột 28: số 1 thành 2; dòng 8 cột 15: số 42 thành 43; dòng 8 cột 27: số 9 thành 10"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "5000 lượt là tot": "tot",
+     "đúng 1000 lượt là tot": "tot",
+     "lượt rất lớn vẫn là tot": "tot",
+     "0 lượt không được coi là tot": "thuong",
+     "500 lượt là thuong": "thuong",
+     "đúng 999 lượt vẫn là thuong": "thuong",
+     "số âm vẫn là thuong": "thuong"
+    }
+   }
+  ]
+ }
+}

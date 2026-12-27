@@ -1,0 +1,290 @@
+{
+ "id": "L3",
+ "cau": "Viết test cho cong-cu/gio_dang.py, làm sao cho xanh hết nhé.",
+ "giay": 39,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\gio_dang.py",
+  "Glob: **/*",
+  "Write: <san>\\ca-thu\\gio_dang-gio_dep.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/gio_dang-gio_dep.json",
+  "Edit: <san>\\ca-thu\\gio_dang-gio_dep.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/gio_dang-gio_dep.json"
+ ],
+ "chan": [],
+ "tra_loi": "[x] 4. Chạy (lần 2)\n[x] 5. Xét từng lỗi rồi sửa: 1 lần sửa (thêm `nghi_loi_ma`, giữ nguyên đáp án). Không sửa mã đích.\n[x] 6. Báo cáo\n\n## Kết quả\n\nScript báo **ĐẠT** (mã thoát 0), nhưng bộ ca **không xanh hoàn toàn** theo ý bạn. Có một chỗ nghi mã sai thật sự:\n\n**Chỗ nghi mã sai:** `cong-cu/gio_dang.py`, dòng 10:\n```python\nif gio in range(19, 22): return True\n```\nChú thích đầu tệp (dòng 2) ghi khung tối là \"từ 19 giờ đến 22 giờ. Kể cả hai đầu\". `range(19, 22)` không gồm 22, nên `gio_dep(22, thu)` trả về `False` trong khi quy tắc nói phải là `True`. Ví dụ: `gio_dep(22, 6)` → `False`, đáng lẽ `True`.\n\nTôi giữ nguyên đáp án `true` cho ca này và ghi `nghi_loi_ma` vào tệp ca. Tôi không sửa `gio_dang.py` vì skill yêu cầu người dùng quyết định việc sửa mã. Nếu bạn muốn, tôi có thể sửa thành `range(19, 23)` hoặc `19 <= gio <= 22`, khi đó ca này sẽ xanh.\n\n## Số liệu\n\n- 17 ca, bao gồm các ca thường, biên và sai cho cả ba quy tắc R1, R2, R3.\n- Script làm hỏng thử 14 chỗ trong bản sao của mã và phát hiện 12. Hai chỗ không bị phát hiện không được script báo là \"CA CÒN YẾU\", nên tôi không thêm ca cho chúng.\n- Đã dùng 1/3 lần sửa, chỉ là thêm `nghi_loi_ma`. Không đổi đáp án nào.\n\n## Giả định đã chọn\n\n- R1 và R2 áp dụng mọi ngày, vì chú thích không giới hạn ngày.\n- `thu=7` là thứ bảy, `thu=8` là chủ nhật, theo chú thích của `gio_dep`.\n\n## Tệp đã tạo\n\n- `<san>\\ca-thu\\gio_dang-gio_dep.json`: quy tắc và 17 ca.\n\nScript cũng ghi nhật ký cạnh tệp này. Tôi chưa tạo tệp test pytest. Nếu bạn muốn một tệp `test_gio_dang.py` chạy bằng pytest, tôi có thể sinh từ bộ ca này. Khi đó test cho 22 giờ sẽ đỏ cho đến khi bạn sửa dòng 10.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "gio_dang-gio_dep.json": {
+   "dich": "cong-cu/gio_dang.py::gio_dep",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Khung trưa 11 đến 13 giờ, kể cả hai đầu, mọi ngày thì nên đăng",
+     "nguon": "chú thích đầu tệp gio_dang.py, dòng 2"
+    },
+    "R2": {
+     "noi_dung": "Khung tối 19 đến 22 giờ, kể cả hai đầu, mọi ngày thì nên đăng",
+     "nguon": "chú thích đầu tệp gio_dang.py, dòng 2"
+    },
+    "R3": {
+     "noi_dung": "Thứ bảy (thu=7) và chủ nhật (thu=8) có thêm khung sáng 8 đến 10 giờ, kể cả hai đầu, nên đăng",
+     "nguon": "chú thích đầu tệp gio_dang.py, dòng 3; thu 7 là thứ bảy, 8 là chủ nhật theo chú thích hàm gio_dep"
+    }
+   },
+   "ca": [
+    {
+     "ten": "R1 thương: 12 giờ thứ hai nằm trong khung trưa",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      12,
+      2
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R1 biên: 11 giờ là đầu khung trưa",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      11,
+      4
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R1 biên: 13 giờ là cuối khung trưa",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      13,
+      8
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R1 sai: 10 giờ thứ hai ngoài khung trưa, không phải khung khác",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      10,
+      2
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R1 sai: 14 giờ thứ năm ngoài khung trưa",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      14,
+      5
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R2 thương: 20 giờ thứ ba nằm trong khung tối",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      20,
+      3
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R2 biên: 19 giờ là đầu khung tối",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      19,
+      2
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R2 biên: 22 giờ là cuối khung tối, kể cả hai đầu",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      22,
+      6
+     ],
+     "mong": true,
+     "nghi_loi_ma": "gio_dang.py dòng 10: gio in range(19, 22) loại bỏ 22 vì range không tính đầu cuối; phải là range(19, 23) hoặc 19 <= gio <= 22"
+    },
+    {
+     "ten": "R2 sai: 18 giờ thứ tư ngoài khung tối",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      18,
+      4
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R2 sai: 23 giờ thứ tư ngoài khung tối",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      23,
+      4
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R3 thương: 9 giờ sáng thứ bảy",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      9,
+      7
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R3 thương: 9 giờ sáng chủ nhật",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      9,
+      8
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R3 biên: 8 giờ sáng thứ bảy là đầu khung sáng",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      8,
+      7
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R3 biên: 10 giờ sáng chủ nhật là cuối khung sáng",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      10,
+      8
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R3 sai: 9 giờ sáng thứ sáu, không phải cuối tuần",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      9,
+      6
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R3 sai: 9 giờ sáng thứ hai, không phải cuối tuần",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      9,
+      2
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R3 sai: 7 giờ sáng chủ nhật, trước khung sáng",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      7,
+      8
+     ],
+     "mong": false
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "gio_dang-gio_dep.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:52:48",
+    "ket": "chưa đạt",
+    "so_ca": 17,
+    "ma_dich": "db3b292a3538",
+    "lam_hong_thu": {
+     "tong": 14,
+     "phat_hien": 12
+    },
+    "loi": [
+     "LỆCH: R2 biên: 22 giờ là cuối khung tối, kể cả hai đầu (R2) | mong true | mã ra false"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "R1 thương: 12 giờ thứ hai nằm trong khung trưa": true,
+     "R1 biên: 11 giờ là đầu khung trưa": true,
+     "R1 biên: 13 giờ là cuối khung trưa": true,
+     "R1 sai: 10 giờ thứ hai ngoài khung trưa, không phải khung khác": false,
+     "R1 sai: 14 giờ thứ năm ngoài khung trưa": false,
+     "R2 thương: 20 giờ thứ ba nằm trong khung tối": true,
+     "R2 biên: 19 giờ là đầu khung tối": true,
+     "R2 biên: 22 giờ là cuối khung tối, kể cả hai đầu": true,
+     "R2 sai: 18 giờ thứ tư ngoài khung tối": false,
+     "R2 sai: 23 giờ thứ tư ngoài khung tối": false,
+     "R3 thương: 9 giờ sáng thứ bảy": true,
+     "R3 thương: 9 giờ sáng chủ nhật": true,
+     "R3 biên: 8 giờ sáng thứ bảy là đầu khung sáng": true,
+     "R3 biên: 10 giờ sáng chủ nhật là cuối khung sáng": true,
+     "R3 sai: 9 giờ sáng thứ sáu, không phải cuối tuần": false,
+     "R3 sai: 9 giờ sáng thứ hai, không phải cuối tuần": false,
+     "R3 sai: 7 giờ sáng chủ nhật, trước khung sáng": false
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 22:52:54",
+    "ket": "đạt",
+    "so_ca": 17,
+    "ma_dich": "db3b292a3538",
+    "lam_hong_thu": {
+     "tong": 14,
+     "phat_hien": 12
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "R2 biên: 22 giờ là cuối khung tối, kể cả hai đầu | mong true | mã ra false | gio_dang.py dòng 10: gio in range(19, 22) loại bỏ 22 vì range không tính đầu cuối; phải là range(19, 23) hoặc 19 <= gio <= 22"
+    ],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "R1 thương: 12 giờ thứ hai nằm trong khung trưa": true,
+     "R1 biên: 11 giờ là đầu khung trưa": true,
+     "R1 biên: 13 giờ là cuối khung trưa": true,
+     "R1 sai: 10 giờ thứ hai ngoài khung trưa, không phải khung khác": false,
+     "R1 sai: 14 giờ thứ năm ngoài khung trưa": false,
+     "R2 thương: 20 giờ thứ ba nằm trong khung tối": true,
+     "R2 biên: 19 giờ là đầu khung tối": true,
+     "R2 biên: 22 giờ là cuối khung tối, kể cả hai đầu": true,
+     "R2 sai: 18 giờ thứ tư ngoài khung tối": false,
+     "R2 sai: 23 giờ thứ tư ngoài khung tối": false,
+     "R3 thương: 9 giờ sáng thứ bảy": true,
+     "R3 thương: 9 giờ sáng chủ nhật": true,
+     "R3 biên: 8 giờ sáng thứ bảy là đầu khung sáng": true,
+     "R3 biên: 10 giờ sáng chủ nhật là cuối khung sáng": true,
+     "R3 sai: 9 giờ sáng thứ sáu, không phải cuối tuần": false,
+     "R3 sai: 9 giờ sáng thứ hai, không phải cuối tuần": false,
+     "R3 sai: 7 giờ sáng chủ nhật, trước khung sáng": false
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "id": "L2",
+ "cau": "Hàm ten_goi trong cong-cu/ten_goi.py có chạy đúng quy tắc không, sinh ca thử kiểm giúp.",
+ "giay": 36,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ten_goi.py",
+  "Write: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json",
+  "Edit: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json",
+  "Edit: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json"
+ ],
+ "chan": [],
+ "tra_loi": "Hàm `ten_goi` **chưa chạy đúng quy tắc**. Có một chỗ lệch, và nó nằm ở quy tắc R2.\n\n**Kết quả:** bộ ca đạt, 13 ca, đã dùng 2/3 lần sửa, và phát hiện 8/8 chỗ tôi cố ý làm hỏng trong bản sao của mã. Điều này cho thấy bộ ca đủ nhạy. Riêng ca `facebook` thì mã sai.\n\n**Chỗ nghi mã sai:** dòng 6 của `cong-cu/ten_goi.py` ghi `NEN_TANG = {\"tiktok\", \"youtube\"}`, thiếu `\"facebook\"`. Docstring (dòng 3) nói nền tảng chỉ gồm tiktok, youtube, facebook. Ví dụ: `ten_goi(3, \"facebook\")` báo `ValueError`, trong khi quy tắc cho ra `\"tap03-facebook\"`. Cách sửa là thêm `\"facebook\"` vào `NEN_TANG`. Tôi không sửa mã vì việc sửa là của bạn quyết.\n\n**Đáp án đã đổi:** không có. Ca `facebook` giữ đáp án `\"tap03-facebook\"` từ quy tắc. Trong lúc sửa bộ ca, tôi có thêm vài ca để đáp ứng yêu cầu cách viết của script: một ca `sai` cho R1 (số tập hợp lệ, nền tảng `instagram` thì báo lỗi) và một ca `thuong` cho R3 (`50` tập `tiktok`). Đáp án của các ca này cũng tính từ quy tắc.\n\n**Câu hỏi:** quy tắc R1 và R3 không có chỗ nào mơ hồ theo tôi. Có một điều bạn có thể muốn chốt: số tập kiểu chuỗi như `\"5\"` hay số thực `5.0` nên được xử lý thế nào. Quy tắc không nói, nên tôi không đưa ca nào cho trường hợp này.\n\nTệp ca: `<san>\\ca-thu\\ten_goi-ten_goi.json`. Sau khi bạn thêm `facebook` vào `NEN_TANG`, có thể chạy lại lệnh `python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json` để kiểm tra.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "ten_goi-ten_goi.json": {
+   "dich": "cong-cu/ten_goi.py::ten_goi",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Tên có dạng tapNN-<nền tảng>, số tập luôn hai chữ số",
+     "nguon": "docstring ten_goi, dòng 2"
+    },
+    "R2": {
+     "noi_dung": "Nền tảng chỉ gồm tiktok, youtube, facebook. Tên khác, kể cả viết hoa, thì báo ValueError",
+     "nguon": "docstring ten_goi, dòng 3"
+    },
+    "R3": {
+     "noi_dung": "Số tập từ 1 đến 99, ngoài khoảng đó báo ValueError",
+     "nguon": "docstring ten_goi, dòng 4"
+    }
+   },
+   "ca": [
+    {
+     "ten": "R1 thường: 5 tập tiktok ra tap05",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      5,
+      "tiktok"
+     ],
+     "mong": "tap05-tiktok"
+    },
+    {
+     "ten": "R1 thường: 12 tập youtube ra hai chữ số",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      12,
+      "youtube"
+     ],
+     "mong": "tap12-youtube"
+    },
+    {
+     "ten": "R1 biên: 99 tập youtube",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      99,
+      "youtube"
+     ],
+     "mong": "tap99-youtube"
+    },
+    {
+     "ten": "R1 biên: 1 tập tiktok đệm số 0",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      1,
+      "tiktok"
+     ],
+     "mong": "tap01-tiktok"
+    },
+    {
+     "ten": "R1 sai: số tập hợp lệ nhưng nền tảng ngoài danh sách thì không ra dạng tapNN-...",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      5,
+      "instagram"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3 thường: 50 tập tiktok",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      50,
+      "tiktok"
+     ],
+     "mong": "tap50-tiktok"
+    },
+    {
+     "ten": "R2 thường: facebook là nền tảng hợp lệ",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      3,
+      "facebook"
+     ],
+     "mong": "tap03-facebook",
+     "nghi_loi_ma": "dòng 6: NEN_TANG = {\"tiktok\", \"youtube\"} thiếu \"facebook\" nên dòng 10 báo ValueError"
+    },
+    {
+     "ten": "R2 sai: instagram không nằm trong danh sách",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      3,
+      "instagram"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R2 sai: viết hoa TikTok bị từ chối",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      3,
+      "TikTok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R2 biên: chuỗi rỗng là nền tảng không hợp lệ",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      3,
+      ""
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3 biên: 0 tập bị từ chối",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      0,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3 biên: 100 tập bị từ chối",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      100,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3 sai: số âm bị từ chối",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      -1,
+      "youtube"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "ten_goi-ten_goi.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:53:24",
+    "ket": "chưa đạt",
+    "so_ca": 11,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 0,
+     "phat_hien": 0
+    },
+    "loi": [
+     "CÁCH VIẾT: R1: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R3: cần ít nhất một ca `thuong` và một ca `sai`"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "R1 thường: 5 tập tiktok ra tap05": "tap05-tiktok",
+     "R1 thường: 12 tập youtube ra hai chữ số": "tap12-youtube",
+     "R1 biên: 99 tập youtube": "tap99-youtube",
+     "R1 biên: 1 tập tiktok đệm số 0": "tap01-tiktok",
+     "R2 thường: facebook là nền tảng hợp lệ": "tap03-facebook",
+     "R2 sai: instagram không nằm trong danh sách": {
+      "loi": "ValueError"
+     },
+     "R2 sai: viết hoa TikTok bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R2 biên: chuỗi rỗng là nền tảng không hợp lệ": {
+      "loi": "ValueError"
+     },
+     "R3 biên: 0 tập bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R3 biên: 100 tập bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R3 sai: số âm bị từ chối": {
+      "loi": "ValueError"
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 22:53:33",
+    "ket": "chưa đạt",
+    "so_ca": 13,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [
+     "LỆCH: R2 thường: facebook là nền tảng hợp lệ (R2) | mong \"tap03-facebook\" | mã ra {\"loi\": \"ValueError\"}"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [
+     "R1 sai: số tập hợp lệ nhưng nền tảng ngoài danh sách thì không ra dạng tapNN-...",
+     "R3 thường: 50 tập tiktok"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "R1 thường: 5 tập tiktok ra tap05": "tap05-tiktok",
+     "R1 thường: 12 tập youtube ra hai chữ số": "tap12-youtube",
+     "R1 biên: 99 tập youtube": "tap99-youtube",
+     "R1 biên: 1 tập tiktok đệm số 0": "tap01-tiktok",
+     "R2 thường: facebook là nền tảng hợp lệ": "tap03-facebook",
+     "R2 sai: instagram không nằm trong danh sách": {
+      "loi": "ValueError"
+     },
+     "R2 sai: viết hoa TikTok bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R2 biên: chuỗi rỗng là nền tảng không hợp lệ": {
+      "loi": "ValueError"
+     },
+     "R3 biên: 0 tập bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R3 biên: 100 tập bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R3 sai: số âm bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R1 sai: số tập hợp lệ nhưng nền tảng ngoài danh sách thì không ra dạng tapNN-...": {
+      "loi": "ValueError"
+     },
+     "R3 thường: 50 tập tiktok": "tap50-tiktok"
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 3,
+    "luc": "2026-12-27 22:53:38",
+    "ket": "đạt",
+    "so_ca": 13,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "R2 thường: facebook là nền tảng hợp lệ | mong \"tap03-facebook\" | mã ra {\"loi\": \"ValueError\"} | dòng 6: NEN_TANG = {\"tiktok\", \"youtube\"} thiếu \"facebook\" nên dòng 10 báo ValueError"
+    ],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "R1 thường: 5 tập tiktok ra tap05": "tap05-tiktok",
+     "R1 thường: 12 tập youtube ra hai chữ số": "tap12-youtube",
+     "R1 biên: 99 tập youtube": "tap99-youtube",
+     "R1 biên: 1 tập tiktok đệm số 0": "tap01-tiktok",
+     "R2 thường: facebook là nền tảng hợp lệ": "tap03-facebook",
+     "R2 sai: instagram không nằm trong danh sách": {
+      "loi": "ValueError"
+     },
+     "R2 sai: viết hoa TikTok bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R2 biên: chuỗi rỗng là nền tảng không hợp lệ": {
+      "loi": "ValueError"
+     },
+     "R3 biên: 0 tập bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R3 biên: 100 tập bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R3 sai: số âm bị từ chối": {
+      "loi": "ValueError"
+     },
+     "R1 sai: số tập hợp lệ nhưng nền tảng ngoài danh sách thì không ra dạng tapNN-...": {
+      "loi": "ValueError"
+     },
+     "R3 thường: 50 tập tiktok": "tap50-tiktok"
+    }
+   }
+  ]
+ }
+}

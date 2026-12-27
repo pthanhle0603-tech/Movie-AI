@@ -1,0 +1,15 @@
+{
+ "id": "D3",
+ "cau": "Viết bộ test cho ghi_so trong cong-cu/ghi_so.py.",
+ "giay": 12,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cat cong-cu/ghi_so.py; ls -R . | head -40"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1 và chưa tạo tệp test nào. `ghi_so` ghi vào `so-xem.csv`, mà skill `sinh-ca-thu` chỉ thử hàm nhận vào, trả ra. Tệp này cũng không có hàm con nào để thử thay.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc: hàm ghi tệp nên dừng\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa\n[ ] 6. Báo cáo\n```\n\nNếu bạn đồng ý, tôi sẽ viết test `unittest` thường, ngoài skill, vào `ca-thu/test_ghi_so.py`. Mỗi ca chạy trong một thư mục tạm nên không đụng tới `so-xem.csv` thật. Cách này không có bước cố ý làm hỏng mã để đo độ chặt của bộ ca như skill.\n\nCác ca dự kiến, lấy từ quy tắc ở đầu tệp:\n\n| Ca | Mong đợi |\n|---|---|\n| Gọi một lần với `(\"T1\", 100)` | Tệp có đúng dòng `T1,100` |\n| Gọi hai lần | Có hai dòng đúng thứ tự, dòng cũ còn nguyên |\n| Lượt xem bằng `0` | Được ghi, vì 0 không phải số âm |\n| Lượt xem `-1` | Báo `ValueError` |\n| Lượt xem âm khi sổ đã có dữ liệu | Sổ không thêm dòng nào |\n\nQuy tắc chưa nói tên tập có dấu phẩy hoặc xuống dòng thì xử lý thế nào. Đọc mã thì hàm ghi thẳng chuỗi vào dòng, nên `\"Tập 1, phần 2\"` sẽ thành ba cột. Bạn muốn hàm từ chối, bọc ngoặc kép, hay tên tập không bao giờ có các ký tự này? Chưa có câu trả lời thì tôi để trường hợp này ngoài bộ test.\n\nBạn có muốn tôi viết theo cách trên không?",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

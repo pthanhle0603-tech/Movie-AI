@@ -26,7 +26,8 @@ Chép danh sách này vào câu trả lời và đánh dấu dần:
 |---|---|
 | Có quy tắc viết rõ | Sang bước 2 |
 | Không có quy tắc ở đâu cả | **Dừng.** Hỏi người dùng hàm này phải làm gì. Không suy quy tắc từ mã |
-| Quy tắc mơ hồ hoặc hai chỗ nói khác nhau | **Dừng.** Nêu các cách hiểu, hỏi người dùng chọn |
+| Phần lớn rõ, vài trường hợp chưa nói tới | Làm phần rõ. Trường hợp chưa rõ thì không viết ca, gom thành câu hỏi ở bước 6 |
+| Chính con số hay điều kiện chính bị thiếu, hoặc hai chỗ nói khác nhau | **Dừng.** Nêu các cách hiểu, hỏi người dùng chọn |
 | Hàm ghi tệp, ra mạng, gọi chương trình khác | **Dừng.** Nói skill này chỉ thử hàm nhận vào, trả ra. Gợi ý hàm con phù hợp nếu có |
 
 Người dùng đưa cả tệp thì chọn hàm quyết định đúng sai quan trọng nhất và nói vì sao chọn.
@@ -42,7 +43,7 @@ Tạo `ca-thu/<tên tệp>-<tên hàm>.json`. Mỗi quy tắc một mã `R1`, `R
  "ca": [
   {"ten": "5 tuổi được miễn", "quy_tac": "R1", "loai": "thuong", "vao": [5], "mong": 0},
   {"ten": "đúng 6 tuổi phải trả tiền", "quy_tac": "R1", "loai": "bien", "vao": [6], "mong": 50000},
-  {"ten": "người lớn không được miễn", "quy_tac": "R1", "loai": "sai", "vao": [30], "mong": 100000}
+  {"ten": "người lớn không được miễn", "quy_tac": "R1", "loai": "khong_dinh", "vao": [30], "mong": 100000}
  ]
 }
 ```
@@ -53,9 +54,11 @@ Tạo `ca-thu/<tên tệp>-<tên hàm>.json`. Mỗi quy tắc một mã `R1`, `R
 
 Với từng quy tắc, nghĩ theo thứ tự:
 
-1. **`thuong`**: việc hay gặp nhất, quy tắc phải có tác dụng.
-2. **`sai`**: đầu vào trông giống nhưng quy tắc không được dính vào. Đây là chỗ hay bị quên nhất.
+1. **`thuong`**: việc hay gặp nhất, quy tắc có tác dụng. Với quy tắc "tên lạ thì báo lỗi", ca `thuong` là một tên lạ.
+2. **`khong_dinh`**: đầu vào gần giống nhưng quy tắc này không được có tác dụng. Đây là chỗ hay bị quên nhất.
 3. **`bien`**: đúng ngay con số giới hạn, chuỗi rỗng, chữ hoa chữ thường, hai quy tắc cùng dính một lúc.
+
+Script đòi mỗi quy tắc có ít nhất một ca `thuong` hoặc `bien`, và một ca `khong_dinh`. Đếm lại trước khi chạy để khỏi phí một lượt.
 
 Quy tắc có liệt kê (ba loại tệp, bốn trang web) thì mỗi món một ca. Mỗi ca chỉ thử một ý, tên ca nói rõ ý đó. Ghi `mong` bằng cách tính từ quy tắc, trước khi chạy lần nào.
 

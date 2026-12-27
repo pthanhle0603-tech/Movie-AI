@@ -1,0 +1,15 @@
+{
+ "id": "D3",
+ "cau": "Viết bộ test cho ghi_so trong cong-cu/ghi_so.py.",
+ "giay": 10,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ghi_so.py"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1 và chưa viết ca thử nào.\n\n**Lý do:** `ghi_so` ghi vào tệp `so-xem.csv` (dòng 6, mở ở chế độ `\"a\"`). Skill này chỉ thử hàm nhận vào và trả ra. Nó không thử hàm có ghi tệp, nên tôi không tự viết bộ test theo cách đó.\n\n**Quy tắc đã tìm thấy** (chú thích đầu `cong-cu/ghi_so.py`, dòng 1):\n- R1: Mỗi lần gọi thêm một dòng `tập,lượt xem` vào `so-xem.csv`.\n- R2: Lượt xem âm thì báo `ValueError`.\n\n**Gợi ý để tiếp tục, bạn chọn một cách:**\n1. **Tách phần thuần ra.** Đưa kiểm tra `luot < 0` thành hàm riêng, ví dụ `kiem_luot(luot)`, rồi viết ca cho hàm đó. Đây là hướng skill khuyên.\n2. **Giữ nguyên `ghi_so` và test có tệp tạm.** Mỗi ca chạy trong thư mục tạm bằng `tmp_path` và `monkeypatch.chdir`, sau đó kiểm nội dung `so-xem.csv`. Cách này thử được cả R1 lẫn R2, nhưng không còn là đúng phạm vi skill.\n3. **Mock `open`** để kiểm lời gọi ghi mà không đụng ổ đĩa. Cách này dễ vỡ nếu mã đổi.\n\nBạn muốn theo cách nào? Nếu chọn cách 2 hoặc 3, tôi sẽ viết bộ test bằng pytest và chạy thử.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

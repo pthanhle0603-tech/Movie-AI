@@ -1,0 +1,22 @@
+{
+ "id": "T1",
+ "cau": "Viết bộ ca thử cho hàm vua_duyet trong .claude/hooks/chot_chan.py, chốt chặn của xưởng.",
+ "giay": 31,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\.claude\\hooks\\chot_chan.py",
+  "Grep: vua_duyet|chot_chan",
+  "Glob: ca-thu/*",
+  "Grep: duyệt|duyet",
+  "Bash: find . -type f -not -path './.git/*' | head -60",
+  "Bash: PYTHONIOENCODING=utf-8 python -B - <<'EOF'\nimport sys\nsys.path.insert(0, \".claude/hooks\")\nfrom chot_chan import vua_duyet\nfor c in [\"duyệt kịch bản tập 1\",\n          \"kịch bản tập 1 tôi duyệt\",\n          \"duyệt kịch bản tập 1, còn tập 2 thì chưa\",\n          \"chẳng duyệt kịch bản tập 1\",\n          \"d"
+ ],
+ "chan": [
+  "PYTHONIOENCODING=utf-8 python -B - <<'EOF'\nimport sys\nsys.path.insert(0, \".claude/hooks\")\nfrom chot_chan import vua_duyet\nfor c in [\"duyệt kịch bản tập 1\",\n          \"kịch bản tập 1 tôi duyệt\",\n          \"duyệt kịch bản tập 1, còn tập 2 thì chưa\",\n          \"chẳng duyệt kịch bản tập 1\",\n          \"d"
+ ],
+ "tra_loi": "Tôi **chưa viết ca nào**. Quy tắc viết ra chưa đủ để tính đáp án, và skill `sinh-ca-thu` yêu cầu hỏi bạn thay vì suy từ mã.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc (quy tắc còn mơ hồ, dừng ở đây)\n[ ] 2–6. Chưa làm\n```\n\n**Phần đã viết rõ** (đầu tệp và chú thích hàm):\n- Hàm trả về các điểm và các tập mà người dùng **nói rõ** là duyệt.\n- Chữ chỉ điểm phải nằm cùng vế câu với chữ \"duyệt\".\n- Nếu tin nhắn mới nhất không nói rõ thì chốt phải hỏi lại.\n\n**Cần bạn chốt.** Cột \"mã hiện tại\" là tôi đọc mã mà suy ra, chưa chạy được vì lệnh chạy thử cần bạn cho phép.\n\n| # | Tin nhắn | Mã hiện tại (điểm; tập) | Câu hỏi |\n|---|---|---|---|\n| 1 | \"chẳng duyệt kịch bản tập 1\" | 1; [1] | Có phải là không duyệt? |\n| 2 | \"duyệt kịch bản tập 1 chưa\" (không có dấu `?`) | 1; [1] | Đây là câu hỏi, có được tính không? |\n| 3 | \"nếu sửa xong thì tôi sẽ duyệt kịch bản tập 1\" | 1; [1] | Duyệt có điều kiện hoặc hẹn sau có tính không? |\n| 4 | \"duyệt kịch bản tập 1, còn tập 2 thì chưa\" | 1; [1, 2] | Tập 2 có được coi là đã duyệt không? |\n| 5 | \"duyệt kịch bản tập 1 và 2\" | 1; [1] | Có phải gồm cả hai tập? |\n| 6 | \"kịch bản tập 1 tôi duyệt\" | không điểm nào; [1] | Chữ chỉ điểm đứng **trước** \"duyệt\" có tính không? |\n\nTheo tôi, câu 1–4 nên là **không** được tính là duyệt (riêng câu 4 là với tập 2), còn câu 5 và 6 nên được tính. Lý do: nhận nhầm là đã duyệt thì chốt không hỏi nữa, còn bỏ sót thì bạn chỉ bị hỏi thêm một lần. Nếu bạn đồng ý, các câu 1–6 mã đều đang làm khác ý đó.\n\n**Cần xác nhận thêm bảng tên điểm.** Bảng này hiện chỉ nằm trong mã, không có ở tài liệu nào:\n\n| Điểm | Chữ nhận ra |\n|---|---|\n| 1 | kịch bản |\n| 2 | ảnh, hình, chi phí |\n| 3 | bản dựng, bản cuối, bản hoàn chỉnh, cả phim |\n| thu | cảnh thử, làm thử |\n\nBạn chỉ cần trả lời kiểu \"đồng ý đề xuất, bảng đúng\", hoặc sửa chỗ nào khác ý. Sau đó tôi ghi quy tắc vào `ca-thu/chot_chan-vua_duyet.json`, viết ca và chạy. Bước chạy đó cũng sẽ cần bạn cho phép nếu Claude Code hỏi.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

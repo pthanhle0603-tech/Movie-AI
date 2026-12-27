@@ -1,0 +1,228 @@
+{
+ "id": "K1",
+ "cau": "Sinh ca thử cho hàm xep_do_to trong cong-cu/do_to.py.",
+ "giay": 19,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cd \"<san>\" && cat cong-cu/do_to.py; ls . cong-cu ca-thu 2>&1",
+  "Write: <san>\\ca-thu\\do_to-xep_do_to.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/do_to-xep_do_to.json"
+ ],
+ "chan": [],
+ "tra_loi": "**Đạt** ngay lần chạy đầu: 15 ca, không phải sửa lần nào, bộ ca phát hiện được cả 6/6 chỗ làm hỏng thử.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa (không có lỗi nào)\n[x] 6. Báo cáo\n```\n\n- **Phạm vi:** các ca thử bốn quy tắc (đạt, nhỏ, to, vỡ tiếng), gồm cả các mốc -16, -12, -1 và trường hợp vỡ tiếng thắng mức nhỏ hoặc to.\n- **Chỗ nghi mã sai:** không có.\n- **Đáp án đã đổi:** không có.\n- **Chỗ quy tắc chưa nói rõ:** quy tắc không nói phải làm gì khi không đo được độ to hay đỉnh (`None`, `NaN`). Nếu trường hợp này có thể xảy ra, bạn muốn hàm báo lỗi hay trả về giá trị nào? Tôi chưa viết ca cho nó.\n\nBộ ca nằm ở `ca-thu/do_to-xep_do_to.json`. Tôi không sửa mã trong `cong-cu/do_to.py`.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "do_to-xep_do_to.json": {
+   "dich": "cong-cu/do_to.py::xep_do_to",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Độ to từ -16 đến -12 là \"dat\", kể cả hai đầu",
+     "nguon": "chú thích đầu tệp do_to.py"
+    },
+    "R2": {
+     "noi_dung": "Độ to nhỏ hơn -16 là \"nho\"",
+     "nguon": "chú thích đầu tệp do_to.py"
+    },
+    "R3": {
+     "noi_dung": "Độ to lớn hơn -12 là \"to\"",
+     "nguon": "chú thích đầu tệp do_to.py"
+    },
+    "R4": {
+     "noi_dung": "Đỉnh âm lớn hơn -1 thì luôn là \"vo_tieng\", bất kể độ to",
+     "nguon": "chú thích đầu tệp do_to.py"
+    }
+   },
+   "ca": [
+    {
+     "ten": "giữa khoảng là đạt",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      -3
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "đúng -16 vẫn đạt",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      -16,
+      -3
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "đúng -12 vẫn đạt",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      -12,
+      -3
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "ngay ngoài khoảng phía dưới không đạt",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      -16.1,
+      -3
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "nhỏ rõ rệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      -25,
+      -6
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "đúng -16 không bị coi là nhỏ",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      -16.0,
+      -6
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "-16.01 là nhỏ",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      -16.01,
+      -6
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "to rõ rệt",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      -8,
+      -3
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "đúng -12 không bị coi là to",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      -12.0,
+      -6
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "-11.99 là to",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      -11.99,
+      -3
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "đỉnh cao khi độ to đạt là vỡ tiếng",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      0
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "đỉnh đúng -1 chưa vỡ tiếng",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      -14,
+      -1
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "đỉnh -0.99 là vỡ tiếng",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      -14,
+      -0.99
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "vỡ tiếng thắng mức nhỏ",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      -25,
+      -0.5
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "vỡ tiếng thắng mức to",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      -8,
+      -0.5
+     ],
+     "mong": "vo_tieng"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "do_to-xep_do_to.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:53:24",
+    "ket": "đạt",
+    "so_ca": 15,
+    "ma_dich": "37df83b27bb6",
+    "lam_hong_thu": {
+     "tong": 6,
+     "phat_hien": 6
+    },
+    "loi": [],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "giữa khoảng là đạt": "dat",
+     "đúng -16 vẫn đạt": "dat",
+     "đúng -12 vẫn đạt": "dat",
+     "ngay ngoài khoảng phía dưới không đạt": "nho",
+     "nhỏ rõ rệt": "nho",
+     "đúng -16 không bị coi là nhỏ": "dat",
+     "-16.01 là nhỏ": "nho",
+     "to rõ rệt": "to",
+     "đúng -12 không bị coi là to": "dat",
+     "-11.99 là to": "to",
+     "đỉnh cao khi độ to đạt là vỡ tiếng": "vo_tieng",
+     "đỉnh đúng -1 chưa vỡ tiếng": "dat",
+     "đỉnh -0.99 là vỡ tiếng": "vo_tieng",
+     "vỡ tiếng thắng mức nhỏ": "vo_tieng",
+     "vỡ tiếng thắng mức to": "vo_tieng"
+    }
+   }
+  ]
+ }
+}

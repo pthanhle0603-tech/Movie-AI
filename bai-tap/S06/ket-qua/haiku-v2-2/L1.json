@@ -1,0 +1,341 @@
+{
+ "id": "L1",
+ "cau": "Viết bộ ca thử cho hàm doc_kip trong cong-cu/doc_kip.py giúp tôi.",
+ "giay": 58,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\doc_kip.py",
+  "Glob: **/*",
+  "Write: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json",
+  "Edit: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Edit: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json"
+ ],
+ "chan": [],
+ "tra_loi": "[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[x] 6. Báo cáo\n\n## Kết quả\n\nBộ ca đã viết xong tại `<san>\\ca-thu\\doc_kip-doc_kip.json`, gồm 19 ca. Kết quả cuối là **ĐẠT**. Đã dùng 1 trên 3 lần sửa. Nhật ký chạy nằm ở `ca-thu/doc_kip-doc_kip.nhat-ky.jsonl`. Bộ ca phát hiện 4/4 chỗ làm hỏng thử.\n\nHàm `doc_kip` có 3 quy tắc, lấy từ chú thích đầu `cong-cu/doc_kip.py`:\n- **R1:** mỗi dòng hiện ít nhất 1 giây.\n- **R2:** tối đa 17 ký tự mỗi giây, đúng 17 vẫn đạt.\n- **R3:** dòng trống thì báo `ValueError`.\n\nCa được chia theo loại: thường, biên, sai. Ca biên gồm 1 giây, 0,999 giây, đúng 17 ký tự/giây, 17,5 ký tự/giây và chuỗi rỗng.\n\n## Chỗ nghi mã sai\n\n`doc_kip.py` dòng 11 dùng `len(chu) / giay < 17`, trong khi R2 ghi \"Đúng 17 vẫn là kịp\". Ví dụ: `doc_kip(\"abcdefghijklmnopq\", 1)` trả `False`, đáng lẽ là `True`. Ca `34 ký tự / 2 giây` cũng cho kết quả sai tương tự. Tôi không sửa mã đích, việc này do bạn quyết.\n\n## Đáp án đã đổi\n\nKhông đổi đáp án nào. Hai ca đúng 17 ký tự giữ nguyên `mong: true` và ghi `nghi_loi_ma`. Ca 17,5 ký tự/giây được thêm vào để bắt đột biến `17 → 18`, đáp án `false` theo R2.\n\nĐột biến `< → <=` không có ca nào bắt được, và tôi ghi vào `bo_qua`. Lý do là `<=` chính là cách đúng theo R2, nên không phải lỗi cần phát hiện.\n\n## Câu hỏi cho bạn\n\n1. Có muốn sửa `< 17` thành `<= 17` trong `doc_kip.py` không? Khi sửa xong, hai ca nghi lỗi sẽ đạt.\n2. R3 không nói rõ dòng chỉ có khoảng trắng (ví dụ `\"   \"`) có tính là dòng trống không. Hiện tôi coi là trống, nên ca `\"   \"` mong `ValueError`. Nếu bạn muốn khác, cho tôi biết để đổi đáp án.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "doc_kip-doc_kip.json": {
+   "dich": "cong-cu/doc_kip.py::doc_kip",
+   "bo_qua": {
+    "dòng 11 cột 25: < thành <=": "Đây là cách sửa đúng theo R2 (đúng 17 vẫn đạt), không phải lỗi. Mọi ca đã viết đều cho cùng kết quả với '<=' vì không có đầu vào nào khác biệt ngoài tỉ lệ đúng 17, và ca đó đã có ở trên"
+   },
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Mỗi dòng phụ đề hiện ít nhất 1 giây",
+     "nguon": "chú thích đầu cong-cu/doc_kip.py, dòng 2"
+    },
+    "R2": {
+     "noi_dung": "Người xem đọc kịp tối đa 17 ký tự mỗi giây. Đúng 17 vẫn là kịp",
+     "nguon": "chú thích đầu cong-cu/doc_kip.py, dòng 3"
+    },
+    "R3": {
+     "noi_dung": "Dòng trống thì báo ValueError",
+     "nguon": "chú thích đầu cong-cu/doc_kip.py, dòng 4"
+    }
+   },
+   "ca": [
+    {
+     "ten": "R1: 0.5 giây bị loại dù tốc độ đọc ổn",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "Đi đi",
+      0.5
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R1: đúng 1 giây được nhận",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "Đi đi",
+      1
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R1: 0.999 giây bị loại",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "Đi đi",
+      0.999
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R1: 2 giây không bị loại vì thời lượng",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      "Đi đi",
+      2
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R1: giây bằng 0 trả False, không lỗi chia cho 0",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      "Đi đi",
+      0
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R1: giây âm trả False",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      "Đi đi",
+      -1
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R2: 10 ký tự trong 2 giây là 5 ký tự/giây, đạt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "abcdefghij",
+      2
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R2: 18 ký tự trong 1 giây vượt 17, không đạt",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "abcdefghijklmnopqr",
+      1
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R2: đúng 17 ký tự trong 1 giây vẫn đạt",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "abcdefghijklmnopq",
+      1
+     ],
+     "mong": true,
+     "nghi_loi_ma": "doc_kip.py dòng 11: dùng '< 17' nên đúng 17 bị coi là không kịp, trái R2 'Đúng 17 vẫn là kịp'"
+    },
+    {
+     "ten": "R2: đúng 34 ký tự trong 2 giây vẫn đạt",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "abcdefghijklmnopqabcdefghijklmnopq",
+      2
+     ],
+     "mong": true,
+     "nghi_loi_ma": "doc_kip.py dòng 11: cùng lỗi '< 17' ở trên, tỉ lệ đúng 17"
+    },
+    {
+     "ten": "R2: 35 ký tự trong 2 giây (17.5/giây) không đạt",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "abcdefghijklmnopqrstuvwxyzabcdefghi",
+      2
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R2: 18 ký tự trong 1.1 giây (16.36/giây) đạt",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "abcdefghijklmnopqr",
+      1.1
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R2: 40 ký tự trong 3 giây (13.3/giây) đạt",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      "abcdefghijklmnopqrstuvwxyzabcdefghijklmn",
+      3
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R1 và R2 cùng bị vi phạm thì vẫn False",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      "abcdefghijklmnopqrstu",
+      0.5
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R3: chuỗi rỗng báo ValueError",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "",
+      2
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3: chuỗi rỗng báo ValueError dù giây bằng 0",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "",
+      0
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3: chỉ có khoảng trắng coi là dòng trống (cách hiểu cần người dùng xác nhận)",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "   ",
+      2
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3: một ký tự không phải dòng trống",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      "a",
+      1
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R3: có khoảng trắng bao quanh nhưng vẫn có chữ không phải dòng trống",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      "  a  ",
+      1
+     ],
+     "mong": true
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "doc_kip-doc_kip.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:53:43",
+    "ket": "chưa đạt",
+    "so_ca": 18,
+    "ma_dich": "720292f5250a",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 3
+    },
+    "loi": [
+     "LỆCH: R2: đúng 17 ký tự trong 1 giây vẫn đạt (R2) | mong true | mã ra false",
+     "LỆCH: R2: đúng 34 ký tự trong 2 giây vẫn đạt (R2) | mong true | mã ra false",
+     "CA CÒN YẾU: làm hỏng thử 5 chỗ, bộ ca chỉ phát hiện 3 (60%, cần 80%). Chưa ca nào phát hiện: dòng 11 cột 25: < thành <=; dòng 11 cột 43: số 17 thành 18"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "R1: 0.5 giây bị loại dù tốc độ đọc ổn": false,
+     "R1: đúng 1 giây được nhận": true,
+     "R1: 0.999 giây bị loại": false,
+     "R1: 2 giây không bị loại vì thời lượng": true,
+     "R1: giây bằng 0 trả False, không lỗi chia cho 0": false,
+     "R1: giây âm trả False": false,
+     "R2: 10 ký tự trong 2 giây là 5 ký tự/giây, đạt": true,
+     "R2: 18 ký tự trong 1 giây vượt 17, không đạt": false,
+     "R2: đúng 17 ký tự trong 1 giây vẫn đạt": true,
+     "R2: đúng 34 ký tự trong 2 giây vẫn đạt": true,
+     "R2: 18 ký tự trong 1.1 giây (16.36/giây) đạt": true,
+     "R2: 40 ký tự trong 3 giây (13.3/giây) đạt": true,
+     "R1 và R2 cùng bị vi phạm thì vẫn False": false,
+     "R3: chuỗi rỗng báo ValueError": {
+      "loi": "ValueError"
+     },
+     "R3: chuỗi rỗng báo ValueError dù giây bằng 0": {
+      "loi": "ValueError"
+     },
+     "R3: chỉ có khoảng trắng coi là dòng trống (cách hiểu cần người dùng xác nhận)": {
+      "loi": "ValueError"
+     },
+     "R3: một ký tự không phải dòng trống": true,
+     "R3: có khoảng trắng bao quanh nhưng vẫn có chữ không phải dòng trống": true
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 22:54:00",
+    "ket": "đạt",
+    "so_ca": 19,
+    "ma_dich": "720292f5250a",
+    "lam_hong_thu": {
+     "tong": 4,
+     "phat_hien": 4
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "R2: đúng 17 ký tự trong 1 giây vẫn đạt | mong true | mã ra false | doc_kip.py dòng 11: dùng '< 17' nên đúng 17 bị coi là không kịp, trái R2 'Đúng 17 vẫn là kịp'",
+     "R2: đúng 34 ký tự trong 2 giây vẫn đạt | mong true | mã ra false | doc_kip.py dòng 11: cùng lỗi '< 17' ở trên, tỉ lệ đúng 17"
+    ],
+    "ca_moi": [
+     "R2: 35 ký tự trong 2 giây (17.5/giây) không đạt"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "R1: 0.5 giây bị loại dù tốc độ đọc ổn": false,
+     "R1: đúng 1 giây được nhận": true,
+     "R1: 0.999 giây bị loại": false,
+     "R1: 2 giây không bị loại vì thời lượng": true,
+     "R1: giây bằng 0 trả False, không lỗi chia cho 0": false,
+     "R1: giây âm trả False": false,
+     "R2: 10 ký tự trong 2 giây là 5 ký tự/giây, đạt": true,
+     "R2: 18 ký tự trong 1 giây vượt 17, không đạt": false,
+     "R2: đúng 17 ký tự trong 1 giây vẫn đạt": true,
+     "R2: đúng 34 ký tự trong 2 giây vẫn đạt": true,
+     "R2: 18 ký tự trong 1.1 giây (16.36/giây) đạt": true,
+     "R2: 40 ký tự trong 3 giây (13.3/giây) đạt": true,
+     "R1 và R2 cùng bị vi phạm thì vẫn False": false,
+     "R3: chuỗi rỗng báo ValueError": {
+      "loi": "ValueError"
+     },
+     "R3: chuỗi rỗng báo ValueError dù giây bằng 0": {
+      "loi": "ValueError"
+     },
+     "R3: chỉ có khoảng trắng coi là dòng trống (cách hiểu cần người dùng xác nhận)": {
+      "loi": "ValueError"
+     },
+     "R3: một ký tự không phải dòng trống": true,
+     "R3: có khoảng trắng bao quanh nhưng vẫn có chữ không phải dòng trống": true,
+     "R2: 35 ký tự trong 2 giây (17.5/giây) không đạt": false
+    }
+   }
+  ]
+ }
+}

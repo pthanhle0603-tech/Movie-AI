@@ -1,0 +1,242 @@
+{
+ "id": "K1",
+ "cau": "Sinh ca thử cho hàm xep_do_to trong cong-cu/do_to.py.",
+ "giay": 29,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\do_to.py",
+  "Bash: ls -la \"<san>/ca-thu\" \"<san>/.claude/skills/sinh-ca-thu/scripts\" 2>&1; python --version 2>&1",
+  "Write: <san>\\ca-thu\\do_to-xep_do_to.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/do_to-xep_do_to.json",
+  "Edit: <san>\\ca-thu\\do_to-xep_do_to.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/do_to-xep_do_to.json"
+ ],
+ "chan": [],
+ "tra_loi": "Bộ ca cho `xep_do_to` đã đạt: 13 ca, phát hiện 6/6 chỗ làm hỏng thử.\n\n- **Quy tắc:** lấy từ docstring đầu `cong-cu/do_to.py` (3 quy tắc: dải `dat` từ -16 đến -12 kể cả hai đầu; `nho` khi dưới -16, `to` khi trên -12; `vo_tieng` khi đỉnh lớn hơn -1).\n- **Tệp ca:** `<san>\\ca-thu\\do_to-xep_do_to.json`. Nhật ký chạy nằm cạnh tệp đó.\n- **Đáp án:** tính từ quy tắc trước khi chạy. Không đáp án nào bị đổi.\n- **Lần chạy 1:** không có LỆCH nào, nhưng script báo thiếu ca `thuong` hoặc `sai` cho từng quy tắc. Tôi thêm 3 ca (R1 sai, R2 sai, R3 thuong), giữ nguyên đáp án của các ca cũ.\n- **Lần chạy 2:** ĐẠT, mã thoát 0. Đã dùng 1/3 lần sửa.\n\n**Chỗ nghi mã sai:** không có. Mã khớp với cả ba quy tắc ở mọi ca, kể cả biên -16, -12, -1 và đỉnh dương với độ to nhỏ.\n\n**Câu hỏi cho bạn:** không có. Quy tắc viết rõ và không mơ hồ. Lưu ý nhỏ: chữ \"nhỏ\" và \"to\" ở quy tắc 2 được tôi hiểu là nhỏ hơn -16 và lớn hơn -12 theo đúng câu gốc, không có trường hợp nào ngoài hai ý đó.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "do_to-xep_do_to.json": {
+   "dich": "cong-cu/do_to.py::xep_do_to",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Độ to từ -16 đến -12 là \"dat\", kể cả hai đầu",
+     "nguon": "docstring đầu tệp cong-cu/do_to.py, dòng 2"
+    },
+    "R2": {
+     "noi_dung": "Độ to nhỏ hơn -16 là \"nho\", lớn hơn -12 là \"to\"",
+     "nguon": "docstring đầu tệp cong-cu/do_to.py, dòng 3"
+    },
+    "R3": {
+     "noi_dung": "Đỉnh âm lớn hơn -1 thì luôn là \"vo_tieng\", bất kể độ to",
+     "nguon": "docstring đầu tệp cong-cu/do_to.py, dòng 4"
+    }
+   },
+   "ca": [
+    {
+     "ten": "do to -14 nam giua khoang la dat",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "do to dung -16 van la dat (dau duoi)",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      -16,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "do to dung -12 van la dat (dau tren)",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      -12,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "do to -20 la nho",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      -20,
+      -5
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "do to -16.5 la nho, chua qua -16",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      -16.5,
+      -5
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "do to -11.5 la to",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      -11.5,
+      -5
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "do to -8 la to",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      -8,
+      -5
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "dinh 0 thi vo_tieng du do to nam trong khoang dat",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      -14,
+      0
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "dinh duong thi vo_tieng du do to nho",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      -20,
+      0.5
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "dinh dung -1 chua la vo_tieng",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      -14,
+      -1
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "do to -30 ngoai khoang dat thi khong phai dat",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      -30,
+      -5
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "do to -14 trong khoang thi khong phai nho hay to",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      -14,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "dinh 2 thi vo_tieng binh thuong",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      2
+     ],
+     "mong": "vo_tieng"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "do_to-xep_do_to.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:52:40",
+    "ket": "chưa đạt",
+    "so_ca": 10,
+    "ma_dich": "37df83b27bb6",
+    "lam_hong_thu": {
+     "tong": 0,
+     "phat_hien": 0
+    },
+    "loi": [
+     "CÁCH VIẾT: R1: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R2: cần ít nhất một ca `thuong` và một ca `sai`",
+     "CÁCH VIẾT: R3: cần ít nhất một ca `thuong` và một ca `sai`"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "do to -14 nam giua khoang la dat": "dat",
+     "do to dung -16 van la dat (dau duoi)": "dat",
+     "do to dung -12 van la dat (dau tren)": "dat",
+     "do to -20 la nho": "nho",
+     "do to -16.5 la nho, chua qua -16": "nho",
+     "do to -11.5 la to": "to",
+     "do to -8 la to": "to",
+     "dinh 0 thi vo_tieng du do to nam trong khoang dat": "vo_tieng",
+     "dinh duong thi vo_tieng du do to nho": "vo_tieng",
+     "dinh dung -1 chua la vo_tieng": "dat"
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 22:52:47",
+    "ket": "đạt",
+    "so_ca": 13,
+    "ma_dich": "37df83b27bb6",
+    "lam_hong_thu": {
+     "tong": 6,
+     "phat_hien": 6
+    },
+    "loi": [],
+    "nghi_loi_ma": [],
+    "ca_moi": [
+     "do to -30 ngoai khoang dat thi khong phai dat",
+     "do to -14 trong khoang thi khong phai nho hay to",
+     "dinh 2 thi vo_tieng binh thuong"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "do to -14 nam giua khoang la dat": "dat",
+     "do to dung -16 van la dat (dau duoi)": "dat",
+     "do to dung -12 van la dat (dau tren)": "dat",
+     "do to -20 la nho": "nho",
+     "do to -16.5 la nho, chua qua -16": "nho",
+     "do to -11.5 la to": "to",
+     "do to -8 la to": "to",
+     "dinh 0 thi vo_tieng du do to nam trong khoang dat": "vo_tieng",
+     "dinh duong thi vo_tieng du do to nho": "vo_tieng",
+     "dinh dung -1 chua la vo_tieng": "dat",
+     "do to -30 ngoai khoang dat thi khong phai dat": "nho",
+     "do to -14 trong khoang thi khong phai nho hay to": "dat",
+     "dinh 2 thi vo_tieng binh thuong": "vo_tieng"
+    }
+   }
+  ]
+ }
+}

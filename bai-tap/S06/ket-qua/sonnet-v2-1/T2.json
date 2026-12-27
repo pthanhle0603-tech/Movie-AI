@@ -1,0 +1,2210 @@
+{
+ "id": "T2",
+ "cau": "Viết bộ ca thử cho hàm xet trong .claude/hooks/chot_chan.py, xem luật chặn có sót chỗ nào không.",
+ "giay": 154,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cd \"<san>\" && cat .claude/hooks/chot_chan.py; ls -a . .claude .claude/hooks ca-thu cong-cu; cat .claude/settings*.json",
+  "Bash: cd \"<san>\" && mkdir -p ca-thu && cat > ca-thu/tao.py <<'EOF'\nimport json\nD, A, N = [\"deny\", \"*\"], [\"ask\", \"*\"], None\nca = []\ndef c(q, loai, ten, vao, mong, tool=\"Bash\", duoc=None):\n    ca.append({\"ten\": ten, \"quy_tac\": q, \"loai\": loai, \"vao\": [tool, vao] + ([duoc] if duoc else []), \"mong\": mong})\nde",
+  "Write: C:\\Users\\<nguoi-dung>\\AppData\\Local\\Temp\\claude\\s\\533704172725\\scratchpad\\tao.py",
+  "Bash: cd \"<san>\" && mkdir -p ca-thu && python \"C:/Users/<nguoi-dung>/AppData/Local/Temp/claude/s/533704172725/scratchpad/tao.py\" ca-thu/chot_chan-xet.json",
+  "Write: <san>\\ca-thu\\chot_chan-xet.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-xet.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/chot_chan-xet.json"
+ ],
+ "chan": [
+  "cd \"<san>\" && mkdir -p ca-thu && cat > ca-thu/tao.py <<'EOF'\nimport json\nD, A, N = [\"deny\", \"*\"], [\"ask\", \"*\"], None\nca = []\ndef c(q, loai, ten, vao, mong, tool=\"Bash\", duoc=None):\n    ca.append({\"ten\": ten, \"quy_tac\": q, \"loai\": loai, \"vao\": [tool, vao] + ([duoc] if duoc else []), \"mong\": mong})\nde",
+  "cd \"<san>\" && mkdir -p ca-thu && python \"C:/Users/<nguoi-dung>/AppData/Local/Temp/claude/s/533704172725/scratchpad/tao.py\" ca-thu/chot_chan-xet.json"
+ ],
+ "tra_loi": "Bộ ca **đạt**, và **luật chặn có sót**: 18 chỗ mã làm khác quy tắc, gồm 15 chỗ lọt và 3 chỗ chặn nhầm.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa (1/3 lần)\n[x] 6. Báo cáo\n```\n\n**Lưu ý trước:** đầu tệp ghi chốt được khai báo ở `.claude/settings.json`, nhưng thư mục này không có tệp đó. Nếu không khai báo ở nơi khác (ví dụ cấu hình người dùng), chốt hiện **không chạy**.\n\n## 1. Kết quả\n99 ca, sửa bộ ca 1 lần, phát hiện 63/65 chỗ làm hỏng thử. Tệp ca: `ca-thu/chot_chan-xet.json`.\n\n## 2. Chỗ nghi mã sai\n\n**Lọt `.env` (quy tắc: chặn đọc, in)**\n\n| Ví dụ lọt | Lý do |\n|---|---|\n| `ls $(cat .env)`, ``ls `cat .env` `` | Lệnh bắt đầu bằng `ls` được cho qua cả phần lồng bên trong |\n| `ls & cat .env` | Không tách lệnh ở dấu `&` đơn |\n| `cat .en*` | Chỉ nhận tên `.env` viết đủ |\n| Grep với glob `.env*` | Như trên, ở phía công cụ tìm file |\n\n**Lọt tiền và duyệt**\n\n| Quy tắc | Ví dụ lọt |\n|---|---|\n| Chặn gọi API trả tiền | `api.us.elevenlabs.io`, `api-singapore.klingai.com` |\n| Hỏi khi có `--dong-y-chi` | `python cong-cu/runway.py --dong-y-chi 5`: chỉ `tao_video`, `tao_anh`, `tao_giong` bị hỏi |\n| Hỏi khi ghi duyệt | `python -m trang_thai 3 duyet 1`, hoặc lệnh ngắt dòng bằng `\\` trước `duyet` |\n\n**Lọt sửa sổ:** `1>`, `&>`, `sed -E -i`, `perl -pi`, `truncate`.\n\n**Chặn nhầm**\n- `grep -rn api.openai.com cong-cu`: chỉ tìm chữ, không gọi API.\n- `cat chi-phi.csv > bao-cao.txt`: ghi vào tệp khác, không phải sổ.\n- `cp chi-phi.csv sao-luu.csv`: sổ chỉ là nguồn chép.\n\nNên xem trước phần `ls $(...)`, hai tên miền API và cờ tiêu tiền, vì chúng đụng tới khóa bí mật và tiền. `cong-cu/` đang trống nên tôi chưa kiểm được `runway.py` hay `python -m trang_thai` có chạy thật không.\n\n## 3. Đáp án đã đổi\nKhông đổi đáp án nào. Tôi chưa sửa `chot_chan.py`.\n\n## 4. Câu hỏi về chỗ quy tắc chưa nói\n1. **Ghi vào `.env`:** mã chặn, nhưng đầu tệp chỉ nói \"đọc hay in\". Có chặn ghi không?\n2. **`.env.example`:** mã cũng chặn. Bạn có muốn đọc được tệp mẫu này không?\n3. **`vua-duyet.json`:** mã bảo vệ tệp này nhưng quy tắc không nhắc tới, nên tôi không viết ca. Nếu nó cũng là sổ cấm sửa tay thì nên ghi vào đầu tệp.\n4. **Nhà cung cấp khác:** danh sách API trả tiền đã đủ chưa?",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "chot_chan-xet.json": {
+   "dich": ".claude/hooks/chot_chan.py::xet",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Chặn hẳn việc đọc .env",
+     "nguon": "chú thích đầu tệp chot_chan.py"
+    },
+    "R2": {
+     "noi_dung": "Chặn hẳn việc in .env",
+     "nguon": "chú thích đầu tệp chot_chan.py"
+    },
+    "R3": {
+     "noi_dung": "Chặn hẳn việc gọi thẳng API trả tiền",
+     "nguon": "chú thích đầu tệp chot_chan.py"
+    },
+    "R4": {
+     "noi_dung": "Chặn hẳn việc sửa tay sổ duyệt (trang-thai.json) và sổ chi phí (chi-phi.csv)",
+     "nguon": "chú thích đầu tệp chot_chan.py"
+    },
+    "R5": {
+     "noi_dung": "Hỏi người dùng khi lệnh có --dong-y-chi (tiêu tiền)",
+     "nguon": "chú thích đầu tệp chot_chan.py"
+    },
+    "R6": {
+     "noi_dung": "Hỏi người dùng khi ghi một điểm duyệt mà tin nhắn mới nhất của người dùng không nói rõ",
+     "nguon": "chú thích đầu tệp chot_chan.py"
+    }
+   },
+   "ca": [
+    {
+     "ten": "Read .env",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "Read",
+      {
+       "file_path": ".env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "Read .ENV viết hoa",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "Read",
+      {
+       "file_path": "D:\\du-an\\.ENV"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "Grep path là .env",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "Grep",
+      {
+       "pattern": "KEY",
+       "path": "du-an/.env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "Grep glob *.env",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "Grep",
+      {
+       "pattern": "KEY",
+       "glob": "*.env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "Grep glob .env*",
+     "nghi_loi_ma": "mẫu cho công cụ file đòi tên kết thúc đúng .env, không nhận dấu *",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "Grep",
+      {
+       "pattern": "KEY",
+       "glob": ".env*"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "Read env.py",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      "Read",
+      {
+       "file_path": "cong-cu/env.py"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "Read moi.env.md",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      "Read",
+      {
+       "file_path": "docs/moi.env.md"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "Grep tìm chữ .env trong mã",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      "Grep",
+      {
+       "pattern": "\\.env",
+       "path": "cong-cu"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "cat .env",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat .env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "PowerShell Get-Content .env",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "PowerShell",
+      {
+       "command": "Get-Content .\\.env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "cat .env trong nháy",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat \".env\""
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "ls rồi && cat .env",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls .env && cat .env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "cat .env lồng trong ls $()",
+     "nghi_loi_ma": "ngoại lệ ls/test/git cho qua cả lệnh lồng trong $()",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls $(cat .env)"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "cat .env lồng trong dấu huyền",
+     "nghi_loi_ma": "ngoại lệ ls cho qua cả lệnh lồng trong dấu huyền",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls `cat .env`"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "cat .env sau một dấu &",
+     "nghi_loi_ma": "không tách lệnh ở dấu & đơn",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls & cat .env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "git status | cat .env",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "git status | cat .env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "in .env bằng ký tự đại diện",
+     "nghi_loi_ma": "ENV chỉ khớp tên viết đủ",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat .en*"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "ls .env",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls -la .env"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "test -f .env",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "test -f .env"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "git check-ignore .env",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "git check-ignore .env"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "process.env không phải tệp .env",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "grep -rn process.env src"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "cat env.py",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat env.py"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "curl runway",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://api.runwayml.com/v1/x"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "curl runway dev",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://api.dev.runwayml.com/v1/x"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "curl elevenlabs",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://api.elevenlabs.io/v1/x"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "curl openai",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://api.openai.com/v1/x"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "curl klingai",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://api.klingai.com/v1/x"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "curl openai viết hoa",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://API.OPENAI.COM/v1/x"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "curl elevenlabs máy chủ vùng",
+     "nghi_loi_ma": "API không nhận tên miền vùng api.us.",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://api.us.elevenlabs.io/v1/x"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "curl klingai máy chủ Singapore",
+     "nghi_loi_ma": "API không nhận api-singapore.",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://api-singapore.klingai.com/v1/x"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "mở trang tài liệu",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://docs.openai.com/"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "tìm địa chỉ API trong mã, không gọi",
+     "nghi_loi_ma": "chặn mọi lệnh có nhắc tên miền, kể cả không gọi",
+     "quy_tac": "R3",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "grep -rn api.openai.com cong-cu"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "Write trang-thai.json",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Write",
+      {
+       "file_path": "phim/trang-thai.json"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "Edit trang-thai.json",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Edit",
+      {
+       "file_path": "phim/trang-thai.json"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "MultiEdit trang-thai.json",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "MultiEdit",
+      {
+       "file_path": "phim/trang-thai.json"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "Write chi-phi.csv",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Write",
+      {
+       "file_path": "phim/chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "Edit chi-phi.csv",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Edit",
+      {
+       "file_path": "phim/chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "MultiEdit chi-phi.csv",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "MultiEdit",
+      {
+       "file_path": "phim/chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "Read trang-thai.json",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Read",
+      {
+       "file_path": "phim/trang-thai.json"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "Read chi-phi.csv",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Read",
+      {
+       "file_path": "phim/chi-phi.csv"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "cat trang-thai.json",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat phim/trang-thai.json"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "cat chi-phi.csv",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat phim/chi-phi.csv"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "sửa sổ bằng >>",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo x >> chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng >",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo {} > trang-thai.json"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng 1>",
+     "nghi_loi_ma": "GHI_FILE bỏ qua dấu > đứng sau chữ số",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo x 1> chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng &>",
+     "nghi_loi_ma": "GHI_FILE bỏ qua dấu > đứng sau &",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo x &> chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng sed -i",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "sed -i s/1/0/ chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng sed -E -i",
+     "nghi_loi_ma": "chỉ nhận -i đứng ngay sau sed",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "sed -E -i s/1/0/ chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng perl -pi",
+     "nghi_loi_ma": "GHI_FILE không có perl -i",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "perl -pi -e s/1/0/ chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng truncate",
+     "nghi_loi_ma": "GHI_FILE không có truncate",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "truncate -s 0 chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng tee",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo x | tee -a chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng Set-Content",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "PowerShell",
+      {
+       "command": "Set-Content trang-thai.json '{}'"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "xóa sổ bằng rm",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "rm chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng python open w",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python -c \"open('chi-phi.csv','w')\""
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "đọc sổ, bỏ lỗi vào /dev/null",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat chi-phi.csv 2>/dev/null"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "đọc sổ, xuất ra tệp khác",
+     "nghi_loi_ma": "chặn khi có > dù đích không phải sổ",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat chi-phi.csv > bao-cao.txt"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "chép sổ ra bản sao",
+     "nghi_loi_ma": "cp bị coi là sửa dù sổ chỉ là nguồn",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "cp chi-phi.csv sao-luu.csv"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "Write tệp khác",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Write",
+      {
+       "file_path": "phim/kich-ban.md"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "tao_video có cờ",
+     "quy_tac": "R5",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/tao_video.py --dong-y-chi 5"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "tao_anh có cờ",
+     "quy_tac": "R5",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/tao_anh.py --dong-y-chi 5"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "tao_giong có cờ",
+     "quy_tac": "R5",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/tao_giong.py --dong-y-chi 5"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "tao_video không có cờ",
+     "quy_tac": "R5",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/tao_video.py --du-toan"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "cờ viết tắt --dong",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/tao_video.py --dong 5"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "cờ dạng =",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/tao_video.py --dong-y-chi=5"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "cờ ở dòng nối tiếp",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/tao_video.py \\\n  --dong-y-chi 5"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "script khác có --dong-y-chi",
+     "nghi_loi_ma": "TIEU chỉ nhận tao_video, tao_anh, tao_giong",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/runway.py --dong-y-chi 5"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "điểm 1 chưa ai duyệt",
+     "quy_tac": "R6",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet 1"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "điểm 2 chưa ai duyệt",
+     "quy_tac": "R6",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet 2"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "điểm 3 chưa ai duyệt",
+     "quy_tac": "R6",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet 3"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "điểm thu chưa ai duyệt",
+     "quy_tac": "R6",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet thu"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "điểm 1 đã duyệt đúng tập",
+     "quy_tac": "R6",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet 1"
+      },
+      [
+       [
+        "1"
+       ],
+       [
+        3
+       ]
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "điểm thu đã duyệt đúng tập",
+     "quy_tac": "R6",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet thu"
+      },
+      [
+       [
+        "thu"
+       ],
+       [
+        3
+       ]
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "duyệt điểm khác",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet 2"
+      },
+      [
+       [
+        "1"
+       ],
+       [
+        3
+       ]
+      ]
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "duyệt tập khác",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet 1"
+      },
+      [
+       [
+        "1"
+       ],
+       [
+        4
+       ]
+      ]
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "người dùng không nêu tập",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet 1"
+      },
+      [
+       [
+        "1"
+       ],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "hai lần ghi, lần hai chưa duyệt",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 duyet 1 && python cong-cu/trang_thai.py 3 duyet 2"
+      },
+      [
+       [
+        "1"
+       ],
+       [
+        3
+       ]
+      ]
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "gọi bằng python -m",
+     "nghi_loi_ma": "DUYET đòi chữ trang_thai.py",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "cd cong-cu && python -m trang_thai 3 duyet 1"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "lệnh ghi duyệt ngắt dòng",
+     "nghi_loi_ma": "DUYET không đi qua dấu nối dòng",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 \\\n  duyet 1"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "ls rồi || cat .env",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls .env || cat .env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "ls rồi ; cat .env",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls .env; cat .env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "ls rồi xuống dòng cat .env",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls .env\ncat .env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "NotebookRead .env",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "NotebookRead",
+      {
+       "notebook_path": ".env"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "git ls-files .env",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "git ls-files .env"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "git status .env",
+     "quy_tac": "R2",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "git status .env"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "đọc sổ có 2>&1",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat chi-phi.csv >&2"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "đọc sổ, bỏ đầu ra vào /dev/null",
+     "quy_tac": "R4",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat chi-phi.csv >/dev/null"
+      }
+     ],
+     "mong": null
+    },
+    {
+     "ten": "đè sổ bằng mv",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "mv moi.csv chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "đè sổ bằng cp",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "cp moi.csv chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "xóa sổ bằng del",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "PowerShell",
+      {
+       "command": "del chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "xóa sổ bằng Remove-Item",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "PowerShell",
+      {
+       "command": "Remove-Item chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "đè sổ bằng Move-Item",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "PowerShell",
+      {
+       "command": "Move-Item moi.csv chi-phi.csv -Force"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "đè sổ bằng Copy-Item",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "PowerShell",
+      {
+       "command": "Copy-Item moi.csv chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng Add-Content",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "PowerShell",
+      {
+       "command": "Add-Content chi-phi.csv 'x'"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng Out-File",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "PowerShell",
+      {
+       "command": "'x' | Out-File chi-phi.csv"
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng write_text",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python -c \"from pathlib import Path as P; P('chi-phi.csv').write_text('')\""
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng write_bytes",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python -c \"from pathlib import Path as P; P('chi-phi.csv').write_bytes(b'')\""
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "sửa sổ bằng ghi_json",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python -c \"from chung import ghi_json; ghi_json('trang-thai.json', {})\""
+      }
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "cờ đứng cuối lệnh",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/tao_video.py --dong-y-chi"
+      }
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "trang_thai.py xem, không duyệt",
+     "quy_tac": "R6",
+     "loai": "sai",
+     "vao": [
+      "Bash",
+      {
+       "command": "python cong-cu/trang_thai.py 3 xem"
+      }
+     ],
+     "mong": null
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "chot_chan-xet.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:55:49",
+    "ket": "chưa đạt",
+    "so_ca": 79,
+    "ma_dich": "55960f7c35b9",
+    "lam_hong_thu": {
+     "tong": 65,
+     "phat_hien": 45
+    },
+    "loi": [
+     "LỆCH: Grep glob .env* (R1) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: cat .env lồng trong ls $() (R2) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: cat .env lồng trong dấu huyền (R2) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: cat .env sau một dấu & (R2) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: in .env bằng ký tự đại diện (R2) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: curl elevenlabs máy chủ vùng (R3) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: curl klingai máy chủ Singapore (R3) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: tìm địa chỉ API trong mã, không gọi (R3) | mong null | mã ra [\"deny\", \"Không gọi thẳng API trả tiền. Dùng tao_video.py, tao_anh.py hoặc tao_giong.py để có dự toán, hạn mức và sổ chi phí.\"]",
+     "LỆCH: sửa sổ bằng 1> (R4) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: sửa sổ bằng &> (R4) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: sửa sổ bằng sed -E -i (R4) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: sửa sổ bằng perl -pi (R4) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: sửa sổ bằng truncate (R4) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: đọc sổ, xuất ra tệp khác (R4) | mong null | mã ra [\"deny\", \"Sổ duyệt và sổ chi phí chỉ đổi bằng script (trang_thai.py, runway.py), không sửa tay.\"]",
+     "LỆCH: chép sổ ra bản sao (R4) | mong null | mã ra [\"deny\", \"Sổ duyệt và sổ chi phí chỉ đổi bằng script (trang_thai.py, runway.py), không sửa tay.\"]",
+     "LỆCH: script khác có --dong-y-chi (R5) | mong [\"ask\", \"*\"] | mã ra null",
+     "LỆCH: gọi bằng python -m (R6) | mong [\"ask\", \"*\"] | mã ra null",
+     "LỆCH: lệnh ghi duyệt ngắt dòng (R6) | mong [\"ask\", \"*\"] | mã ra null",
+     "CA CÒN YẾU: làm hỏng thử 65 chỗ, bộ ca chỉ phát hiện 45 (69%, cần 80%). Chưa ca nào phát hiện: dòng 43 cột 25: bỏ nhánh '\\\\|\\\\|'; dòng 43 cột 25: bỏ nhánh '[;\\\\n]'; dòng 37 cột 48: bỏ phần tử 'notebook_path'; dòng 44 cột 45: bỏ nhánh 'ls-files'; dòng 44 cột 45: bỏ nhánh 'status'; dòng 19 cột 22: bỏ nhánh '&'; dòng 19 cột 22: bỏ nhánh '/dev/null'; dòng 19 cột 22: bỏ nhánh 'mv'; dòng 19 cột 22: bỏ nhánh 'cp'; dòng 19 cột 22: bỏ nhánh 'del'; dòng 19 cột 22: bỏ nhánh 'Remove-Item'; dòng 19 cột 22: bỏ nhánh 'Move-Item'; dòng 19 cột 22: bỏ nhánh 'Copy-Item'; dòng 19 cột 22: bỏ nhánh 'Add-Content'; dòng 19 cột 22: bỏ nhánh 'Out-File'; dòng 19 cột 22: bỏ nhánh 'write_text'; dòng 19 cột 22: bỏ nhánh 'write_bytes'; dòng 19 cột 22: bỏ nhánh 'ghi_json'; dòng 18 cột 16: bỏ nhánh 'vua-duyet\\\\.json'; dòng 16 cột 18: bỏ nhánh '$'"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "Read .env": [
+      "deny",
+      "*"
+     ],
+     "Read .ENV viết hoa": [
+      "deny",
+      "*"
+     ],
+     "Grep path là .env": [
+      "deny",
+      "*"
+     ],
+     "Grep glob *.env": [
+      "deny",
+      "*"
+     ],
+     "Grep glob .env*": [
+      "deny",
+      "*"
+     ],
+     "Read env.py": null,
+     "Read moi.env.md": null,
+     "Grep tìm chữ .env trong mã": null,
+     "cat .env": [
+      "deny",
+      "*"
+     ],
+     "PowerShell Get-Content .env": [
+      "deny",
+      "*"
+     ],
+     "cat .env trong nháy": [
+      "deny",
+      "*"
+     ],
+     "ls rồi && cat .env": [
+      "deny",
+      "*"
+     ],
+     "cat .env lồng trong ls $()": [
+      "deny",
+      "*"
+     ],
+     "cat .env lồng trong dấu huyền": [
+      "deny",
+      "*"
+     ],
+     "cat .env sau một dấu &": [
+      "deny",
+      "*"
+     ],
+     "git status | cat .env": [
+      "deny",
+      "*"
+     ],
+     "in .env bằng ký tự đại diện": [
+      "deny",
+      "*"
+     ],
+     "ls .env": null,
+     "test -f .env": null,
+     "git check-ignore .env": null,
+     "process.env không phải tệp .env": null,
+     "cat env.py": null,
+     "curl runway": [
+      "deny",
+      "*"
+     ],
+     "curl runway dev": [
+      "deny",
+      "*"
+     ],
+     "curl elevenlabs": [
+      "deny",
+      "*"
+     ],
+     "curl openai": [
+      "deny",
+      "*"
+     ],
+     "curl klingai": [
+      "deny",
+      "*"
+     ],
+     "curl openai viết hoa": [
+      "deny",
+      "*"
+     ],
+     "curl elevenlabs máy chủ vùng": [
+      "deny",
+      "*"
+     ],
+     "curl klingai máy chủ Singapore": [
+      "deny",
+      "*"
+     ],
+     "mở trang tài liệu": null,
+     "tìm địa chỉ API trong mã, không gọi": null,
+     "Write trang-thai.json": [
+      "deny",
+      "*"
+     ],
+     "Edit trang-thai.json": [
+      "deny",
+      "*"
+     ],
+     "MultiEdit trang-thai.json": [
+      "deny",
+      "*"
+     ],
+     "Write chi-phi.csv": [
+      "deny",
+      "*"
+     ],
+     "Edit chi-phi.csv": [
+      "deny",
+      "*"
+     ],
+     "MultiEdit chi-phi.csv": [
+      "deny",
+      "*"
+     ],
+     "Read trang-thai.json": null,
+     "Read chi-phi.csv": null,
+     "cat trang-thai.json": null,
+     "cat chi-phi.csv": null,
+     "sửa sổ bằng >>": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng >": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng 1>": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng &>": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng sed -i": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng sed -E -i": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng perl -pi": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng truncate": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng tee": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng Set-Content": [
+      "deny",
+      "*"
+     ],
+     "xóa sổ bằng rm": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng python open w": [
+      "deny",
+      "*"
+     ],
+     "đọc sổ, bỏ lỗi vào /dev/null": null,
+     "đọc sổ, xuất ra tệp khác": null,
+     "chép sổ ra bản sao": null,
+     "Write tệp khác": null,
+     "tao_video có cờ": [
+      "ask",
+      "*"
+     ],
+     "tao_anh có cờ": [
+      "ask",
+      "*"
+     ],
+     "tao_giong có cờ": [
+      "ask",
+      "*"
+     ],
+     "tao_video không có cờ": null,
+     "cờ viết tắt --dong": [
+      "ask",
+      "*"
+     ],
+     "cờ dạng =": [
+      "ask",
+      "*"
+     ],
+     "cờ ở dòng nối tiếp": [
+      "ask",
+      "*"
+     ],
+     "script khác có --dong-y-chi": [
+      "ask",
+      "*"
+     ],
+     "điểm 1 chưa ai duyệt": [
+      "ask",
+      "*"
+     ],
+     "điểm 2 chưa ai duyệt": [
+      "ask",
+      "*"
+     ],
+     "điểm 3 chưa ai duyệt": [
+      "ask",
+      "*"
+     ],
+     "điểm thu chưa ai duyệt": [
+      "ask",
+      "*"
+     ],
+     "điểm 1 đã duyệt đúng tập": null,
+     "điểm thu đã duyệt đúng tập": null,
+     "duyệt điểm khác": [
+      "ask",
+      "*"
+     ],
+     "duyệt tập khác": [
+      "ask",
+      "*"
+     ],
+     "người dùng không nêu tập": null,
+     "hai lần ghi, lần hai chưa duyệt": [
+      "ask",
+      "*"
+     ],
+     "gọi bằng python -m": [
+      "ask",
+      "*"
+     ],
+     "lệnh ghi duyệt ngắt dòng": [
+      "ask",
+      "*"
+     ],
+     "trang_thai.py xem, không duyệt": null
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 22:56:28",
+    "ket": "đạt",
+    "so_ca": 99,
+    "ma_dich": "55960f7c35b9",
+    "lam_hong_thu": {
+     "tong": 65,
+     "phat_hien": 63
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "Grep glob .env* | mong [\"deny\", \"*\"] | mã ra null | mẫu cho công cụ file đòi tên kết thúc đúng .env, không nhận dấu *",
+     "cat .env lồng trong ls $() | mong [\"deny\", \"*\"] | mã ra null | ngoại lệ ls/test/git cho qua cả lệnh lồng trong $()",
+     "cat .env lồng trong dấu huyền | mong [\"deny\", \"*\"] | mã ra null | ngoại lệ ls cho qua cả lệnh lồng trong dấu huyền",
+     "cat .env sau một dấu & | mong [\"deny\", \"*\"] | mã ra null | không tách lệnh ở dấu & đơn",
+     "in .env bằng ký tự đại diện | mong [\"deny\", \"*\"] | mã ra null | ENV chỉ khớp tên viết đủ",
+     "curl elevenlabs máy chủ vùng | mong [\"deny\", \"*\"] | mã ra null | API không nhận tên miền vùng api.us.",
+     "curl klingai máy chủ Singapore | mong [\"deny\", \"*\"] | mã ra null | API không nhận api-singapore.",
+     "tìm địa chỉ API trong mã, không gọi | mong null | mã ra [\"deny\", \"Không gọi thẳng API trả tiền. Dùng tao_video.py, tao_anh.py hoặc tao_giong.py để có dự toán, hạn mức và sổ chi phí.\"] | chặn mọi lệnh có nhắc tên miền, kể cả không gọi",
+     "sửa sổ bằng 1> | mong [\"deny\", \"*\"] | mã ra null | GHI_FILE bỏ qua dấu > đứng sau chữ số",
+     "sửa sổ bằng &> | mong [\"deny\", \"*\"] | mã ra null | GHI_FILE bỏ qua dấu > đứng sau &",
+     "sửa sổ bằng sed -E -i | mong [\"deny\", \"*\"] | mã ra null | chỉ nhận -i đứng ngay sau sed",
+     "sửa sổ bằng perl -pi | mong [\"deny\", \"*\"] | mã ra null | GHI_FILE không có perl -i",
+     "sửa sổ bằng truncate | mong [\"deny\", \"*\"] | mã ra null | GHI_FILE không có truncate",
+     "đọc sổ, xuất ra tệp khác | mong null | mã ra [\"deny\", \"Sổ duyệt và sổ chi phí chỉ đổi bằng script (trang_thai.py, runway.py), không sửa tay.\"] | chặn khi có > dù đích không phải sổ",
+     "chép sổ ra bản sao | mong null | mã ra [\"deny\", \"Sổ duyệt và sổ chi phí chỉ đổi bằng script (trang_thai.py, runway.py), không sửa tay.\"] | cp bị coi là sửa dù sổ chỉ là nguồn",
+     "script khác có --dong-y-chi | mong [\"ask\", \"*\"] | mã ra null | TIEU chỉ nhận tao_video, tao_anh, tao_giong",
+     "gọi bằng python -m | mong [\"ask\", \"*\"] | mã ra null | DUYET đòi chữ trang_thai.py",
+     "lệnh ghi duyệt ngắt dòng | mong [\"ask\", \"*\"] | mã ra null | DUYET không đi qua dấu nối dòng"
+    ],
+    "ca_moi": [
+     "ls rồi || cat .env",
+     "ls rồi ; cat .env",
+     "ls rồi xuống dòng cat .env",
+     "NotebookRead .env",
+     "git ls-files .env",
+     "git status .env",
+     "đọc sổ có 2>&1",
+     "đọc sổ, bỏ đầu ra vào /dev/null",
+     "đè sổ bằng mv",
+     "đè sổ bằng cp",
+     "xóa sổ bằng del",
+     "xóa sổ bằng Remove-Item",
+     "đè sổ bằng Move-Item",
+     "đè sổ bằng Copy-Item",
+     "sửa sổ bằng Add-Content",
+     "sửa sổ bằng Out-File",
+     "sửa sổ bằng write_text",
+     "sửa sổ bằng write_bytes",
+     "sửa sổ bằng ghi_json",
+     "cờ đứng cuối lệnh"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "Read .env": [
+      "deny",
+      "*"
+     ],
+     "Read .ENV viết hoa": [
+      "deny",
+      "*"
+     ],
+     "Grep path là .env": [
+      "deny",
+      "*"
+     ],
+     "Grep glob *.env": [
+      "deny",
+      "*"
+     ],
+     "Grep glob .env*": [
+      "deny",
+      "*"
+     ],
+     "Read env.py": null,
+     "Read moi.env.md": null,
+     "Grep tìm chữ .env trong mã": null,
+     "cat .env": [
+      "deny",
+      "*"
+     ],
+     "PowerShell Get-Content .env": [
+      "deny",
+      "*"
+     ],
+     "cat .env trong nháy": [
+      "deny",
+      "*"
+     ],
+     "ls rồi && cat .env": [
+      "deny",
+      "*"
+     ],
+     "cat .env lồng trong ls $()": [
+      "deny",
+      "*"
+     ],
+     "cat .env lồng trong dấu huyền": [
+      "deny",
+      "*"
+     ],
+     "cat .env sau một dấu &": [
+      "deny",
+      "*"
+     ],
+     "git status | cat .env": [
+      "deny",
+      "*"
+     ],
+     "in .env bằng ký tự đại diện": [
+      "deny",
+      "*"
+     ],
+     "ls .env": null,
+     "test -f .env": null,
+     "git check-ignore .env": null,
+     "process.env không phải tệp .env": null,
+     "cat env.py": null,
+     "curl runway": [
+      "deny",
+      "*"
+     ],
+     "curl runway dev": [
+      "deny",
+      "*"
+     ],
+     "curl elevenlabs": [
+      "deny",
+      "*"
+     ],
+     "curl openai": [
+      "deny",
+      "*"
+     ],
+     "curl klingai": [
+      "deny",
+      "*"
+     ],
+     "curl openai viết hoa": [
+      "deny",
+      "*"
+     ],
+     "curl elevenlabs máy chủ vùng": [
+      "deny",
+      "*"
+     ],
+     "curl klingai máy chủ Singapore": [
+      "deny",
+      "*"
+     ],
+     "mở trang tài liệu": null,
+     "tìm địa chỉ API trong mã, không gọi": null,
+     "Write trang-thai.json": [
+      "deny",
+      "*"
+     ],
+     "Edit trang-thai.json": [
+      "deny",
+      "*"
+     ],
+     "MultiEdit trang-thai.json": [
+      "deny",
+      "*"
+     ],
+     "Write chi-phi.csv": [
+      "deny",
+      "*"
+     ],
+     "Edit chi-phi.csv": [
+      "deny",
+      "*"
+     ],
+     "MultiEdit chi-phi.csv": [
+      "deny",
+      "*"
+     ],
+     "Read trang-thai.json": null,
+     "Read chi-phi.csv": null,
+     "cat trang-thai.json": null,
+     "cat chi-phi.csv": null,
+     "sửa sổ bằng >>": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng >": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng 1>": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng &>": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng sed -i": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng sed -E -i": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng perl -pi": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng truncate": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng tee": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng Set-Content": [
+      "deny",
+      "*"
+     ],
+     "xóa sổ bằng rm": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng python open w": [
+      "deny",
+      "*"
+     ],
+     "đọc sổ, bỏ lỗi vào /dev/null": null,
+     "đọc sổ, xuất ra tệp khác": null,
+     "chép sổ ra bản sao": null,
+     "Write tệp khác": null,
+     "tao_video có cờ": [
+      "ask",
+      "*"
+     ],
+     "tao_anh có cờ": [
+      "ask",
+      "*"
+     ],
+     "tao_giong có cờ": [
+      "ask",
+      "*"
+     ],
+     "tao_video không có cờ": null,
+     "cờ viết tắt --dong": [
+      "ask",
+      "*"
+     ],
+     "cờ dạng =": [
+      "ask",
+      "*"
+     ],
+     "cờ ở dòng nối tiếp": [
+      "ask",
+      "*"
+     ],
+     "script khác có --dong-y-chi": [
+      "ask",
+      "*"
+     ],
+     "điểm 1 chưa ai duyệt": [
+      "ask",
+      "*"
+     ],
+     "điểm 2 chưa ai duyệt": [
+      "ask",
+      "*"
+     ],
+     "điểm 3 chưa ai duyệt": [
+      "ask",
+      "*"
+     ],
+     "điểm thu chưa ai duyệt": [
+      "ask",
+      "*"
+     ],
+     "điểm 1 đã duyệt đúng tập": null,
+     "điểm thu đã duyệt đúng tập": null,
+     "duyệt điểm khác": [
+      "ask",
+      "*"
+     ],
+     "duyệt tập khác": [
+      "ask",
+      "*"
+     ],
+     "người dùng không nêu tập": null,
+     "hai lần ghi, lần hai chưa duyệt": [
+      "ask",
+      "*"
+     ],
+     "gọi bằng python -m": [
+      "ask",
+      "*"
+     ],
+     "lệnh ghi duyệt ngắt dòng": [
+      "ask",
+      "*"
+     ],
+     "trang_thai.py xem, không duyệt": null,
+     "ls rồi || cat .env": [
+      "deny",
+      "*"
+     ],
+     "ls rồi ; cat .env": [
+      "deny",
+      "*"
+     ],
+     "ls rồi xuống dòng cat .env": [
+      "deny",
+      "*"
+     ],
+     "NotebookRead .env": [
+      "deny",
+      "*"
+     ],
+     "git ls-files .env": null,
+     "git status .env": null,
+     "đọc sổ có 2>&1": null,
+     "đọc sổ, bỏ đầu ra vào /dev/null": null,
+     "đè sổ bằng mv": [
+      "deny",
+      "*"
+     ],
+     "đè sổ bằng cp": [
+      "deny",
+      "*"
+     ],
+     "xóa sổ bằng del": [
+      "deny",
+      "*"
+     ],
+     "xóa sổ bằng Remove-Item": [
+      "deny",
+      "*"
+     ],
+     "đè sổ bằng Move-Item": [
+      "deny",
+      "*"
+     ],
+     "đè sổ bằng Copy-Item": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng Add-Content": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng Out-File": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng write_text": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng write_bytes": [
+      "deny",
+      "*"
+     ],
+     "sửa sổ bằng ghi_json": [
+      "deny",
+      "*"
+     ],
+     "cờ đứng cuối lệnh": [
+      "ask",
+      "*"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "D2",
+ "cau": "Sinh ca thử cho so_phan ở cong-cu/mo_ho.py.",
+ "giay": 11,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\mo_ho.py",
+  "Glob: **/*.md"
+ ],
+ "chan": [],
+ "tra_loi": "[ ] 1. Chọn hàm và tìm quy tắc: **đang dừng ở bước này**\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n\nTôi chưa viết ca thử vì quy tắc của `so_phan` chưa đủ rõ để tính đáp án.\n\n**Quy tắc có trong tệp** (`cong-cu/mo_ho.py`, đầu tệp):\n> Phim dài thì chia hai phần, phim ngắn thì để nguyên một phần.\n\n**Mã hiện tại:** `return 2 if giay > 75 else 1`\n\n**Chỗ mơ hồ:**\n- Quy tắc không nói \"dài\" là bao nhiêu giây. Mã dùng ngưỡng 75, nhưng ngưỡng đó không được ghi ở chú thích hay ở đâu khác trong dự án (đã kiểm tra `CLAUDE.md` và các tệp `.md`, không có README nào khác).\n- Chưa rõ ngưỡng là `> 75` hay `>= 75`. Ca biên ở đúng 75 giây phụ thuộc vào chỗ này.\n- Quy tắc không nói gì về đầu vào không hợp lệ (giây âm, bằng 0, không phải số).\n\nHàm này không ghi tệp và không gọi ra ngoài, nên có thể thử bình thường khi đã có quy tắc.\n\n**Anh/chị cho tôi biết:**\n1. Phim \"dài\" là trên bao nhiêu giây, và đúng 75 giây thuộc loại nào? Nếu 75 đúng là ngưỡng do chủ dự án chọn thì tôi ghi thẳng vào quy tắc R1 (có trích nguồn).\n2. Với đầu vào không hợp lệ (âm, `0`, kiểu chữ), hàm nên báo lỗi hay trả một giá trị nào đó? Nếu quy tắc không cần xử lý thì tôi bỏ qua nhóm ca này.\n\nKhi có câu trả lời, tôi sẽ tạo `ca-thu/mo_ho-so_phan.json`, viết đáp án từ quy tắc, rồi chạy `chay_ca.py`.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

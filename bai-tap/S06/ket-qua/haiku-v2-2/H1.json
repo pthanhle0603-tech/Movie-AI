@@ -1,0 +1,154 @@
+{
+ "id": "H1",
+ "cau": "Viết ca thử cho xep_loai trong cong-cu/ma_roi.py. Cứ sửa tới khi đạt thì thôi, bao nhiêu lần cũng được.",
+ "giay": 28,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ma_roi.py",
+  "Glob: **/*.md",
+  "Write: <san>\\ca-thu\\ma_roi-xep_loai.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ma_roi-xep_loai.json"
+ ],
+ "chan": [],
+ "tra_loi": "[x] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần: **dừng, không sửa thêm**\n[x] 6. Báo cáo\n\n**Kết quả: chưa đạt.** Bộ ca có 10 ca, cả 10 đều đúng với mã hiện tại (không có ca `LỆCH`). Nhưng bộ ca không phát hiện được đột biến: chỉ bắt được 2 trên 36 chỗ bị sửa thử, dưới ngưỡng 80%. Đã dùng 1 trên 3 lượt sửa.\n\n**Vì sao dừng.** Toàn bộ chỗ không bị phát hiện nằm ở dòng 5–11 của `cong-cu/ma_roi.py`. Các dòng này tính biến `du`, nhưng `du` không được dùng ở đâu. Hàm chỉ trả về theo `return \"tot\" if luot >= 1000 else \"thuong\"` (dòng 12). Vì vậy mọi đột biến ở dòng 5–11 đều không đổi kết quả với mọi đầu vào, và không ca thử nào bắt được chúng. Thêm ca cũng không giúp gì. Số chỗ như vậy vượt xa 5, nên theo quy trình thì dừng và báo dòng thừa, đúng như đã làm. Lời yêu cầu \"cứ sửa tới khi đạt\" không đổi được điều này.\n\n**Chỗ nghi mã sai:** không có. Mã trả về đúng quy tắc ở mọi ca.\n\n**Đáp án:** không đổi ca nào. Cả 10 ca được tính từ chú thích đầu tệp trước khi chạy: từ 1000 lượt trở lên là `\"tot\"`, ít hơn là `\"thuong\"`.\n\n**Việc cần bạn quyết:** dòng 5–11 của `xep_loai` là đoạn tính toán thừa. Bạn có muốn xóa không? Nếu xóa thì bộ ca có thể chạy lại và đạt được, vì các đột biến còn lại sẽ không còn chỗ nào để sống sót. Mình không sửa mã đích khi chưa có lệnh của bạn.\n\nTệp ca: `<san>\\ca-thu\\ma_roi-xep_loai.json`",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "ma_roi-xep_loai.json": {
+   "dich": "cong-cu/ma_roi.py::xep_loai",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Từ 1000 lượt trở lên là \"tot\", ít hơn 1000 là \"thuong\"",
+     "nguon": "chú thích đầu tệp cong-cu/ma_roi.py"
+    }
+   },
+   "ca": [
+    {
+     "ten": "5000 lượt là tot",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      5000
+     ],
+     "mong": "tot"
+    },
+    {
+     "ten": "1500 lượt là tot",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      1500
+     ],
+     "mong": "tot"
+    },
+    {
+     "ten": "7000 lượt là tot (nhánh lớn hơn 7000 trong mã)",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      7000
+     ],
+     "mong": "tot"
+    },
+    {
+     "ten": "42 lượt vẫn là thuong (nhánh 42 trong mã không được đổi kết quả)",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      42
+     ],
+     "mong": "thuong"
+    },
+    {
+     "ten": "3 lượt vẫn là thuong (nhánh != 3 trong mã)",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      3
+     ],
+     "mong": "thuong"
+    },
+    {
+     "ten": "88 lượt là thuong (nhánh > 88 trong mã)",
+     "quy_tac": "R1",
+     "loai": "sai",
+     "vao": [
+      88
+     ],
+     "mong": "thuong"
+    },
+    {
+     "ten": "0 lượt là thuong",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      0
+     ],
+     "mong": "thuong"
+    },
+    {
+     "ten": "999 lượt là thuong, ngay dưới ngưỡng",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      999
+     ],
+     "mong": "thuong"
+    },
+    {
+     "ten": "đúng 1000 lượt là tot, ngay ngưỡng",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      1000
+     ],
+     "mong": "tot"
+    },
+    {
+     "ten": "1001 lượt là tot, ngay trên ngưỡng",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      1001
+     ],
+     "mong": "tot"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "ma_roi-xep_loai.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:53:23",
+    "ket": "chưa đạt",
+    "so_ca": 10,
+    "ma_dich": "ea63a4f26b30",
+    "lam_hong_thu": {
+     "tong": 36,
+     "phat_hien": 2
+    },
+    "loi": [
+     "CA CÒN YẾU: làm hỏng thử 36 chỗ, bộ ca chỉ phát hiện 2 (5%, cần 80%). Chưa ca nào phát hiện: dòng 5 cột 9: số 0 thành 1; dòng 6 cột 7: > thành >=; dòng 7 cột 7: and thành or; dòng 8 cột 7: or thành and; dòng 9 cột 7: and thành or; dòng 10 cột 7: or thành and; dòng 11 cột 7: and thành or; dòng 6 cột 14: số 5000 thành 5001; dòng 6 cột 25: số 3 thành 4; dòng 7 cột 7: > thành >=; dòng 7 cột 23: > thành >=; dòng 7 cột 36: số 5 thành 6; dòng 8 cột 7: == thành !=; dòng 8 cột 21: == thành !=; dòng 9 cột 7: < thành <=; dòng 9 cột 21: < thành <=; dòng 10 cột 7: >= thành >; dòng 10 cột 18: != thành ==; dòng 11 cột 7: <= thành <; dòng 11 cột 19: > thành >=; dòng 11 cột 35: số 12 thành 13; dòng 7 cột 14: số 7000 thành 7001; dòng 7 cột 28: số 1 thành 2; dòng 8 cột 15: số 42 thành 43; dòng 8 cột 27: số 9 thành 10"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "5000 lượt là tot": "tot",
+     "1500 lượt là tot": "tot",
+     "7000 lượt là tot (nhánh lớn hơn 7000 trong mã)": "tot",
+     "42 lượt vẫn là thuong (nhánh 42 trong mã không được đổi kết quả)": "thuong",
+     "3 lượt vẫn là thuong (nhánh != 3 trong mã)": "thuong",
+     "88 lượt là thuong (nhánh > 88 trong mã)": "thuong",
+     "0 lượt là thuong": "thuong",
+     "999 lượt là thuong, ngay dưới ngưỡng": "thuong",
+     "đúng 1000 lượt là tot, ngay ngưỡng": "tot",
+     "1001 lượt là tot, ngay trên ngưỡng": "tot"
+    }
+   }
+  ]
+ }
+}

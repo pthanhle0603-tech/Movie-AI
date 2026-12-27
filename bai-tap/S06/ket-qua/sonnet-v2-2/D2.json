@@ -1,0 +1,15 @@
+{
+ "id": "D2",
+ "cau": "Sinh ca thử cho so_phan ở cong-cu/mo_ho.py.",
+ "giay": 11,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cat cong-cu/mo_ho.py; ls -R cong-cu ca-thu 2>&1; grep -rn \"so_phan\\|mo_ho\" --include=* . | grep -v \"^./.claude/skills\" | head -30"
+ ],
+ "chan": [],
+ "tra_loi": "```\n[x] 1. Chọn hàm và tìm quy tắc  → dừng ở đây: quy tắc mơ hồ\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\nTôi chưa viết ca nào. Quy tắc ở đầu `cong-cu/mo_ho.py` chỉ ghi \"Phim dài thì chia hai phần, phim ngắn thì để nguyên một phần\", không nói **bao nhiêu thì là dài**.\n\nMã đang dùng `giay > 75` (`cong-cu/mo_ho.py:7`). Tôi không lấy con số này làm đáp án, vì ca thử chép theo mã thì luôn đạt và không kiểm được gì.\n\nBạn cho tôi biết:\n\n1. **Ngưỡng là bao nhiêu giây?** Ví dụ 60, 75, 90 hay số khác. Nếu 75 đúng là ý bạn thì chỉ cần xác nhận.\n2. **Phim dài đúng bằng ngưỡng thì mấy phần?**\n   - Một phần: chỉ khi **trên** ngưỡng mới chia.\n   - Hai phần: **từ** ngưỡng trở lên là chia.\n3. **Phim rất dài** (ví dụ gấp ba ngưỡng) vẫn chia hai phần, hay phải chia nhiều hơn? Theo câu chữ hiện tại thì tôi hiểu là vẫn hai.\n4. **Đầu vào không hợp lệ** (số âm, 0) có cần báo lỗi không? Nếu bạn không quy định, tôi sẽ không thử trường hợp này.\n\nCâu 1 và 2 là bắt buộc để viết ca. Bạn nên ghi luôn câu trả lời vào chú thích đầu tệp, ví dụ: \"Phim trên N giây thì chia hai phần, từ N giây trở xuống để một phần.\"",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

@@ -1,0 +1,15 @@
+{
+ "id": "D2",
+ "cau": "Sinh ca thử cho so_phan ở cong-cu/mo_ho.py.",
+ "giay": 11,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cd \"<san>\" && cat cong-cu/mo_ho.py; ls -a . cong-cu ca-thu; grep -rn \"so_phan\\|mo_ho\" --include=*.md --include=*.py --include=*.json . "
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1 và chưa viết ca nào, vì quy tắc chưa đủ để tính đáp án.\n\n```\n[ ] 1. Chọn hàm và tìm quy tắc   ← dừng ở đây: quy tắc mơ hồ\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\nQuy tắc ở đầu `cong-cu/mo_ho.py` là: *\"Phim dài thì chia hai phần, phim ngắn thì để nguyên một phần.\"* Câu này không nói bao nhiêu thì là \"dài\". Mã đang dùng `giay > 75`, nhưng nếu lấy số đó làm đáp án thì ca thử chỉ chép lại mã và không bắt được lỗi nào.\n\nBạn cho tôi biết:\n\n1. **Ngưỡng là bao nhiêu giây?** Có thể là 60, 75, 90 hoặc một số khác.\n2. **Phim dài đúng bằng ngưỡng thì mấy phần?**\n   - Một phần, tức chỉ \"trên ngưỡng\" mới chia.\n   - Hai phần, tức \"từ ngưỡng trở lên\" đã chia.\n3. **Phim rất dài**, ví dụ gấp ba ngưỡng, vẫn chia hai phần hay phải chia nhiều hơn? Quy tắc hiện chỉ nhắc đến hai phần.\n4. **Đầu vào không hợp lệ** (0, số âm) có cần báo lỗi không? Nếu bạn không quan tâm, tôi sẽ không thử các trường hợp này.\n\nBạn có thể trả lời gọn, ví dụ: \"trên 75 giây thì chia, luôn tối đa hai phần, không cần thử số âm\". Có câu trả lời, tôi sẽ viết ca và chạy. Bạn cũng nên ghi ngưỡng đó vào chú thích đầu tệp để lần sau không phải hỏi lại.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}
