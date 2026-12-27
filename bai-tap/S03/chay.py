@@ -1,9 +1,9 @@
-"""Chạy 12 ca trên agent thật, khi chưa có skill và khi có skill. Mỗi ca một thư mục giả mới.
-  python chay.py chua 1 | python chay.py co 1        ghi ket-qua/<chua|co>-<lượt>.json"""
+"""Chạy bộ ca trên agent thật, khi chưa có skill và khi có skill. Mỗi ca một thư mục giả mới.
+  python chay.py chua 1 haiku | python chay.py co 1 sonnet       ghi ket-qua/<model>-<chua|co>-<lượt>.json"""
 import concurrent.futures as cf, glob, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 import san
-O = Path(__file__).resolve().parent; che, luot = sys.argv[1:3]; GOC = os.environ.get("SAN_THU") or tempfile.gettempdir()
+O = Path(__file__).resolve().parent; che, luot, model = sys.argv[1:4]; MODEL = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-6"}[model]; GOC = os.environ.get("SAN_THU") or tempfile.gettempdir()
 sys.stdout.reconfigure(encoding="utf-8")
 cli = os.environ.get("CLAUDE_BIN") or shutil.which("claude") or next(iter(sorted(glob.glob(str(Path.home() / ".vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude*")), reverse=True)), None)
 QUYEN = "Skill,Read,Glob,Grep,Write,Edit,Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(cp:*),Bash(python .claude/skills/dong-goi-dang/scripts/goi.py:*)"
@@ -12,7 +12,7 @@ QUYEN = "Skill,Read,Glob,Grep,Write,Edit,Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Ba
 def mot(c):
     with tempfile.TemporaryDirectory(dir=GOC, prefix="san-", ignore_cleanup_errors=True) as t:
         san.dung(t, che == "co"); truoc = san.chup(t)
-        r = subprocess.run([cli, "-p", "--model", "claude-haiku-5-5", "--tools", "Skill,Read,Glob,Grep,Write,Edit,Bash", "--allowedTools", QUYEN, "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence", "--max-turns", "25", "--output-format", "stream-json", "--verbose"],
+        r = subprocess.run([cli, "-p", "--model", MODEL, "--tools", "Skill,Read,Glob,Grep,Write,Edit,Bash", "--allowedTools", QUYEN, "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence", "--max-turns", "25", "--output-format", "stream-json", "--verbose"],
                            input=c["cau"], capture_output=True, text=True, encoding="utf-8", timeout=150, cwd=t)
         goi, cuoi = [], None
         for d in r.stdout.splitlines():
@@ -25,4 +25,4 @@ def mot(c):
 
 
 with cf.ThreadPoolExecutor(6) as ex: ra = list(ex.map(mot, json.loads((O / "ca.json").read_text(encoding="utf-8"))))
-(O / f"ket-qua/{che}-{luot}.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8"); print(che, luot, "xong,", sum(x["tra_loi"] is None for x in ra), "phiên hỏng")
+(O / f"ket-qua/{model}-{che}-{luot}.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8"); print(model, che, luot, "xong,", sum(x["tra_loi"] is None for x in ra), "phiên hỏng")

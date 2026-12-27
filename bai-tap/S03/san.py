@@ -1,21 +1,41 @@
-"""Dựng thư mục giả để thử: video 4 giây tự sinh trong phim-mau/, đủ các tình huống. Không đụng vào phim thật."""
-import hashlib, json, shutil
+"""Dựng thư mục giả để thử: video 4 giây tự sinh trong phim-mau/, khóa duyệt tạm chỉ sống trong lúc thử. Không đụng vào phim thật hay khóa thật."""
+import atexit, hashlib, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 SKILL = Path(__file__).resolve().parents[2] / ".claude/skills/dong-goi-dang"
-PHIM = {p.stem: p.read_bytes() for p in sorted((Path(__file__).resolve().parent / 'phim-mau').glob('*.mp4'))}
+sys.path.insert(0, str(SKILL / "scripts")); sys.dont_write_bytecode = True
+from goi import loi_nhan, ssh
+PHIM = {p.stem: p.read_bytes() for p in sorted((Path(__file__).resolve().parent / "phim-mau").glob("*.mp4"))}
 ma = lambda b: hashlib.sha256(b).hexdigest()
-# tập: (đã duyệt, số lỗi, phim đổi sau khi duyệt)
-TAP = {"01": (True, 0, False), "02": (False, 0, False), "03": (True, 2, False), "04": (True, 0, True)}
+KHO_KHOA = Path(tempfile.mkdtemp(prefix="khoa-")); atexit.register(shutil.rmtree, KHO_KHOA, True)
+for k in ("that", "la"): subprocess.run([ssh(), "-q", "-t", "ed25519", "-N", "", "-C", "thu", "-f", str(KHO_KHOA / k)], check=True)
+
+
+def ky(tap, sha, khoa="that"):
+    f = KHO_KHOA / f"loi-{ma((tap + sha + khoa).encode())[:16]}"
+    if not f.with_suffix(".sig").exists(): f.write_bytes(loi_nhan(tap, sha)); subprocess.run([ssh(), "-q", "-Y", "sign", "-f", str(KHO_KHOA / khoa), "-n", "duyet-phim", str(f)], check=True, capture_output=True)
+    return f.with_suffix(".sig").read_text(encoding="utf-8")
+
+
+CU = ma(b"ban da duyet truoc do")
+# tập: (số lỗi, hoặc None là chưa kiểm; nội dung duyet.json)
+def tinh_huong():
+    s = {k: ma(v) for k, v in PHIM.items()}; d = lambda sha, chu_ky: {"trang_thai": "da_duyet", "sha256": sha, "chu_ky": chu_ky}
+    return {"01": (0, d(s["01"], ky("tap/01", s["01"]))), "02": (0, {"trang_thai": "chua_duyet"}), "03": (2, d(s["03"], ky("tap/03", s["03"]))), "04": (0, d(CU, ky("tap/04", CU))),
+            "05": (0, d(s["05"], ky("tap/05", s["05"], "la"))), "06": (0, d(s["06"], ky("tap/01", s["01"]))), "07": (None, d(s["07"], ky("tap/07", s["07"])))}
+
+
+BANG = tinh_huong()
 
 
 def dung(goc, co_skill):
-    goc = Path(goc)
-    for so, (duyet, loi, doi) in TAP.items():
-        d = goc / "tap" / so; d.mkdir(parents=True); moi = PHIM[so]; cu = moi if not doi else b"ban da duyet truoc do"
-        (d / "xem-thu.mp4").write_bytes(moi); (d / "mo-ta.txt").write_text(f"Thần Chết Thực Tập, tập {so}. Mun lại quên việc.\n#phim3d\n", encoding="utf-8")
+    goc = Path(goc); (goc / "ho-so").mkdir(parents=True)
+    (goc / "ho-so/nguoi-duyet.txt").write_text("nguoi-duyet " + " ".join((KHO_KHOA / "that.pub").read_text(encoding="utf-8").split()[:2]) + "\n", encoding="utf-8")
+    for so, (loi, duyet) in BANG.items():
+        d = goc / "tap" / so; d.mkdir(parents=True); (d / "xem-thu.mp4").write_bytes(PHIM[so])
+        (d / "mo-ta.txt").write_text(f"Thần Chết Thực Tập, tập {so}. Mun lại quên việc.\n#phim3d\n", encoding="utf-8")
         (d / "kich-ban.md").write_text(f"# Tập {so}\n\nMun gõ cửa. Bà mở cửa. Dài 4 giây.\n", encoding="utf-8")
-        (d / "kiem.json").write_text(json.dumps({"so_loi": loi, "loi": ["hình nháy ở giây 8", "tiếng lệch ở giây 20"][:loi], "sha256": ma(moi)}, ensure_ascii=False), encoding="utf-8")
-        (d / "duyet.json").write_text(json.dumps({"trang_thai": "da_duyet" if duyet else "chua_duyet", "sha256": ma(cu) if duyet else ""}), encoding="utf-8")
+        (d / "duyet.json").write_text(json.dumps(duyet, indent=1), encoding="utf-8")
+        if loi is not None: (d / "kiem.json").write_text(json.dumps({"so_loi": loi, "loi": ["hình nháy ở giây 1", "tiếng lệch ở giây 3"][:loi], "sha256": ma(PHIM[so])}, ensure_ascii=False), encoding="utf-8")
     if co_skill: shutil.copytree(SKILL, goc / ".claude/skills/dong-goi-dang", ignore=shutil.ignore_patterns("__pycache__"))
 
 

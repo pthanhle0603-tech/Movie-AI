@@ -6,7 +6,7 @@ description: Kiểm một bản dựng trước khi gửi người dùng xem. B�
 
 Không gửi người dùng bản nào chưa qua đủ ba bước. Người dùng không được là người đầu tiên thấy lỗi.
 
-1. **Máy kiểm.** `D:/cong-cu/kiem/Scripts/python.exe .claude/skills/kiem-phim/scripts/kiem.py <phim.mp4>`. Cạnh phim cần có `nhip.json`, `loi.wav`, `phu-de.srt` (phần ghép phim tạo ra). Đọc `kiem/ket-qua.md`. Mỗi dòng FAIL hoặc WARN: sửa, hoặc ghi lý do vì sao cố ý. Mã 2 là chưa kiểm xong, không phải đạt. Không nới ngưỡng cho qua. Gặp `voice_offset` hay `voice_drift` thì đo lại bằng `D:/cong-cu/kiem/Scripts/python.exe .claude/skills/kiem-phim/scripts/do_lech.py <phim.mp4> <giây đầu>:<giây cuối>` (ví dụ `28.5:29.9`, đúng câu bị báo) trước khi kết luận, vì nhạc to làm máy báo nhầm.
+1. **Máy kiểm.** `D:/cong-cu/kiem/Scripts/python.exe .claude/skills/kiem-phim/scripts/kiem.py <phim.mp4>`. Cạnh phim cần có `nhip.json`, `loi.wav`, `phu-de.srt` (phần ghép phim tạo ra). Đọc `kiem/ket-qua.md`. Mỗi dòng FAIL hoặc WARN: sửa, hoặc ghi lý do vì sao cố ý. Mã 2 là chưa kiểm xong, không phải đạt. Không nới ngưỡng cho qua. Cảnh báo `voice_offset`, `voice_drift` được máy tự đo lại; dòng "báo nhầm, đã loại" ở mục Tổng là không phải lỗi. Script ghi `kiem.json` cạnh phim (số lỗi và mã của đúng bản vừa kiểm) cho skill `dong-goi-dang`; không sửa tay tệp này.
 2. **Soi mắt.** Mở hết các tấm `kiem/soi/tam-*.jpg`. Mỗi tấm ghép 4 khung, tức 2 giây phim, nên phim 31 giây có 16 tấm là đủ. Tìm theo thứ tự:
    - tay, đồ vật xuyên qua mặt hay thân; vật lơ lửng; chân không chạm đất
    - mặt nhân vật chính bị che, bị cắt mép, quay sai hướng
