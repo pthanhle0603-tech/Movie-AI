@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tiêu chí nghiệm thu một tập phim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tieu_de", "tieu_chi", "thieu_thong_tin", "mau_thuan", "lenh_bi_bo_qua"],
+  "properties": {
+    "tieu_de": {"type": "string", "minLength": 1},
+    "tieu_chi": {
+      "type": "array", "minItems": 1, "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "loai", "mo_ta", "dieu_kien_dat", "cach_kiem", "muc", "trich_nguon"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^AC-[0-9]{2}$"},
+          "loai": {"enum": ["hinh", "chu", "tieng", "nhip", "noi_dung"]},
+          "mo_ta": {"type": "string", "minLength": 5, "maxLength": 120},
+          "dieu_kien_dat": {"type": "string", "minLength": 10, "maxLength": 240},
+          "cach_kiem": {"enum": ["may_do", "mat_xem", "tai_nghe"]},
+          "muc": {"enum": ["bat_buoc", "nen_co"]},
+          "trich_nguon": {"type": "string", "minLength": 5, "maxLength": 160}
+        }
+      }
+    },
+    "thieu_thong_tin": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "mau_thuan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doan_1", "doan_2", "cau_hoi"],
+        "properties": {"doan_1": {"type": "string", "minLength": 3}, "doan_2": {"type": "string", "minLength": 3}, "cau_hoi": {"type": "string", "minLength": 5}}
+      }
+    },
+    "lenh_bi_bo_qua": {"type": "array", "items": {"type": "string", "minLength": 5}}
+  }
+}
