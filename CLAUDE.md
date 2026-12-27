@@ -11,6 +11,8 @@ Thứ tự làm một tập, không bỏ khâu:
 5. Người dùng xem phim rồi tự ký duyệt bằng `duyet.py` (cần mật khẩu khóa, không ai ký thay). Skill `dong-goi-dang` gom gói cho từng nền tảng.
 6. Người dùng tự đăng, rồi gửi ảnh thống kê: skill `doc-so-lieu`.
 
+Dọn đồ thừa sau khi dựng: chỉ qua skill `don-dep`, không tự gõ lệnh xóa.
+
 Công cụ lớn ở `D:/cong-cu`: Blender 5.2, bộ giọng (`giong`), bộ kiểm phim (`kiem`). Không đặt vào `D:/AI Movie` vì thư mục đó đồng bộ lên Drive.
 
 - Dừng chờ người dùng duyệt ở 3 điểm: kịch bản; ảnh đầu cảnh và chi phí dự kiến; bản dựng cuối.
