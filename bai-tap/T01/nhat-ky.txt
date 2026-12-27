@@ -1,0 +1,61 @@
+Khối tool_use viết sẵn để thử host, không phải do mô hình sinh ra.
+
+===== 1. GỌI ĐÚNG =====
+
+Đề xuất gửi tới host:
+{
+  "type": "tool_use",
+  "id": "toolu_mau_1",
+  "name": "tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "XP-07"
+  }
+}
+
+Host trả về:
+{
+  "type": "tool_result",
+  "tool_use_id": "toolu_mau_1",
+  "content": "{\"ma\": \"XP-07\", \"tieu_de\": \"Người lớn trông giống nhau\", \"trang_thai\": \"dang-lam\", \"uu_tien\": \"vua\"}"
+}
+
+===== 2. GỌI SAI: mã viết thiếu XP =====
+
+Đề xuất gửi tới host:
+{
+  "type": "tool_use",
+  "id": "toolu_mau_2",
+  "name": "tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "7"
+  }
+}
+
+Host trả về:
+{
+  "type": "tool_result",
+  "tool_use_id": "toolu_mau_2",
+  "content": "Chưa chạy vì tham số không hợp lệ. ma_viec = \"7\" sai dạng. Cần XP, gạch nối, đúng hai chữ số, ví dụ XP-07.",
+  "is_error": true
+}
+
+===== 3. GỌI LẠI theo lý do trong lỗi =====
+
+Đề xuất gửi tới host:
+{
+  "type": "tool_use",
+  "id": "toolu_mau_3",
+  "name": "tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "XP-07",
+    "kem_mo_ta": true
+  }
+}
+
+Host trả về:
+{
+  "type": "tool_result",
+  "tool_use_id": "toolu_mau_3",
+  "content": "{\"ma\": \"XP-07\", \"tieu_de\": \"Người lớn trông giống nhau\", \"trang_thai\": \"dang-lam\", \"uu_tien\": \"vua\", \"mo_ta\": \"Mọi người lớn dùng chung một thân và khuôn mặt. Đang thêm người có dáng riêng.\"}"
+}
+
