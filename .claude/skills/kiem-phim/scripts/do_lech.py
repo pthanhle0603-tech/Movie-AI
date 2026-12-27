@@ -2,7 +2,7 @@
   do_lech.py <phim.mp4> 5.7:8.2 28.5:29.9     cần loi.wav cạnh phim. Dưới 40 ms và độ rõ trên 8 là đạt."""
 import os, subprocess, sys, wave
 import numpy as np
-phim = sys.argv[1]; R = 48000
+sys.stdout.reconfigure(encoding="utf-8"); phim = sys.argv[1]; R = 48000
 FF = os.path.join(os.environ["LOCALAPPDATA"], "Programs/ffmpeg/bin/ffmpeg.exe")
 m = np.frombuffer(subprocess.run([FF, "-v", "error", "-i", phim, "-ac", "1", "-ar", str(R), "-f", "s16le", "-"], capture_output=True, check=True).stdout, "<i2").astype(float)
 with wave.open(os.path.join(os.path.dirname(os.path.abspath(phim)), "loi.wav")) as w:

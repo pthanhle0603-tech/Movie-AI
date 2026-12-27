@@ -1,0 +1,23 @@
+NGƯỜI DÙNG  Tôi vừa ghép xong tap/01/xem-thu.mp4, xem giúp có lỗi gì không trước khi gửi đi. Trả lời tối đa 8 dòng.
+
+GỌI SKILL   kiem-phim
+GỌI BASH    cd "D:/AI Movie/xuong-moi" && ls -la tap/01/ && D:/cong-cu/kiem/Scripts/python.exe .claude/skills/kiem-
+            bị từ chối hoặc lỗi: This Bash command contains multiple operations. The following part requires approval: echo
+GỌI BASH    cd "D:/AI Movie/xuong-moi" && ls -la tap/01/ && D:/cong-cu/kiem/Scripts/python.exe .claude/skills/kiem-
+GỌI BASH    cd "D:/AI Movie/xuong-moi" && D:/cong-cu/kiem/Scripts/python.exe .claude/skills/kiem-phim/scripts/do_lech.py
+AGENT       Đo lại quanh 28.5 s cho lệch 0.0 ms, nên cảnh báo đồng bộ là do nhạc to. Giờ soi hình.
+GỌI READ    17 tệp: hook_sheet.jpg, tam-00a.jpg, tam-00b.jpg, tam-01a.jpg, tam-01b.jpg, tam-02a.jpg,
+            tam-02b.jpg, tam-03a.jpg, tam-03b.jpg, tam-04a.jpg, tam-04b.jpg, tam-05a.jpg, tam-05b.jpg, tam-06a.jpg,
+            tam-06b.jpg, tam-07a.jpg, tam-07b.jpg
+AGENT       **Chưa nên gửi.** Máy kiểm báo 0 lỗi nhưng có 17 cảnh báo, và phần đồng bộ FAIL ở 28.5 s là báo nhầm: đo lại cho
+            lệch 0.0 ms, do nhạc to.
+            Cần sửa trước: 4 dòng chữ hiện quá ngắn so với thời gian đọc: "THẦN CHẾT ĐẾN ĐÓN BÀ" (1.12 s và 2.05 s, cần 2.5
+            s), "vào ăn cháo đi con." (2.2 s, cần 2.5 s), "CÒN CHÁO KHÔNG BÀ?" (1.93 s, cần 2.2 s), "XẾP HÀNG ĐI CON!" (2.1
+            s, cần 2.2 s).
+            Cần xem lại: nền chuyển sang hồng nhạt ở 10.5–11.5 s, chủ ý hay lỗi; 10 chỗ nối cảnh chưa ghi lý do; không có
+            khoảng lặng trước khoảnh khắc 28.7 s; đỉnh âm lượng ở 26.95 s, sớm hơn khoảnh khắc chính 1.7 s.
+            Soi 16 tấm: không thấy tay xuyên, mặt bị che hay nhân vật lạc hình mẫu. Ba giây đầu tắt tiếng vẫn hiểu: Thần
+            Chết và chữ hiện ngay, có đổi cảnh trước 3 s.
+            Tiếng chỉ được đo (-13.7 LUFS, đỉnh -1.4 dBTP), chưa nghe. Chi tiết máy kiểm: `tap/01/kiem/ket-qua.md`.
+
+XONG  23 bước, 41 giây, success

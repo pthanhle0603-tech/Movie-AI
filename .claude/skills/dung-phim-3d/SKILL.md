@@ -1,6 +1,6 @@
 ---
 name: dung-phim-3d
-description: Dựng một tập phim 3D dọc bằng Blender ở máy, miễn phí, từ kịch bản đã duyệt tới tệp mp4 có giọng, tiếng, chữ. Dùng khi làm tập mới, sửa cảnh, đổi nhịp, thay giọng, thêm nhân vật hay đồ vật. Có sẵn Mun, bà Sáu, sếp, căn nhà, tủ lưỡi hái, đồng hồ, mặt trăng.
+description: Dựng một tập phim 3D dọc bằng Blender ở máy, miễn phí, từ kịch bản đã duyệt tới tệp mp4 có giọng, tiếng, chữ. Dùng khi làm tập mới, sửa cảnh, đổi nhịp, thay giọng, thêm nhân vật hay đồ vật. Không dùng để tìm lỗi hay so sánh bản đã dựng xong: việc đó là của kiem-phim. Có sẵn Mun, bà Sáu, sếp, căn nhà, tủ lưỡi hái, đồng hồ, mặt trăng.
 ---
 # Dựng phim 3D
 
