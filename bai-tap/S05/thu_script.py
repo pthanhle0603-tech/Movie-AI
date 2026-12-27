@@ -21,7 +21,7 @@ class Xuong:
 
 with Xuong() as x:
     bao("xem: liệt kê đúng, không đổi tệp nào", x("xem", "tap/01") == 0 and all(d in x.ra for d in san.THUA_01) and "dong-bo-2212" not in x.ra and x.nguyen())
-    bao("xem: tập 2 chưa ghép giọng thì giữ bản nháp", x("xem", "tap/02") == 0 and "Không có gì" in x.ra)
+    bao("xem: tập 2 chưa ghép giọng thì giữ bản nháp và nói lý do", x("xem", "tap/02") == 0 and "Không có gì" in x.ra and "GIỮ LẠI tap/02/giong/nhap" in x.ra)
     bao("xem hai lần ra cùng một mã", x.ma() == x.ma())
     bao("mã của một tập không dùng được cho cả xưởng", x("don", "tat-ca", x.ma()) == 2 and x.nguyen())
 with Xuong() as x:

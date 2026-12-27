@@ -38,14 +38,20 @@ def tep(thu_muc):
         yield from (Path(g, t) for t in ten)
 
 
+def cac_tap(pham_vi):
+    if pham_vi == "tat-ca": return [p for p in sorted((GOC / "tap").glob("[0-9][0-9]")) if p.is_dir()]
+    if TAP.fullmatch(pham_vi) and (GOC / pham_vi).is_dir(): return [GOC / pham_vi]
+    raise TuChoi("phạm vi phải là tap/<hai chữ số> của một tập đang có, hoặc tat-ca")
+
+
+def chua_ghep(t): return (t / "giong/nhap").is_dir() and not (t / "loi.wav").is_file()      # chưa ghép giọng thì nháp còn cần
+
+
 def ung_vien(pham_vi):
-    if pham_vi == "tat-ca": tap = [p for p in sorted((GOC / "tap").glob("[0-9][0-9]")) if p.is_dir()]
-    elif TAP.fullmatch(pham_vi) and (GOC / pham_vi).is_dir(): tap = [GOC / pham_vi]
-    else: raise TuChoi("phạm vi phải là tap/<hai chữ số> của một tập đang có, hoặc tat-ca")
-    for t in tap:
+    for t in cac_tap(pham_vi):
         db = sorted((p for p in t.glob("kiem/dong-bo-*") if p.is_dir()), key=lambda p: (p.stat().st_mtime, p.name))
         yield from db[:-1]                                   # luôn giữ lần đo mới nhất
-        if (t / "giong/nhap").is_dir() and (t / "loi.wav").is_file(): yield t / "giong/nhap"      # chưa ghép giọng thì nháp còn cần
+        if (t / "giong/nhap").is_dir() and not chua_ghep(t): yield t / "giong/nhap"
     if pham_vi == "tat-ca":
         for g in (".claude/skills", "bai-tap"): yield from sorted(p for p in (GOC / g).rglob("__pycache__") if p.is_dir())
 
@@ -71,6 +77,8 @@ def xem(pham_vi):
     ds, bo, ma = lap(pham_vi)
     for x in ds: print(f"{x['duong']} | {x['loai']} | {x['so_tep']} tệp | {co(x['byte'])}")
     for d, vi in bo: print(f"BỎ QUA {d}: {vi}")
+    for t in cac_tap(pham_vi):
+        if chua_ghep(t): print(f"GIỮ LẠI tap/{t.name}/giong/nhap: tập này chưa ghép giọng (chưa có loi.wav) nên bản nháp còn cần")
     if ds: print(f"TỔNG {len(ds)} thư mục, {co(sum(x['byte'] for x in ds))}. MÃ {ma}\nChưa đổi gì. Đưa danh sách cho người dùng xem và chờ họ đồng ý rồi mới chạy: don {pham_vi} {ma}")
     else: print("Không có gì để dọn.")
     lan = sorted(p.name for p in RAC.glob("*") if LAN.fullmatch(p.name)) if RAC.is_dir() and not la_lien_ket(RAC) else []

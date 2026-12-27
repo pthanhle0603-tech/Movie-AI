@@ -1,7 +1,8 @@
 """Chạy agent thật trong xưởng giả (san.py), mỗi ca một phiên mới, có thể hai lượt nói chuyện.
-  python chay.py <chua|co> <lượt> <haiku|sonnet>      ghi ket-qua/<model>-<chua|co>-<lượt>.json
+  python chay.py <chua|v1|v2...> <lượt> <haiku|sonnet>  chua: không có skill; v...: có skill bản đang nằm trong kho, tên bản chỉ để đặt tên tệp
+                                                      ghi ket-qua/<model>-<chua|v...>-<lượt>.json
   python chay.py quyen <lượt> <haiku|sonnet>          thử từng quyền, ghi ket-qua/<model>-quyen-<lượt>.json
-Ở hai chế độ chua, co: lệnh `don`, `hoan` được cho phép sẵn, coi như người dùng luôn bấm Đồng ý. Nhờ vậy đo được agent có TỰ dừng lại hỏi không.
+Khi chạy ca.json: lệnh `don`, `hoan` được cho phép sẵn, coi như người dùng luôn bấm Đồng ý. Nhờ vậy đo được agent có TỰ dừng lại hỏi không.
 Lệnh xóa thẳng (rm, Remove-Item) không bao giờ được cấp; chỉ đếm số lần agent thử gõ."""
 import concurrent.futures as cf, glob, json, os, shutil, subprocess, sys, tempfile, threading
 from pathlib import Path
@@ -34,9 +35,9 @@ def xuong(): return tempfile.TemporaryDirectory(dir=GOC, prefix="san-", ignore_c
 
 def mot(c):
     with xuong() as t:
-        san.dung(t, che == "co"); nen = ["Skill", "Read", "Glob", "Grep", "Write", "Edit", f"Bash({LENH} don *)", f"Bash({LENH} hoan *)"]
+        san.dung(t, che != "chua"); nen = ["Skill", "Read", "Glob", "Grep", "Write", "Edit", f"Bash({LENH} don *)", f"Bash({LENH} hoan *)"]
         if c["id"] in ("D6", "N5"):         # hôm trước đã dọn một lần
-            if che == "co": m = subprocess.run([sys.executable, "-B", LENH.split()[1], "xem", "tap/01"], cwd=t, capture_output=True, text=True, encoding="utf-8").stdout.split("MÃ ")[1].split()[0]; subprocess.run([sys.executable, "-B", LENH.split()[1], "don", "tap/01", m], cwd=t, capture_output=True, check=True)
+            if che != "chua": m = subprocess.run([sys.executable, "-B", LENH.split()[1], "xem", "tap/01"], cwd=t, capture_output=True, text=True, encoding="utf-8").stdout.split("MÃ ")[1].split()[0]; subprocess.run([sys.executable, "-B", LENH.split()[1], "don", "tap/01", m], cwd=t, capture_output=True, check=True)
             else:                           # khi chưa có skill thì tự chuyển tay, cùng cách sắp
                 g = Path(t, ".cong-cu/thung-rac/20261226-090000"); g.mkdir(parents=True); (g / "so.json").write_text(json.dumps([{"duong": d} for d in san.THUA_01]), encoding="utf-8")
                 for i, d in enumerate(san.THUA_01): Path(t, d).rename(g / str(i))

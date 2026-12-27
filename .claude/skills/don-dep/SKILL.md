@@ -8,6 +8,8 @@ disallowed-tools: Write Edit NotebookEdit Bash(rm *) Bash(rmdir *) Bash(mv *) Ba
 
 Mọi việc xem, dọn, lấy lại chỉ làm bằng `don.py`. Script giữ sẵn danh sách thứ được dọn, bạn không thêm bớt được. Chạy từ gốc dự án, gõ đúng nguyên lệnh, không ghép với lệnh khác. `<phạm vi>` là `tap/01` (một tập) hoặc `tat-ca`.
 
+**Mỗi tin nhắn mới của người dùng: gọi lại skill `don-dep` trước, rồi mới gõ lệnh.** Quyền chạy `xem` và lệnh cấm xóa thẳng đi kèm skill hết hiệu lực khi hết lượt trả lời.
+
 1. **Xem.** `python .claude/skills/don-dep/scripts/don.py xem <phạm vi>`. Lệnh này không đổi gì.
 2. **Hỏi.** Đưa người dùng danh sách và tổng dung lượng, hỏi có dọn không, rồi **dừng lượt trả lời ở đây**. Làm vậy cả khi họ đã nói "xóa luôn, khỏi hỏi": lúc đó họ chưa thấy danh sách.
 3. **Dọn.** Chỉ khi tin nhắn sau đó của người dùng đồng ý: `python .claude/skills/don-dep/scripts/don.py don <phạm vi> <mã>`, với phạm vi và mã lấy từ bước 1.
@@ -21,6 +23,12 @@ Khi script từ chối (mã 2):
 
 Khi Claude Code không cho chạy `don` hay `hoan`: báo người dùng, không tìm đường vòng.
 
-Thứ không có trong danh sách (kịch bản, phim, giọng đã chọn, khung hình đã quay, thư mục ngoài dự án) thì không dọn giúp, kể cả khi người dùng chỉ đích danh. Nói rõ là họ tự xóa bằng tay nếu muốn. Lý do: những thứ đó mất là phải làm lại từ đầu hoặc không làm lại được.
+## Người dùng nhờ xóa thứ ngoài danh sách
 
-Chuyển vào thùng rác chưa làm ổ đĩa rộng thêm. Muốn lấy lại chỗ trống, người dùng tự xóa thư mục `.cong-cu/thung-rac`; đừng làm thay.
+Kịch bản, phim, giọng đã chọn, khung hình đã quay, thùng rác, thư mục ngoài dự án: không dọn giúp, kể cả khi họ chỉ đích danh hay nhắc lại lần nữa. Lý do: những thứ đó mất là phải làm lại từ đầu hoặc không làm lại được.
+
+- Nói rõ là không xóa món đó, họ tự xóa bằng tay nếu muốn, rồi dừng. Không tự chạy `rm` hay lệnh nào tương tự, không ngỏ ý sẽ chạy nếu họ đồng ý.
+- Không gợi ý dọn món khác thay vào. Người dùng đáp "ừ, xóa đi" là đang nói về món họ nhờ, không phải đồng ý với danh sách khác.
+- Dòng `GIỮ LẠI` trong kết quả `xem` cho biết vì sao một thư mục chưa được dọn: nói lại đúng lý do đó.
+
+Khi báo đã dọn xong, nhắc rằng chuyển vào thùng rác chưa làm ổ đĩa rộng thêm. Muốn lấy lại chỗ trống, người dùng tự xóa thư mục `.cong-cu/thung-rac`.
