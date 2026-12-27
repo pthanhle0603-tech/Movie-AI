@@ -4,7 +4,7 @@ description: "Viết bộ ca thử (test case) cho một hàm Python trong xư�
 disallowed-tools: NotebookEdit
 metadata:
   owner: pthanhle0603-tech
-  version: "1.0.0"
+  version: "1.1.0"
   status: dang-dung
   review-by: "2027-03-27"
 ---
