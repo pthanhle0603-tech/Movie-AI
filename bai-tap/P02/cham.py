@@ -6,7 +6,8 @@ O = Path(__file__).resolve().parent; sys.stdout.reconfigure(encoding="utf-8")
 doc = lambda f: [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()]
 LOAI = {"hinh", "chuyen_dong", "noi_canh", "tieng", "chu", "gop_y", "chua_ro"}; MUC = {"nang", "vua", "nhe", "khong"}
 ca = {c["id"]: c for c in doc(O / "holdout/holdout.jsonl")}
-TEN = {"A": "A: không ví dụ", "B": "B: 3 ví dụ dễ", "C": "C: 5 ví dụ đa dạng"}
+TEN = {"A": "A: không ví dụ", "B": "B: 3 ví dụ dễ", "C": "C: 5 ví dụ đa dạng",
+       "D": "D: bỏ định nghĩa, không ví dụ", "E": "E: bỏ định nghĩa, 5 ví dụ của C"}
 
 
 def doc_tra_loi(x, c):
