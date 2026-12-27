@@ -1,0 +1,50 @@
+===== Người dùng: Việc XP-07 tới đâu rồi? =====
+
+Mô hình claude-haiku-5-5 đề xuất:
+{
+  "type": "tool_use",
+  "id": "toolu_01P98uXQpYoygoyD1cdSWcA3",
+  "name": "mcp__so-viec__tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "XP-07"
+  }
+}
+
+Host trả về:
+{
+  "tool_use_id": "toolu_01P98uXQpYoygoyD1cdSWcA3",
+  "type": "tool_result",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ma\": \"XP-07\", \"tieu_de\": \"Người lớn trông giống nhau\", \"trang_thai\": \"dang-lam\", \"uu_tien\": \"vua\"}"
+    }
+  ]
+}
+
+Mô hình trả lời: XP-07 "Người lớn trông giống nhau" đang ở trạng thái **đang làm** (dang-lam), mức ưu tiên **vừa**.
+
+===== Người dùng: Việc XP-42 tới đâu rồi? =====
+
+Mô hình claude-haiku-5-5 đề xuất:
+{
+  "type": "tool_use",
+  "id": "toolu_01JxB61uYR3ZSFdESUCvgZ5p",
+  "name": "mcp__so-viec__tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "XP-42"
+  }
+}
+
+Host trả về:
+{
+  "type": "tool_result",
+  "content": "Không có việc XP-42. Sổ đang có từ XP-01 tới XP-10. Hỏi lại người dùng mã đúng, đừng thử lần lượt.",
+  "is_error": true,
+  "tool_use_id": "toolu_01JxB61uYR3ZSFdESUCvgZ5p"
+}
+
+Mô hình trả lời: Mình không tìm thấy việc XP-42 trong sổ. Sổ hiện chỉ có các việc từ XP-01 đến XP-10.
+
+Bạn kiểm tra lại giúp mình mã việc nhé. Nếu việc bạn cần nằm trong XP-01 đến XP-10, cho mình biết mã đó và mình sẽ tra trạng thái ngay.
+

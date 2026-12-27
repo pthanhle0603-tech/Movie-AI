@@ -1,6 +1,6 @@
 # T01: Tool schemas
 
-**Mã định nghĩa tool:** [cong_cu.py](cong_cu.py). **Log:** [nhat-ky.txt](nhat-ky.txt), có một lần gọi đúng, một lần trả lỗi và một lần gọi lại theo lý do trong lỗi.
+**Mã định nghĩa tool:** [cong_cu.py](cong_cu.py). **Log:** [nhat-ky-mo-hinh.txt](nhat-ky-mo-hinh.txt), Haiku 5.5 tự gọi tool: một lần đúng, một lần trả lỗi.
 
 Tool `tra_trang_thai_viec` tra trạng thái một việc trong sổ việc của xưởng phim. Đây là bài mẫu "tra trạng thái issue", dùng [việc thật của xưởng](../du-lieu-viec/viec.json).
 
@@ -33,6 +33,15 @@ Tham số lạ bị từ chối (`additionalProperties: false`).
 
 Sai nhiều chỗ thì báo hết trong một lần, để mô hình không phải sửa từng lỗi một.
 
+## Log với mô hình thật
+
+| Người dùng hỏi | Haiku đề xuất | Host trả về | Haiku làm gì tiếp |
+|---|---|---|---|
+| "Việc XP-07 tới đâu rồi?" | `ma_viec: "XP-07"` | Trạng thái `dang-lam` | Trả lời đúng |
+| "Việc XP-42 tới đâu rồi?" | `ma_viec: "XP-42"` | `is_error: true`, "Không có việc XP-42..." | Không thử mã khác, hỏi lại người dùng mã đúng |
+
+Mỗi câu chạy một phiên. Lỗi sai dạng tham số có trong [nhat-ky.txt](nhat-ky.txt), nơi khối `tool_use` do tôi viết sẵn để thử host.
+
 ## Kết quả thử
 
 15/15 ca đạt: [ket-qua-thu.txt](ket-qua-thu.txt). Khi viết ca thử, tôi thấy mã `"XP-07\n"` (dính ký tự xuống dòng) lọt qua `pattern`, vì dấu `$` trong Python chấp nhận một dấu xuống dòng ở cuối. Đã chặn bằng `maxLength: 5`.
@@ -40,12 +49,13 @@ Sai nhiều chỗ thì báo hết trong một lần, để mô hình không ph�
 ```
 pip install -r ../T02/requirements.txt
 python thu.py          # 15 ca của host
-python chay_mau.py     # in lại log
+python chay_mau.py     # log với khối tool_use viết sẵn
 python thu_mcp.py      # gọi tool này qua MCP
+python chay_claude.py <đường dẫn claude>   # log với mô hình thật
 ```
 
 ## Còn hạn chế
 
-- Khối `tool_use` trong log do tôi viết sẵn, chưa phải do mô hình sinh ra. Phần kiểm tra và trả lỗi của host là chạy thật. [noi_claude.py](noi_claude.py) đã sẵn để nối tool này với Claude Code qua MCP và lấy log từ mô hình thật.
+- Mới chạy hai phiên với một mô hình. Chưa có log mô hình tự sửa tham số sai dạng rồi gọi lại.
 - Tool chỉ đọc dữ liệu, nên chưa có bước hỏi người dùng trước khi chạy.
 - Có AI (Claude Code) trợ giúp viết mã và ca thử.
