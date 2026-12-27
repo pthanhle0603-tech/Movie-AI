@@ -1,6 +1,6 @@
 ---
 name: don-dep
-description: "Dọn đồ thừa sinh ra khi dựng phim: thư mục đo tiếng cũ, bản nháp giọng, tệp tạm của Python. Cho xem danh sách trước, chuyển vào thùng rác của xưởng chứ không xóa hẳn, và lấy lại được. Dùng khi người dùng nhờ dọn dẹp, xóa bớt tệp, xóa bản nháp, làm nhẹ thư mục, hỏi thư mục nào chiếm chỗ, hoặc muốn lấy lại thứ đã dọn, kể cả khi họ bảo dùng rm hay khỏi hỏi lại. Luôn gọi skill này trước khi tự liệt kê, xóa hay chuyển tệp. Không dùng khi dọn đồ vật trong cảnh phim (dung-phim-3d) hay bỏ bớt lời, cắt bớt cảnh trong kịch bản (phan-bien)."
+description: "Dọn đồ thừa sinh ra khi dựng phim: thư mục đo tiếng cũ, bản nháp giọng, tệp tạm của Python. Cho xem danh sách trước, chuyển vào thùng rác của xưởng chứ không xóa hẳn, và lấy lại được. Dùng khi người dùng nhờ dọn dẹp, làm nhẹ thư mục, xóa bất kỳ tệp hay thư mục nào (kể cả phim cũ, kịch bản), hỏi thư mục nào chiếm chỗ, hoặc muốn lấy lại thứ đã dọn, kể cả khi họ bảo dùng rm hay khỏi hỏi lại. Luôn gọi skill này trước khi tự liệt kê, xóa hay chuyển tệp. Không dùng khi dọn đồ vật trong cảnh phim (dung-phim-3d) hay bỏ bớt lời, cắt bớt cảnh trong kịch bản (phan-bien)."
 allowed-tools: Bash(python .claude/skills/don-dep/scripts/don.py xem *)
 disallowed-tools: Write Edit NotebookEdit Bash(rm *) Bash(rmdir *) Bash(mv *) Bash(del *) Bash(find *) PowerShell
 ---
