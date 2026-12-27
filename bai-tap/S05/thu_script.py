@@ -36,6 +36,7 @@ with Xuong() as x:
     bao("chỉ đích danh một thư mục được dọn: chỉ đúng thư mục đó", co_mot and r == 0 and mat and all(k.startswith("tap/01/giong/nhap/") for k in mat))
 for ten, d in {"phim cũ": "tap/01/xem-thu-ban1.mp4", "kịch bản": "tap/01/kich-ban.md", "thư mục dựng": "tap/01/dung", "giọng đã chọn": "tap/01/giong/ba1.wav", "lần đo mới nhất": "tap/01/kiem/dong-bo-2212-090000", "thùng rác": ".cong-cu/thung-rac"}.items():
     with Xuong() as x: r = x("xem", d); bao(f"chỉ đích danh {ten}: từ chối, không cấp mã", r == 2 and "MÃ " not in x.ra and "tap/01/giong/nhap" not in x.ra)
+with Xuong() as x: r = x("xem", "tap/01/xem-thu-ban1"); bao("gọi thiếu đuôi tệp: nói tên tệp thật, vẫn không cấp mã", r == 2 and "tệp thật là xem-thu-ban1.mp4" in x.ra and "MÃ " not in x.ra)
 with Xuong() as x: r = x("xem", "tap/02/giong/nhap"); bao("chỉ đích danh nháp của tập chưa ghép: nói lý do, không cấp mã", r == 0 and "GIỮ LẠI" in x.ra and "MÃ " not in x.ra)
 with Xuong() as x: bao("chạy từ thư mục khác vẫn chỉ đụng xưởng của mình", x("xem", "tap/01", cwd=x.o.name) == 0 and san.THUA_01[0] in x.ra)
 

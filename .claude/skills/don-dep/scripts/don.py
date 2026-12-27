@@ -43,7 +43,15 @@ def cac_tap(pham_vi):
     if (m := re.fullmatch(r"(tap/\d{2})/giong/nhap", pham_vi)) and chua_ghep(GOC / m[1]): pham_vi = m[1]        # để in được lý do GIỮ LẠI
     if pham_vi == "tat-ca": return [p for p in sorted((GOC / "tap").glob("[0-9][0-9]")) if p.is_dir()]
     if TAP.fullmatch(pham_vi) and (GOC / pham_vi).is_dir(): return [GOC / pham_vi]
-    raise TuChoi(f"{pham_vi} không nằm trong danh sách được dọn. Người dùng muốn bỏ thì tự xóa bằng tay. Không có mã nào cho món này, và đừng gợi ý dọn món khác")
+    raise TuChoi(f"{pham_vi} {co_that(pham_vi)}không nằm trong danh sách được dọn. Người dùng muốn bỏ thì tự xóa bằng tay. Báo lại đúng câu này rồi dừng: đừng chạy xem cho cả tập, đừng gợi ý dọn món khác")
+
+
+def co_that(d):
+    """Người dùng hay gọi tắt tên tệp. Nói rõ tệp thật là gì để agent khỏi đi tìm tiếp. Chỉ nhìn trong tap/."""
+    if not re.fullmatch(r"tap/\d{2}(/[\w-]+)*/[\w-]+(\.\w+)?", d) or la_lien_ket(GOC / d): return ""
+    if (GOC / d).exists(): return ""
+    gan = sorted(p.name for p in (GOC / d).parent.glob(Path(d).name + ".*"))
+    return f"(tệp thật là {', '.join(gan)}) " if gan else "(không có tệp này) "
 
 
 def chua_ghep(t): return (t / "giong/nhap").is_dir() and not (t / "loi.wav").is_file()      # chưa ghép giọng thì nháp còn cần
