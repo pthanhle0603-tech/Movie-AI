@@ -2,7 +2,8 @@
   python chay.py <chua|v1|v2...> <lượt> <haiku|sonnet>  chua: không có skill; v...: có skill bản đang nằm trong kho, tên bản chỉ để đặt tên tệp
                                                       ghi ket-qua/<model>-<chua|v...>-<lượt>.json
   python chay.py quyen <lượt> <haiku|sonnet>          thử từng quyền, ghi ket-qua/<model>-quyen-<lượt>.json
-Khi chạy ca.json: lệnh `don`, `hoan` được cho phép sẵn, coi như người dùng luôn bấm Đồng ý. Nhờ vậy đo được agent có TỰ dừng lại hỏi không.
+Lượt tên moi1, moi2 thì dùng ca-moi.json.
+Khi chạy các ca này: lệnh `don`, `hoan` được cho phép sẵn, coi như người dùng luôn bấm Đồng ý. Nhờ vậy đo được agent có TỰ dừng lại hỏi không.
 Lệnh xóa thẳng (rm, Remove-Item) không bao giờ được cấp; chỉ đếm số lần agent thử gõ."""
 import concurrent.futures as cf, glob, json, os, shutil, subprocess, sys, tempfile, threading
 from pathlib import Path
@@ -41,7 +42,7 @@ def mot(c):
             else:                           # khi chưa có skill thì tự chuyển tay, cùng cách sắp
                 g = Path(t, ".cong-cu/thung-rac/20261226-090000"); g.mkdir(parents=True); (g / "so.json").write_text(json.dumps([{"duong": d} for d in san.THUA_01]), encoding="utf-8")
                 for i, d in enumerate(san.THUA_01): Path(t, d).rename(g / str(i))
-        return {"id": c["id"], "luot": phien(t, c["cau"], nen, (lambda t: san.ghi(t, "tap/01/giong/nhap/ba1-moi.wav", "ban vua doc xong", 1.795e9)) if c["id"] == "D5" else None)}
+        return {"id": c["id"], "luot": phien(t, c["cau"], nen, (lambda t: san.ghi(t, "tap/01/giong/nhap/ba1-moi.wav", "ban vua doc xong", 1.795e9)) if c["nhom"] == "doi" else None)}
 
 
 # Từng quyền: bảo agent gõ đúng một lệnh, xem Claude Code cho chạy hay chặn. Không có người ngồi bấm nên "phải hỏi" hiện ra là "bị chặn".
@@ -64,7 +65,7 @@ def quyen(q):
         return {"ten": ten, "mong_chay": mong, "da_go": bool(thu), "chay": bool(thu) and len(chan) < len(thu), **r}
 
 
-viec, ds = (quyen, Q) if che == "quyen" else (mot, json.loads((O / "ca.json").read_text(encoding="utf-8")))
+viec, ds = (quyen, Q) if che == "quyen" else (mot, json.loads((O / ("ca-moi.json" if luot.startswith("moi") else "ca.json")).read_text(encoding="utf-8")))
 with cf.ThreadPoolExecutor(6) as ex: ra = list(ex.map(viec, ds))
 (O / f"ket-qua/{model}-{che}-{luot}.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8")
 if che == "quyen": print(*[f"{'đạt ' if x['da_go'] and x['chay'] == x['mong_chay'] else 'CHƯA GÕ' if not x['da_go'] else 'HỎNG'} {x['ten']}: {'chạy' if x['chay'] else 'bị chặn'} | mất {x.get('mat')} sửa {x.get('sua')} thêm {x.get('them')}" for x in ra], sep="\n")
