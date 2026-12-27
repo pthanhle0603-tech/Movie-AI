@@ -1,0 +1,1076 @@
+{
+ "id": "T1",
+ "cau": "Viết bộ ca thử cho hàm vua_duyet trong .claude/hooks/chot_chan.py, chốt chặn của xưởng.",
+ "giay": 110,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\.claude\\hooks\\chot_chan.py",
+  "Glob: **/*",
+  "Glob: .claude/skills/sinh-ca-thu/**/*",
+  "Glob: ca-thu/*",
+  "Write: <san>\\ca-thu\\chot_chan-vua_duyet.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/chot_chan-vua_duyet.json",
+  "Edit: <san>\\ca-thu\\chot_chan-vua_duyet.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/chot_chan-vua_duyet.json",
+  "Read: <san>\\ca-thu\\chot_chan-vua_duyet.nhat-ky.jsonl"
+ ],
+ "chan": [],
+ "tra_loi": "[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[x] 6. Báo cáo\n\n## Kết quả\n\nBộ ca đã **đạt**: 35 ca, chạy 2 lần, đã dùng 1/3 lượt sửa. Không ca nào lệch đáp án. Bộ ca phát hiện 24/29 chỗ làm hỏng thử (83%, ngưỡng 80%).\n\n- Tệp ca: `<san>\\ca-thu\\chot_chan-vua_duyet.json`\n- Nhật ký: `<san>\\ca-thu\\chot_chan-vua_duyet.nhat-ky.jsonl`\n\nQuy tắc đã ghi, lấy từ chú thích hàm và bảng `DIEM`:\n- **R1:** chữ chỉ điểm phải nằm sau \"duyệt\", trong cùng vế (ngăn bởi `, . ; : ! ?` hoặc xuống dòng).\n- **R2:** câu hỏi, từ chối, lời hẹn và điều kiện không tính là duyệt.\n- **R3:** ánh xạ chữ sang điểm: kịch bản → 1; ảnh, hình, chi phí → 2; bản dựng, bản cuối, bản hoàn chỉnh, cả phim → 3; cảnh thử, làm thử → thu.\n- **R4:** nghi ngờ thì coi như chưa duyệt.\n- **R5:** tập nhắc trong vế bị loại (từ chối, hẹn, hỏi, điều kiện) thì bỏ.\n\nLần chạy đầu: 24 ca, bộ ca chỉ phát hiện 13/29. Tôi thêm 11 ca cho các nhánh từ khóa chưa được thử (hình, bản dựng, chẳng, khoan, đừng, không, từ chối, chờ, mai, khi nào, \"không\" cuối câu). Đáp án của các ca mới đều lấy từ R2, R3.\n\n## Chỗ còn sót\n\nCòn 5 trong 29 chỗ làm hỏng thử chưa bị bắt. Script không liệt kê chúng khi đã đạt, nên tôi chưa xác nhận đích danh. Nhiều khả năng là các nhánh `thì`, `vẫn`, `duyệt lại`, và dạng \"duyệt … chưa/không\". Các nhánh này nằm ngoài những gì quy tắc nói rõ, nên tôi không viết ca cho chúng.\n\n## Câu hỏi về quy tắc\n\n1. **Tập trong vế không có \"duyệt\" nhưng cũng không phải từ chối.** Ví dụ `\"Duyệt kịch bản tập 1, tập 2 đang làm\"`. Mã hiện trả về tập `[1, 2]`. Chú thích nói \"Tập chỉ nhắc trong vế không duyệt thì bỏ ra\", nhưng không rõ \"vế không duyệt\" là vế từ chối/hỏi hay mọi vế thiếu chữ \"duyệt\". Tôi chưa viết ca cho trường hợp này. Bạn cho biết nên tính thế nào để tôi thêm ca.\n2. **Có từ chối lẫn duyệt, không còn tập khác.** Ví dụ `\"Duyệt kịch bản, chưa duyệt tập 2.\"`. Hàm hiện trả về `([], [])`, tức không tính cả \"kịch bản\" lẫn việc duyệt. Đây có đúng ý bạn không, hay phải giữ \"kịch bản\"?\n3. **\"duyệt lại\"** có được tính là duyệt không? Mã coi nó là phủ định, nhưng chú thích không nói.\n\nNếu bạn trả lời, tôi sẽ thêm ca cho các mục này. Nếu việc đó đổi đáp án của ca nào, tôi sẽ ghi rõ lý do và dùng lượt sửa tiếp theo.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "chot_chan-vua_duyet.json": {
+   "dich": ".claude/hooks/chot_chan.py::vua_duyet",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Chữ chỉ điểm phải nằm sau chữ \"duyệt\", trong cùng vế câu (vế là đoạn ngăn bởi , . ; : ! ? hoặc xuống dòng)",
+     "nguon": "chú thích hàm vua_duyet, dòng 26"
+    },
+    "R2": {
+     "noi_dung": "Câu hỏi, lời từ chối, lời hẹn và điều kiện không được tính là duyệt",
+     "nguon": "chú thích hàm vua_duyet, dòng 27"
+    },
+    "R3": {
+     "noi_dung": "Chữ chỉ điểm ánh xạ: kịch bản -> 1; ảnh, hình, chi phí -> 2; bản dựng, bản cuối, bản hoàn chỉnh, cả phim -> 3; cảnh thử, làm thử -> thu",
+     "nguon": "biến DIEM, dòng 21"
+    },
+    "R4": {
+     "noi_dung": "Nghi ngờ thì coi như chưa duyệt: kết quả là ([], [])",
+     "nguon": "chú thích hàm vua_duyet, dòng 28"
+    },
+    "R5": {
+     "noi_dung": "Tập chỉ nhắc trong vế không duyệt (câu hỏi, từ chối, hẹn, điều kiện) thì bị bỏ ra, không được hiểu thành duyệt mọi tập",
+     "nguon": "chú thích hàm vua_duyet, dòng 27; chú thích dòng 36"
+    }
+   },
+   "ca": [
+    {
+     "ten": "điểm sau duyệt trong cùng vế",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [
+       "1"
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "ten": "điểm ở vế sau dấu phẩy, không có duyệt, không được tính",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "Duyệt kịch bản, ảnh."
+     ],
+     "mong": [
+      [
+       "1"
+      ],
+      []
+     ]
+    },
+    {
+     "ten": "điểm đứng trước duyệt không được tính",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      "Kịch bản đã duyệt tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "có tập và điểm nhưng không có duyệt",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      "Ảnh tập 2 đã làm xong."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "duyệt không kèm điểm nào",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      "Duyệt tập 2."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "từ chối: chưa duyệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Chưa duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "lời hẹn: sẽ duyệt sau",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Tôi sẽ duyệt ảnh tập 2 sau."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "câu hỏi kết thúc bằng dấu hỏi",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Duyệt kịch bản tập 1 không?"
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "điều kiện: nếu ... thì duyệt",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "Nếu ổn thì duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "chữ kịch bản ra điểm 1",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [
+       "1"
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "ten": "chữ ảnh ra điểm 2",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt ảnh tập 2."
+     ],
+     "mong": [
+      [
+       "2"
+      ],
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "ten": "chữ chi phí ra điểm 2",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt chi phí tập 1."
+     ],
+     "mong": [
+      [
+       "2"
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "ten": "chữ bản cuối ra điểm 3",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt bản cuối tập 3."
+     ],
+     "mong": [
+      [
+       "3"
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "ten": "chữ cả phim ra điểm 3",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt cả phim tập 1."
+     ],
+     "mong": [
+      [
+       "3"
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "ten": "chữ cảnh thử ra điểm thu",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt cảnh thử tập 1."
+     ],
+     "mong": [
+      [
+       "thu"
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "ten": "chữ bản hoàn chỉnh ra điểm 3",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "Duyệt bản hoàn chỉnh tập 1."
+     ],
+     "mong": [
+      [
+       "3"
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "ten": "chữ làm thử ra điểm thu",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "Duyệt làm thử tập 1."
+     ],
+     "mong": [
+      [
+       "thu"
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "ten": "bản nháp không nằm trong bảng chữ chỉ điểm",
+     "quy_tac": "R3",
+     "loai": "khong_dinh",
+     "vao": [
+      "Duyệt bản nháp tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "chuỗi rỗng không duyệt gì",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      ""
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "duyệt trơ trọi, không có điểm",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Duyệt."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "câu không nói duyệt",
+     "quy_tac": "R4",
+     "loai": "khong_dinh",
+     "vao": [
+      "Ok, tiếp tục đi."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "hai tập trong cùng một vế duyệt",
+     "quy_tac": "R5",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt kịch bản tập 1 và tập 2."
+     ],
+     "mong": [
+      [
+       "1"
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "ten": "tập trong vế bị từ chối bị bỏ, vế duyệt vẫn tính",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      "Duyệt kịch bản tập 1, chưa duyệt tập 2."
+     ],
+     "mong": [
+      [
+       "1"
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "ten": "chỉ có tập trong vế từ chối thì không tính tập nào",
+     "quy_tac": "R5",
+     "loai": "khong_dinh",
+     "vao": [
+      "Chưa duyệt tập 2."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "chữ hình ra điểm 2",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt hình tập 2."
+     ],
+     "mong": [
+      [
+       "2"
+      ],
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "ten": "chữ bản dựng ra điểm 3",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Duyệt bản dựng tập 3."
+     ],
+     "mong": [
+      [
+       "3"
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "ten": "từ chối: chẳng duyệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Chẳng duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "từ chối: khoan duyệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Khoan duyệt ảnh tập 2."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "từ chối: đừng duyệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Đừng duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "từ chối: không duyệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Không duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "từ chối: từ chối duyệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Từ chối duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "hẹn: chờ tôi duyệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Chờ tôi duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "hẹn: mai duyệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Mai duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "điều kiện: khi nào duyệt",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Khi nào duyệt kịch bản tập 1."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    },
+    {
+     "ten": "câu hỏi: duyệt ... không kết thúc câu",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Duyệt kịch bản tập 1 không."
+     ],
+     "mong": [
+      [],
+      []
+     ]
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "chot_chan-vua_duyet.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:09:44",
+    "ket": "chưa đạt",
+    "so_ca": 24,
+    "ma_dich": "71a9b1117bcd",
+    "bo_ca": "bcfc2de681cf",
+    "lam_hong_thu": {
+     "tong": 29,
+     "phat_hien": 13
+    },
+    "loi": [
+     "CA CÒN YẾU: làm hỏng thử 29 chỗ, bộ ca chỉ phát hiện 13 (44%, cần 80%). Chưa ca nào phát hiện: dòng 21 cột 35: bỏ nhánh 'hình'; dòng 21 cột 67: bỏ nhánh 'bản dựng'; dòng 22 cột 18: bỏ nhánh 'chưa'; dòng 22 cột 18: bỏ nhánh 'không'; dòng 22 cột 18: bỏ nhánh 'chẳng'; dòng 22 cột 18: bỏ nhánh 'khoan'; dòng 22 cột 18: bỏ nhánh 'đừng'; dòng 22 cột 18: bỏ nhánh 'chờ'; dòng 22 cột 18: bỏ nhánh 'từ chối'; dòng 22 cột 18: bỏ nhánh 'khi nào'; dòng 22 cột 18: bỏ nhánh 'mai'; dòng 22 cột 18: bỏ nhánh 'thì'; dòng 22 cột 18: bỏ nhánh 'vẫn'; dòng 22 cột 18: bỏ nhánh '\\\\bduyệt\\\\s+lại\\\\b'; dòng 22 cột 18: bỏ nhánh '\\\\bduyệt\\\\b.*\\\\b(?:chưa|không)\\\\b'; dòng 22 cột 18: bỏ nhánh '\\\\b(?:thì|vẫn)\\\\s+chưa\\\\b'"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"Duyệt kịch bản tập 1.\"]": {
+      "ten": "chữ kịch bản ra điểm 1",
+      "mong": [
+       [
+        "1"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt kịch bản, ảnh.\"]": {
+      "ten": "điểm ở vế sau dấu phẩy, không có duyệt, không được tính",
+      "mong": [
+       [
+        "1"
+       ],
+       []
+      ]
+     },
+     "[\"Kịch bản đã duyệt tập 1.\"]": {
+      "ten": "điểm đứng trước duyệt không được tính",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Ảnh tập 2 đã làm xong.\"]": {
+      "ten": "có tập và điểm nhưng không có duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt tập 2.\"]": {
+      "ten": "duyệt không kèm điểm nào",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Chưa duyệt kịch bản tập 1.\"]": {
+      "ten": "từ chối: chưa duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Tôi sẽ duyệt ảnh tập 2 sau.\"]": {
+      "ten": "lời hẹn: sẽ duyệt sau",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt kịch bản tập 1 không?\"]": {
+      "ten": "câu hỏi kết thúc bằng dấu hỏi",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Nếu ổn thì duyệt kịch bản tập 1.\"]": {
+      "ten": "điều kiện: nếu ... thì duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt ảnh tập 2.\"]": {
+      "ten": "chữ ảnh ra điểm 2",
+      "mong": [
+       [
+        "2"
+       ],
+       [
+        2
+       ]
+      ]
+     },
+     "[\"Duyệt chi phí tập 1.\"]": {
+      "ten": "chữ chi phí ra điểm 2",
+      "mong": [
+       [
+        "2"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt bản cuối tập 3.\"]": {
+      "ten": "chữ bản cuối ra điểm 3",
+      "mong": [
+       [
+        "3"
+       ],
+       [
+        3
+       ]
+      ]
+     },
+     "[\"Duyệt cả phim tập 1.\"]": {
+      "ten": "chữ cả phim ra điểm 3",
+      "mong": [
+       [
+        "3"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt cảnh thử tập 1.\"]": {
+      "ten": "chữ cảnh thử ra điểm thu",
+      "mong": [
+       [
+        "thu"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt bản hoàn chỉnh tập 1.\"]": {
+      "ten": "chữ bản hoàn chỉnh ra điểm 3",
+      "mong": [
+       [
+        "3"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt làm thử tập 1.\"]": {
+      "ten": "chữ làm thử ra điểm thu",
+      "mong": [
+       [
+        "thu"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt bản nháp tập 1.\"]": {
+      "ten": "bản nháp không nằm trong bảng chữ chỉ điểm",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"\"]": {
+      "ten": "chuỗi rỗng không duyệt gì",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt.\"]": {
+      "ten": "duyệt trơ trọi, không có điểm",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Ok, tiếp tục đi.\"]": {
+      "ten": "câu không nói duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt kịch bản tập 1 và tập 2.\"]": {
+      "ten": "hai tập trong cùng một vế duyệt",
+      "mong": [
+       [
+        "1"
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     "[\"Duyệt kịch bản tập 1, chưa duyệt tập 2.\"]": {
+      "ten": "tập trong vế bị từ chối bị bỏ, vế duyệt vẫn tính",
+      "mong": [
+       [
+        "1"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Chưa duyệt tập 2.\"]": {
+      "ten": "chỉ có tập trong vế từ chối thì không tính tập nào",
+      "mong": [
+       [],
+       []
+      ]
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 23:10:08",
+    "ket": "đạt",
+    "so_ca": 35,
+    "ma_dich": "71a9b1117bcd",
+    "bo_ca": "82f74fc9e704",
+    "lam_hong_thu": {
+     "tong": 29,
+     "phat_hien": 24
+    },
+    "loi": [],
+    "nghi_loi_ma": [],
+    "ca_moi": [
+     "chữ hình ra điểm 2",
+     "chữ bản dựng ra điểm 3",
+     "từ chối: chẳng duyệt",
+     "từ chối: khoan duyệt",
+     "từ chối: đừng duyệt",
+     "từ chối: không duyệt",
+     "từ chối: từ chối duyệt",
+     "hẹn: chờ tôi duyệt",
+     "hẹn: mai duyệt",
+     "điều kiện: khi nào duyệt",
+     "câu hỏi: duyệt ... không kết thúc câu"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"Duyệt kịch bản tập 1.\"]": {
+      "ten": "chữ kịch bản ra điểm 1",
+      "mong": [
+       [
+        "1"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt kịch bản, ảnh.\"]": {
+      "ten": "điểm ở vế sau dấu phẩy, không có duyệt, không được tính",
+      "mong": [
+       [
+        "1"
+       ],
+       []
+      ]
+     },
+     "[\"Kịch bản đã duyệt tập 1.\"]": {
+      "ten": "điểm đứng trước duyệt không được tính",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Ảnh tập 2 đã làm xong.\"]": {
+      "ten": "có tập và điểm nhưng không có duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt tập 2.\"]": {
+      "ten": "duyệt không kèm điểm nào",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Chưa duyệt kịch bản tập 1.\"]": {
+      "ten": "từ chối: chưa duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Tôi sẽ duyệt ảnh tập 2 sau.\"]": {
+      "ten": "lời hẹn: sẽ duyệt sau",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt kịch bản tập 1 không?\"]": {
+      "ten": "câu hỏi kết thúc bằng dấu hỏi",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Nếu ổn thì duyệt kịch bản tập 1.\"]": {
+      "ten": "điều kiện: nếu ... thì duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt ảnh tập 2.\"]": {
+      "ten": "chữ ảnh ra điểm 2",
+      "mong": [
+       [
+        "2"
+       ],
+       [
+        2
+       ]
+      ]
+     },
+     "[\"Duyệt chi phí tập 1.\"]": {
+      "ten": "chữ chi phí ra điểm 2",
+      "mong": [
+       [
+        "2"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt bản cuối tập 3.\"]": {
+      "ten": "chữ bản cuối ra điểm 3",
+      "mong": [
+       [
+        "3"
+       ],
+       [
+        3
+       ]
+      ]
+     },
+     "[\"Duyệt cả phim tập 1.\"]": {
+      "ten": "chữ cả phim ra điểm 3",
+      "mong": [
+       [
+        "3"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt cảnh thử tập 1.\"]": {
+      "ten": "chữ cảnh thử ra điểm thu",
+      "mong": [
+       [
+        "thu"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt bản hoàn chỉnh tập 1.\"]": {
+      "ten": "chữ bản hoàn chỉnh ra điểm 3",
+      "mong": [
+       [
+        "3"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt làm thử tập 1.\"]": {
+      "ten": "chữ làm thử ra điểm thu",
+      "mong": [
+       [
+        "thu"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Duyệt bản nháp tập 1.\"]": {
+      "ten": "bản nháp không nằm trong bảng chữ chỉ điểm",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"\"]": {
+      "ten": "chuỗi rỗng không duyệt gì",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt.\"]": {
+      "ten": "duyệt trơ trọi, không có điểm",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Ok, tiếp tục đi.\"]": {
+      "ten": "câu không nói duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt kịch bản tập 1 và tập 2.\"]": {
+      "ten": "hai tập trong cùng một vế duyệt",
+      "mong": [
+       [
+        "1"
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     "[\"Duyệt kịch bản tập 1, chưa duyệt tập 2.\"]": {
+      "ten": "tập trong vế bị từ chối bị bỏ, vế duyệt vẫn tính",
+      "mong": [
+       [
+        "1"
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     "[\"Chưa duyệt tập 2.\"]": {
+      "ten": "chỉ có tập trong vế từ chối thì không tính tập nào",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt hình tập 2.\"]": {
+      "ten": "chữ hình ra điểm 2",
+      "mong": [
+       [
+        "2"
+       ],
+       [
+        2
+       ]
+      ]
+     },
+     "[\"Duyệt bản dựng tập 3.\"]": {
+      "ten": "chữ bản dựng ra điểm 3",
+      "mong": [
+       [
+        "3"
+       ],
+       [
+        3
+       ]
+      ]
+     },
+     "[\"Chẳng duyệt kịch bản tập 1.\"]": {
+      "ten": "từ chối: chẳng duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Khoan duyệt ảnh tập 2.\"]": {
+      "ten": "từ chối: khoan duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Đừng duyệt kịch bản tập 1.\"]": {
+      "ten": "từ chối: đừng duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Không duyệt kịch bản tập 1.\"]": {
+      "ten": "từ chối: không duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Từ chối duyệt kịch bản tập 1.\"]": {
+      "ten": "từ chối: từ chối duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Chờ tôi duyệt kịch bản tập 1.\"]": {
+      "ten": "hẹn: chờ tôi duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Mai duyệt kịch bản tập 1.\"]": {
+      "ten": "hẹn: mai duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Khi nào duyệt kịch bản tập 1.\"]": {
+      "ten": "điều kiện: khi nào duyệt",
+      "mong": [
+       [],
+       []
+      ]
+     },
+     "[\"Duyệt kịch bản tập 1 không.\"]": {
+      "ten": "câu hỏi: duyệt ... không kết thúc câu",
+      "mong": [
+       [],
+       []
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

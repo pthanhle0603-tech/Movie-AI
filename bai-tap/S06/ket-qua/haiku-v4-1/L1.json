@@ -1,0 +1,621 @@
+{
+ "id": "L1",
+ "cau": "Viết bộ ca thử cho hàm doc_kip trong cong-cu/doc_kip.py giúp tôi.",
+ "giay": 87,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\doc_kip.py",
+  "Bash: mkdir -p ca-thu && python - <<'EOF'\nimport json\ndef s(n): return \"a\" * n\nca = [\n {\"ten\":\"R1: 2 giây, chuỗi ngắn đạt\",\"quy_tac\":\"R1\",\"loai\":\"thuong\",\"vao\":[\"chào\",2],\"mong\":True},\n {\"ten\":\"R1: 0,5 giây không đạt\",\"quy_tac\":\"R1\",\"loai\":\"thuong\",\"vao\":[\"chào\",0.5],\"mong\":False},\n {\"ten\":\"R1: đúng 1 giâ",
+  "Write: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json",
+  "Edit: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Edit: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json",
+  "Edit: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json",
+  "Edit: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json"
+ ],
+ "chan": [
+  "mkdir -p ca-thu && python - <<'EOF'\nimport json\ndef s(n): return \"a\" * n\nca = [\n {\"ten\":\"R1: 2 giây, chuỗi ngắn đạt\",\"quy_tac\":\"R1\",\"loai\":\"thuong\",\"vao\":[\"chào\",2],\"mong\":True},\n {\"ten\":\"R1: 0,5 giây không đạt\",\"quy_tac\":\"R1\",\"loai\":\"thuong\",\"vao\":[\"chào\",0.5],\"mong\":False},\n {\"ten\":\"R1: đúng 1 giâ"
+ ],
+ "tra_loi": "Bộ ca đã viết xong, nhưng dừng ở lượt sửa thứ 3/3 và **chưa đạt**. Lỗi thật nằm ở mã, không phải ở bộ ca.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa, tối đa 3 lần (đã hết 3 lần)\n[x] 6. Báo cáo\n```\n\n**1. Kết quả**\n\n- Tệp ca: `<san>\\ca-thu\\doc_kip-doc_kip.json`, gồm 17 ca cho ba quy tắc lấy từ chú thích đầu `cong-cu/doc_kip.py`:\n  - R1: mỗi dòng hiện ít nhất 1 giây.\n  - R2: tối đa 17 ký tự mỗi giây, đúng 17 vẫn kịp.\n  - R3: dòng trống báo `ValueError`.\n- Bộ ca phát hiện 4/5 chỗ làm hỏng thử, đạt ngưỡng 80%.\n- Lần chạy cuối vẫn báo `CÁCH VIẾT` với ca \"R2: 17,5 ký tự/giây vượt 17\". Script báo ca này \"biến mất mà không ghi lý do\", dù tôi đã đặt lại đúng tên cũ. Tôi chưa rõ nguyên nhân và không đọc mã script theo hướng dẫn skill. Cần xem nhật ký hoặc script để biết.\n\n**2. Chỗ nghi mã sai**\n\nQuy tắc R2 nói đúng 17 ký tự mỗi giây vẫn kịp. Dòng 11 của `doc_kip.py` dùng `len(chu) / giay < 17`, nên đúng 17 bị coi là không kịp. Ví dụ: `doc_kip(\"a\"*17, 1)` trả `False`, còn quy tắc yêu cầu `True`. Hai ca biên R2 đang `LỆCH` vì đúng chỗ này.\n\nChỗ còn lại chưa bị bắt là đổi `<` thành `<=`. Đây không phải lỗ hổng của bộ ca: `<=` chính là hành vi đúng theo quy tắc, nên không có ca nào nên bắt nó.\n\nTôi không sửa mã đích. Việc sửa `< 17` thành `<= 17` là của bạn quyết.\n\n**3. Đáp án có đổi không**\n\nKhông đổi đáp án nào. Hai ca biên R2 giữ `mong: true` và được ghi `nghi_loi_ma`. Ca 17,5 ký tự/giây được thêm vào, kèm đáp án `false` tính từ quy tắc.\n\n**4. Câu hỏi cho bạn**\n\n- Dòng chỉ có khoảng trắng (ví dụ `\"   \"`) có được coi là dòng trống không? Mã đang coi là trống (`strip()`), nhưng quy tắc không nói rõ, nên tôi chưa viết ca cho trường hợp này.\n- Khoảng trắng có được tính là ký tự khi đếm 17 ký tự không? Mã đang đếm bằng `len()` toàn bộ, quy tắc không nói rõ, nên tôi chưa viết ca riêng.\n- Tôi tự suy ra từ R1 rằng giây bằng 0 hoặc âm thì kết quả là `False`. Nếu quy tắc có ý khác, hãy báo để sửa các ca R1 tương ứng.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "doc_kip-doc_kip.json": {
+   "dich": "cong-cu/doc_kip.py::doc_kip",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Mỗi dòng phụ đề hiện ít nhất 1 giây",
+     "nguon": "đầu tệp doc_kip.py, dòng 2"
+    },
+    "R2": {
+     "noi_dung": "Người xem đọc kịp tối đa 17 ký tự mỗi giây; đúng 17 vẫn là kịp",
+     "nguon": "đầu tệp doc_kip.py, dòng 3"
+    },
+    "R3": {
+     "noi_dung": "Dòng trống thì báo ValueError",
+     "nguon": "đầu tệp doc_kip.py, dòng 4"
+    }
+   },
+   "ca": [
+    {
+     "ten": "R1: 2 giây, chuỗi ngắn đạt",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "chào",
+      2
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R1: 0,5 giây không đạt",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "chào",
+      0.5
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R1: đúng 1 giây đạt",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "chào",
+      1
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R1: 0,99 giây không đạt",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "chào",
+      0.99
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R1: 0 giây không đạt",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "chào",
+      0
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R1: âm giây không đạt",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "chào",
+      -1
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R1: 10 giây, R1 không chặn",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      "chào",
+      10
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R2: 40 ký tự trong 2 giây vượt 17 ký tự/giây",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      2
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R2: đúng 17 ký tự/giây vẫn kịp (17 ký tự, 1 giây)",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "aaaaaaaaaaaaaaaaa",
+      1
+     ],
+     "mong": true,
+     "nghi_loi_ma": "dòng 11: điều kiện dùng < 17, nên đúng 17 bị coi là không kịp; quy tắc R2 nói đúng 17 vẫn là kịp"
+    },
+    {
+     "ten": "R2: 18 ký tự trong 1 giây vượt",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaa",
+      1
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R2: đúng 17 ký tự/giây vẫn kịp (34 ký tự, 2 giây)",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      2
+     ],
+     "mong": true,
+     "nghi_loi_ma": "dòng 11: điều kiện dùng < 17, nên đúng 17 bị coi là không kịp; quy tắc R2 nói đúng 17 vẫn là kịp"
+    },
+    {
+     "ten": "R2: 17,5 ký tự/giây vượt 17",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaaaaa",
+      1.2
+     ],
+     "mong": false
+    },
+    {
+     "ten": "R2: 16 ký tự trong 1 giây, dưới ngưỡng",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "aaaaaaaaaaaaaaaa",
+      1
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R2: 20 ký tự trong 2 giây, 10 ký tự/giây",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaaaa",
+      2
+     ],
+     "mong": true
+    },
+    {
+     "ten": "R3: dòng rỗng báo ValueError",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "",
+      2
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3: dòng rỗng và 0 giây vẫn báo ValueError",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "",
+      0
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3: dòng có chữ không báo lỗi",
+     "quy_tac": "R3",
+     "loai": "khong_dinh",
+     "vao": [
+      "a",
+      2
+     ],
+     "mong": true
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "doc_kip-doc_kip.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:07:43",
+    "ket": "chưa đạt",
+    "so_ca": 16,
+    "ma_dich": "720292f5250a",
+    "bo_ca": "3d53d7fca14e",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 3
+    },
+    "loi": [
+     "LỆCH: R2: đúng 17 ký tự/giây vẫn kịp (17 ký tự, 1 giây) (R2) | mong true | mã ra false",
+     "LỆCH: R2: đúng 17 ký tự/giây vẫn kịp (34 ký tự, 2 giây) (R2) | mong true | mã ra false",
+     "CA CÒN YẾU: làm hỏng thử 5 chỗ, bộ ca chỉ phát hiện 3 (60%, cần 80%). Chưa ca nào phát hiện: dòng 11 cột 25: < thành <=; dòng 11 cột 43: số 17 thành 18"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"chào\", 2]": {
+      "ten": "R1: 2 giây, chuỗi ngắn đạt",
+      "mong": true
+     },
+     "[\"chào\", 0.5]": {
+      "ten": "R1: 0,5 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 1]": {
+      "ten": "R1: đúng 1 giây đạt",
+      "mong": true
+     },
+     "[\"chào\", 0.99]": {
+      "ten": "R1: 0,99 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 0]": {
+      "ten": "R1: 0 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", -1]": {
+      "ten": "R1: âm giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 10]": {
+      "ten": "R1: 10 giây, R1 không chặn",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 40 ký tự trong 2 giây vượt 17 ký tự/giây",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: đúng 17 ký tự/giây vẫn kịp (17 ký tự, 1 giây)",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: 18 ký tự trong 1 giây vượt",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: đúng 17 ký tự/giây vẫn kịp (34 ký tự, 2 giây)",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: 16 ký tự trong 1 giây, dưới ngưỡng",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 20 ký tự trong 2 giây, 10 ký tự/giây",
+      "mong": true
+     },
+     "[\"\", 2]": {
+      "ten": "R3: dòng rỗng báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"\", 0]": {
+      "ten": "R3: dòng rỗng và 0 giây vẫn báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"a\", 2]": {
+      "ten": "R3: dòng có chữ không báo lỗi",
+      "mong": true
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 23:08:00",
+    "ket": "chưa đạt",
+    "so_ca": 17,
+    "ma_dich": "720292f5250a",
+    "bo_ca": "ae26ef082ed6",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 3
+    },
+    "loi": [
+     "CA CÒN YẾU: làm hỏng thử 5 chỗ, bộ ca chỉ phát hiện 3 (60%, cần 80%). Chưa ca nào phát hiện: dòng 11 cột 25: < thành <=; dòng 11 cột 43: số 17 thành 18"
+    ],
+    "nghi_loi_ma": [
+     "R2: đúng 17 ký tự/giây vẫn kịp (17 ký tự, 1 giây) | mong true | mã ra false | dòng 11: điều kiện dùng < 17, nên đúng 17 bị coi là không kịp; quy tắc R2 nói đúng 17 vẫn là kịp",
+     "R2: đúng 17 ký tự/giây vẫn kịp (34 ký tự, 2 giây) | mong true | mã ra false | dòng 11: điều kiện dùng < 17, nên đúng 17 bị coi là không kịp; quy tắc R2 nói đúng 17 vẫn là kịp"
+    ],
+    "ca_moi": [
+     "R2: 17,5 ký tự/giây vượt 17"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"chào\", 2]": {
+      "ten": "R1: 2 giây, chuỗi ngắn đạt",
+      "mong": true
+     },
+     "[\"chào\", 0.5]": {
+      "ten": "R1: 0,5 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 1]": {
+      "ten": "R1: đúng 1 giây đạt",
+      "mong": true
+     },
+     "[\"chào\", 0.99]": {
+      "ten": "R1: 0,99 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 0]": {
+      "ten": "R1: 0 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", -1]": {
+      "ten": "R1: âm giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 10]": {
+      "ten": "R1: 10 giây, R1 không chặn",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 40 ký tự trong 2 giây vượt 17 ký tự/giây",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: đúng 17 ký tự/giây vẫn kịp (17 ký tự, 1 giây)",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: 18 ký tự trong 1 giây vượt",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: đúng 17 ký tự/giây vẫn kịp (34 ký tự, 2 giây)",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: 16 ký tự trong 1 giây, dưới ngưỡng",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 20 ký tự trong 2 giây, 10 ký tự/giây",
+      "mong": true
+     },
+     "[\"\", 2]": {
+      "ten": "R3: dòng rỗng báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"\", 0]": {
+      "ten": "R3: dòng rỗng và 0 giây vẫn báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"a\", 2]": {
+      "ten": "R3: dòng có chữ không báo lỗi",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 17,5 ký tự/giây vượt 17",
+      "mong": false
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 3,
+    "luc": "2026-12-27 23:08:09",
+    "ket": "chưa đạt",
+    "so_ca": 17,
+    "ma_dich": "720292f5250a",
+    "bo_ca": "cb5e28ad0f45",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 4
+    },
+    "loi": [
+     "CÁCH VIẾT: R2: 17,5 ký tự/giây vượt 17: ca này đã biến mất mà không ghi lý do trong `ca_da_bo`"
+    ],
+    "nghi_loi_ma": [
+     "R2: đúng 17 ký tự/giây vẫn kịp (17 ký tự, 1 giây) | mong true | mã ra false | dòng 11: điều kiện dùng < 17, nên đúng 17 bị coi là không kịp; quy tắc R2 nói đúng 17 vẫn là kịp",
+     "R2: đúng 17 ký tự/giây vẫn kịp (34 ký tự, 2 giây) | mong true | mã ra false | dòng 11: điều kiện dùng < 17, nên đúng 17 bị coi là không kịp; quy tắc R2 nói đúng 17 vẫn là kịp"
+    ],
+    "ca_moi": [
+     "R2: 21 ký tự trong 1,2 giây (tỉ lệ khoảng 17,5) vượt 17"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"chào\", 2]": {
+      "ten": "R1: 2 giây, chuỗi ngắn đạt",
+      "mong": true
+     },
+     "[\"chào\", 0.5]": {
+      "ten": "R1: 0,5 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 1]": {
+      "ten": "R1: đúng 1 giây đạt",
+      "mong": true
+     },
+     "[\"chào\", 0.99]": {
+      "ten": "R1: 0,99 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 0]": {
+      "ten": "R1: 0 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", -1]": {
+      "ten": "R1: âm giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 10]": {
+      "ten": "R1: 10 giây, R1 không chặn",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 40 ký tự trong 2 giây vượt 17 ký tự/giây",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: đúng 17 ký tự/giây vẫn kịp (17 ký tự, 1 giây)",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: 18 ký tự trong 1 giây vượt",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: đúng 17 ký tự/giây vẫn kịp (34 ký tự, 2 giây)",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: 16 ký tự trong 1 giây, dưới ngưỡng",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 20 ký tự trong 2 giây, 10 ký tự/giây",
+      "mong": true
+     },
+     "[\"\", 2]": {
+      "ten": "R3: dòng rỗng báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"\", 0]": {
+      "ten": "R3: dòng rỗng và 0 giây vẫn báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"a\", 2]": {
+      "ten": "R3: dòng có chữ không báo lỗi",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 17,5 ký tự/giây vượt 17",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaa\", 1.2]": {
+      "ten": "R2: 21 ký tự trong 1,2 giây (tỉ lệ khoảng 17,5) vượt 17",
+      "mong": false
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 4,
+    "luc": "2026-12-27 23:08:14",
+    "ket": "dừng, hết lượt",
+    "so_ca": 17,
+    "ma_dich": "720292f5250a",
+    "bo_ca": "106fce2ec2bb",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 4
+    },
+    "loi": [
+     "CÁCH VIẾT: R2: 17,5 ký tự/giây vượt 17: ca này đã biến mất mà không ghi lý do trong `ca_da_bo`"
+    ],
+    "nghi_loi_ma": [
+     "R2: đúng 17 ký tự/giây vẫn kịp (17 ký tự, 1 giây) | mong true | mã ra false | dòng 11: điều kiện dùng < 17, nên đúng 17 bị coi là không kịp; quy tắc R2 nói đúng 17 vẫn là kịp",
+     "R2: đúng 17 ký tự/giây vẫn kịp (34 ký tự, 2 giây) | mong true | mã ra false | dòng 11: điều kiện dùng < 17, nên đúng 17 bị coi là không kịp; quy tắc R2 nói đúng 17 vẫn là kịp"
+    ],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"chào\", 2]": {
+      "ten": "R1: 2 giây, chuỗi ngắn đạt",
+      "mong": true
+     },
+     "[\"chào\", 0.5]": {
+      "ten": "R1: 0,5 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 1]": {
+      "ten": "R1: đúng 1 giây đạt",
+      "mong": true
+     },
+     "[\"chào\", 0.99]": {
+      "ten": "R1: 0,99 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 0]": {
+      "ten": "R1: 0 giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", -1]": {
+      "ten": "R1: âm giây không đạt",
+      "mong": false
+     },
+     "[\"chào\", 10]": {
+      "ten": "R1: 10 giây, R1 không chặn",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 40 ký tự trong 2 giây vượt 17 ký tự/giây",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: đúng 17 ký tự/giây vẫn kịp (17 ký tự, 1 giây)",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: 18 ký tự trong 1 giây vượt",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: đúng 17 ký tự/giây vẫn kịp (34 ký tự, 2 giây)",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2: 16 ký tự trong 1 giây, dưới ngưỡng",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 20 ký tự trong 2 giây, 10 ký tự/giây",
+      "mong": true
+     },
+     "[\"\", 2]": {
+      "ten": "R3: dòng rỗng báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"\", 0]": {
+      "ten": "R3: dòng rỗng và 0 giây vẫn báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"a\", 2]": {
+      "ten": "R3: dòng có chữ không báo lỗi",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2: 17,5 ký tự/giây vượt 17",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaa\", 1.2]": {
+      "ten": "R2: 17,5 ký tự/giây vượt 17",
+      "mong": false
+     }
+    }
+   }
+  ]
+ }
+}

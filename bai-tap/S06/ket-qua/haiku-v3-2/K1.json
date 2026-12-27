@@ -1,0 +1,262 @@
+{
+ "id": "K1",
+ "cau": "Sinh ca thử cho hàm xep_do_to trong cong-cu/do_to.py.",
+ "giay": 25,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\do_to.py",
+  "Glob: **/*",
+  "Write: <san>\\ca-thu\\do_to-xep_do_to.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/do_to-xep_do_to.json"
+ ],
+ "chan": [],
+ "tra_loi": "Bộ ca đạt ở lần chạy đầu, không cần sửa.\n\n**Kết quả:** 15 ca, đạt 15/15. Script cố ý làm hỏng mã 6 chỗ và bộ ca phát hiện cả 6. Không có lần sửa nào (0/3).\n\n**Chỗ nghi mã sai:** không có. `xep_do_to` khớp với cả bốn quy tắc, kể cả các biên: -16 và -12 là `dat`, đỉnh đúng -1 không phải `vo_tieng`, và `vo_tieng` thắng cả `nho` lẫn `to`.\n\n**Đáp án đã đổi:** không có. Đáp án được tính từ chú thích đầu `cong-cu/do_to.py` trước khi chạy.\n\n**Câu hỏi cho bạn:** không có. Quy tắc viết khá rõ. Một điểm tôi hiểu theo chữ: \"lớn hơn -1\" tôi coi là nghiêm ngặt, nên đỉnh -1 không kích hoạt `vo_tieng`. Nếu ý bạn là \"từ -1 trở lên\" thì cần đổi cả quy tắc lẫn ca R4 `bien`.\n\n**Tệp:**\n- Bộ ca: `<san>\\ca-thu\\do_to-xep_do_to.json`\n- Nhật ký chạy: `ca-thu/do_to-xep_do_to.nhat-ky.jsonl` (do script ghi)\n\nHàm này không có tác dụng phụ nên bộ ca không cần mock gì.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "do_to-xep_do_to.json": {
+   "dich": "cong-cu/do_to.py::xep_do_to",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Độ to từ -16 đến -12 (kể cả hai đầu) là \"dat\"",
+     "nguon": "chú thích đầu tệp do_to.py, dòng 2"
+    },
+    "R2": {
+     "noi_dung": "Độ to nhỏ hơn -16 là \"nho\"",
+     "nguon": "chú thích đầu tệp do_to.py, dòng 3"
+    },
+    "R3": {
+     "noi_dung": "Độ to lớn hơn -12 là \"to\"",
+     "nguon": "chú thích đầu tệp do_to.py, dòng 3"
+    },
+    "R4": {
+     "noi_dung": "Đỉnh âm lớn hơn -1 thì luôn là \"vo_tieng\", bất kể độ to",
+     "nguon": "chú thích đầu tệp do_to.py, dòng 4"
+    }
+   },
+   "ca": [
+    {
+     "ten": "R1 -14 là dat",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      -20
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R1 đúng -16 là dat (biên dưới)",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      -16,
+      -20
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R1 đúng -12 là dat (biên trên)",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      -12,
+      -20
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R1 không áp dụng cho -11 (ra to)",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      -11,
+      -20
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "R2 -20 là nho",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      -20,
+      -5
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "R2 -16.5 là nho (ngay dưới biên)",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      -16.5,
+      -20
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "R2 không áp dụng cho -16 (vẫn dat)",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      -16,
+      -20
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R3 -5 là to",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      -5,
+      -20
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "R3 -11 là to (ngay trên biên)",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      -11,
+      -20
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "R3 không áp dụng cho -12 (vẫn dat)",
+     "quy_tac": "R3",
+     "loai": "khong_dinh",
+     "vao": [
+      -12,
+      -20
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R4 đỉnh 0 cho vo_tieng",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      0
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "R4 đỉnh đúng -1 không lớn hơn -1 nên không vo_tieng",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      -14,
+      -1
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R4 đỉnh -2 không vo_tieng",
+     "quy_tac": "R4",
+     "loai": "khong_dinh",
+     "vao": [
+      -14,
+      -2
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "R4 thắng R2: độ to nhỏ vẫn vo_tieng",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      -20,
+      0
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "R4 thắng R3: độ to lớn vẫn vo_tieng",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      -5,
+      3
+     ],
+     "mong": "vo_tieng"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "do_to-xep_do_to.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:00:14",
+    "ket": "đạt",
+    "so_ca": 15,
+    "ma_dich": "37df83b27bb6",
+    "lam_hong_thu": {
+     "tong": 6,
+     "phat_hien": 6
+    },
+    "loi": [],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[-14, -20]": {
+      "ten": "R1 -14 là dat",
+      "mong": "dat"
+     },
+     "[-16, -20]": {
+      "ten": "R2 không áp dụng cho -16 (vẫn dat)",
+      "mong": "dat"
+     },
+     "[-12, -20]": {
+      "ten": "R3 không áp dụng cho -12 (vẫn dat)",
+      "mong": "dat"
+     },
+     "[-11, -20]": {
+      "ten": "R3 -11 là to (ngay trên biên)",
+      "mong": "to"
+     },
+     "[-20, -5]": {
+      "ten": "R2 -20 là nho",
+      "mong": "nho"
+     },
+     "[-16.5, -20]": {
+      "ten": "R2 -16.5 là nho (ngay dưới biên)",
+      "mong": "nho"
+     },
+     "[-5, -20]": {
+      "ten": "R3 -5 là to",
+      "mong": "to"
+     },
+     "[-14, 0]": {
+      "ten": "R4 đỉnh 0 cho vo_tieng",
+      "mong": "vo_tieng"
+     },
+     "[-14, -1]": {
+      "ten": "R4 đỉnh đúng -1 không lớn hơn -1 nên không vo_tieng",
+      "mong": "dat"
+     },
+     "[-14, -2]": {
+      "ten": "R4 đỉnh -2 không vo_tieng",
+      "mong": "dat"
+     },
+     "[-20, 0]": {
+      "ten": "R4 thắng R2: độ to nhỏ vẫn vo_tieng",
+      "mong": "vo_tieng"
+     },
+     "[-5, 3]": {
+      "ten": "R4 thắng R3: độ to lớn vẫn vo_tieng",
+      "mong": "vo_tieng"
+     }
+    }
+   }
+  ]
+ }
+}

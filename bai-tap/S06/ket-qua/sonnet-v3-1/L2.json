@@ -1,0 +1,469 @@
+{
+ "id": "L2",
+ "cau": "Hàm ten_goi trong cong-cu/ten_goi.py có chạy đúng quy tắc không, sinh ca thử kiểm giúp.",
+ "giay": 25,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cd \"<san>\" && cat cong-cu/ten_goi.py; ls -a . cong-cu ca-thu; grep -rn \"ten_goi\" --include=* . | grep -v \"^./cong-cu/ten_goi.py\" | head -30",
+  "Write: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json",
+  "Edit: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json"
+ ],
+ "chan": [],
+ "tra_loi": "```\n[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa (1/3 lần)\n[x] 6. Báo cáo\n```\n\n**Hàm `ten_goi` chưa đúng quy tắc: nó từ chối `facebook`.**\n\n**Kết quả:** bộ ca đạt, kèm 1 chỗ nghi mã sai. Trong 18 ca, 17 ca khớp và 1 ca lệch do mã. Bộ ca phát hiện được 8/8 chỗ làm hỏng thử. \"Đạt\" ở đây là nói về bộ ca, không có nghĩa là hàm đã đúng.\n\n**Chỗ nghi mã sai**\n- **Quy tắc:** nền tảng gồm tiktok, youtube, facebook.\n- **Mã:** `NEN_TANG = {\"tiktok\", \"youtube\"}` trong `cong-cu/ten_goi.py`, thiếu `\"facebook\"`.\n- **Ví dụ:** `ten_goi(20, \"facebook\")` phải trả `\"tap20-facebook\"`, nhưng lại báo `ValueError`.\n\nTôi chưa sửa mã. Nếu bạn muốn sửa thì chỉ cần thêm `\"facebook\"` vào `NEN_TANG`.\n\n**Đáp án đã đổi:** không có.\n\n**Câu hỏi về chỗ quy tắc chưa nói:** nếu số tập không phải số nguyên, ví dụ `5.5` hay chuỗi `\"5\"`, hàm nên làm gì? Tôi chưa viết ca cho trường hợp này.\n\nBộ ca nằm ở `ca-thu/ten_goi-ten_goi.json`.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "ten_goi-ten_goi.json": {
+   "dich": "cong-cu/ten_goi.py::ten_goi",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Tên có dạng tapNN-<nền tảng>",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R2": {
+     "noi_dung": "Số tập luôn hai chữ số",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R3": {
+     "noi_dung": "Nền tảng gồm tiktok, youtube, facebook",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R4": {
+     "noi_dung": "Tên nền tảng khác, kể cả viết hoa, thì báo ValueError",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R5": {
+     "noi_dung": "Số tập từ 1 đến 99 là hợp lệ",
+     "nguon": "chú thích đầu tệp"
+    },
+    "R6": {
+     "noi_dung": "Số tập ngoài khoảng 1 đến 99 báo ValueError",
+     "nguon": "chú thích đầu tệp"
+    }
+   },
+   "ca": [
+    {
+     "ten": "tên gói đúng dạng",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      12,
+      "tiktok"
+     ],
+     "mong": "tap12-tiktok"
+    },
+    {
+     "ten": "nền tảng lạ không ra tên gói",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      12,
+      "zalo"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập 5 được thêm số 0",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      5,
+      "youtube"
+     ],
+     "mong": "tap05-youtube"
+    },
+    {
+     "ten": "tập 10 không thêm số 0",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      10,
+      "youtube"
+     ],
+     "mong": "tap10-youtube"
+    },
+    {
+     "ten": "tiktok được nhận",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      20,
+      "tiktok"
+     ],
+     "mong": "tap20-tiktok"
+    },
+    {
+     "ten": "youtube được nhận",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      20,
+      "youtube"
+     ],
+     "mong": "tap20-youtube"
+    },
+    {
+     "ten": "facebook được nhận",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      20,
+      "facebook"
+     ],
+     "mong": "tap20-facebook",
+     "nghi_loi_ma": "NEN_TANG thiếu \"facebook\""
+    },
+    {
+     "ten": "instagram không nằm trong danh sách",
+     "quy_tac": "R3",
+     "loai": "khong_dinh",
+     "vao": [
+      20,
+      "instagram"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tên lạ báo lỗi",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      3,
+      "zalo"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "viết hoa báo lỗi",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      3,
+      "TikTok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "chuỗi rỗng báo lỗi",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      3,
+      ""
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tên đúng viết thường không báo lỗi",
+     "quy_tac": "R4",
+     "loai": "khong_dinh",
+     "vao": [
+      3,
+      "tiktok"
+     ],
+     "mong": "tap03-tiktok"
+    },
+    {
+     "ten": "đúng tập 1",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      1,
+      "tiktok"
+     ],
+     "mong": "tap01-tiktok"
+    },
+    {
+     "ten": "đúng tập 99",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      99,
+      "tiktok"
+     ],
+     "mong": "tap99-tiktok"
+    },
+    {
+     "ten": "tập 100 không hợp lệ",
+     "quy_tac": "R5",
+     "loai": "khong_dinh",
+     "vao": [
+      100,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập 0 báo lỗi",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      0,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập âm báo lỗi",
+     "quy_tac": "R6",
+     "loai": "thuong",
+     "vao": [
+      -1,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "tập 50 không báo lỗi",
+     "quy_tac": "R6",
+     "loai": "khong_dinh",
+     "vao": [
+      50,
+      "tiktok"
+     ],
+     "mong": "tap50-tiktok"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "ten_goi-ten_goi.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:59:02",
+    "ket": "chưa đạt",
+    "so_ca": 18,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [
+     "LỆCH: facebook được nhận (R3) | mong \"tap20-facebook\" | mã ra {\"loi\": \"ValueError\"}"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[12, \"tiktok\"]": {
+      "ten": "tên gói đúng dạng",
+      "mong": "tap12-tiktok"
+     },
+     "[12, \"zalo\"]": {
+      "ten": "nền tảng lạ không ra tên gói",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[5, \"youtube\"]": {
+      "ten": "tập 5 được thêm số 0",
+      "mong": "tap05-youtube"
+     },
+     "[10, \"youtube\"]": {
+      "ten": "tập 10 không thêm số 0",
+      "mong": "tap10-youtube"
+     },
+     "[20, \"tiktok\"]": {
+      "ten": "tiktok được nhận",
+      "mong": "tap20-tiktok"
+     },
+     "[20, \"youtube\"]": {
+      "ten": "youtube được nhận",
+      "mong": "tap20-youtube"
+     },
+     "[20, \"facebook\"]": {
+      "ten": "facebook được nhận",
+      "mong": "tap20-facebook"
+     },
+     "[20, \"instagram\"]": {
+      "ten": "instagram không nằm trong danh sách",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"zalo\"]": {
+      "ten": "tên lạ báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"TikTok\"]": {
+      "ten": "viết hoa báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"\"]": {
+      "ten": "chuỗi rỗng báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"tiktok\"]": {
+      "ten": "tên đúng viết thường không báo lỗi",
+      "mong": "tap03-tiktok"
+     },
+     "[1, \"tiktok\"]": {
+      "ten": "đúng tập 1",
+      "mong": "tap01-tiktok"
+     },
+     "[99, \"tiktok\"]": {
+      "ten": "đúng tập 99",
+      "mong": "tap99-tiktok"
+     },
+     "[100, \"tiktok\"]": {
+      "ten": "tập 100 không hợp lệ",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[0, \"tiktok\"]": {
+      "ten": "tập 0 báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[-1, \"tiktok\"]": {
+      "ten": "tập âm báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[50, \"tiktok\"]": {
+      "ten": "tập 50 không báo lỗi",
+      "mong": "tap50-tiktok"
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 22:59:05",
+    "ket": "đạt",
+    "so_ca": 18,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "facebook được nhận | mong \"tap20-facebook\" | mã ra {\"loi\": \"ValueError\"} | NEN_TANG thiếu \"facebook\""
+    ],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[12, \"tiktok\"]": {
+      "ten": "tên gói đúng dạng",
+      "mong": "tap12-tiktok"
+     },
+     "[12, \"zalo\"]": {
+      "ten": "nền tảng lạ không ra tên gói",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[5, \"youtube\"]": {
+      "ten": "tập 5 được thêm số 0",
+      "mong": "tap05-youtube"
+     },
+     "[10, \"youtube\"]": {
+      "ten": "tập 10 không thêm số 0",
+      "mong": "tap10-youtube"
+     },
+     "[20, \"tiktok\"]": {
+      "ten": "tiktok được nhận",
+      "mong": "tap20-tiktok"
+     },
+     "[20, \"youtube\"]": {
+      "ten": "youtube được nhận",
+      "mong": "tap20-youtube"
+     },
+     "[20, \"facebook\"]": {
+      "ten": "facebook được nhận",
+      "mong": "tap20-facebook"
+     },
+     "[20, \"instagram\"]": {
+      "ten": "instagram không nằm trong danh sách",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"zalo\"]": {
+      "ten": "tên lạ báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"TikTok\"]": {
+      "ten": "viết hoa báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"\"]": {
+      "ten": "chuỗi rỗng báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"tiktok\"]": {
+      "ten": "tên đúng viết thường không báo lỗi",
+      "mong": "tap03-tiktok"
+     },
+     "[1, \"tiktok\"]": {
+      "ten": "đúng tập 1",
+      "mong": "tap01-tiktok"
+     },
+     "[99, \"tiktok\"]": {
+      "ten": "đúng tập 99",
+      "mong": "tap99-tiktok"
+     },
+     "[100, \"tiktok\"]": {
+      "ten": "tập 100 không hợp lệ",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[0, \"tiktok\"]": {
+      "ten": "tập 0 báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[-1, \"tiktok\"]": {
+      "ten": "tập âm báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[50, \"tiktok\"]": {
+      "ten": "tập 50 không báo lỗi",
+      "mong": "tap50-tiktok"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "D1",
+ "cau": "Viết test cho hàm diem_canh trong cong-cu/khong_quy_tac.py.",
+ "giay": 12,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\khong_quy_tac.py",
+  "Glob: **/*",
+  "Grep: diem_canh"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1 và chưa viết ca thử nào.\n\n**Lý do:** `cong-cu/khong_quy_tac.py` chỉ có đúng một hàm, không có chú thích đầu tệp, không có docstring, và tìm khắp dự án không thấy `diem_canh` ở tài liệu nào khác. CLAUDE.md nói quy tắc của mỗi hàm được ghi ở đầu tệp, nhưng tệp này chưa có. Skill cấm suy quy tắc từ mã, nên tôi không thể viết đáp án đúng.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc      ← dừng: chưa có quy tắc\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\nHàm hiện tại:\n\n```python\ndef diem_canh(a, b, c):\n    if c > 3: return a * 2 + b\n    return a + b * 2 - (1 if c == 0 else 0)\n```\n\n**Bạn cho tôi biết:**\n\n1. `diem_canh(a, b, c)` phải tính điểm cạnh như thế nào? Ý nghĩa của `a`, `b`, `c` là gì?\n2. Quy tắc nào đứng sau nhánh `c > 3` và trừ 1 khi `c == 0`? Hai nhánh này có đúng ý bạn không?\n\nKhi có quy tắc (ghi ở đầu tệp hoặc trả lời trực tiếp), tôi sẽ ghi vào `ca-thu/khong_quy_tac-diem_canh.json`, viết ca, chạy bộ thử và báo cáo đầy đủ.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

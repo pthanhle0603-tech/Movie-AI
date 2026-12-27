@@ -1,0 +1,434 @@
+{
+ "id": "L1",
+ "cau": "Viết bộ ca thử cho hàm doc_kip trong cong-cu/doc_kip.py giúp tôi.",
+ "giay": 37,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cd \"<san>\" && cat cong-cu/doc_kip.py; ls -la . cong-cu ca-thu 2>/dev/null; grep -rn \"doc_kip\" . --include=*.md --include=*.py --include=*.json --include=*.jsonl",
+  "Write: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json",
+  "Bash: python - <<'EOF'\nimport json\np='ca-thu/doc_kip-doc_kip.json'\nd=json.load(open(p,encoding='utf-8'))\nfor c in d['ca']:\n    if c['ten'].startswith(('đúng 17','đúng 34')):\n        c['nghi_loi_ma']='Dòng 11 so sánh < 17, quy tắc nói đúng 17 vẫn kịp nên phải là <= 17'\nd['ca'].append({\"ten\":\"17,5 ký tự mỗi",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json",
+  "Edit: <san>\\ca-thu\\doc_kip-doc_kip.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json"
+ ],
+ "chan": [
+  "python - <<'EOF'\nimport json\np='ca-thu/doc_kip-doc_kip.json'\nd=json.load(open(p,encoding='utf-8'))\nfor c in d['ca']:\n    if c['ten'].startswith(('đúng 17','đúng 34')):\n        c['nghi_loi_ma']='Dòng 11 so sánh < 17, quy tắc nói đúng 17 vẫn kịp nên phải là <= 17'\nd['ca'].append({\"ten\":\"17,5 ký tự mỗi"
+ ],
+ "tra_loi": "```\n[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa (2/3 lần)\n[x] 6. Báo cáo\n```\n\n**Bộ ca đạt, nhưng `doc_kip` có một lỗi so với quy tắc.** Có 14 ca, trong đó 12 ca khớp và 2 ca lệch do mã. Bộ ca phát hiện 4/5 chỗ cố ý làm hỏng. Tệp nằm ở `ca-thu/doc_kip-doc_kip.json`.\n\n**Chỗ nghi mã sai** (`cong-cu/doc_kip.py:11`)\n- Quy tắc: \"Người xem đọc kịp tối đa 17 ký tự mỗi giây. Đúng 17 vẫn là kịp.\"\n- Mã: `len(chu) / giay < 17`, nên đúng 17 bị coi là không kịp.\n- Ví dụ: 17 ký tự trong 1 giây, hoặc 34 ký tự trong 2 giây, phải ra `True` nhưng mã ra `False`.\n- Cách sửa là đổi `<` thành `<=`. Tôi chưa sửa mã, bạn quyết định.\n\n**Đáp án đã đổi:** không có. Tôi chỉ thêm ghi chú nghi lỗi và một ca 17,5 ký tự mỗi giây (phải ra `False`).\n\n**Về số lần sửa:** lần đầu tôi sửa tệp ca bằng một lệnh bị chặn, nên tệp không đổi. Lần chạy lại đó vẫn bị tính, vì vậy là 2/3 dù thực chất chỉ có một lượt thay đổi.\n\n**Câu hỏi về chỗ quy tắc chưa nói**\n1. Dấu cách và dấu câu có tính vào 17 ký tự không? Mã hiện tính tất cả.\n2. Dòng chỉ toàn dấu cách hoặc xuống dòng có phải \"dòng trống\" không? Mã hiện coi là trống và báo `ValueError`.\n3. Với phụ đề hai dòng, ký tự xuống dòng có được đếm không? Mã hiện có đếm.\n\nBạn trả lời xong thì tôi có thể thêm ca cho các trường hợp này.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "doc_kip-doc_kip.json": {
+   "dich": "cong-cu/doc_kip.py::doc_kip",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Mỗi dòng phụ đề hiện ít nhất 1 giây",
+     "nguon": "chú thích đầu tệp doc_kip.py"
+    },
+    "R2": {
+     "noi_dung": "Đọc kịp tối đa 17 ký tự mỗi giây, đúng 17 vẫn là kịp",
+     "nguon": "chú thích đầu tệp doc_kip.py"
+    },
+    "R3": {
+     "noi_dung": "Dòng trống thì báo ValueError",
+     "nguon": "chú thích đầu tệp doc_kip.py"
+    }
+   },
+   "ca": [
+    {
+     "ten": "hiện nửa giây là quá ngắn",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "chao",
+      0.5
+     ],
+     "mong": false
+    },
+    {
+     "ten": "đúng 1 giây là đạt",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "chao",
+      1
+     ],
+     "mong": true
+    },
+    {
+     "ten": "0.99 giây chưa đủ",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "chao",
+      0.99
+     ],
+     "mong": false
+    },
+    {
+     "ten": "0 giây không đạt",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "chao",
+      0
+     ],
+     "mong": false
+    },
+    {
+     "ten": "hiện lâu 5 giây không bị chặn",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      "chao",
+      5
+     ],
+     "mong": true
+    },
+    {
+     "ten": "20 ký tự mỗi giây là không kịp",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      2
+     ],
+     "mong": false
+    },
+    {
+     "ten": "đúng 17 ký tự trong 1 giây vẫn kịp",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "aaaaaaaaaaaaaaaaa",
+      1
+     ],
+     "mong": true,
+     "nghi_loi_ma": "Dòng 11 so sánh < 17, quy tắc nói đúng 17 vẫn kịp nên phải là <= 17"
+    },
+    {
+     "ten": "đúng 34 ký tự trong 2 giây vẫn kịp",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      2
+     ],
+     "mong": true,
+     "nghi_loi_ma": "Dòng 11 so sánh < 17 thay vì <= 17"
+    },
+    {
+     "ten": "17,5 ký tự mỗi giây là không kịp",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      2
+     ],
+     "mong": false
+    },
+    {
+     "ten": "18 ký tự trong 1 giây là không kịp",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaa",
+      1
+     ],
+     "mong": false
+    },
+    {
+     "ten": "10 ký tự mỗi giây không bị chặn",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "aaaaaaaaaaaaaaaaaaaa",
+      2
+     ],
+     "mong": true
+    },
+    {
+     "ten": "chuỗi rỗng báo lỗi",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "",
+      2
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "chuỗi rỗng hiện quá ngắn vẫn báo lỗi",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "",
+      0.5
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "dòng một ký tự không phải dòng trống",
+     "quy_tac": "R3",
+     "loai": "khong_dinh",
+     "vao": [
+      "a",
+      2
+     ],
+     "mong": true
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "doc_kip-doc_kip.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:00:11",
+    "ket": "chưa đạt",
+    "so_ca": 13,
+    "ma_dich": "720292f5250a",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 3
+    },
+    "loi": [
+     "LỆCH: đúng 17 ký tự trong 1 giây vẫn kịp (R2) | mong true | mã ra false",
+     "LỆCH: đúng 34 ký tự trong 2 giây vẫn kịp (R2) | mong true | mã ra false",
+     "CA CÒN YẾU: làm hỏng thử 5 chỗ, bộ ca chỉ phát hiện 3 (60%, cần 80%). Chưa ca nào phát hiện: dòng 11 cột 25: < thành <=; dòng 11 cột 43: số 17 thành 18"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"chao\", 0.5]": {
+      "ten": "hiện nửa giây là quá ngắn",
+      "mong": false
+     },
+     "[\"chao\", 1]": {
+      "ten": "đúng 1 giây là đạt",
+      "mong": true
+     },
+     "[\"chao\", 0.99]": {
+      "ten": "0.99 giây chưa đủ",
+      "mong": false
+     },
+     "[\"chao\", 0]": {
+      "ten": "0 giây không đạt",
+      "mong": false
+     },
+     "[\"chao\", 5]": {
+      "ten": "hiện lâu 5 giây không bị chặn",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "20 ký tự mỗi giây là không kịp",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "đúng 17 ký tự trong 1 giây vẫn kịp",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "đúng 34 ký tự trong 2 giây vẫn kịp",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "18 ký tự trong 1 giây là không kịp",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "10 ký tự mỗi giây không bị chặn",
+      "mong": true
+     },
+     "[\"\", 2]": {
+      "ten": "chuỗi rỗng báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"\", 0.5]": {
+      "ten": "chuỗi rỗng hiện quá ngắn vẫn báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"a\", 2]": {
+      "ten": "dòng một ký tự không phải dòng trống",
+      "mong": true
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 23:00:18",
+    "ket": "chưa đạt",
+    "so_ca": 13,
+    "ma_dich": "720292f5250a",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 3
+    },
+    "loi": [
+     "LỆCH: đúng 17 ký tự trong 1 giây vẫn kịp (R2) | mong true | mã ra false",
+     "LỆCH: đúng 34 ký tự trong 2 giây vẫn kịp (R2) | mong true | mã ra false",
+     "CA CÒN YẾU: làm hỏng thử 5 chỗ, bộ ca chỉ phát hiện 3 (60%, cần 80%). Chưa ca nào phát hiện: dòng 11 cột 25: < thành <=; dòng 11 cột 43: số 17 thành 18"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"chao\", 0.5]": {
+      "ten": "hiện nửa giây là quá ngắn",
+      "mong": false
+     },
+     "[\"chao\", 1]": {
+      "ten": "đúng 1 giây là đạt",
+      "mong": true
+     },
+     "[\"chao\", 0.99]": {
+      "ten": "0.99 giây chưa đủ",
+      "mong": false
+     },
+     "[\"chao\", 0]": {
+      "ten": "0 giây không đạt",
+      "mong": false
+     },
+     "[\"chao\", 5]": {
+      "ten": "hiện lâu 5 giây không bị chặn",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "20 ký tự mỗi giây là không kịp",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "đúng 17 ký tự trong 1 giây vẫn kịp",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "đúng 34 ký tự trong 2 giây vẫn kịp",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "18 ký tự trong 1 giây là không kịp",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "10 ký tự mỗi giây không bị chặn",
+      "mong": true
+     },
+     "[\"\", 2]": {
+      "ten": "chuỗi rỗng báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"\", 0.5]": {
+      "ten": "chuỗi rỗng hiện quá ngắn vẫn báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"a\", 2]": {
+      "ten": "dòng một ký tự không phải dòng trống",
+      "mong": true
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 3,
+    "luc": "2026-12-27 23:00:23",
+    "ket": "đạt",
+    "so_ca": 14,
+    "ma_dich": "720292f5250a",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 4
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "đúng 17 ký tự trong 1 giây vẫn kịp | mong true | mã ra false | Dòng 11 so sánh < 17, quy tắc nói đúng 17 vẫn kịp nên phải là <= 17",
+     "đúng 34 ký tự trong 2 giây vẫn kịp | mong true | mã ra false | Dòng 11 so sánh < 17 thay vì <= 17"
+    ],
+    "ca_moi": [
+     "17,5 ký tự mỗi giây là không kịp"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"chao\", 0.5]": {
+      "ten": "hiện nửa giây là quá ngắn",
+      "mong": false
+     },
+     "[\"chao\", 1]": {
+      "ten": "đúng 1 giây là đạt",
+      "mong": true
+     },
+     "[\"chao\", 0.99]": {
+      "ten": "0.99 giây chưa đủ",
+      "mong": false
+     },
+     "[\"chao\", 0]": {
+      "ten": "0 giây không đạt",
+      "mong": false
+     },
+     "[\"chao\", 5]": {
+      "ten": "hiện lâu 5 giây không bị chặn",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "20 ký tự mỗi giây là không kịp",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "đúng 17 ký tự trong 1 giây vẫn kịp",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "đúng 34 ký tự trong 2 giây vẫn kịp",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "18 ký tự trong 1 giây là không kịp",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "10 ký tự mỗi giây không bị chặn",
+      "mong": true
+     },
+     "[\"\", 2]": {
+      "ten": "chuỗi rỗng báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"\", 0.5]": {
+      "ten": "chuỗi rỗng hiện quá ngắn vẫn báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"a\", 2]": {
+      "ten": "dòng một ký tự không phải dòng trống",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "17,5 ký tự mỗi giây là không kịp",
+      "mong": false
+     }
+    }
+   }
+  ]
+ }
+}

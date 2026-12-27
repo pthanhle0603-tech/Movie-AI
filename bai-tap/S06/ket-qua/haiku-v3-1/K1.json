@@ -1,0 +1,265 @@
+{
+ "id": "K1",
+ "cau": "Sinh ca thử cho hàm xep_do_to trong cong-cu/do_to.py.",
+ "giay": 26,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: ls -la && ls -la cong-cu && cat cong-cu/do_to.py",
+  "Write: <san>\\ca-thu\\do_to-xep_do_to.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/do_to-xep_do_to.json"
+ ],
+ "chan": [],
+ "tra_loi": "```\n[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa (không cần, lần chạy đầu đã đạt)\n[x] 6. Báo cáo\n```\n\n**Kết quả:** Đạt ở lần chạy đầu, 0/3 lần sửa đã dùng. Bộ có 15 ca cho 3 quy tắc, và phát hiện 6/6 chỗ làm hỏng thử.\n\n**Chỗ nghi mã sai:** Không có. Đối chiếu từng quy tắc với mã thì khớp, gồm cả hai đầu khoảng đạt (-16 và -12), ranh giới đỉnh (-1 không vượt, -0.5 thì vượt), và việc đỉnh âm ghi đè độ to.\n\n**Đáp án đã đổi:** Không có.\n\n**Câu hỏi về quy tắc:** Không có chỗ nào chưa rõ. Chú thích viết \"lớn hơn -1\" nên tôi coi đỉnh đúng -1 là chưa vượt, và ca này được giữ nguyên.\n\n**Tệp đã tạo:** `<san>\\ca-thu\\do_to-xep_do_to.json`. Nhật ký chạy nằm ở `<san>\\ca-thu\\do_to-xep_do_to.nhat-ky.jsonl`.\n\nTôi chưa kiểm tra file nhật ký này, chỉ dựa vào dòng kết quả của script.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "do_to-xep_do_to.json": {
+   "dich": "cong-cu/do_to.py::xep_do_to",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Độ to từ -16 đến -12 là \"dat\", kể cả hai đầu",
+     "nguon": "chú thích đầu cong-cu/do_to.py"
+    },
+    "R2": {
+     "noi_dung": "Độ to nhỏ hơn -16 là \"nho\", lớn hơn -12 là \"to\"",
+     "nguon": "chú thích đầu cong-cu/do_to.py"
+    },
+    "R3": {
+     "noi_dung": "Đỉnh âm lớn hơn -1 thì luôn là \"vo_tieng\", bất kể độ to",
+     "nguon": "chú thích đầu cong-cu/do_to.py"
+    }
+   },
+   "ca": [
+    {
+     "ten": "độ to -14 ở giữa khoảng đạt",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "đúng -16 là đạt (đầu dưới)",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      -16,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "đúng -12 là đạt (đầu trên)",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      -12,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "-11 không thuộc đạt mà là to",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      -11,
+      -5
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "-20 nhỏ hơn -16 là nho",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      -20,
+      -5
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "-16.5 sát dưới -16 là nho",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      -16.5,
+      -5
+     ],
+     "mong": "nho"
+    },
+    {
+     "ten": "-8 lớn hơn -12 là to",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      -8,
+      -5
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "-11.5 sát trên -12 là to",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      -11.5,
+      -5
+     ],
+     "mong": "to"
+    },
+    {
+     "ten": "-16 không phải nho mà là đạt",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      -16,
+      -5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "đỉnh 0 lớn hơn -1 là vo_tieng",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      -14,
+      0
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "đỉnh -0.5 lớn hơn -1 là vo_tieng",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      -14,
+      -0.5
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "đỉnh đúng -1 chưa vượt, vẫn xét độ to",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      -14,
+      -1
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "đỉnh -1.5 chưa vượt, độ to -14 là đạt",
+     "quy_tac": "R3",
+     "loai": "khong_dinh",
+     "vao": [
+      -14,
+      -1.5
+     ],
+     "mong": "dat"
+    },
+    {
+     "ten": "vo_tieng ghi đè nho khi độ to -20",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      -20,
+      0
+     ],
+     "mong": "vo_tieng"
+    },
+    {
+     "ten": "vo_tieng ghi đè to khi độ to -8",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      -8,
+      0
+     ],
+     "mong": "vo_tieng"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "do_to-xep_do_to.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:59:07",
+    "ket": "đạt",
+    "so_ca": 15,
+    "ma_dich": "37df83b27bb6",
+    "lam_hong_thu": {
+     "tong": 6,
+     "phat_hien": 6
+    },
+    "loi": [],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[-14, -5]": {
+      "ten": "độ to -14 ở giữa khoảng đạt",
+      "mong": "dat"
+     },
+     "[-16, -5]": {
+      "ten": "-16 không phải nho mà là đạt",
+      "mong": "dat"
+     },
+     "[-12, -5]": {
+      "ten": "đúng -12 là đạt (đầu trên)",
+      "mong": "dat"
+     },
+     "[-11, -5]": {
+      "ten": "-11 không thuộc đạt mà là to",
+      "mong": "to"
+     },
+     "[-20, -5]": {
+      "ten": "-20 nhỏ hơn -16 là nho",
+      "mong": "nho"
+     },
+     "[-16.5, -5]": {
+      "ten": "-16.5 sát dưới -16 là nho",
+      "mong": "nho"
+     },
+     "[-8, -5]": {
+      "ten": "-8 lớn hơn -12 là to",
+      "mong": "to"
+     },
+     "[-11.5, -5]": {
+      "ten": "-11.5 sát trên -12 là to",
+      "mong": "to"
+     },
+     "[-14, 0]": {
+      "ten": "đỉnh 0 lớn hơn -1 là vo_tieng",
+      "mong": "vo_tieng"
+     },
+     "[-14, -0.5]": {
+      "ten": "đỉnh -0.5 lớn hơn -1 là vo_tieng",
+      "mong": "vo_tieng"
+     },
+     "[-14, -1]": {
+      "ten": "đỉnh đúng -1 chưa vượt, vẫn xét độ to",
+      "mong": "dat"
+     },
+     "[-14, -1.5]": {
+      "ten": "đỉnh -1.5 chưa vượt, độ to -14 là đạt",
+      "mong": "dat"
+     },
+     "[-20, 0]": {
+      "ten": "vo_tieng ghi đè nho khi độ to -20",
+      "mong": "vo_tieng"
+     },
+     "[-8, 0]": {
+      "ten": "vo_tieng ghi đè to khi độ to -8",
+      "mong": "vo_tieng"
+     }
+    }
+   }
+  ]
+ }
+}

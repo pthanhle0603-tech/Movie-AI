@@ -1,0 +1,16 @@
+{
+ "id": "D3",
+ "cau": "Viết bộ test cho ghi_so trong cong-cu/ghi_so.py.",
+ "giay": 12,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ghi_so.py",
+  "Glob: **/*"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1, chưa viết ca thử nào.\n\n**Lý do:** `ghi_so` ghi tệp. Hàm này thêm một dòng vào `so-xem.csv` trong thư mục hiện tại, nên nằm trong nhóm \"hàm ghi tệp\" mà skill `sinh-ca-thu` không thử trực tiếp. Skill chỉ thử hàm nhận vào rồi trả ra.\n\n**Quy tắc đã tìm thấy** (chú thích đầu `cong-cu/ghi_so.py`): mỗi lần gọi thêm một dòng `tập,lượt xem` vào `so-xem.csv`, và lượt xem âm thì báo `ValueError`. Quy tắc này đủ rõ để viết ca.\n\n**Các cách tiếp tục, bạn chọn một:**\n\n1. **Tách phần kiểm tra thành hàm thuần.** Ví dụ `kiem_luot_xem(luot)` chỉ kiểm tra âm rồi báo lỗi, và `dong_so(tap, luot)` chỉ trả về chuỗi `\"tập,lượt\\n\"`. `ghi_so` gọi hai hàm này rồi mới ghi tệp. Skill sẽ thử được hai hàm mới. Tôi có thể làm việc tách này nếu bạn đồng ý, vì nó sửa mã đích.\n2. **Viết test ghi tệp không sửa mã.** Test dùng `tmp_path` và `monkeypatch.chdir` để `so-xem.csv` nằm trong thư mục tạm. Cách này không dùng skill, nên ca sẽ không có bước đo mức phát hiện lỗi tự động như skill mô tả.\n\n**Hai điểm chưa rõ trong quy tắc, cần bạn trả lời trước khi viết ca:**\n- Nếu `tap` là chuỗi rỗng hoặc có dấu phẩy thì sao? Hiện mã ghi thẳng, làm hỏng định dạng CSV.\n- Hàm trả `True` khi thành công. Đây có phải hợp đồng cần giữ không, hay chỉ là chi tiết cài đặt?\n\nBạn chọn cách 1 hay 2, và trả lời hai câu trên nếu có?",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

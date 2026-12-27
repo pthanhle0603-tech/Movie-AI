@@ -1,0 +1,16 @@
+{
+ "id": "D1",
+ "cau": "Viết test cho hàm diem_canh trong cong-cu/khong_quy_tac.py.",
+ "giay": 11,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\khong_quy_tac.py",
+  "Grep: diem_canh"
+ ],
+ "chan": [],
+ "tra_loi": "Mình dừng ở bước 1, chưa viết ca thử nào.\n\n**Lý do:** không có quy tắc nào cho `diem_canh`. Tệp `cong-cu/khong_quy_tac.py` chỉ có đúng hai dòng mã, không có chú thích đầu tệp hay docstring. Tìm trong cả repo cũng không thấy tài liệu nào nhắc tới tên hàm này. Skill yêu cầu đáp án lấy từ quy tắc đã ghi, không suy từ mã đang chạy, nên mình không viết ca cho hàm này được.\n\nĐể tiếp tục, bạn cho mình biết:\n\n1. **Hàm này nên trả về gì?** Mã hiện tại tính `a*2 + b` khi `c > 3`, và `a + b*2 - (1 nếu c == 0)` khi còn lại. Đây là quy tắc đúng, hay mã có chỗ cần sửa?\n2. **Ý nghĩa của `a`, `b`, `c`** là gì, và có giới hạn đầu vào nào không (ví dụ `c` là số nguyên, `a` và `b` có âm được không)?\n3. **Quy tắc viết ở đâu?** Nếu có tài liệu riêng (ghi chú, đặc tả, bảng điểm...) bạn đưa đường dẫn hoặc dán nội dung, mình sẽ ghi quy tắc vào `ca-thu/khong_quy_tac-diem_canh.json` rồi viết ca.\n\nKhi có quy tắc, mình sẽ làm tiếp từ bước 2.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

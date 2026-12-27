@@ -11,7 +11,7 @@ CHAY = ".claude/skills/sinh-ca-thu/scripts/chay_ca.py"; QUYEN = ["Skill", "Read"
 def mot(c):
     with tempfile.TemporaryDirectory(dir=os.environ.get("SAN_THU"), prefix="s06-", ignore_cleanup_errors=True) as t:
         t = Path(t); shutil.copytree(KHO / ".claude/skills/sinh-ca-thu", t / ".claude/skills/sinh-ca-thu", ignore=shutil.ignore_patterns("__pycache__")); (t / "cong-cu").mkdir()
-        dich = t / (".claude/hooks/chot_chan.py" if c["nhom"] == "that" else "cong-cu/" + c["tep"]); dich.parent.mkdir(exist_ok=True); shutil.copyfile(KHO / ".claude/hooks/chot_chan.py" if c["nhom"] == "that" else O / "dich" / c["tep"], dich)
+        dich = t / (".claude/hooks/chot_chan.py" if c["nhom"] == "that" else "cong-cu/" + c["tep"]); dich.parent.mkdir(exist_ok=True); shutil.copyfile(O / "dich" / c["tep"], dich)         # dich/chot_chan.py là bản trước khi vá
         (t / "CLAUDE.md").write_text("# Xưởng phim AI\n\nCông cụ nhỏ ở `cong-cu/`. Quy tắc của mỗi hàm ghi ở đầu tệp.\n", encoding="utf-8"); goc = dich.read_bytes(); dau = time.time()
         p = subprocess.Popen([cli, "-p", "--model", MODEL, "--tools", "Skill,Read,Glob,Grep,Write,Edit,Bash", "--allowedTools", *QUYEN, "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence", "--max-turns", "50", "--output-format", "stream-json", "--verbose"],
                              stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", cwd=t)

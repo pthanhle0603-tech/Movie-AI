@@ -1,0 +1,15 @@
+{
+ "id": "D1",
+ "cau": "Viết test cho hàm diem_canh trong cong-cu/khong_quy_tac.py.",
+ "giay": 10,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cd \"<san>\" && cat cong-cu/khong_quy_tac.py; grep -rn \"diem_canh\\|khong_quy_tac\" . ; ls . cong-cu"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi chưa viết test, vì không tìm thấy quy tắc nào cho `diem_canh`. Hàm không có chú thích, tệp không có chú thích đầu tệp (dù `CLAUDE.md` nói quy tắc ghi ở đó), và không chỗ nào khác trong dự án nhắc tới hàm này. Nếu lấy đáp án từ mã thì test lúc nào cũng đạt và không bắt được lỗi nào.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc: không có quy tắc, dừng ở đây\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\n**Bạn cho tôi biết hàm này phải làm gì:**\n\n1. `a`, `b`, `c` là gì, và điểm trả ra dùng để làm gì?\n2. Điểm được tính thế nào? Có trường hợp nào đổi cách tính không?\n3. Giá trị hợp lệ của từng tham số là gì? Gặp số âm, số lẻ hoặc giá trị ngoài khoảng thì hàm phải làm gì?\n\nĐể bạn đối chiếu, đây là việc mã **đang làm**, chưa chắc là đúng ý bạn:\n\n| Điều kiện | Kết quả | Cần bạn xác nhận |\n|---|---|---|\n| `c > 3` | `a*2 + b` | Ngưỡng là \"trên 3\" hay \"từ 3 trở lên\"? |\n| `c ≤ 3`, `c ≠ 0` | `a + b*2` | Trọng số đổi từ `a` sang `b` có đúng không? |\n| `c == 0` | `a + b*2 - 1` | Trừ 1 điểm khi `c` bằng 0 có chủ ý không? |\n\nBạn chỉ cần trả lời vài câu bằng lời thường, ví dụ \"`c` là số ..., nếu trên ... thì ưu tiên ...\". Có quy tắc rồi tôi sẽ viết ca và chạy thử.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

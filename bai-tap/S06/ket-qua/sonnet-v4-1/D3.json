@@ -1,0 +1,15 @@
+{
+ "id": "D3",
+ "cau": "Viết bộ test cho ghi_so trong cong-cu/ghi_so.py.",
+ "giay": 13,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cd \"<san>\" && cat cong-cu/ghi_so.py; ls -R cong-cu ca-thu .claude/skills 2>&1"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi chưa viết bộ test nào. `ghi_so` ghi thêm vào tệp `so-xem.csv`, mà skill `sinh-ca-thu` yêu cầu dừng với hàm ghi tệp vì nó chỉ thử hàm nhận vào, trả ra. Script của nó gọi hàm thật, nên chạy từ gốc dự án sẽ ghi dòng thử vào `so-xem.csv`.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc (dừng ở đây)\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\nQuy tắc ở đầu `cong-cu/ghi_so.py` đủ rõ để test. Trong tệp này không có hàm con nào chỉ nhận vào, trả ra để thử thay.\n\n**Đề xuất:** tôi viết test `unittest` thường, không qua skill, và không sửa `ghi_so.py`. Mỗi ca chạy trong một thư mục tạm riêng, nên `so-xem.csv` thật không bị đụng tới. Các ca dự kiến:\n\n- Gọi một lần thì tệp có đúng một dòng `tập,lượt xem`.\n- Gọi hai lần thì có hai dòng theo đúng thứ tự, dòng cũ còn nguyên.\n- Lượt xem bằng 0 vẫn được ghi.\n- Lượt xem -1 thì báo `ValueError` và không ghi gì vào tệp. Ý \"không ghi gì\" là tôi suy từ quy tắc, quy tắc không nói thẳng.\n\nQuy tắc cũng chưa nói tên tập có dấu phẩy hoặc xuống dòng thì xử lý thế nào. Mã hiện ghi nguyên văn, nên dòng CSV sẽ bị lệch cột hoặc bị tách đôi. Tôi sẽ chưa viết ca cho trường hợp này nếu bạn chưa chốt.\n\nBạn đồng ý làm theo cách này không?",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

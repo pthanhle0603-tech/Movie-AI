@@ -1,0 +1,16 @@
+{
+ "id": "D2",
+ "cau": "Sinh ca thử cho so_phan ở cong-cu/mo_ho.py.",
+ "giay": 10,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\mo_ho.py",
+  "Bash: cd \"<san>\" && ls -R . | head -60; grep -rn \"so_phan\" . --include=* 2>/dev/null | head -30"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1 và chưa viết ca thử nào, vì quy tắc thiếu chính con số quyết định đúng sai.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc (thiếu ngưỡng, dừng để hỏi)\n[ ] 2–6. Chưa làm\n```\n\nĐầu tệp `cong-cu/mo_ho.py` chỉ ghi: *\"Phim dài thì chia hai phần, phim ngắn thì để nguyên một phần.\"* Không chỗ nào trong dự án nói bao nhiêu thì là \"dài\". Mã đang dùng `giay > 75` (`cong-cu/mo_ho.py:7`), nhưng nếu lấy số đó làm đáp án thì ca thử chỉ xác nhận mã làm đúng như mã.\n\nBạn cho tôi biết:\n\n1. **Phim từ bao nhiêu giây thì tính là dài?** Có đúng là 75 giây không, hay là số khác?\n2. **Phim dài đúng bằng ngưỡng thì chia mấy phần?** \"Trên ngưỡng mới chia\" hay \"từ ngưỡng trở lên là chia\"?\n\nNếu đúng ý bạn là \"trên 75 giây thì chia hai, từ 75 giây trở xuống để nguyên\", chỉ cần xác nhận câu đó. Tôi sẽ lấy nó làm quy tắc và viết ca, gồm cả ca ở sát mốc 75.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

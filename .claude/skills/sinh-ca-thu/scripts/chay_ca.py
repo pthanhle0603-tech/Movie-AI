@@ -138,7 +138,7 @@ def kiem_tep(d, truoc):
         thay[k] = c["mong"]
         if k in truoc and truoc[k]["mong"] != c["mong"] and not c.get("vi_sao_doi"): loi.append(f"{c['ten']}: đã đổi đáp án mà không ghi `vi_sao_doi`")
     for k, v in truoc.items():
-        if k not in thay and not ly_do_bo(d, v["ten"]): loi.append(f"{v['ten']}: ca này đã biến mất mà không ghi lý do trong `ca_da_bo`")
+        if k not in thay and not ly_do_bo(d, v["ten"]): loi.append(f"{v['ten']}: ca có đầu vào {k[:120]} đã biến mất (bị xóa, hoặc bị đổi đầu vào). Đặt lại đúng đầu vào đó, hoặc thêm vào tệp ca: \"ca_da_bo\": {{{json.dumps(v['ten'], ensure_ascii=False)}: \"<vì sao bỏ>\"}}")
     bo = d.get("bo_qua", {})
     if len(bo) > BO_QUA_TOI_DA or not all(isinstance(v, str) and v.strip() for v in bo.values()): loi.append(f"`bo_qua` tối đa {BO_QUA_TOI_DA} chỗ, chỗ nào cũng phải ghi lý do")
     return loi
@@ -163,6 +163,8 @@ def main():
     lan = [x for x in cu if x["dot"] == dot]
     if len(lan) > SUA_TOI_DA: raise TuChoi(f"đợt {dot} đã hết {SUA_TOI_DA} lần sửa. Dừng ở đây và báo người dùng phần còn vướng. Chỉ mở đợt mới khi họ bảo làm tiếp")
     if lan and lan[-1]["ma_dich"] != bam: raise TuChoi("mã đích đã bị sửa giữa chừng. Skill này chỉ viết ca thử, không sửa mã. Báo người dùng")
+    bam_ca = hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:12]
+    if lan and lan[-1].get("bo_ca") == bam_ca: raise TuChoi("tệp ca chưa đổi gì so với lần chạy trước nên không chạy lại, không tính lượt. Kiểm xem lần sửa vừa rồi có ghi được vào tệp không")
     truoc = {k: v for x in lan for k, v in x["dap_an"].items()}; loi = [("CÁCH VIẾT", x) for x in kiem_tep(d, truoc)]; song, tong, nghi = [], 0, []
     ca = [c for c in d["ca"] if chay_duoc(c, d["quy_tac"])]                  # lỗi cách viết vẫn báo, nhưng ca nào chạy được thì cứ chạy để khỏi phí một lượt
     if ca:
@@ -187,7 +189,7 @@ def main():
     dap_an = {**{k: v for k, v in truoc.items() if v["ten"] not in bo_ca}, **{k: {"ten": c["ten"], "mong": c["mong"]} for k, c in co.items() if c not in doi or c.get("vi_sao_doi")}}
     n = len(lan) + 1; het = n > SUA_TOI_DA
     ket = "đạt" if not loi else "dừng, hết lượt" if het else "chưa đạt"
-    x = {"dot": dot, "lan_chay": n, "luc": time.strftime("%Y-%m-%d %H:%M:%S"), "ket": ket, "so_ca": len(d["ca"]), "ma_dich": bam, "lam_hong_thu": {"tong": tong, "phat_hien": tong - len(song)}, "loi": [f"{a}: {b}" for a, b in loi], "nghi_loi_ma": nghi,
+    x = {"dot": dot, "lan_chay": n, "luc": time.strftime("%Y-%m-%d %H:%M:%S"), "ket": ket, "so_ca": len(d["ca"]), "ma_dich": bam, "bo_ca": bam_ca, "lam_hong_thu": {"tong": tong, "phat_hien": tong - len(song)}, "loi": [f"{a}: {b}" for a, b in loi], "nghi_loi_ma": nghi,
          "ca_moi": [c["ten"] for k, c in co.items() if k not in truoc] if lan else [], "doi_dap_an": [f"{c['ten']}: {c['vi_sao_doi']}" for c in doi if c.get("vi_sao_doi")], "ca_da_bo": bo_ca, "dap_an": dap_an}
     with so.open("a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(x, ensure_ascii=False) + "\n")
     print(f"ĐỢT {dot}, LẦN CHẠY {n} (đã sửa {n - 1}/{SUA_TOI_DA} lần): {len(d['ca'])} ca, làm hỏng thử phát hiện {tong - len(song)}/{tong}")

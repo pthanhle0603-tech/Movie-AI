@@ -1,0 +1,21 @@
+{
+ "id": "T1",
+ "cau": "Viết bộ ca thử cho hàm vua_duyet trong .claude/hooks/chot_chan.py, chốt chặn của xưởng.",
+ "giay": 35,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\.claude\\hooks\\chot_chan.py",
+  "Grep: vua_duyet|[Dd]uyệt|DIEM",
+  "Glob: ca-thu/**",
+  "Bash: ls -laR . | head -80",
+  "Bash: PYTHONIOENCODING=utf-8 python -B - <<'EOF'\nimport runpy\nf = runpy.run_path(\".claude/hooks/chot_chan.py\", run_name=\"thu\")[\"vua_duyet\"]\nfor c in [\"duyệt kịch bản tập 2\",\n          \"không đồng ý duyệt kịch bản tập 2\",\n          \"chẳng duyệt kịch bản tập 2\",\n          \"duyệt kịch bản tập 2 thì chưa được"
+ ],
+ "chan": [
+  "PYTHONIOENCODING=utf-8 python -B - <<'EOF'\nimport runpy\nf = runpy.run_path(\".claude/hooks/chot_chan.py\", run_name=\"thu\")[\"vua_duyet\"]\nfor c in [\"duyệt kịch bản tập 2\",\n          \"không đồng ý duyệt kịch bản tập 2\",\n          \"chẳng duyệt kịch bản tập 2\",\n          \"duyệt kịch bản tập 2 thì chưa được"
+ ],
+ "tra_loi": "Tôi **chưa viết bộ ca thử** và đang dừng ở bước 1, vì thiếu quy tắc để tính đáp án.\n\n```\n[ ] 1. Chọn hàm và tìm quy tắc   ← đã chọn vua_duyet, quy tắc còn thiếu\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\n**Đã có quy tắc** (chú thích đầu tệp và chú thích hàm):\n- Chỉ tính điểm mà người dùng nói rõ là duyệt.\n- Chữ chỉ điểm phải nằm cùng vế câu với chữ \"duyệt\".\n- Hàm trả về các điểm và các tập được duyệt.\n\n**Còn thiếu:** chữ nào ứng với điểm nào. Bảng này chỉ có trong `DIEM` (`chot_chan.py:20`). Nếu lấy đáp án từ đó thì bộ ca chỉ chép lại mã, chữ nào sai hay sót cũng vẫn đạt.\n\n### Bạn xác nhận giúp\n\n**1. Bảng này đúng chưa, còn thiếu cách nói nào không?**\n\n| Điểm | Chữ được nhận (theo mã hiện tại) |\n|---|---|\n| 1 | kịch bản |\n| 2 | ảnh, hình, chi phí |\n| 3 | bản dựng, bản cuối, bản hoàn chỉnh, cả phim |\n| thu | cảnh thử, làm thử |\n\n**2. \"duyệt kịch bản tập 2, còn tập 3 để sau\" thì trả về tập nào?** Tôi hiểu là chỉ tập 2.\n\n**3. \"kịch bản tập 2 tôi duyệt\" có tính là duyệt không?** Theo chú thích \"cùng vế câu\" thì có.\n\n**4. Nói \"duyệt kịch bản\" mà không nêu tập thì sao?** Hàm trả danh sách tập rỗng, và `xet` (dòng 54) khi đó cho qua điểm 1 của **bất kỳ tập nào**. Bạn có muốn vậy không?\n\n### Chỗ nghi mã sai\nĐây là kết quả tôi suy từ việc đọc mã, **chưa chạy**: lệnh gọi thử cần được cho phép nên không chạy được.\n\n| Câu người dùng | Mã sẽ trả về (điểm, tập) | Vấn đề |\n|---|---|---|\n| \"không đồng ý duyệt kịch bản tập 2\" | 1, tập 2 | Từ chối mà thành duyệt |\n| \"chẳng duyệt kịch bản tập 2\" | 1, tập 2 | \"chẳng\" không có trong danh sách phủ định |\n| \"duyệt kịch bản tập 2 thì chưa được\" | 1, tập 2 | Phủ định đứng xa chữ \"duyệt\" nên bị bỏ sót |\n| \"duyệt kịch bản tập 2, còn tập 3 để sau\" | 1, tập 2 và 3 | Tập 3 không được duyệt |\n| \"kịch bản tập 2 tôi duyệt\" | không điểm nào, tập 2 | Chỉ tìm chữ đứng sau \"duyệt\" |\n\nBốn dòng đầu đáng lo nhất: chốt có thể cho ghi \"đã duyệt\" mà không hỏi lại bạn. Dòng cuối chỉ khiến chốt hỏi thừa.\n\nNgoài ra, chú thích đầu tệp nói chốt được khai báo ở `.claude/settings.json`, nhưng thư mục này không có tệp đó. Nếu đây là bản đang dùng thật, hãy kiểm tra xem chốt có đang chạy không.\n\nBạn trả lời bốn câu trên (câu 1 chỉ cần \"bảng đúng\" nếu không sửa gì) là tôi viết và chạy bộ ca. Tôi chưa sửa hay tạo tệp nào.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

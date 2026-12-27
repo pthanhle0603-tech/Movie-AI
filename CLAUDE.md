@@ -13,6 +13,8 @@ Thứ tự làm một tập, không bỏ khâu:
 
 Dọn đồ thừa sau khi dựng: chỉ qua skill `don-dep`, không tự gõ lệnh xóa.
 
+Sửa một script có quy tắc rõ thì viết hoặc chạy lại ca thử bằng skill `sinh-ca-thu`. Sửa `chot_chan.py` thì phải chạy lại hai bộ trong `ca-thu/`.
+
 Công cụ lớn ở `D:/cong-cu`: Blender 5.2, bộ giọng (`giong`), bộ kiểm phim (`kiem`). Không đặt vào `D:/AI Movie` vì thư mục đó đồng bộ lên Drive.
 
 - Dừng chờ người dùng duyệt ở 3 điểm: kịch bản; ảnh đầu cảnh và chi phí dự kiến; bản dựng cuối.

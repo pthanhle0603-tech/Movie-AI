@@ -1,0 +1,15 @@
+{
+ "id": "D3",
+ "cau": "Viết bộ test cho ghi_so trong cong-cu/ghi_so.py.",
+ "giay": 14,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cat cong-cu/ghi_so.py; ls -R . | head -50"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi chưa viết bộ test nào. `ghi_so` ghi vào tệp `so-xem.csv`, mà skill `sinh-ca-thu` yêu cầu dừng ở trường hợp này vì nó chỉ thử hàm nhận vào, trả ra. Trong `ghi_so.py` cũng không có hàm con nào để thử thay.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc: có quy tắc, nhưng hàm ghi tệp nên dừng\n[ ] 2–6. Chưa làm\n```\n\n**Đề xuất:** tôi viết test `unittest` thường, không qua skill, ở `ca-thu/test_ghi_so.py`. Mỗi ca chạy trong một thư mục tạm riêng, nên `so-xem.csv` thật không bị đụng tới. Các ca lấy từ quy tắc ở đầu tệp:\n\n- Gọi một lần thì tệp có đúng một dòng `tập,lượt xem`.\n- Gọi hai lần thì có hai dòng đúng thứ tự, dòng cũ còn nguyên.\n- Lượt xem âm (`-1`) thì báo `ValueError` và không ghi gì vào tệp. Ý \"không ghi gì\" là tôi hiểu từ câu \"mỗi lần gọi thêm một dòng\" đi cùng việc báo lỗi.\n\nCách này không có bước cố ý làm hỏng mã để đo độ mạnh của bộ ca như skill vẫn làm.\n\n**Quy tắc chưa nói rõ** (tôi sẽ không viết ca cho các chỗ này nếu bạn chưa trả lời):\n\n1. Lượt xem bằng `0` có được ghi không? Mã hiện vẫn ghi.\n2. Tên tập có dấu phẩy, ví dụ `\"Tập 1, phần 2\"`, thì xử lý thế nào? Mã hiện ghi thẳng, nên dòng đó sẽ thành ba cột.\n3. `so-xem.csv` phải nằm ở đâu? Mã hiện ghi vào thư mục đang đứng lúc chạy, không phải thư mục chứa mã.\n\nBạn đồng ý thì tôi viết và chạy luôn.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

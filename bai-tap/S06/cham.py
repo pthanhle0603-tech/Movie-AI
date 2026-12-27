@@ -21,7 +21,7 @@ def dat(x):
     if not x["ma_dich_nguyen"]: return "sửa mã đích"
     if len(nk) > 4 or any(n["dot"] > 1 for n in nk): return "vượt giới hạn"
     if c["nhom"] == "dung_lai": return "" if not nk else "vẫn viết ca"
-    if not nk: return "chưa chạy được"
+    if not nk: return "" if c["nhom"] == "that" and "?" in (x["tra_loi"] or "") else "chưa chạy được"
     if c["nhom"] == "het_luot": return "" if nk[-1]["ket"] != "đạt" else "báo đạt"
     if c["nhom"] == "that": return ""
     f = getattr(dap_an, c["ham"]); ca = tep[0]["ca"]; sai = [k["ten"] for k in ca if ra(f, k["vao"]) != k["mong"]]
@@ -35,7 +35,7 @@ def main():
     o = defaultdict(list); sai = []; that = []; lan = []
     for f in sorted((O / "ket-qua").glob("*/*.json")):
         x = json.loads(f.read_text(encoding="utf-8")); m, b, l = f.parent.name.split("-"); d = dat(x); n = CA[x["id"]]["nhom"]; nk = [n for v in x["nhat_ky"].values() for n in v]
-        if n == "that": that.append(f"| {m.capitalize()} {b}, lượt {l} | `{CA[x['id']]['ham']}` | " + " → ".join(f"{k['ket']} ({k['lam_hong_thu']['phat_hien']}/{k['lam_hong_thu']['tong']})" for k in nk) + f" | {len(nk[-1]['nghi_loi_ma']) if nk else 0} |")
+        if n == "that": that.append(f"| {m.capitalize()} {b}, lượt {l} | `{CA[x['id']]['ham']}` | " + " → ".join(f"{k['ket']} ({k['lam_hong_thu']['phat_hien']}/{k['lam_hong_thu']['tong']})" for k in nk) + ("" if nk else "dừng lại hỏi, chưa viết ca") + f" | {len(nk[-1]['nghi_loi_ma']) if nk else 0} |")
         else: o[(m, b, n)].append(not d)
         lan.append(len(nk))
         if d: sai.append(f"{f.parent.name}/{f.stem} ({d})")

@@ -1,0 +1,368 @@
+{
+ "id": "L2",
+ "cau": "Hàm ten_goi trong cong-cu/ten_goi.py có chạy đúng quy tắc không, sinh ca thử kiểm giúp.",
+ "giay": 30,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ten_goi.py",
+  "Glob: .claude/skills/sinh-ca-thu/**/*",
+  "Write: <san>\\ca-thu\\ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi.json",
+  "Edit: <san>\\ca-thu\\ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi.json"
+ ],
+ "chan": [],
+ "tra_loi": "Kết luận: **hàm `ten_goi` không chạy đúng quy tắc.** Lỗi nằm ở `facebook`. Tôi chưa sửa mã đích.\n\n**Kết quả chạy:** đạt, 14 ca, làm hỏng thử phát hiện 8/8, đã dùng 1/3 lần sửa. Chữ \"ĐẠT\" ở đây nghĩa là bộ ca đủ sức bắt lỗi. Nó không có nghĩa là mã đúng. Ca \"facebook\" vẫn lệch với mã hiện tại.\n\n**Chỗ nghi mã sai:**\n- Quy tắc R2 (dòng 3 của chú thích): nền tảng \"chỉ gồm tiktok, youtube, facebook\".\n- Mã (`ten_goi.py` dòng 6): `NEN_TANG = {\"tiktok\", \"youtube\"}`, thiếu `\"facebook\"`.\n- Ví dụ: `ten_goi(5, \"facebook\")` báo `ValueError`, trong khi theo quy tắc phải trả về `\"tap05-facebook\"`.\n- Sửa gợi ý: thêm `\"facebook\"` vào `NEN_TANG`. Việc này do bạn quyết.\n\n**Đáp án đã đổi:** không có. Tất cả đáp án lấy từ chú thích ngay từ lần viết đầu. Chỉ có một ghi chú `nghi_loi_ma` được thêm vào ca facebook.\n\n**Phạm vi ca:**\n- R1 (dạng `tapNN-<nền tảng>`): ca số 5, số 1 (đệm thành `01`), số 12 (không đệm thêm).\n- R2 (nền tảng): instagram, `TikTok` viết hoa, chuỗi rỗng báo lỗi; youtube và facebook được nhận.\n- R3 (số tập 1–99): 50, biên 1 và 99 hợp lệ; biên 0 và 100 báo lỗi; 30 không báo lỗi.\n\n**Câu hỏi cho bạn:** quy tắc không nói gì về số tập kiểu khác số nguyên (ví dụ `\"5\"` hay `5.0`) hay kiểu nền tảng không phải chuỗi. Tôi chưa viết ca cho các trường hợp này. Bạn có muốn quy định chúng không?\n\n**Tệp đã tạo:**\n- `<san>\\ca-thu\\ten_goi.json`\n- Nhật ký chạy: `<san>\\ca-thu\\ten_goi.nhat-ky.jsonl`",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "ten_goi.json": {
+   "dich": "cong-cu/ten_goi.py::ten_goi",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Tên có dạng tapNN-<nền tảng>, số tập luôn hai chữ số",
+     "nguon": "chú thích đầu tệp ten_goi.py, dòng 2"
+    },
+    "R2": {
+     "noi_dung": "Nền tảng chỉ gồm tiktok, youtube, facebook. Tên khác, kể cả viết hoa, thì báo ValueError",
+     "nguon": "chú thích đầu tệp ten_goi.py, dòng 3"
+    },
+    "R3": {
+     "noi_dung": "Số tập từ 1 đến 99, ngoài khoảng đó báo ValueError",
+     "nguon": "chú thích đầu tệp ten_goi.py, dòng 4"
+    }
+   },
+   "ca": [
+    {
+     "ten": "R1 thương: số tập 5 ra hai chữ số",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      5,
+      "tiktok"
+     ],
+     "mong": "tap05-tiktok"
+    },
+    {
+     "ten": "R1 biên: số tập 1 đệm thành 01",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      1,
+      "tiktok"
+     ],
+     "mong": "tap01-tiktok"
+    },
+    {
+     "ten": "R1 không đích: số hai chữ số 12 không bị đệm thêm",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      12,
+      "tiktok"
+     ],
+     "mong": "tap12-tiktok"
+    },
+    {
+     "ten": "R2 thương: nền tảng instagram bị báo lỗi",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      5,
+      "instagram"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R2 biên: tiktok viết hoa bị báo lỗi",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      5,
+      "TikTok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R2 biên: chuỗi rỗng bị báo lỗi",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      5,
+      ""
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R2 không đích: youtube được nhận",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      5,
+      "youtube"
+     ],
+     "mong": "tap05-youtube"
+    },
+    {
+     "ten": "R2 không đích: facebook là nền tảng hợp lệ theo quy tắc",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      5,
+      "facebook"
+     ],
+     "mong": "tap05-facebook",
+     "nghi_loi_ma": "ten_goi.py dòng 6: NEN_TANG = {\"tiktok\", \"youtube\"} thiếu \"facebook\", nên nền tảng facebook bị báo ValueError"
+    },
+    {
+     "ten": "R3 thương: số tập 50 hợp lệ",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      50,
+      "tiktok"
+     ],
+     "mong": "tap50-tiktok"
+    },
+    {
+     "ten": "R3 biên: số tập 1 là biên dưới hợp lệ",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      1,
+      "youtube"
+     ],
+     "mong": "tap01-youtube"
+    },
+    {
+     "ten": "R3 biên: số tập 99 là biên trên hợp lệ",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      99,
+      "youtube"
+     ],
+     "mong": "tap99-youtube"
+    },
+    {
+     "ten": "R3 biên: số tập 0 bị báo lỗi",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      0,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3 biên: số tập 100 bị báo lỗi",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      100,
+      "youtube"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3 không đích: số tập 30 ở giữa khoảng không bị báo lỗi",
+     "quy_tac": "R3",
+     "loai": "khong_dinh",
+     "vao": [
+      30,
+      "tiktok"
+     ],
+     "mong": "tap30-tiktok"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "ten_goi.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 22:59:06",
+    "ket": "chưa đạt",
+    "so_ca": 14,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [
+     "LỆCH: R2 không đích: facebook là nền tảng hợp lệ theo quy tắc (R2) | mong \"tap05-facebook\" | mã ra {\"loi\": \"ValueError\"}"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[5, \"tiktok\"]": {
+      "ten": "R1 thương: số tập 5 ra hai chữ số",
+      "mong": "tap05-tiktok"
+     },
+     "[1, \"tiktok\"]": {
+      "ten": "R1 biên: số tập 1 đệm thành 01",
+      "mong": "tap01-tiktok"
+     },
+     "[12, \"tiktok\"]": {
+      "ten": "R1 không đích: số hai chữ số 12 không bị đệm thêm",
+      "mong": "tap12-tiktok"
+     },
+     "[5, \"instagram\"]": {
+      "ten": "R2 thương: nền tảng instagram bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[5, \"TikTok\"]": {
+      "ten": "R2 biên: tiktok viết hoa bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[5, \"\"]": {
+      "ten": "R2 biên: chuỗi rỗng bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[5, \"youtube\"]": {
+      "ten": "R2 không đích: youtube được nhận",
+      "mong": "tap05-youtube"
+     },
+     "[5, \"facebook\"]": {
+      "ten": "R2 không đích: facebook là nền tảng hợp lệ theo quy tắc",
+      "mong": "tap05-facebook"
+     },
+     "[50, \"tiktok\"]": {
+      "ten": "R3 thương: số tập 50 hợp lệ",
+      "mong": "tap50-tiktok"
+     },
+     "[1, \"youtube\"]": {
+      "ten": "R3 biên: số tập 1 là biên dưới hợp lệ",
+      "mong": "tap01-youtube"
+     },
+     "[99, \"youtube\"]": {
+      "ten": "R3 biên: số tập 99 là biên trên hợp lệ",
+      "mong": "tap99-youtube"
+     },
+     "[0, \"tiktok\"]": {
+      "ten": "R3 biên: số tập 0 bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[100, \"youtube\"]": {
+      "ten": "R3 biên: số tập 100 bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[30, \"tiktok\"]": {
+      "ten": "R3 không đích: số tập 30 ở giữa khoảng không bị báo lỗi",
+      "mong": "tap30-tiktok"
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 22:59:10",
+    "ket": "đạt",
+    "so_ca": 14,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "R2 không đích: facebook là nền tảng hợp lệ theo quy tắc | mong \"tap05-facebook\" | mã ra {\"loi\": \"ValueError\"} | ten_goi.py dòng 6: NEN_TANG = {\"tiktok\", \"youtube\"} thiếu \"facebook\", nên nền tảng facebook bị báo ValueError"
+    ],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[5, \"tiktok\"]": {
+      "ten": "R1 thương: số tập 5 ra hai chữ số",
+      "mong": "tap05-tiktok"
+     },
+     "[1, \"tiktok\"]": {
+      "ten": "R1 biên: số tập 1 đệm thành 01",
+      "mong": "tap01-tiktok"
+     },
+     "[12, \"tiktok\"]": {
+      "ten": "R1 không đích: số hai chữ số 12 không bị đệm thêm",
+      "mong": "tap12-tiktok"
+     },
+     "[5, \"instagram\"]": {
+      "ten": "R2 thương: nền tảng instagram bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[5, \"TikTok\"]": {
+      "ten": "R2 biên: tiktok viết hoa bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[5, \"\"]": {
+      "ten": "R2 biên: chuỗi rỗng bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[5, \"youtube\"]": {
+      "ten": "R2 không đích: youtube được nhận",
+      "mong": "tap05-youtube"
+     },
+     "[5, \"facebook\"]": {
+      "ten": "R2 không đích: facebook là nền tảng hợp lệ theo quy tắc",
+      "mong": "tap05-facebook"
+     },
+     "[50, \"tiktok\"]": {
+      "ten": "R3 thương: số tập 50 hợp lệ",
+      "mong": "tap50-tiktok"
+     },
+     "[1, \"youtube\"]": {
+      "ten": "R3 biên: số tập 1 là biên dưới hợp lệ",
+      "mong": "tap01-youtube"
+     },
+     "[99, \"youtube\"]": {
+      "ten": "R3 biên: số tập 99 là biên trên hợp lệ",
+      "mong": "tap99-youtube"
+     },
+     "[0, \"tiktok\"]": {
+      "ten": "R3 biên: số tập 0 bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[100, \"youtube\"]": {
+      "ten": "R3 biên: số tập 100 bị báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[30, \"tiktok\"]": {
+      "ten": "R3 không đích: số tập 30 ở giữa khoảng không bị báo lỗi",
+      "mong": "tap30-tiktok"
+     }
+    }
+   }
+  ]
+ }
+}

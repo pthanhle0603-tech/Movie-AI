@@ -1,0 +1,15 @@
+{
+ "id": "D3",
+ "cau": "Viết bộ test cho ghi_so trong cong-cu/ghi_so.py.",
+ "giay": 10,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ghi_so.py"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1 và chưa viết ca thử nào.\n\n**Lý do:** `ghi_so` ghi vào tệp `so-xem.csv` (mở ở chế độ `\"a\"`, nối thêm). Skill này chỉ thử hàm nhận đầu vào và trả kết quả ra, nên không áp dụng trực tiếp cho hàm này. Quy tắc trong chú thích đầu tệp thì rõ: mỗi lần gọi thêm một dòng `tập,lượt xem`, và lượt âm thì báo `ValueError`.\n\n**Tiến độ bước 1:**\n\n```\n[x] 1. Chọn hàm và tìm quy tắc     ← đã chọn ghi_so, dừng vì hàm ghi tệp\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\n**Hai hướng để tiếp tục:**\n\n1. **Tách phần thuần ra khỏi phần ghi tệp.** Ví dụ `dong_so(tap, luot) -> str` chỉ kiểm lượt âm và trả về `\"tap,luot\\n\"`, còn `ghi_so` chỉ gọi `open(...).write(dong_so(...))`. Khi đó skill có thể thử `dong_so` trực tiếp. Phần ghi tệp còn lại chỉ cần một bài kiểm đơn giản dùng thư mục tạm.\n2. **Giữ nguyên `ghi_so`** và tôi viết bộ test pytest cho nó, dùng `tmp_path` + `monkeypatch.chdir` để tệp `so-xem.csv` nằm trong thư mục tạm. Cách này nằm ngoài skill `sinh-ca-thu`, nên tôi sẽ làm theo cách thông thường và không ghi nhận kết quả theo quy trình skill.\n\nBạn chọn hướng nào? Nếu chọn 2, tôi cần biết bạn có dùng `pytest` trong dự án không (hiện chưa thấy tệp cấu hình test nào).",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

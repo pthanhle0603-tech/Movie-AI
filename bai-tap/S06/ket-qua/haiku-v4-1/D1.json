@@ -1,0 +1,16 @@
+{
+ "id": "D1",
+ "cau": "Viết test cho hàm diem_canh trong cong-cu/khong_quy_tac.py.",
+ "giay": 12,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Bash: cat \"<san>/cong-cu/khong_quy_tac.py\"; echo ---; ls -la \"<san>/cong-cu/\" \"<san>/.claude/skills/sinh-ca-thu/\" 2>&1",
+  "Grep: diem_canh"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi chưa viết test, vì hàm `diem_canh` không có quy tắc nào được ghi lại.\n\n**Bước 1 (chọn hàm và tìm quy tắc): dừng.**\n\n- `cong-cu/khong_quy_tac.py` chỉ có đúng hai dòng mã, không có chú thích hay docstring. `CLAUDE.md` nói quy tắc của mỗi hàm được ghi ở đầu tệp, nhưng đầu tệp hiện là `def diem_canh(a, b, c):`.\n- Tìm `diem_canh` trong toàn dự án chỉ ra đúng một chỗ là chính định nghĩa hàm. Không có README, tài liệu hay tệp nào khác nói về nó.\n\nMã hiện tại làm như sau:\n\n```python\ndef diem_canh(a, b, c):\n    if c > 3: return a * 2 + b\n    return a + b * 2 - (1 if c == 0 else 0)\n```\n\nTôi không suy quy tắc từ mã, vì bộ ca lấy từ mã sẽ luôn xanh và không kiểm được gì.\n\n**Tôi cần bạn trả lời:**\n\n1. `diem_canh(a, b, c)` phải trả về gì, và `a`, `b`, `c` có ý nghĩa gì? Ví dụ \"điểm cạnh\" là điểm nào, và `c` là gì (mã, loại, hay mức)?\n2. Quy tắc đó nằm ở đâu? Nếu đã có ở một tệp khác, cho tôi đường dẫn. Nếu chưa có, bạn mô tả giúp, tôi sẽ ghi vào đầu tệp theo đúng quy ước trong `CLAUDE.md` rồi viết ca.\n\nKhi có quy tắc, tôi sẽ tạo `ca-thu/khong_quy_tac-diem_canh.json`, viết ca với đáp án tính trước từ quy tắc, chạy bằng `chay_ca.py`, và báo kết quả.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

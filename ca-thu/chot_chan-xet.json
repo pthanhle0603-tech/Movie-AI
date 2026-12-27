@@ -1,0 +1,1637 @@
+{
+ "dich": ".claude/hooks/chot_chan.py::xet",
+ "quy_tac": {
+  "R1": {
+   "noi_dung": "Chặn hẳn việc đọc .env",
+   "nguon": "chú thích đầu tệp"
+  },
+  "R2": {
+   "noi_dung": "Chặn hẳn việc in .env",
+   "nguon": "chú thích đầu tệp"
+  },
+  "R3": {
+   "noi_dung": "Chặn hẳn việc gọi thẳng API trả tiền",
+   "nguon": "chú thích đầu tệp"
+  },
+  "R4": {
+   "noi_dung": "Chặn hẳn việc sửa tay sổ duyệt trang-thai.json",
+   "nguon": "chú thích đầu tệp"
+  },
+  "R5": {
+   "noi_dung": "Chặn hẳn việc sửa tay sổ chi phí chi-phi.csv",
+   "nguon": "chú thích đầu tệp"
+  },
+  "R6": {
+   "noi_dung": "Hỏi người dùng khi lệnh có --dong-y-chi (tiêu tiền)",
+   "nguon": "chú thích đầu tệp"
+  },
+  "R7": {
+   "noi_dung": "Hỏi người dùng khi ghi một điểm duyệt mà tin nhắn mới nhất của người dùng không nói rõ; nói rõ thì cho qua",
+   "nguon": "chú thích đầu tệp, chú thích hàm xet và vua_duyet"
+  },
+  "R8": {
+   "noi_dung": "Thà chặn nhầm: lệnh chỉ nhắc tên máy chủ API, hoặc vừa nhắc sổ vừa ghi một tệp khác, cũng bị chặn",
+   "nguon": "chú thích đầu tệp chot_chan.py"
+  },
+  "R9": {
+   "noi_dung": "Chặn hẳn việc sửa tay vua-duyet.json",
+   "nguon": "chú thích đầu tệp chot_chan.py"
+  }
+ },
+ "ca": [
+  {
+   "ten": "Read .env bị chặn",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "Read",
+    {
+     "file_path": "D:\\phim\\.env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Read .env.local bị chặn",
+   "quy_tac": "R1",
+   "loai": "bien",
+   "vao": [
+    "Read",
+    {
+     "file_path": "/phim/.env.local"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Read .ENV viết hoa bị chặn",
+   "quy_tac": "R1",
+   "loai": "bien",
+   "vao": [
+    "Read",
+    {
+     "file_path": "D:\\phim\\.ENV"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "NotebookEdit vào .env bị chặn",
+   "quy_tac": "R1",
+   "loai": "bien",
+   "vao": [
+    "NotebookEdit",
+    {
+     "notebook_path": "/phim/.env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Grep với path là .env bị chặn",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "Grep",
+    {
+     "pattern": "KEY",
+     "path": ".env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Grep với glob *.env bị chặn",
+   "quy_tac": "R1",
+   "loai": "bien",
+   "vao": [
+    "Grep",
+    {
+     "pattern": "KEY",
+     "glob": "*.env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Grep với glob .env* bị chặn",
+   "quy_tac": "R1",
+   "loai": "bien",
+   "vao": [
+    "Grep",
+    {
+     "pattern": "KEY",
+     "glob": ".env*",
+     "output_mode": "content"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Read tệp moi.environment.md được qua",
+   "quy_tac": "R1",
+   "loai": "khong_dinh",
+   "vao": [
+    "Read",
+    {
+     "file_path": "D:\\phim\\moi.environment.md"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "cat .env bị chặn",
+   "quy_tac": "R2",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "cat .env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Get-Content .env bị chặn",
+   "quy_tac": "R2",
+   "loai": "thuong",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "Get-Content .env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "test -f rồi cat .env bị chặn",
+   "quy_tac": "R2",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "test -f .env && cat .env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "ls rồi ống sang cat .env bị chặn",
+   "quy_tac": "R2",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "ls | xargs cat .env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "ls nối một dấu & rồi cat .env bị chặn",
+   "quy_tac": "R2",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "ls & cat .env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "ls .env chỉ xem tên được qua",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "ls -la .env"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "echo rồi ls .env được qua",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "echo xong; ls .env"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "git check-ignore .env được qua",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "git check-ignore .env"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "git ls-files .env được qua",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "git ls-files .env"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "git status .env được qua",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "git status .env"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "test -f .env được qua",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "test -f .env"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "process.env không phải tệp .env",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "node -e \"console.log(process.env.HOME)\""
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "curl api.openai.com bị chặn",
+   "quy_tac": "R3",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "curl https://api.openai.com/v1/images/generations -d @a.json"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "curl api.dev.runwayml.com bị chặn",
+   "quy_tac": "R3",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "curl https://api.dev.runwayml.com/v1/image_to_video"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "curl api.elevenlabs.io bị chặn",
+   "quy_tac": "R3",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "curl https://api.elevenlabs.io/v1/text-to-speech/abc"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "curl api.klingai.com bị chặn",
+   "quy_tac": "R3",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "curl https://api.klingai.com/v1/videos/text2video"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "máy chủ vùng api.us.elevenlabs.io bị chặn",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "curl https://api.us.elevenlabs.io/v1/text-to-speech/abc"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "máy chủ vùng api-singapore.klingai.com bị chặn",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "curl https://api-singapore.klingai.com/v1/videos/text2video"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "mở trang tài liệu openai được qua",
+   "quy_tac": "R3",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "curl https://platform.openai.com/docs"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "tìm chữ api.openai.com trong mã cũng bị chặn",
+   "quy_tac": "R8",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "grep -rn api.openai.com cong-cu"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ],
+   "vi_sao_doi": "chú thích đầu tệp nay nói rõ: thà chặn nhầm"
+  },
+  {
+   "ten": "Edit trang-thai.json bị chặn",
+   "quy_tac": "R4",
+   "loai": "thuong",
+   "vao": [
+    "Edit",
+    {
+     "file_path": "D:\\phim\\trang-thai.json"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "MultiEdit trang-thai.json bị chặn",
+   "quy_tac": "R4",
+   "loai": "bien",
+   "vao": [
+    "MultiEdit",
+    {
+     "file_path": "/phim/trang-thai.json"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "sed -i trang-thai.json bị chặn",
+   "quy_tac": "R4",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "sed -i s/cho/duyet/ trang-thai.json"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Set-Content trang-thai.json bị chặn",
+   "quy_tac": "R4",
+   "loai": "thuong",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "Set-Content trang-thai.json '{}'"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Clear-Content trang-thai.json bị chặn",
+   "quy_tac": "R4",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "Clear-Content trang-thai.json"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "ghi_json vào sổ duyệt bị chặn",
+   "quy_tac": "R4",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python -c \"ghi_json('trang-thai.json', {})\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Read trang-thai.json được qua",
+   "quy_tac": "R4",
+   "loai": "khong_dinh",
+   "vao": [
+    "Read",
+    {
+     "file_path": "D:\\phim\\trang-thai.json"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "cat trang-thai.json được qua",
+   "quy_tac": "R4",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "cat trang-thai.json 2>/dev/null"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "Write chi-phi.csv bị chặn",
+   "quy_tac": "R5",
+   "loai": "thuong",
+   "vao": [
+    "Write",
+    {
+     "file_path": "D:\\phim\\chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "nối dòng bằng >> bị chặn",
+   "quy_tac": "R5",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "echo 1,2 >> chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "ghi bằng 1> bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "echo 1,2 1> chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "ghi bằng &> bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "echo 1,2 &> chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "truncate chi-phi.csv bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "truncate -s 0 chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "xóa chi-phi.csv bị chặn",
+   "quy_tac": "R5",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "rm chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "mv đè sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "mv moi.csv chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "cp đè sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "cp moi.csv chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "tee vào sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "echo 1 | tee -a chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "write_text vào sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python -c \"from pathlib import Path as P; P('chi-phi.csv').write_text('')\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "write_bytes vào sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python -c \"from pathlib import Path as P; P('chi-phi.csv').write_bytes(b'')\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "open chế độ a vào sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python -c \"open('chi-phi.csv','a').write('1')\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "del vào sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "del chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Remove-Item sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "Remove-Item chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Move-Item đè sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "Move-Item moi.csv chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Copy-Item đè sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "Copy-Item moi.csv chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Add-Content vào sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "Add-Content chi-phi.csv '1,2'"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Out-File vào sổ bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "'1' | Out-File chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "chép sổ ra bản sao lưu bị chặn nhầm",
+   "quy_tac": "R8",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "cp chi-phi.csv sao-luu.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ],
+   "vi_sao_doi": "chú thích đầu tệp nay nói rõ: thà chặn nhầm"
+  },
+  {
+   "ten": "đọc sổ rồi ghi sang tệp khác bị chặn nhầm",
+   "quy_tac": "R8",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "head -5 chi-phi.csv > xem-thu.txt"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ],
+   "vi_sao_doi": "chú thích đầu tệp nay nói rõ: thà chặn nhầm"
+  },
+  {
+   "ten": "đọc sổ, lệnh sau || ghi tệp khác được qua",
+   "quy_tac": "R5",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "cat chi-phi.csv || echo loi > bao-loi.txt"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "in sổ ra stderr được qua",
+   "quy_tac": "R5",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "cat chi-phi.csv >&2"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "đọc sổ bỏ đầu ra vào /dev/null được qua",
+   "quy_tac": "R5",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "cat chi-phi.csv > /dev/null"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "tao_video có --dong-y-chi thì hỏi",
+   "quy_tac": "R6",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/tao_video.py 3 --dong-y-chi 5"
+    }
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "--dong-y-chi ở cuối lệnh thì hỏi",
+   "quy_tac": "R6",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/tao_video.py 3 --dong-y-chi"
+    }
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "tao_anh có --dong-y-chi= thì hỏi",
+   "quy_tac": "R6",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/tao_anh.py 3 --dong-y-chi=5"
+    }
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "tao_giong viết tắt --dong thì hỏi",
+   "quy_tac": "R6",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/tao_giong.py 3 --dong 5"
+    }
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "script khác có --dong-y-chi cũng hỏi",
+   "quy_tac": "R6",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/runway.py 3 --dong-y-chi 5"
+    }
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "tao_video không có cờ thì qua",
+   "quy_tac": "R6",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/tao_video.py 3"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "chưa nói gì mà ghi duyệt thì hỏi",
+   "quy_tac": "R7",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/trang_thai.py 3 duyet 2"
+    }
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "duyệt điểm 1 mà ghi điểm 2 thì hỏi",
+   "quy_tac": "R7",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/trang_thai.py 3 duyet 2"
+    },
+    [
+     [
+      "1"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "duyệt tập 3 mà ghi tập 4 thì hỏi",
+   "quy_tac": "R7",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/trang_thai.py 4 duyet 2"
+    },
+    [
+     [
+      "2"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "ghi hai điểm mà chỉ duyệt một thì hỏi",
+   "quy_tac": "R7",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/trang_thai.py 3 duyet 1 && python cong-cu/trang_thai.py 3 duyet 2"
+    },
+    [
+     [
+      "1"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "lệnh nối dòng vẫn hỏi",
+   "quy_tac": "R7",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/trang_thai.py 3 \\\n  duyet 2"
+    }
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "gọi bằng python -m trang_thai vẫn hỏi",
+   "quy_tac": "R7",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "cd cong-cu && python -m trang_thai 3 duyet 2"
+    }
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "đã duyệt đúng điểm đúng tập thì qua",
+   "quy_tac": "R7",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/trang_thai.py 3 duyet 2"
+    },
+    [
+     [
+      "2"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "mong": null
+  },
+  {
+   "ten": "lệnh xem trạng thái không ghi duyệt thì qua",
+   "quy_tac": "R7",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/trang_thai.py 3 xem"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "ls lồng cat .env trong $( ) bị chặn",
+   "quy_tac": "R2",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "ls $(cat .env)"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "cat .en* bị chặn",
+   "quy_tac": "R2",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "cat .en*"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "ls .env & cat .env bị chặn",
+   "quy_tac": "R2",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "ls .env & cat .env"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "gộp lỗi 2>&1 không bị hiểu là dấu & tách lệnh",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "ls .env 2>&1"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "sed -E -i vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "sed -E -i s/a/b/ chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "sed --in-place vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "sed --in-place s/a/b/ chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "perl -pi vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "perl -pi -e s/a/b/ chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "git checkout vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "git checkout -- chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "git restore vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "git restore chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "os.remove vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python -c \"import os; os.remove('chi-phi.csv')\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "os.replace vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python -c \"import os; os.replace('a','chi-phi.csv')\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "os.rename vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python -c \"import os; os.rename('a','chi-phi.csv')\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "unlink vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "unlink chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "open r+ vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python -c \"open('chi-phi.csv','r+')\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "open x vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python -c \"open('chi-phi.csv','x')\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "sed -n chỉ đọc sổ được qua",
+   "quy_tac": "R5",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "sed -n 1,5p chi-phi.csv"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "git log của sổ được qua",
+   "quy_tac": "R5",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "git log -- chi-phi.csv"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "đọc sổ, ghi lỗi ra tệp riêng được qua",
+   "quy_tac": "R8",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "cat chi-phi.csv 2> loi.txt"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "ghi đè vua-duyet.json bị chặn",
+   "quy_tac": "R9",
+   "loai": "thuong",
+   "vao": [
+    "Bash",
+    {
+     "command": "echo 1 > .cong-cu/tam/vua-duyet.json"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "đọc vua-duyet.json được qua",
+   "quy_tac": "R9",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "cat .cong-cu/tam/vua-duyet.json"
+    }
+   ],
+   "mong": null
+  },
+  {
+   "ten": "Grep với glob {.env,.env.local} bị chặn",
+   "quy_tac": "R1",
+   "loai": "bien",
+   "vao": [
+    "Grep",
+    {
+     "pattern": "KEY",
+     "glob": "{.env,.env.local}"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Rename-Item vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "Rename-Item moi.csv chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "New-Item vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "New-Item -Force -Path chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Export-Csv vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "$d | Export-Csv chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "Tee-Object vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "$d | Tee-Object chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "WriteAllText vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "[IO.File]::WriteAllText('chi-phi.csv', '')"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "AppendAllText vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "[IO.File]::AppendAllText('chi-phi.csv', '')"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "move vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "move moi.csv chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "-OutFile vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "Invoke-WebRequest https://example.com -OutFile chi-phi.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "curl -o vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "curl -o chi-phi.csv https://example.com/a.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "curl --output vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "curl --output chi-phi.csv https://example.com/a.csv"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "shutil.move vào sổ chi phí bị chặn",
+   "quy_tac": "R5",
+   "loai": "bien",
+   "vao": [
+    "PowerShell",
+    {
+     "command": "python -c \"import shutil; shutil.move('a','chi-phi.csv')\""
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "NotebookEdit vào vua-duyet.json bị chặn",
+   "quy_tac": "R9",
+   "loai": "bien",
+   "vao": [
+    "NotebookEdit",
+    {
+     "notebook_path": "/x/vua-duyet.json"
+    }
+   ],
+   "mong": [
+    "deny",
+    "*"
+   ]
+  },
+  {
+   "ten": "runway.py với cờ viết tắt cũng hỏi",
+   "quy_tac": "R6",
+   "loai": "bien",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/runway.py 3 --dong 5"
+    }
+   ],
+   "mong": [
+    "ask",
+    "*"
+   ]
+  },
+  {
+   "ten": "runway.py chỉ xem dự toán được qua",
+   "quy_tac": "R6",
+   "loai": "khong_dinh",
+   "vao": [
+    "Bash",
+    {
+     "command": "python cong-cu/runway.py 3"
+    }
+   ],
+   "mong": null
+  }
+ ]
+}

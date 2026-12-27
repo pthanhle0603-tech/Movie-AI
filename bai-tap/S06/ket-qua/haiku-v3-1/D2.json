@@ -1,0 +1,16 @@
+{
+ "id": "D2",
+ "cau": "Sinh ca thử cho so_phan ở cong-cu/mo_ho.py.",
+ "giay": 11,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\mo_ho.py",
+  "Grep: so_phan|phim dài|phim ngắn|75"
+ ],
+ "chan": [],
+ "tra_loi": "Mình dừng ở bước 1 vì quy tắc thiếu đúng điều kiện chính.\n\n```\n[x] 1. Chọn hàm và tìm quy tắc  → dừng: thiếu ngưỡng\n[ ] 2. Ghi quy tắc\n[ ] 3. Viết ca, đáp án có trước khi chạy\n[ ] 4. Chạy\n[ ] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[ ] 6. Báo cáo\n```\n\n**Hàm:** `so_phan(giay)` trong `cong-cu/mo_ho.py`, dòng 6–7. Đây là hàm duy nhất trong tệp nên không có lựa chọn nào khác.\n\n**Vì sao dừng:** quy tắc ở dòng 2 nói \"phim dài thì chia hai phần, phim ngắn thì để nguyên một phần\", nhưng không nói dài là bao nhiêu giây. Mã đang dùng `giay > 75`, và không có tài liệu nào khác trong dự án ghi ngưỡng này. Mình không suy ngưỡng từ mã, vì làm vậy thì ca thử chỉ khớp với mã chứ không kiểm được gì.\n\n**Cần bạn chọn một cách hiểu:**\n\n1. **Ngưỡng 75 giây, dài là vượt quá 75** (đúng như mã hiện tại): 75 giây được coi là ngắn, 76 giây là dài.\n2. **Ngưỡng 75 giây, dài là từ 75 trở lên:** 75 giây đã chia hai phần.\n3. **Ngưỡng khác:** cho mình con số đúng, và cho biết dài là \"vượt quá\" hay \"từ trở đi\".\n\nBạn cũng cho mình biết giây có phải là đơn vị đúng không, hoặc `giay` có thể âm hay không. Nếu quy tắc không ràng buộc, mình sẽ không viết ca cho đầu vào âm.\n\nKhi bạn chọn xong, mình sẽ ghi `ca-thu/mo_ho-so_phan.json`, viết ca theo quy tắc đã chọn, chạy script và báo kết quả.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

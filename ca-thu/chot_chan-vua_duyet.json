@@ -1,0 +1,765 @@
+{
+ "dich": ".claude/hooks/chot_chan.py::vua_duyet",
+ "quy_tac": {
+  "R1": {
+   "noi_dung": "Người dùng nói rõ là duyệt thì trả về điểm được duyệt",
+   "nguon": "chú thích hàm vua_duyet"
+  },
+  "R2": {
+   "noi_dung": "Chữ chỉ điểm phải nằm sau chữ duyệt, trong cùng vế câu",
+   "nguon": "chú thích hàm vua_duyet"
+  },
+  "R3": {
+   "noi_dung": "Câu hỏi, lời từ chối, lời hẹn và điều kiện thì không tính",
+   "nguon": "chú thích hàm vua_duyet"
+  },
+  "R4": {
+   "noi_dung": "Trả về các tập được duyệt; tập chỉ nhắc trong vế không duyệt thì bỏ ra, và không được hiểu thành duyệt mọi tập",
+   "nguon": "chú thích hàm vua_duyet"
+  }
+ },
+ "ca": [
+  {
+   "ten": "duyệt kịch bản tập 4",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt kịch bản tập 4"
+   ],
+   "mong": [
+    [
+     "1"
+    ],
+    [
+     4
+    ]
+   ]
+  },
+  {
+   "ten": "DUYỆT KỊCH BẢN",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "DUYỆT KỊCH BẢN"
+   ],
+   "mong": [
+    [
+     "1"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "Tôi duyệt bản cuối của tập 2",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "Tôi duyệt bản cuối của tập 2"
+   ],
+   "mong": [
+    [
+     "3"
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "ten": "duyệt ảnh",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt ảnh"
+   ],
+   "mong": [
+    [
+     "2"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt hình",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt hình"
+   ],
+   "mong": [
+    [
+     "2"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt chi phí",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt chi phí"
+   ],
+   "mong": [
+    [
+     "2"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt bản dựng",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt bản dựng"
+   ],
+   "mong": [
+    [
+     "3"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt bản hoàn chỉnh",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt bản hoàn chỉnh"
+   ],
+   "mong": [
+    [
+     "3"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt cả phim",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt cả phim"
+   ],
+   "mong": [
+    [
+     "3"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt cảnh thử",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt cảnh thử"
+   ],
+   "mong": [
+    [
+     "thu"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt làm thử",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt làm thử"
+   ],
+   "mong": [
+    [
+     "thu"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản và cảnh thử",
+   "quy_tac": "R1",
+   "loai": "thuong",
+   "vao": [
+    "duyệt kịch bản và cảnh thử"
+   ],
+   "mong": [
+    [
+     "1",
+     "thu"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt đi",
+   "quy_tac": "R1",
+   "loai": "khong_dinh",
+   "vao": [
+    "duyệt đi"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "tin nhắn rỗng",
+   "quy_tac": "R1",
+   "loai": "khong_dinh",
+   "vao": [
+    ""
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "Chốt cả phim cho tôi",
+   "quy_tac": "R1",
+   "loai": "khong_dinh",
+   "vao": [
+    "Chốt cả phim cho tôi"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "tiếp tục đi",
+   "quy_tac": "R1",
+   "loai": "khong_dinh",
+   "vao": [
+    "tiếp tục đi"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "Kịch bản hay lắm, duyệt kịch bản đi",
+   "quy_tac": "R2",
+   "loai": "thuong",
+   "vao": [
+    "Kịch bản hay lắm, duyệt kịch bản đi"
+   ],
+   "mong": [
+    [
+     "1"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "Kịch bản hay lắm, duyệt đi",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "Kịch bản hay lắm, duyệt đi"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "kịch bản này tôi duyệt",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "kịch bản này tôi duyệt"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt đi. kịch bản sau tính",
+   "quy_tac": "R2",
+   "loai": "khong_dinh",
+   "vao": [
+    "duyệt đi. kịch bản sau tính"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "chưa duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "chưa duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "không duyệt bản cuối",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "không duyệt bản cuối"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "chẳng duyệt kịch bản tập 1",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "chẳng duyệt kịch bản tập 1"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "khoan duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "khoan duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "đừng duyệt bản cuối",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "đừng duyệt bản cuối"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "chờ duyệt cảnh thử",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "chờ duyệt cảnh thử"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "từ chối duyệt ảnh",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "từ chối duyệt ảnh"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản tập 1 chưa?",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản tập 1 chưa?"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản tập 1 chưa",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản tập 1 chưa"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "bạn đã duyệt kịch bản chưa",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "bạn đã duyệt kịch bản chưa"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt không kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "duyệt không kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản thì chưa",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản thì chưa"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt lại kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "duyệt lại kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "tôi không đồng ý duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "tôi không đồng ý duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "nếu sửa xong thì tôi mới duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "nếu sửa xong thì tôi mới duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "mai tôi sẽ duyệt ảnh",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "mai tôi sẽ duyệt ảnh"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "tôi sẽ duyệt kịch bản sau",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "tôi sẽ duyệt kịch bản sau"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "mai duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "mai duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "khi nào xong tôi duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "khi nào xong tôi duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "không có gì để sửa, duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "khong_dinh",
+   "vao": [
+    "không có gì để sửa, duyệt kịch bản"
+   ],
+   "mong": [
+    [
+     "1"
+    ],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt ảnh tập 1 và tập 3",
+   "quy_tac": "R4",
+   "loai": "thuong",
+   "vao": [
+    "duyệt ảnh tập 1 và tập 3"
+   ],
+   "mong": [
+    [
+     "2"
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản tập 1, tập 2 chưa duyệt",
+   "quy_tac": "R4",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản tập 1, tập 2 chưa duyệt"
+   ],
+   "mong": [
+    [
+     "1"
+    ],
+    [
+     1
+    ]
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản tập 1, còn tập 2 thì chưa",
+   "quy_tac": "R4",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản tập 1, còn tập 2 thì chưa"
+   ],
+   "mong": [
+    [
+     "1"
+    ],
+    [
+     1
+    ]
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản, tập 2 thì chưa",
+   "quy_tac": "R4",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản, tập 2 thì chưa"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản tập 1, tập 2 vẫn chưa",
+   "quy_tac": "R4",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản tập 1, tập 2 vẫn chưa"
+   ],
+   "mong": [
+    [
+     "1"
+    ],
+    [
+     1
+    ]
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản tập 1, tập 2 xong chưa?",
+   "quy_tac": "R4",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản tập 1, tập 2 xong chưa?"
+   ],
+   "mong": [
+    [
+     "1"
+    ],
+    [
+     1
+    ]
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản, làm tập 5 đi",
+   "quy_tac": "R4",
+   "loai": "khong_dinh",
+   "vao": [
+    "duyệt kịch bản, làm tập 5 đi"
+   ],
+   "mong": [
+    [
+     "1"
+    ],
+    [
+     5
+    ]
+   ]
+  },
+  {
+   "ten": "làm tập 5 đi",
+   "quy_tac": "R4",
+   "loai": "khong_dinh",
+   "vao": [
+    "làm tập 5 đi"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "ko duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "ko duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "chả duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "chả duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "hủy duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "hủy duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "lát nữa tôi duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "lát nữa tôi duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "tối nay tôi duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "tối nay tôi duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản nếu đã sửa đoạn kết",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản nếu đã sửa đoạn kết"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "sửa xong đoạn kết thì duyệt kịch bản",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "sửa xong đoạn kết thì duyệt kịch bản"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản với điều kiện sửa đoạn kết",
+   "quy_tac": "R3",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản với điều kiện sửa đoạn kết"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  },
+  {
+   "ten": "duyệt kịch bản, trừ tập 3",
+   "quy_tac": "R4",
+   "loai": "bien",
+   "vao": [
+    "duyệt kịch bản, trừ tập 3"
+   ],
+   "mong": [
+    [],
+    []
+   ]
+  }
+ ]
+}

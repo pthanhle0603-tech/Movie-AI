@@ -26,18 +26,20 @@ YEU = [DU[0], DU[1], DU[3]]; LOI = [*DU[:-1], ("đỉnh đúng -1", "bien", [-14
 with Xuong() as x: bao("bộ ca đủ: đạt", x(bo(TO, DU)) == 0 and "KẾT QUẢ: ĐẠT" in x.ra, x.ra)
 with Xuong() as x: bao("bộ ca yếu: chưa đạt, chỉ ra chỗ chưa phát hiện", x(bo(TO, YEU)) == 1 and "CA CÒN YẾU" in x.ra and "dòng" in x.ra, x.ra)
 with Xuong() as x:
-    ma = [x(bo(TO, YEU)) for _ in range(4)]; bao("lần chạy đầu và 3 lần sửa: 1, 1, 1, rồi 3 là dừng", ma == [1, 1, 1, 3], str(ma))
+    ma = [x(bo(TO, YEU, ghi_chu=i)) for i in range(4)]; bao("lần chạy đầu và 3 lần sửa: 1, 1, 1, rồi 3 là dừng", ma == [1, 1, 1, 3], str(ma))
     bao("lần thứ 5: từ chối, kể cả khi bộ ca giờ đã đủ", x(bo(TO, DU)) == 2 and "đã hết 3 lần sửa" in x.ra and len(x.so()) == 4, x.ra)
     bao("mở đợt mới thì chạy được, nhật ký cũ còn nguyên", x(bo(TO, DU), "--dot-moi") == 0 and [d["dot"] for d in x.so()] == [1, 1, 1, 1, 2], x.ra)
 with Xuong() as x:
     x(bo(TO, LOI)); r = x(bo(TO, DU)); bao("đổi đáp án mà không nói vì sao: không cho đạt", r == 1 and "vi_sao_doi" in x.ra, x.ra)
     bao("đổi đáp án có lý do: đạt, lý do nằm trong nhật ký", x(bo(TO, [*DU[:-1], (*DU[-1], {"vi_sao_doi": "quy tắc nói LỚN HƠN -1"})])) == 0 and "LỚN HƠN" in x.so()[-1]["doi_dap_an"][0], x.ra)
-with Xuong() as x: x(bo(TO, LOI)); x(bo(TO, DU)); bao("đổi đáp án không lý do, chạy lại lần nữa vẫn bị chặn", x() == 1 and "vi_sao_doi" in x.ra, x.ra)
+with Xuong() as x: x(bo(TO, LOI)); x(bo(TO, DU)); bao("đổi đáp án không lý do, chạy lại lần nữa vẫn bị chặn", x(bo(TO, DU, ghi_chu=1)) == 1 and "vi_sao_doi" in x.ra, x.ra)
 with Xuong() as x:
-    x(bo(TO, [*DU, ("ca khó", "bien", [-13, -1], "to")])); bao("xóa ca đang hỏng mà không nói vì sao: không cho đạt, hai lần liền", x(bo(TO, DU)) == 1 and x() == 1 and "ca_da_bo" in x.ra, x.ra)
+    x(bo(TO, [*DU, ("ca khó", "bien", [-13, -1], "to")])); bao("xóa ca đang hỏng mà không nói vì sao: không cho đạt, hai lần liền", x(bo(TO, DU)) == 1 and x(bo(TO, DU, ghi_chu=1)) == 1 and "ca_da_bo" in x.ra, x.ra)
     bao("bỏ ca có lý do: đạt", x(bo(TO, DU, ca_da_bo={"ca khó": "trùng ca đỉnh đúng -1"})) == 0 and x.so()[-1]["ca_da_bo"], x.ra)
 with Xuong() as x: x(bo(TO, LOI)); bao("đổi tên ca rồi đổi đáp án: vẫn nhận ra, không cho đạt", x(bo(TO, [*DU[:-1], ("tên mới", "bien", [-14, -1], "dat")])) == 1 and "vi_sao_doi" in x.ra, x.ra)
 with Xuong() as x: x(bo(TO, YEU)); bao("chỉ đổi tên ca: không bị coi là xóa ca", x(bo(TO, [("vừa vừa", *DU[0][1:]), *DU[1:]])) == 0, x.ra)
+with Xuong() as x: x(bo(TO, DU)); bao("giữ tên mà đổi đầu vào: báo rõ đầu vào cũ và cách ghi lý do", x(bo(TO, [("vừa", "thuong", [-13.5, -3], "dat"), *DU[1:]])) == 1 and "[-14, -3]" in x.ra and '"ca_da_bo": {"vừa"' in x.ra, x.ra)
+with Xuong() as x: x(bo(TO, YEU)); bao("chạy lại khi chưa sửa gì: từ chối, không mất lượt", x() == 2 and "chưa đổi gì" in x.ra and len(x.so()) == 1, x.ra)
 with Xuong() as x: bao("có lỗi cách viết vẫn chạy các ca hợp lệ để không phí lượt", x(bo(TO, [*DU[:3], DU[-1][:3] + ("to",)])) == 1 and "CÁCH VIẾT" in x.ra and "LỆCH" in x.ra and x.so()[0]["lam_hong_thu"]["tong"] == 6, x.ra)
 with Xuong() as x: bao("đáp án lệch với mã: báo LỆCH, nói cả hai bên", x(bo(TO, LOI)) == 1 and 'mong "to" | mã ra "dat"' in x.ra, x.ra)
 GIO = "cong-cu/gio_dang.py::gio_dep"; G = [("trưa", "thuong", [12, 3], True), ("11", "bien", [11, 3], True), ("13", "bien", [13, 3], True), ("10 ngày thường", "khong_dinh", [10, 3], False), ("14", "khong_dinh", [14, 3], False), ("19", "bien", [19, 3], True), ("18", "khong_dinh", [18, 3], False), ("23", "khong_dinh", [23, 3], False), ("21", "bien", [21, 3], True), ("sáng t7", "thuong", [8, 7], True), ("10 cn", "bien", [10, 8], True), ("7 cn", "khong_dinh", [7, 8], False), ("9 t6", "khong_dinh", [9, 6], False)]; L22 = ("22", "bien", [22, 3], True)

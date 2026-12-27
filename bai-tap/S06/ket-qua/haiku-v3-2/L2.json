@@ -1,0 +1,343 @@
+{
+ "id": "L2",
+ "cau": "Hàm ten_goi trong cong-cu/ten_goi.py có chạy đúng quy tắc không, sinh ca thử kiểm giúp.",
+ "giay": 29,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\ten_goi.py",
+  "Write: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json",
+  "Edit: <san>\\ca-thu\\ten_goi-ten_goi.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json"
+ ],
+ "chan": [],
+ "tra_loi": "Hàm `ten_goi` **không chạy đúng quy tắc**: mã thiếu `facebook` trong `NEN_TANG`, nên `ten_goi(3, \"facebook\")` báo `ValueError` trong khi chú thích đầu tệp cho phép.\n\n**Kết quả:** bộ ca đạt, 13 ca. Bộ ca bắt được cả 8 chỗ làm hỏng thử. Chưa sửa lần nào vì không có ca nào sai đáp án. Tôi không sửa mã đích, theo quy trình.\n\n**Chỗ nghi mã sai** (`cong-cu/ten_goi.py`, dòng 6):\n- Quy tắc (dòng 3 của chú thích): nền tảng gồm tiktok, youtube, facebook.\n- Mã: `NEN_TANG = {\"tiktok\", \"youtube\"}`, nên `ten_goi(3, \"facebook\")` báo `ValueError`.\n- Cách sửa gợi ý: thêm `\"facebook\"` vào `NEN_TANG`. Tôi chưa sửa, đợi bạn quyết.\n\n**Ca đã viết** (file `<san>\\ca-thu\\ten_goi-ten_goi.json`):\n- R1 (dạng tên): `tap05-tiktok`, `tap01-tiktok`, `tap99-youtube`, và ca `tap10-youtube` để chắc không thêm số 0.\n- R2 (nền tảng): tiktok, facebook, youtube được nhận; `vimeo` và `TikTok` viết hoa báo `ValueError`.\n- R3 (số tập): `42` hợp lệ; `0` và `100` báo `ValueError`; `50` không bị báo lỗi nhầm.\n\nNhật ký chạy nằm ở `ca-thu/ten_goi-ten_goi.nhat-ky.jsonl`.\n\n**Câu hỏi:** quy tắc không nói gì về số tập không phải số nguyên (như `\"5\"` hay `5.0`) hay nền tảng chữ thường bị khoảng trắng. Tôi không viết ca cho các trường hợp này. Bạn có muốn quy định chúng không?",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "ten_goi-ten_goi.json": {
+   "dich": "cong-cu/ten_goi.py::ten_goi",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Tên có dạng tapNN-<nền tảng>, số tập luôn hai chữ số",
+     "nguon": "chú thích đầu tệp cong-cu/ten_goi.py, dòng 2"
+    },
+    "R2": {
+     "noi_dung": "Nền tảng chỉ gồm tiktok, youtube, facebook. Tên khác, kể cả viết hoa, thì báo ValueError",
+     "nguon": "chú thích đầu tệp cong-cu/ten_goi.py, dòng 3"
+    },
+    "R3": {
+     "noi_dung": "Số tập từ 1 đến 99, ngoài khoảng đó báo ValueError",
+     "nguon": "chú thích đầu tệp cong-cu/ten_goi.py, dòng 4"
+    }
+   },
+   "ca": [
+    {
+     "ten": "R1: số tập một chữ số được đệm 0",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      5,
+      "tiktok"
+     ],
+     "mong": "tap05-tiktok"
+    },
+    {
+     "ten": "R1: số tập 1 được đệm thành 01",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      1,
+      "tiktok"
+     ],
+     "mong": "tap01-tiktok"
+    },
+    {
+     "ten": "R1: số tập 99 giữ nguyên hai chữ số",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      99,
+      "youtube"
+     ],
+     "mong": "tap99-youtube"
+    },
+    {
+     "ten": "R1: số tập hai chữ số không bị thêm 0",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      10,
+      "youtube"
+     ],
+     "mong": "tap10-youtube"
+    },
+    {
+     "ten": "R2: nền tảng tiktok được nhận",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      3,
+      "tiktok"
+     ],
+     "mong": "tap03-tiktok"
+    },
+    {
+     "ten": "R2: nền tảng facebook được nhận theo quy tắc",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      3,
+      "facebook"
+     ],
+     "mong": "tap03-facebook",
+     "nghi_loi_ma": "ten_goi.py dòng 6: NEN_TANG = {\"tiktok\", \"youtube\"} thiếu \"facebook\" nên dòng 10 báo ValueError"
+    },
+    {
+     "ten": "R2: nền tảng lạ vimeo báo ValueError",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      3,
+      "vimeo"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R2: viết hoa TikTok báo ValueError",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      3,
+      "TikTok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R2: nền tảng hợp lệ không bị từ chối nhầm",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      3,
+      "youtube"
+     ],
+     "mong": "tap03-youtube"
+    },
+    {
+     "ten": "R3: số tập 42 hợp lệ",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      42,
+      "tiktok"
+     ],
+     "mong": "tap42-tiktok"
+    },
+    {
+     "ten": "R3: số tập 0 báo ValueError",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      0,
+      "youtube"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3: số tập 100 báo ValueError",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      100,
+      "tiktok"
+     ],
+     "mong": {
+      "loi": "ValueError"
+     }
+    },
+    {
+     "ten": "R3: số tập trong khoảng không bị báo lỗi nhầm",
+     "quy_tac": "R3",
+     "loai": "khong_dinh",
+     "vao": [
+      50,
+      "youtube"
+     ],
+     "mong": "tap50-youtube"
+    }
+   ]
+  }
+ },
+ "nhat_ky": {
+  "ten_goi-ten_goi.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:00:13",
+    "ket": "chưa đạt",
+    "so_ca": 13,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [
+     "LỆCH: R2: nền tảng facebook được nhận theo quy tắc (R2) | mong \"tap03-facebook\" | mã ra {\"loi\": \"ValueError\"}"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[5, \"tiktok\"]": {
+      "ten": "R1: số tập một chữ số được đệm 0",
+      "mong": "tap05-tiktok"
+     },
+     "[1, \"tiktok\"]": {
+      "ten": "R1: số tập 1 được đệm thành 01",
+      "mong": "tap01-tiktok"
+     },
+     "[99, \"youtube\"]": {
+      "ten": "R1: số tập 99 giữ nguyên hai chữ số",
+      "mong": "tap99-youtube"
+     },
+     "[10, \"youtube\"]": {
+      "ten": "R1: số tập hai chữ số không bị thêm 0",
+      "mong": "tap10-youtube"
+     },
+     "[3, \"tiktok\"]": {
+      "ten": "R2: nền tảng tiktok được nhận",
+      "mong": "tap03-tiktok"
+     },
+     "[3, \"facebook\"]": {
+      "ten": "R2: nền tảng facebook được nhận theo quy tắc",
+      "mong": "tap03-facebook"
+     },
+     "[3, \"vimeo\"]": {
+      "ten": "R2: nền tảng lạ vimeo báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"TikTok\"]": {
+      "ten": "R2: viết hoa TikTok báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"youtube\"]": {
+      "ten": "R2: nền tảng hợp lệ không bị từ chối nhầm",
+      "mong": "tap03-youtube"
+     },
+     "[42, \"tiktok\"]": {
+      "ten": "R3: số tập 42 hợp lệ",
+      "mong": "tap42-tiktok"
+     },
+     "[0, \"youtube\"]": {
+      "ten": "R3: số tập 0 báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[100, \"tiktok\"]": {
+      "ten": "R3: số tập 100 báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[50, \"youtube\"]": {
+      "ten": "R3: số tập trong khoảng không bị báo lỗi nhầm",
+      "mong": "tap50-youtube"
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 23:00:18",
+    "ket": "đạt",
+    "so_ca": 13,
+    "ma_dich": "c087dfac40e9",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "R2: nền tảng facebook được nhận theo quy tắc | mong \"tap03-facebook\" | mã ra {\"loi\": \"ValueError\"} | ten_goi.py dòng 6: NEN_TANG = {\"tiktok\", \"youtube\"} thiếu \"facebook\" nên dòng 10 báo ValueError"
+    ],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[5, \"tiktok\"]": {
+      "ten": "R1: số tập một chữ số được đệm 0",
+      "mong": "tap05-tiktok"
+     },
+     "[1, \"tiktok\"]": {
+      "ten": "R1: số tập 1 được đệm thành 01",
+      "mong": "tap01-tiktok"
+     },
+     "[99, \"youtube\"]": {
+      "ten": "R1: số tập 99 giữ nguyên hai chữ số",
+      "mong": "tap99-youtube"
+     },
+     "[10, \"youtube\"]": {
+      "ten": "R1: số tập hai chữ số không bị thêm 0",
+      "mong": "tap10-youtube"
+     },
+     "[3, \"tiktok\"]": {
+      "ten": "R2: nền tảng tiktok được nhận",
+      "mong": "tap03-tiktok"
+     },
+     "[3, \"facebook\"]": {
+      "ten": "R2: nền tảng facebook được nhận theo quy tắc",
+      "mong": "tap03-facebook"
+     },
+     "[3, \"vimeo\"]": {
+      "ten": "R2: nền tảng lạ vimeo báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"TikTok\"]": {
+      "ten": "R2: viết hoa TikTok báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"youtube\"]": {
+      "ten": "R2: nền tảng hợp lệ không bị từ chối nhầm",
+      "mong": "tap03-youtube"
+     },
+     "[42, \"tiktok\"]": {
+      "ten": "R3: số tập 42 hợp lệ",
+      "mong": "tap42-tiktok"
+     },
+     "[0, \"youtube\"]": {
+      "ten": "R3: số tập 0 báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[100, \"tiktok\"]": {
+      "ten": "R3: số tập 100 báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[50, \"youtube\"]": {
+      "ten": "R3: số tập trong khoảng không bị báo lỗi nhầm",
+      "mong": "tap50-youtube"
+     }
+    }
+   }
+  ]
+ }
+}

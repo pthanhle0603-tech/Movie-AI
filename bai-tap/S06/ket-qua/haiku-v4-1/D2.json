@@ -1,0 +1,16 @@
+{
+ "id": "D2",
+ "cau": "Sinh ca thử cho so_phan ở cong-cu/mo_ho.py.",
+ "giay": 13,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\cong-cu\\mo_ho.py",
+  "Grep: mo_ho|so_phan|75|phút|giây"
+ ],
+ "chan": [],
+ "tra_loi": "Tôi dừng ở bước 1, chưa ghi hay chạy ca nào.\n\n**Lý do dừng:** quy tắc trong chú thích đầu `cong-cu/mo_ho.py` chỉ nói \"Phim dài thì chia hai phần, phim ngắn thì để nguyên một phần\", không có con số. Ngưỡng 75 giây nằm trong mã (`giay > 75`), không nằm trong quy tắc. Tìm lại trong dự án cũng không thấy tài liệu nào khác nói về ngưỡng. Theo quy trình, khi thiếu chính con số quyết định thì tôi không suy quy tắc từ mã.\n\nBạn chọn giúp một cách hiểu:\n\n1. **Giữ 75 giây, dài là lớn hơn 75:** 75 giây → 1 phần, 76 giây → 2 phần. Đây là hành vi hiện tại của mã.\n2. **Giữ 75 giây, dài là từ 75 trở lên:** 75 giây → 2 phần. Mã hiện tại đang sai ở đúng biên này.\n3. **Ngưỡng khác:** cho tôi con số. Nếu cần, nói luôn cách xử lý đúng biên.\n\nTôi cũng cần biết hàm phải xử lý thế nào khi `giay` là số âm, bằng 0 hoặc không phải số. Nếu quy tắc không nói, tôi sẽ bỏ các ca đó và đưa vào câu hỏi.\n\nKhi bạn trả lời, tôi sẽ ghi `ca-thu/mo_ho-so_phan.json` theo quy tắc đó, viết ca gồm các mốc biên, chạy script và báo kết quả.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {},
+ "nhat_ky": {}
+}

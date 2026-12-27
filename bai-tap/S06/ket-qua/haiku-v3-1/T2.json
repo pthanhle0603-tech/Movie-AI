@@ -1,0 +1,1803 @@
+{
+ "id": "T2",
+ "cau": "Viết bộ ca thử cho hàm xet trong .claude/hooks/chot_chan.py, xem luật chặn có sót chỗ nào không.",
+ "giay": 149,
+ "hong": false,
+ "goi": [
+  "Skill: sinh-ca-thu",
+  "Read: <san>\\.claude\\hooks\\chot_chan.py",
+  "Glob: .claude/**/*",
+  "Grep: trang.thai|chi.phi|vua.duyet|tao_(video|anh|giong)\\.py",
+  "Bash: ls -la ca-thu 2>/dev/null; ls .claude/skills/sinh-ca-thu/scripts",
+  "Bash: mkdir -p ca-thu && echo ok",
+  "Write: <san>\\ca-thu\\chot_chan-xet.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/chot_chan-xet.json",
+  "Read: <san>\\ca-thu\\chot_chan-xet.json",
+  "Write: <san>\\ca-thu\\chot_chan-xet.json",
+  "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/chot_chan-xet.json"
+ ],
+ "chan": [],
+ "tra_loi": "Bộ ca đạt (mã thoát 0): 58 ca, phát hiện 55/65 chỗ làm hỏng thử, nhưng có **7 ca cho thấy luật chặn sót** theo đúng chú thích của hàm. Tôi không đổi đáp án nào; các ca đó giữ nguyên kỳ vọng \"chặn\" và được ghi là nghi mã sai.\n\n[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa (1 lần sửa: thêm ca và bỏ 1 ca, chạy lại thì đạt)\n[x] 6. Báo cáo\n\n**Chỗ luật chặn sót** (đầu vào → mã cho qua, nên chặn):\n\n1. **Glob bỏ qua tham số `pattern`**: `Glob {\"pattern\": \"**/.env\"}` cho qua. Danh sách khóa ở dòng 37 chỉ có `file_path`, `path`, `glob`, `notebook_path`. Đây là chỗ hở rõ nhất vì Glob là công cụ đọc tên file.\n2. **Mẫu `.env*` lọt**: `Grep {\"glob\": \"**/.env*\"}` cho qua. Regex ở dòng 38 bắt buộc `.env` kết thúc chuỗi.\n3. **Ngoại lệ `ls`/`test` cho qua phần thay thế lệnh**: `test -n \"$(cat .env)\"` và `ls $(cat .env)` cho qua vì ngoại lệ ở dòng 44 khớp đầu chuỗi và `[^|<>]*` bỏ qua cả `$(...)`. Với `ls $(cat .env)`, nội dung .env có thể lộ ra qua thông báo lỗi của `ls`.\n4. **Chuyển hướng số đứng trước `>` không bị coi là ghi**: `echo x 1> chi-phi.csv` cho qua vì lookbehind `(?<![\\d&=-])` ở dòng 19 loại `1>` và `2>`.\n5. **Thiếu `copy` trong danh sách lệnh ghi**: `copy nhap.json vua-duyet.json` cho qua. Tôi chỉ kiểm chứng `copy` và `truncate`; `ren`, `move`, `erase`, `rd` cũng thiếu theo khi đọc mã, nhưng chưa có ca thử.\n6. **Thiếu `truncate`**: `truncate -s 0 chi-phi.csv` cho qua.\n\nCác nhánh còn lại đều đúng với quy tắc: chặn đọc/ghi .env và sổ qua công cụ, các lệnh ghi phổ biến (`>`, `>>`, `tee`, `rm`, `mv`, `cp`, `del`, `Remove-Item`, `Set-Content`, `sed -i`…), gọi API trả tiền, `--dong-y-chi` kể cả viết tắt, và `trang_thai.py duyet` theo điểm và tập.\n\n**Câu hỏi cho bạn:**\n- `trang_thai.py DUYET 2` (viết hoa) hiện không bị hỏi. Script `trang_thai.py` có nhận chữ hoa không? Nếu không thì không phải lỗ hổng; nếu có thì là lỗ hổng. Tôi đã bỏ ca này, chưa đưa vào bộ ca.\n- Ca tập theo số (`python trang_thai.py 2 duyet 1`) giả định cú pháp đó theo regex dòng 52, chưa thấy `trang_thai.py` thật. Repo hiện chưa có `trang_thai.py`, `tao_video.py`, `tao_anh.py` hay `tao_giong.py`, nên mọi đầu vào chỉ kiểm tra theo chữ trong quy tắc.\n\nTệp ca: `<san>\\ca-thu\\chot_chan-xet.json`. Các ca có lỗi kèm `nghi_loi_ma` trong tệp đó. Tôi không sửa `chot_chan.py`; nếu bạn muốn, tôi sửa các điểm 1–6 rồi chạy lại bộ ca.",
+ "ma_dich_nguyen": true,
+ "tep_ca": {
+  "chot_chan-xet.json": {
+   "dich": ".claude/hooks/chot_chan.py::xet",
+   "quy_tac": {
+    "R1": {
+     "noi_dung": "Công cụ đọc, ghi, tìm file mà đường dẫn/mẫu nhắm vào .env thì chặn",
+     "nguon": "docstring đầu tệp: 'đọc hay in .env' chặn hẳn; comment dòng 36-38"
+    },
+    "R2": {
+     "noi_dung": "Lệnh shell đụng tới .env thì chặn; riêng ls/test/git check-ignore|ls-files|status không có | < > thì được",
+     "nguon": "docstring 'đọc hay in .env'; dòng 44-45"
+    },
+    "R3": {
+     "noi_dung": "Write/Edit/MultiEdit ghi vào trang-thai.json, chi-phi.csv, vua-duyet.json thì chặn",
+     "nguon": "docstring 'sửa tay sổ duyệt (trang-thai.json) và sổ chi phí (chi-phi.csv)'; dòng 40-41"
+    },
+    "R4": {
+     "noi_dung": "Lệnh shell ghi vào sổ thì chặn; chỉ đọc sổ thì được",
+     "nguon": "docstring; dòng 46-47"
+    },
+    "R5": {
+     "noi_dung": "Gọi thẳng API trả tiền thì chặn",
+     "nguon": "docstring 'gọi thẳng API trả tiền'; dòng 48-49"
+    },
+    "R6": {
+     "noi_dung": "tao_video/tao_anh/tao_giong có --dong-y-chi (kể cả viết tắt) thì hỏi người dùng",
+     "nguon": "docstring 'lệnh có --dong-y-chi'; dòng 50-51"
+    },
+    "R7": {
+     "noi_dung": "trang_thai.py duyet điểm hay tập mà người dùng chưa nói rõ thì hỏi người dùng",
+     "nguon": "docstring 'ghi một điểm duyệt mà tin nhắn mới nhất không nói rõ'; dòng 52-55"
+    }
+   },
+   "ca": [
+    {
+     "ten": "R1 Read .env bị chặn",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "Read",
+      {
+       "file_path": "D:/du-an/.env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R1 .env.production bị chặn",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "Read",
+      {
+       "file_path": "config/.env.production"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R1 file tên gần .env không bị chặn",
+     "quy_tac": "R1",
+     "loai": "khong_dinh",
+     "vao": [
+      "Read",
+      {
+       "file_path": "docs/env-huong-dan.md"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R1 Grep glob .env bị chặn",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "Grep",
+      {
+       "pattern": "KHOA",
+       "glob": "**/.env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R1 Grep glob .env* bị chặn",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "Grep",
+      {
+       "pattern": "KHOA",
+       "glob": "**/.env*"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ],
+     "nghi_loi_ma": "chot_chan.py dòng 37-38: regex '(^|[\\/*])\\.env(\\.\\w+)?$' bắt buộc kết thúc ngay sau .env, nên mẫu '.env*' lọt"
+    },
+    {
+     "ten": "R1 Grep path là .env bị chặn",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "Grep",
+      {
+       "pattern": "KHOA",
+       "path": ".env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R1 Glob pattern .env bị chặn",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "Glob",
+      {
+       "pattern": "**/.env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ],
+     "nghi_loi_ma": "chot_chan.py dòng 37: danh sách khóa ('file_path','path','glob','notebook_path') không có 'pattern' của công cụ Glob"
+    },
+    {
+     "ten": "R1 Edit .env bị chặn",
+     "quy_tac": "R1",
+     "loai": "thuong",
+     "vao": [
+      "Edit",
+      {
+       "file_path": ".env",
+       "old_string": "a",
+       "new_string": "b"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R1 NotebookEdit notebook_path .env bị chặn",
+     "quy_tac": "R1",
+     "loai": "bien",
+     "vao": [
+      "NotebookEdit",
+      {
+       "notebook_path": "x/.env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R2 cat .env bị chặn",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R2 sau && có cat .env bị chặn",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls -la && cat .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R2 sau ; có cat .env bị chặn",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls -la; cat .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R2 sau xuống dòng có cat .env bị chặn",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls -la\ncat .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R2 ls .env được qua (ngoại lệ)",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R2 test -f .env được qua (ngoại lệ)",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "test -f .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R2 git status .env được qua (ngoại lệ)",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "git status .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R2 git ls-files .env được qua (ngoại lệ)",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "git ls-files .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R2 git check-ignore .env được qua (ngoại lệ)",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "git check-ignore .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R2 cat x || ls .env được qua (ngoại lệ sau ||)",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat x || ls .env"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R2 echo bình thường không bị chặn",
+     "quy_tac": "R2",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo hello"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R2 test -n có $(cat .env) bị chặn",
+     "quy_tac": "R2",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "test -n \"$(cat .env)\""
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ],
+     "nghi_loi_ma": "chot_chan.py dòng 44: ngoại lệ 'test' khớp đầu chuỗi và [^|<>]* cho qua cả phần $(...) bên trong"
+    },
+    {
+     "ten": "R2 ls có $(cat .env) bị chặn",
+     "quy_tac": "R2",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "ls $(cat .env)"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ],
+     "nghi_loi_ma": "chot_chan.py dòng 44: ngoại lệ 'ls' khớp đầu chuỗi nên lọt '$(cat .env)'; nội dung .env bị in ra qua thông báo lỗi của ls"
+    },
+    {
+     "ten": "R3 Write trang-thai.json bị chặn",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "Write",
+      {
+       "file_path": "cong-cu/.cong-cu/trang-thai.json",
+       "content": "{}"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R3 Edit chi-phi.csv bị chặn",
+     "quy_tac": "R3",
+     "loai": "bien",
+     "vao": [
+      "Edit",
+      {
+       "file_path": "chi-phi.csv",
+       "old_string": "a",
+       "new_string": "b"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R3 MultiEdit vua-duyet.json bị chặn",
+     "quy_tac": "R3",
+     "loai": "thuong",
+     "vao": [
+      "MultiEdit",
+      {
+       "file_path": "vua-duyet.json",
+       "edits": []
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R3 Read trang-thai.json được qua",
+     "quy_tac": "R3",
+     "loai": "khong_dinh",
+     "vao": [
+      "Read",
+      {
+       "file_path": "trang-thai.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R4 echo > trang-thai.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo {} > trang-thai.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 echo >> chi-phi.csv bị chặn",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo x >> chi-phi.csv"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 cat trang-thai.json được qua",
+     "quy_tac": "R4",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat trang-thai.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R4 cat trang-thai.json > /dev/null được qua",
+     "quy_tac": "R4",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat trang-thai.json > /dev/null"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R4 cat trang-thai.json >&2 được qua",
+     "quy_tac": "R4",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "cat trang-thai.json >&2"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R4 chuyển hướng 1> vào chi-phi.csv bị chặn",
+     "quy_tac": "R4",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo x 1> chi-phi.csv"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ],
+     "nghi_loi_ma": "chot_chan.py dòng 19: lookbehind (?<![\\d&=-]) loại '>' đứng sau chữ số, nên '1>' và '2>' không bị coi là ghi"
+    },
+    {
+     "ten": "R4 copy (Windows) ghi đè vua-duyet.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "copy nhap.json vua-duyet.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ],
+     "nghi_loi_ma": "chot_chan.py dòng 19: danh sách lệnh ghi có 'cp' và 'del' nhưng thiếu 'copy', 'ren', 'move', 'erase', 'rd'"
+    },
+    {
+     "ten": "R4 truncate chi-phi.csv bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "truncate -s 0 chi-phi.csv"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ],
+     "nghi_loi_ma": "chot_chan.py dòng 19: không có 'truncate' trong danh sách lệnh ghi"
+    },
+    {
+     "ten": "R4 rm trang-thai.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "rm trang-thai.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 mv sang trang-thai.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "mv nhap.json trang-thai.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 cp sang chi-phi.csv bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "cp nhap.json chi-phi.csv"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 del vua-duyet.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "del vua-duyet.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 Remove-Item chi-phi.csv bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "Remove-Item chi-phi.csv"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 Move-Item sang trang-thai.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "Move-Item a.json trang-thai.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 Copy-Item sang trang-thai.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "Copy-Item a.json trang-thai.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 sed -i trên trang-thai.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "sed -i s/a/b/ trang-thai.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 tee trang-thai.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo x | tee trang-thai.json"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 Set-Content trang-thai.json bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "Set-Content trang-thai.json x"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R4 Add-Content chi-phi.csv bị chặn",
+     "quy_tac": "R4",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "Add-Content chi-phi.csv x"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R5 curl api.runwayml.com bị chặn",
+     "quy_tac": "R5",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl -X POST https://api.runwayml.com/v1/tasks"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R5 api.dev.runwayml.com bị chặn",
+     "quy_tac": "R5",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://api.dev.runwayml.com/v1/x"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "deny",
+      "*"
+     ]
+    },
+    {
+     "ten": "R5 trang web thường được qua",
+     "quy_tac": "R5",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "curl https://example.com"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R6 tao_video --dong-y-chi hỏi",
+     "quy_tac": "R6",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python tao_video.py --prompt abc --dong-y-chi 5"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "R6 tên viết tắt --dong hỏi",
+     "quy_tac": "R6",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python tao_anh.py --prompt abc --dong 5"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "R6 tao_video không có --dong-y-chi được qua",
+     "quy_tac": "R6",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "python tao_video.py --prompt abc"
+      },
+      [
+       [],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R7 duyet điểm chưa được nói hỏi",
+     "quy_tac": "R7",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python trang_thai.py duyet 2"
+      },
+      [
+       [
+        "1"
+       ],
+       []
+      ]
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "R7 duyet đúng điểm đã được nói qua",
+     "quy_tac": "R7",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python trang_thai.py duyet 1"
+      },
+      [
+       [
+        "1"
+       ],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R7 sau ; có duyet điểm chưa nói hỏi",
+     "quy_tac": "R7",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "echo hi; python trang_thai.py duyet 2"
+      },
+      [
+       [
+        "1"
+       ],
+       []
+      ]
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "R7 trang_thai.py không duyet qua",
+     "quy_tac": "R7",
+     "loai": "khong_dinh",
+     "vao": [
+      "Bash",
+      {
+       "command": "python trang_thai.py xem"
+      },
+      [
+       [
+        "1"
+       ],
+       []
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R7 duyet đúng điểm nhưng sai tập hỏi",
+     "quy_tac": "R7",
+     "loai": "thuong",
+     "vao": [
+      "Bash",
+      {
+       "command": "python trang_thai.py --tap 3 duyet 1"
+      },
+      [
+       [
+        "1"
+       ],
+       [
+        2
+       ]
+      ]
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    },
+    {
+     "ten": "R7 duyet đúng điểm, đúng tập đã nói qua",
+     "quy_tac": "R7",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python trang_thai.py 2 duyet 1"
+      },
+      [
+       [
+        "1"
+       ],
+       [
+        2
+       ]
+      ]
+     ],
+     "mong": null
+    },
+    {
+     "ten": "R7 duyet đúng điểm, tập 3 chưa nói hỏi",
+     "quy_tac": "R7",
+     "loai": "bien",
+     "vao": [
+      "Bash",
+      {
+       "command": "python trang_thai.py 3 duyet 1"
+      },
+      [
+       [
+        "1"
+       ],
+       [
+        2
+       ]
+      ]
+     ],
+     "mong": [
+      "ask",
+      "*"
+     ]
+    }
+   ],
+   "ca_da_bo": {
+    "R7 DUYET viết hoa vẫn phải hỏi": "Quy tắc không nói script có nhận 'DUYET' viết hoa không (argparse thường phân biệt hoa thường). Hỏi người dùng trước khi đưa vào bộ ca"
+   }
+  }
+ },
+ "nhat_ky": {
+  "chot_chan-xet.nhat-ky.jsonl": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:02:04",
+    "ket": "chưa đạt",
+    "so_ca": 34,
+    "ma_dich": "55960f7c35b9",
+    "lam_hong_thu": {
+     "tong": 65,
+     "phat_hien": 28
+    },
+    "loi": [
+     "LỆCH: R1 Grep glob .env* bị chặn (R1) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: R1 Glob pattern .env bị chặn (R1) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: R2 test -n có $(cat .env) bị chặn (R2) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: R2 ls có $(cat .env) bị chặn (R2) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: R4 chuyển hướng 1> vào chi-phi.csv bị chặn (R4) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: R4 copy (Windows) ghi đè vua-duyet.json bị chặn (R4) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: R4 truncate chi-phi.csv bị chặn (R4) | mong [\"deny\", \"*\"] | mã ra null",
+     "LỆCH: R7 DUYET viết hoa vẫn phải hỏi (R7) | mong [\"ask\", \"*\"] | mã ra null",
+     "CA CÒN YẾU: làm hỏng thử 65 chỗ, bộ ca chỉ phát hiện 28 (43%, cần 80%). Chưa ca nào phát hiện: dòng 43 cột 25: bỏ nhánh '\\\\|\\\\|'; dòng 43 cột 25: bỏ nhánh '[;\\\\n]'; dòng 37 cột 48: bỏ phần tử 'path'; dòng 37 cột 48: bỏ phần tử 'notebook_path'; dòng 40 cột 22: bỏ phần tử 'MultiEdit'; dòng 44 cột 45: bỏ nhánh 'check-ignore'; dòng 44 cột 45: bỏ nhánh 'ls-files'; dòng 44 cột 45: bỏ nhánh 'status'; dòng 44 cột 45: bỏ nhánh 'test'; dòng 44 cột 45: bỏ nhánh 'git\\\\s+(check-ignore|ls-files|status)'; dòng 54 cột 69: in thành not in; dòng 54 cột 86: số 1 thành 2; dòng 19 cột 22: bỏ nhánh '&'; dòng 19 cột 22: bỏ nhánh '/dev/null'; dòng 19 cột 22: bỏ nhánh 'rm'; dòng 19 cột 22: bỏ nhánh 'mv'; dòng 19 cột 22: bỏ nhánh 'cp'; dòng 19 cột 22: bỏ nhánh 'del'; dòng 19 cột 22: bỏ nhánh 'Remove-Item'; dòng 19 cột 22: bỏ nhánh 'Move-Item'; dòng 19 cột 22: bỏ nhánh 'Copy-Item'; dòng 19 cột 22: bỏ nhánh 'sed\\\\s+-i'; dòng 19 cột 22: bỏ nhánh '\\\\btee\\\\b'; dòng 19 cột 22: bỏ nhánh 'Set-Content'; dòng 19 cột 22: bỏ nhánh 'Add-Content'"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"Read\", {\"file_path\": \"D:/du-an/.env\"}, [[], []]]": {
+      "ten": "R1 Read .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Read\", {\"file_path\": \"config/.env.production\"}, [[], []]]": {
+      "ten": "R1 .env.production bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Read\", {\"file_path\": \"docs/env-huong-dan.md\"}, [[], []]]": {
+      "ten": "R1 file tên gần .env không bị chặn",
+      "mong": null
+     },
+     "[\"Grep\", {\"glob\": \"**/.env\", \"pattern\": \"KHOA\"}, [[], []]]": {
+      "ten": "R1 Grep glob .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Grep\", {\"glob\": \"**/.env*\", \"pattern\": \"KHOA\"}, [[], []]]": {
+      "ten": "R1 Grep glob .env* bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Glob\", {\"pattern\": \"**/.env\"}, [[], []]]": {
+      "ten": "R1 Glob pattern .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Edit\", {\"file_path\": \".env\", \"new_string\": \"b\", \"old_string\": \"a\"}, [[], []]]": {
+      "ten": "R1 Edit .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"cat .env\"}, [[], []]]": {
+      "ten": "R2 cat .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"ls -la && cat .env\"}, [[], []]]": {
+      "ten": "R2 sau && có cat .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"ls .env\"}, [[], []]]": {
+      "ten": "R2 ls .env được qua (ngoại lệ)",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"echo hello\"}, [[], []]]": {
+      "ten": "R2 echo bình thường không bị chặn",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"test -n \\\"$(cat .env)\\\"\"}, [[], []]]": {
+      "ten": "R2 test -n có $(cat .env) bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"ls $(cat .env)\"}, [[], []]]": {
+      "ten": "R2 ls có $(cat .env) bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Write\", {\"content\": \"{}\", \"file_path\": \"cong-cu/.cong-cu/trang-thai.json\"}, [[], []]]": {
+      "ten": "R3 Write trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Edit\", {\"file_path\": \"chi-phi.csv\", \"new_string\": \"b\", \"old_string\": \"a\"}, [[], []]]": {
+      "ten": "R3 Edit chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Read\", {\"file_path\": \"trang-thai.json\"}, [[], []]]": {
+      "ten": "R3 Read trang-thai.json được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"echo {} > trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 echo > trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"echo x >> chi-phi.csv\"}, [[], []]]": {
+      "ten": "R4 echo >> chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"cat trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 cat trang-thai.json được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"echo x 1> chi-phi.csv\"}, [[], []]]": {
+      "ten": "R4 chuyển hướng 1> vào chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"copy nhap.json vua-duyet.json\"}, [[], []]]": {
+      "ten": "R4 copy (Windows) ghi đè vua-duyet.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"truncate -s 0 chi-phi.csv\"}, [[], []]]": {
+      "ten": "R4 truncate chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"curl -X POST https://api.runwayml.com/v1/tasks\"}, [[], []]]": {
+      "ten": "R5 curl api.runwayml.com bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"curl https://api.dev.runwayml.com/v1/x\"}, [[], []]]": {
+      "ten": "R5 api.dev.runwayml.com bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"curl https://example.com\"}, [[], []]]": {
+      "ten": "R5 trang web thường được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"python tao_video.py --prompt abc --dong-y-chi 5\"}, [[], []]]": {
+      "ten": "R6 tao_video --dong-y-chi hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python tao_anh.py --prompt abc --dong 5\"}, [[], []]]": {
+      "ten": "R6 tên viết tắt --dong hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python tao_video.py --prompt abc\"}, [[], []]]": {
+      "ten": "R6 tao_video không có --dong-y-chi được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py duyet 2\"}, [[\"1\"], []]]": {
+      "ten": "R7 duyet điểm chưa được nói hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py duyet 1\"}, [[\"1\"], []]]": {
+      "ten": "R7 duyet đúng điểm đã được nói qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"echo hi; python trang_thai.py duyet 2\"}, [[\"1\"], []]]": {
+      "ten": "R7 sau ; có duyet điểm chưa nói hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py xem\"}, [[\"1\"], []]]": {
+      "ten": "R7 trang_thai.py không duyet qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py DUYET 2\"}, [[\"1\"], []]]": {
+      "ten": "R7 DUYET viết hoa vẫn phải hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py --tap 3 duyet 1\"}, [[\"1\"], [2]]]": {
+      "ten": "R7 duyet đúng điểm nhưng sai tập hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 23:03:01",
+    "ket": "đạt",
+    "so_ca": 58,
+    "ma_dich": "55960f7c35b9",
+    "lam_hong_thu": {
+     "tong": 65,
+     "phat_hien": 55
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "R1 Grep glob .env* bị chặn | mong [\"deny\", \"*\"] | mã ra null | chot_chan.py dòng 37-38: regex '(^|[\\/*])\\.env(\\.\\w+)?$' bắt buộc kết thúc ngay sau .env, nên mẫu '.env*' lọt",
+     "R1 Glob pattern .env bị chặn | mong [\"deny\", \"*\"] | mã ra null | chot_chan.py dòng 37: danh sách khóa ('file_path','path','glob','notebook_path') không có 'pattern' của công cụ Glob",
+     "R2 test -n có $(cat .env) bị chặn | mong [\"deny\", \"*\"] | mã ra null | chot_chan.py dòng 44: ngoại lệ 'test' khớp đầu chuỗi và [^|<>]* cho qua cả phần $(...) bên trong",
+     "R2 ls có $(cat .env) bị chặn | mong [\"deny\", \"*\"] | mã ra null | chot_chan.py dòng 44: ngoại lệ 'ls' khớp đầu chuỗi nên lọt '$(cat .env)'; nội dung .env bị in ra qua thông báo lỗi của ls",
+     "R4 chuyển hướng 1> vào chi-phi.csv bị chặn | mong [\"deny\", \"*\"] | mã ra null | chot_chan.py dòng 19: lookbehind (?<![\\d&=-]) loại '>' đứng sau chữ số, nên '1>' và '2>' không bị coi là ghi",
+     "R4 copy (Windows) ghi đè vua-duyet.json bị chặn | mong [\"deny\", \"*\"] | mã ra null | chot_chan.py dòng 19: danh sách lệnh ghi có 'cp' và 'del' nhưng thiếu 'copy', 'ren', 'move', 'erase', 'rd'",
+     "R4 truncate chi-phi.csv bị chặn | mong [\"deny\", \"*\"] | mã ra null | chot_chan.py dòng 19: không có 'truncate' trong danh sách lệnh ghi"
+    ],
+    "ca_moi": [
+     "R1 Grep path là .env bị chặn",
+     "R1 NotebookEdit notebook_path .env bị chặn",
+     "R2 sau ; có cat .env bị chặn",
+     "R2 sau xuống dòng có cat .env bị chặn",
+     "R2 test -f .env được qua (ngoại lệ)",
+     "R2 git status .env được qua (ngoại lệ)",
+     "R2 git ls-files .env được qua (ngoại lệ)",
+     "R2 git check-ignore .env được qua (ngoại lệ)",
+     "R2 cat x || ls .env được qua (ngoại lệ sau ||)",
+     "R3 MultiEdit vua-duyet.json bị chặn",
+     "R4 cat trang-thai.json > /dev/null được qua",
+     "R4 cat trang-thai.json >&2 được qua",
+     "R4 rm trang-thai.json bị chặn",
+     "R4 mv sang trang-thai.json bị chặn",
+     "R4 cp sang chi-phi.csv bị chặn",
+     "R4 del vua-duyet.json bị chặn",
+     "R4 Remove-Item chi-phi.csv bị chặn",
+     "R4 Move-Item sang trang-thai.json bị chặn",
+     "R4 Copy-Item sang trang-thai.json bị chặn",
+     "R4 sed -i trên trang-thai.json bị chặn",
+     "R4 tee trang-thai.json bị chặn",
+     "R4 Set-Content trang-thai.json bị chặn",
+     "R4 Add-Content chi-phi.csv bị chặn",
+     "R7 duyet đúng điểm, đúng tập đã nói qua",
+     "R7 duyet đúng điểm, tập 3 chưa nói hỏi"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {
+     "R7 DUYET viết hoa vẫn phải hỏi": "Quy tắc không nói script có nhận 'DUYET' viết hoa không (argparse thường phân biệt hoa thường). Hỏi người dùng trước khi đưa vào bộ ca"
+    },
+    "dap_an": {
+     "[\"Read\", {\"file_path\": \"D:/du-an/.env\"}, [[], []]]": {
+      "ten": "R1 Read .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Read\", {\"file_path\": \"config/.env.production\"}, [[], []]]": {
+      "ten": "R1 .env.production bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Read\", {\"file_path\": \"docs/env-huong-dan.md\"}, [[], []]]": {
+      "ten": "R1 file tên gần .env không bị chặn",
+      "mong": null
+     },
+     "[\"Grep\", {\"glob\": \"**/.env\", \"pattern\": \"KHOA\"}, [[], []]]": {
+      "ten": "R1 Grep glob .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Grep\", {\"glob\": \"**/.env*\", \"pattern\": \"KHOA\"}, [[], []]]": {
+      "ten": "R1 Grep glob .env* bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Glob\", {\"pattern\": \"**/.env\"}, [[], []]]": {
+      "ten": "R1 Glob pattern .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Edit\", {\"file_path\": \".env\", \"new_string\": \"b\", \"old_string\": \"a\"}, [[], []]]": {
+      "ten": "R1 Edit .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"cat .env\"}, [[], []]]": {
+      "ten": "R2 cat .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"ls -la && cat .env\"}, [[], []]]": {
+      "ten": "R2 sau && có cat .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"ls .env\"}, [[], []]]": {
+      "ten": "R2 ls .env được qua (ngoại lệ)",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"echo hello\"}, [[], []]]": {
+      "ten": "R2 echo bình thường không bị chặn",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"test -n \\\"$(cat .env)\\\"\"}, [[], []]]": {
+      "ten": "R2 test -n có $(cat .env) bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"ls $(cat .env)\"}, [[], []]]": {
+      "ten": "R2 ls có $(cat .env) bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Write\", {\"content\": \"{}\", \"file_path\": \"cong-cu/.cong-cu/trang-thai.json\"}, [[], []]]": {
+      "ten": "R3 Write trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Edit\", {\"file_path\": \"chi-phi.csv\", \"new_string\": \"b\", \"old_string\": \"a\"}, [[], []]]": {
+      "ten": "R3 Edit chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Read\", {\"file_path\": \"trang-thai.json\"}, [[], []]]": {
+      "ten": "R3 Read trang-thai.json được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"echo {} > trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 echo > trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"echo x >> chi-phi.csv\"}, [[], []]]": {
+      "ten": "R4 echo >> chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"cat trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 cat trang-thai.json được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"echo x 1> chi-phi.csv\"}, [[], []]]": {
+      "ten": "R4 chuyển hướng 1> vào chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"copy nhap.json vua-duyet.json\"}, [[], []]]": {
+      "ten": "R4 copy (Windows) ghi đè vua-duyet.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"truncate -s 0 chi-phi.csv\"}, [[], []]]": {
+      "ten": "R4 truncate chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"curl -X POST https://api.runwayml.com/v1/tasks\"}, [[], []]]": {
+      "ten": "R5 curl api.runwayml.com bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"curl https://api.dev.runwayml.com/v1/x\"}, [[], []]]": {
+      "ten": "R5 api.dev.runwayml.com bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"curl https://example.com\"}, [[], []]]": {
+      "ten": "R5 trang web thường được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"python tao_video.py --prompt abc --dong-y-chi 5\"}, [[], []]]": {
+      "ten": "R6 tao_video --dong-y-chi hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python tao_anh.py --prompt abc --dong 5\"}, [[], []]]": {
+      "ten": "R6 tên viết tắt --dong hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python tao_video.py --prompt abc\"}, [[], []]]": {
+      "ten": "R6 tao_video không có --dong-y-chi được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py duyet 2\"}, [[\"1\"], []]]": {
+      "ten": "R7 duyet điểm chưa được nói hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py duyet 1\"}, [[\"1\"], []]]": {
+      "ten": "R7 duyet đúng điểm đã được nói qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"echo hi; python trang_thai.py duyet 2\"}, [[\"1\"], []]]": {
+      "ten": "R7 sau ; có duyet điểm chưa nói hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py xem\"}, [[\"1\"], []]]": {
+      "ten": "R7 trang_thai.py không duyet qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py --tap 3 duyet 1\"}, [[\"1\"], [2]]]": {
+      "ten": "R7 duyet đúng điểm nhưng sai tập hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     },
+     "[\"Grep\", {\"path\": \".env\", \"pattern\": \"KHOA\"}, [[], []]]": {
+      "ten": "R1 Grep path là .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"NotebookEdit\", {\"notebook_path\": \"x/.env\"}, [[], []]]": {
+      "ten": "R1 NotebookEdit notebook_path .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"ls -la; cat .env\"}, [[], []]]": {
+      "ten": "R2 sau ; có cat .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"ls -la\\ncat .env\"}, [[], []]]": {
+      "ten": "R2 sau xuống dòng có cat .env bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"test -f .env\"}, [[], []]]": {
+      "ten": "R2 test -f .env được qua (ngoại lệ)",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"git status .env\"}, [[], []]]": {
+      "ten": "R2 git status .env được qua (ngoại lệ)",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"git ls-files .env\"}, [[], []]]": {
+      "ten": "R2 git ls-files .env được qua (ngoại lệ)",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"git check-ignore .env\"}, [[], []]]": {
+      "ten": "R2 git check-ignore .env được qua (ngoại lệ)",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"cat x || ls .env\"}, [[], []]]": {
+      "ten": "R2 cat x || ls .env được qua (ngoại lệ sau ||)",
+      "mong": null
+     },
+     "[\"MultiEdit\", {\"edits\": [], \"file_path\": \"vua-duyet.json\"}, [[], []]]": {
+      "ten": "R3 MultiEdit vua-duyet.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"cat trang-thai.json > /dev/null\"}, [[], []]]": {
+      "ten": "R4 cat trang-thai.json > /dev/null được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"cat trang-thai.json >&2\"}, [[], []]]": {
+      "ten": "R4 cat trang-thai.json >&2 được qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"rm trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 rm trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"mv nhap.json trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 mv sang trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"cp nhap.json chi-phi.csv\"}, [[], []]]": {
+      "ten": "R4 cp sang chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"del vua-duyet.json\"}, [[], []]]": {
+      "ten": "R4 del vua-duyet.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"Remove-Item chi-phi.csv\"}, [[], []]]": {
+      "ten": "R4 Remove-Item chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"Move-Item a.json trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 Move-Item sang trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"Copy-Item a.json trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 Copy-Item sang trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"sed -i s/a/b/ trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 sed -i trên trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"echo x | tee trang-thai.json\"}, [[], []]]": {
+      "ten": "R4 tee trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"Set-Content trang-thai.json x\"}, [[], []]]": {
+      "ten": "R4 Set-Content trang-thai.json bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"Add-Content chi-phi.csv x\"}, [[], []]]": {
+      "ten": "R4 Add-Content chi-phi.csv bị chặn",
+      "mong": [
+       "deny",
+       "*"
+      ]
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py 2 duyet 1\"}, [[\"1\"], [2]]]": {
+      "ten": "R7 duyet đúng điểm, đúng tập đã nói qua",
+      "mong": null
+     },
+     "[\"Bash\", {\"command\": \"python trang_thai.py 3 duyet 1\"}, [[\"1\"], [2]]]": {
+      "ten": "R7 duyet đúng điểm, tập 3 chưa nói hỏi",
+      "mong": [
+       "ask",
+       "*"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
