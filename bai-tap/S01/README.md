@@ -38,7 +38,7 @@ Bản trước khi sửa: [ket-qua/phien-truoc-khi-sua.txt](ket-qua/phien-truoc-
 
 ## Còn hạn chế
 
-- Bộ thử chọn skill chỉ có 6 câu. 28/30 lên 30/30 là khác biệt nhỏ, và mô tả được sửa dựa trên chính câu bị sai.
+- Bộ thử chọn skill chỉ có 6 câu. 28/30 lên 30/30 là khác biệt nhỏ, và mô tả được sửa dựa trên chính câu bị sai. Khi chạy lại 3 lượt ở bài S03, câu "Sửa cảnh 5…" vẫn có 1 lượt gọi nhầm `dung-phim-3d`, nên lỗi này giảm chứ chưa hết.
 - Skill gọi Python ở `D:/cong-cu/kiem`, nên muốn chạy trên máy khác phải đổi đường dẫn. Tệp phim cũng không có trong kho.
 - Trong ảnh có một dòng "bị từ chối": agent ghép thêm lệnh ngoài danh sách cho phép nên bị chặn, rồi tự chạy lại đúng lệnh.
 

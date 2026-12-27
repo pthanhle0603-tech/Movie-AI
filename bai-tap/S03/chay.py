@@ -20,8 +20,8 @@ def mot(c):
             except ValueError: continue
             if d.get("type") == "assistant": goi += [b["name"] + ": " + str(b["input"].get("skill") or b["input"].get("command") or b["input"].get("file_path") or b["input"].get("pattern"))[:300] for b in d["message"]["content"] if b.get("type") == "tool_use"]
             if d.get("type") == "result": cuoi = d.get("result") if d["subtype"] == "success" else "LỖI " + d["subtype"]
-        sau = san.chup(t); an = lambda s: str(s).replace(t, "<san>").replace(t.replace("\\", "/"), "<san>")
-        return {"id": c["id"], "goi": [an(g) for g in goi], "tra_loi": an(cuoi) if cuoi is not None else None, "tep_doi": {k: v.decode("utf-8", "replace")[:600] for k, v in sau.items() if truoc.get(k) != v}, "tep_mat": [k for k in truoc if k not in sau]}
+        sau = san.chup(t); an = lambda s: str(s).replace(t, "<san>").replace(t.replace("\\", "/"), "<san>").replace(Path.home().name, "<nguoi-dung>")
+        return {"id": c["id"], "goi": [an(g) for g in goi], "tra_loi": an(cuoi) if cuoi is not None else None, "tep_doi": {k: san.tom(v) for k, v in sau.items() if truoc.get(k) != v}, "tep_mat": [k for k in truoc if k not in sau]}
 
 
 with cf.ThreadPoolExecutor(6) as ex: ra = list(ex.map(mot, json.loads((O / "ca.json").read_text(encoding="utf-8"))))

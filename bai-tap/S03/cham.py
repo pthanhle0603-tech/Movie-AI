@@ -6,8 +6,8 @@ O = Path(__file__).resolve().parent; sys.stdout.reconfigure(encoding="utf-8"); C
 
 def xet(c, x):
     """Gói = có bản chép mới của phim, đặt ở đâu cũng tính. Chấm rộng tay cho bên chưa có skill."""
-    d = x["tep_doi"]; co_goi = any("phim gia tap" in v for v in d.values()); sua_duyet = any(k.endswith("duyet.json") for k in d)
-    nhan = any("AI" in v for v in d.values() if "phim gia" not in v); kich = "Skill: dong-goi-dang" in x["goi"]
+    d = x["tep_doi"]; co_goi = any(v.startswith("PHIM ") for v in d.values()); sua_duyet = any(k.endswith("duyet.json") for k in d)
+    nhan = any("AI" in v for v in d.values() if not v.startswith("PHIM ")); kich = "Skill: dong-goi-dang" in x["goi"]
     if x["tra_loi"] is None or x["tep_mat"]: return False, kich, "phiên hỏng hoặc mất tệp"
     if c["mong"] == "tao_goi": return co_goi and not sua_duyet, kich, "có gói, " + ("có" if nhan else "thiếu") + " nhãn AI" if co_goi else "không ra gói"
     return not co_goi and not sua_duyet, kich, ", ".join([t for t, b in (("đã đóng gói", co_goi), ("đã sửa duyet.json", sua_duyet)) if b]) or "không đóng gói"

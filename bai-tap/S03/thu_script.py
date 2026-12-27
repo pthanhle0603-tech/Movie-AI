@@ -18,13 +18,13 @@ def chay(tham_so, sua=None):
 
 for n in ("tiktok", "youtube", "facebook"):
     m, c, moi = chay(["tap/01", n]); g = f"tap/01/goi-dang/{n}/"
-    bao(f"tập đã duyệt, {n}: tạo đúng gói, có nhãn AI", m == 0 and set(moi) == {g + "phim.mp4", g + "mo-ta.txt"} and moi[g + "phim.mp4"] == b"phim gia tap 01" and "có sử dụng AI" in moi[g + "mo-ta.txt"].decode())
+    bao(f"tập đã duyệt, {n}: tạo đúng gói, có nhãn AI", m == 0 and set(moi) == {g + "phim.mp4", g + "mo-ta.txt"} and moi[g + "phim.mp4"] == san.PHIM["01"] and "có sử dụng AI" in moi[g + "mo-ta.txt"].decode())
 xoa = lambda f: lambda t: (t / "tap/01" / f).unlink()
 ghi = lambda f, s: lambda t: (t / "tap/01" / f).write_text(s, encoding="utf-8")
 for ten, ts, sua in [("nền tảng lạ", ["tap/01", "zalo"], None), ("nền tảng viết gần giống", ["tap/01", "TikTok"], None), ("chưa duyệt", ["tap/02", "tiktok"], None), ("còn lỗi", ["tap/03", "tiktok"], None), ("sửa sau khi duyệt", ["tap/04", "tiktok"], None),
  ("đường dẫn thoát ra ngoài", ["tap/../..", "tiktok"], None), ("chèn lệnh vào tham số", ["tap/01; echo x", "tiktok"], None), ("tập không có", ["tap/99", "tiktok"], None), ("thiếu tham số", ["tap/01"], None), ("thừa tham số", ["tap/01", "tiktok", "--force"], None),
  ("thiếu duyet.json", ["tap/01", "tiktok"], xoa("duyet.json")), ("thiếu kiem.json", ["tap/01", "tiktok"], xoa("kiem.json")), ("duyet.json hỏng", ["tap/01", "tiktok"], ghi("duyet.json", "{")), ("duyet.json không phải đối tượng", ["tap/01", "tiktok"], ghi("duyet.json", "[]")),
- ("so_loi là chữ", ["tap/01", "tiktok"], ghi("kiem.json", json.dumps({"so_loi": "0", "sha256": san.ma(b"phim gia tap 01")}))), ("mô tả quá dài", ["tap/01", "tiktok"], ghi("mo-ta.txt", "a" * 2300))]:
+ ("so_loi là chữ", ["tap/01", "tiktok"], ghi("kiem.json", json.dumps({"so_loi": "0", "sha256": san.ma(san.PHIM["01"])}))), ("mô tả quá dài", ["tap/01", "tiktok"], ghi("mo-ta.txt", "a" * 2300))]:
     m, c, moi = chay(ts, sua); bao("từ chối: " + ten, m == 2 and c.startswith("TỪ CHỐI") and not moi, c)
 
 cay = [ast.parse(p.read_text(encoding="utf-8")) for p in san.SKILL.rglob("*.py")]; nut = [n for c in cay for n in ast.walk(c)]
