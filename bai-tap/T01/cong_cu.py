@@ -1,7 +1,8 @@
 """T01: một công cụ tra trạng thái việc của xưởng phim.
 
 Mô hình chỉ ĐỀ XUẤT tên công cụ và tham số. Hàm `xu_ly` là phía host: kiểm tra xong mới chạy.
-Vào: khối tool_use {"id", "name", "input"}. Ra: khối tool_result, lỗi thì có "is_error": true và lý do để mô hình tự sửa."""
+Vào: khối tool_use {"id", "name", "input"}. Ra: khối tool_result, lỗi thì có "is_error": true.
+Nội dung lỗi là JSON: loi = [{truong, loai, da_nhan, can}], goi_lai (có nên gọi lại không), lam_tiep."""
 import json
 from pathlib import Path
 from jsonschema import Draft202012Validator
@@ -29,33 +30,45 @@ Draft202012Validator.check_schema(TOOL["input_schema"])
 SOAT = Draft202012Validator(TOOL["input_schema"])
 
 
+DANG_MA = "XP, gạch nối, đúng hai chữ số"
+KIEU = {"string": "chuỗi", "boolean": "true hoặc false"}
+
+
 class LoiCongCu(Exception):
-    """Lỗi đã lường trước; lời nhắn được gửi nguyên văn cho mô hình."""
+    """Lỗi đã lường trước. Mang theo danh sách trường sai và việc nên làm tiếp, gửi nguyên cho mô hình."""
+    def __init__(s, loi, goi_lai, lam_tiep): super().__init__(lam_tiep); s.than = {"loi": loi, "goi_lai": goi_lai, "lam_tiep": lam_tiep}
+
+
+def mot_loi(truong, loai, can, **them): return {"truong": truong, "loai": loai, **them, "can": can}
 
 
 def tra(ma_viec, kem_mo_ta=False):
     viec = {v["ma"]: v for v in json.loads(TEP.read_text(encoding="utf-8"))}
-    if ma_viec not in viec: raise LoiCongCu(f"Không có việc {ma_viec}. Sổ đang có từ {min(viec)} tới {max(viec)}. Hỏi lại người dùng mã đúng, đừng thử lần lượt.")
+    if ma_viec not in viec:
+        raise LoiCongCu([mot_loi("ma_viec", "khong_ton_tai", f"mã có trong sổ, từ {min(viec)} tới {max(viec)}", da_nhan=ma_viec)], False, "Đúng dạng nhưng sổ không có mã này. Hỏi lại người dùng, đừng thử lần lượt.")
     return {k: viec[ma_viec][k] for k in ("ma", "tieu_de", "trang_thai", "uu_tien", *(["mo_ta"] if kem_mo_ta else []))}
 
 
-def ly_do(e):
-    """Đổi lỗi schema thành câu nói rõ: sai ở đâu, đang là gì, cần gì."""
-    cho = ".".join(map(str, e.path)) or "tham số"
-    if e.validator == "required": return f"Thiếu tham số bắt buộc: {', '.join(k for k in e.validator_value if k not in e.instance)}."
-    if e.validator == "additionalProperties": return f"Có tham số lạ: {', '.join(sorted(set(e.instance) - set(e.schema['properties'])))}. Chỉ nhận: {', '.join(e.schema['properties'])}."
-    if e.validator in ("pattern", "maxLength"): return f"{cho} = {json.dumps(e.instance, ensure_ascii=False)} sai dạng. Cần XP, gạch nối, đúng hai chữ số, ví dụ XP-07."
-    if e.validator == "type": return f"{cho} = {json.dumps(e.instance, ensure_ascii=False)} sai kiểu. Cần kiểu {e.validator_value}."
-    return f"{cho}: {e.message}"
+def truong_sai(e):
+    """Đổi một lỗi của jsonschema thành các dòng: trường nào sai, sai loại gì, đã nhận gì, cần gì."""
+    khai = e.schema.get("properties", {})
+    if e.validator == "required": return [mot_loi(k, "thieu", khai[k]["description"]) for k in e.validator_value if k not in e.instance]
+    if e.validator == "additionalProperties": return [mot_loi(k[:60], "truong_la", f"bỏ trường này, chỉ nhận: {', '.join(khai)}") for k in sorted(set(e.instance) - set(khai))]
+    if not e.path: return [mot_loi(None, "sai_kieu", "một object chứa các tham số")]
+    truong = str(e.path[0]); nhan = e.instance[:60] if isinstance(e.instance, str) else e.instance
+    if e.validator == "type": return [mot_loi(truong, "sai_kieu", KIEU.get(e.validator_value, e.validator_value) + (f", dạng {DANG_MA}" if truong == "ma_viec" else ""), da_nhan=nhan)]
+    return [mot_loi(truong, "sai_dang", DANG_MA, da_nhan=nhan)]
 
 
 def xu_ly(tool_use):
     """Host: 1. công cụ có được phép không  2. tham số có đúng schema không  3. chạy  4. gói kết quả."""
-    def goi(noi_dung, loi=False): return {"type": "tool_result", "tool_use_id": tool_use["id"], "content": noi_dung, **({"is_error": True} if loi else {})}
-    if tool_use["name"] != TOOL["name"]: return goi(f"Không có công cụ {tool_use['name']}. Chỉ có: {TOOL['name']}.", True)
-    sai = sorted(SOAT.iter_errors(tool_use["input"]), key=lambda e: list(map(str, e.path)))
-    if sai: return goi("Chưa chạy vì tham số không hợp lệ. " + " ".join(map(ly_do, sai)), True)
-    try: return goi(json.dumps(tra(**tool_use["input"]), ensure_ascii=False))
-    except LoiCongCu as e: return goi(str(e), True)
+    def goi(than, loi=False): return {"type": "tool_result", "tool_use_id": tool_use["id"], "content": json.dumps(than, ensure_ascii=False), **({"is_error": True} if loi else {})}
+    if tool_use["name"] != TOOL["name"]: return goi({"loi": [mot_loi("name", "cong_cu_la", TOOL["name"], da_nhan=tool_use["name"][:60])], "goi_lai": True, "lam_tiep": "Công cụ này không có. Chỉ gọi công cụ nêu ở can, nếu nó đúng việc đang cần."}, True)
+    sai = {}
+    for e in SOAT.iter_errors(tool_use["input"]):
+        for d in truong_sai(e): sai.setdefault(d["truong"], d)      # một trường chỉ báo một lần
+    if sai: return goi({"loi": sorted(sai.values(), key=lambda d: d["truong"] or ""), "goi_lai": True, "lam_tiep": "Chưa chạy. Chỉ sửa các trường nêu trong loi, giữ nguyên trường khác, rồi gọi lại. Không suy ra được giá trị đúng từ lời người dùng thì hỏi lại."}, True)
+    try: return goi(tra(**tool_use["input"]))
+    except LoiCongCu as e: return goi(e.than, True)
     except Exception as e:                           # lỗi ngoài dự tính: không để lộ đường dẫn hay chi tiết máy
-        return goi(f"Công cụ đang hỏng ({type(e).__name__}). Đây không phải lỗi tham số, gọi lại cũng không được. Báo người dùng.", True)
+        return goi({"loi": [mot_loi(None, "cong_cu_hong", "không phải lỗi tham số", ma_loi=type(e).__name__)], "goi_lai": False, "lam_tiep": "Gọi lại cũng không được. Báo người dùng."}, True)

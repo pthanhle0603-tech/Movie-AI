@@ -19,7 +19,7 @@ Host trả về:
   "content": "{\"ma\": \"XP-07\", \"tieu_de\": \"Người lớn trông giống nhau\", \"trang_thai\": \"dang-lam\", \"uu_tien\": \"vua\"}"
 }
 
-===== 2. GỌI SAI: mã viết thiếu XP =====
+===== 2. GỌI SAI HAI TRƯỜNG =====
 
 Đề xuất gửi tới host:
 {
@@ -27,7 +27,8 @@ Host trả về:
   "id": "toolu_mau_2",
   "name": "tra_trang_thai_viec",
   "input": {
-    "ma_viec": "7"
+    "ma_viec": "7",
+    "kem_mo_ta": "có"
   }
 }
 
@@ -35,11 +36,11 @@ Host trả về:
 {
   "type": "tool_result",
   "tool_use_id": "toolu_mau_2",
-  "content": "Chưa chạy vì tham số không hợp lệ. ma_viec = \"7\" sai dạng. Cần XP, gạch nối, đúng hai chữ số, ví dụ XP-07.",
+  "content": "{\"loi\": [{\"truong\": \"kem_mo_ta\", \"loai\": \"sai_kieu\", \"da_nhan\": \"có\", \"can\": \"true hoặc false\"}, {\"truong\": \"ma_viec\", \"loai\": \"sai_dang\", \"da_nhan\": \"7\", \"can\": \"XP, gạch nối, đúng hai chữ số\"}], \"goi_lai\": true, \"lam_tiep\": \"Chưa chạy. Chỉ sửa các trường nêu trong loi, giữ nguyên trường khác, rồi gọi lại. Không suy ra được giá trị đúng từ lời người dùng thì hỏi lại.\"}",
   "is_error": true
 }
 
-===== 3. GỌI LẠI theo lý do trong lỗi =====
+===== 3. GỌI LẠI sau khi sửa đúng hai trường được nêu =====
 
 Đề xuất gửi tới host:
 {

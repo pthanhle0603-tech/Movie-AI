@@ -3,7 +3,7 @@
 Mô hình claude-haiku-5-5 đề xuất:
 {
   "type": "tool_use",
-  "id": "toolu_01P98uXQpYoygoyD1cdSWcA3",
+  "id": "toolu_014YHtje9QuwqVE5M4e4AX87",
   "name": "mcp__so-viec__tra_trang_thai_viec",
   "input": {
     "ma_viec": "XP-07"
@@ -12,7 +12,7 @@ Mô hình claude-haiku-5-5 đề xuất:
 
 Host trả về:
 {
-  "tool_use_id": "toolu_01P98uXQpYoygoyD1cdSWcA3",
+  "tool_use_id": "toolu_014YHtje9QuwqVE5M4e4AX87",
   "type": "tool_result",
   "content": [
     {
@@ -29,7 +29,7 @@ Mô hình trả lời: XP-07 "Người lớn trông giống nhau" đang ở tr�
 Mô hình claude-haiku-5-5 đề xuất:
 {
   "type": "tool_use",
-  "id": "toolu_01JxB61uYR3ZSFdESUCvgZ5p",
+  "id": "toolu_01PzgSbDbUyxKvEuhb6XaEQC",
   "name": "mcp__so-viec__tra_trang_thai_viec",
   "input": {
     "ma_viec": "XP-42"
@@ -39,12 +39,150 @@ Mô hình claude-haiku-5-5 đề xuất:
 Host trả về:
 {
   "type": "tool_result",
-  "content": "Không có việc XP-42. Sổ đang có từ XP-01 tới XP-10. Hỏi lại người dùng mã đúng, đừng thử lần lượt.",
+  "content": "{\"loi\": [{\"truong\": \"ma_viec\", \"loai\": \"khong_ton_tai\", \"da_nhan\": \"XP-42\", \"can\": \"mã có trong sổ, từ XP-01 tới XP-10\"}], \"goi_lai\": false, \"lam_tiep\": \"Đúng dạng nhưng sổ không có mã này. Hỏi lại người dùng, đừng thử lần lượt.\"}",
   "is_error": true,
-  "tool_use_id": "toolu_01JxB61uYR3ZSFdESUCvgZ5p"
+  "tool_use_id": "toolu_01PzgSbDbUyxKvEuhb6XaEQC"
 }
 
-Mô hình trả lời: Mình không tìm thấy việc XP-42 trong sổ. Sổ hiện chỉ có các việc từ XP-01 đến XP-10.
+Mô hình trả lời: Mình không tìm thấy việc **XP-42** trong sổ việc. Hệ thống báo sổ chỉ có các mã từ **XP-01 đến XP-10**, nên XP-42 có thể bị gõ nhầm hoặc nằm ở một sổ khác.
 
-Bạn kiểm tra lại giúp mình mã việc nhé. Nếu việc bạn cần nằm trong XP-01 đến XP-10, cho mình biết mã đó và mình sẽ tra trạng thái ngay.
+Bạn kiểm tra giúp mình xem đúng mã là gì không? Nếu là một mã trong khoảng XP-01 đến XP-10, mình sẽ tra trạng thái ngay. Mình cũng có thể lấy thêm phần mô tả nếu bạn cần.
+
+===== Người dùng: Việc số 7 tới đâu rồi? (mô hình không được cho biết dạng mã) =====
+
+Mô hình claude-haiku-5-5 đề xuất:
+{
+  "type": "tool_use",
+  "id": "toolu_01DoPKT9xUxbwiVrBUiXa3QF",
+  "name": "mcp__so-viec__tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "7"
+  }
+}
+
+Host trả về:
+{
+  "type": "tool_result",
+  "content": "{\"loi\": [{\"truong\": \"ma_viec\", \"loai\": \"sai_dang\", \"da_nhan\": \"7\", \"can\": \"XP, gạch nối, đúng hai chữ số\"}], \"goi_lai\": true, \"lam_tiep\": \"Chưa chạy. Chỉ sửa các trường nêu trong loi, giữ nguyên trường khác, rồi gọi lại. Không suy ra được giá trị đúng từ lời người dùng thì hỏi lại.\"}",
+  "is_error": true,
+  "tool_use_id": "toolu_01DoPKT9xUxbwiVrBUiXa3QF"
+}
+
+Mô hình claude-haiku-5-5 đề xuất:
+{
+  "type": "tool_use",
+  "id": "toolu_01AAYGD3dwtkwoCqy3CBdPH6",
+  "name": "mcp__so-viec__tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "XP-07"
+  }
+}
+
+Host trả về:
+{
+  "tool_use_id": "toolu_01AAYGD3dwtkwoCqy3CBdPH6",
+  "type": "tool_result",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ma\": \"XP-07\", \"tieu_de\": \"Người lớn trông giống nhau\", \"trang_thai\": \"dang-lam\", \"uu_tien\": \"vua\"}"
+    }
+  ]
+}
+
+Mô hình trả lời: Việc số 7 (mã XP-07), "Người lớn trông giống nhau", đang ở trạng thái **đang làm** và có mức ưu tiên **vừa**.
+
+Mã việc trong sổ có dạng XP-07, nên tôi đã tra theo mã đó.
+
+===== Người dùng: Việc số 7 tới đâu rồi? (mô hình không được cho biết dạng mã) =====
+
+Mô hình claude-haiku-5-5 đề xuất:
+{
+  "type": "tool_use",
+  "id": "toolu_01Jq381pXpbauVwE7mEE7Yk9",
+  "name": "mcp__so-viec__tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "7"
+  }
+}
+
+Host trả về:
+{
+  "type": "tool_result",
+  "content": "{\"loi\": [{\"truong\": \"ma_viec\", \"loai\": \"sai_dang\", \"da_nhan\": \"7\", \"can\": \"XP, gạch nối, đúng hai chữ số\"}], \"goi_lai\": true, \"lam_tiep\": \"Chưa chạy. Chỉ sửa các trường nêu trong loi, giữ nguyên trường khác, rồi gọi lại. Không suy ra được giá trị đúng từ lời người dùng thì hỏi lại.\"}",
+  "is_error": true,
+  "tool_use_id": "toolu_01Jq381pXpbauVwE7mEE7Yk9"
+}
+
+Mô hình claude-haiku-5-5 đề xuất:
+{
+  "type": "tool_use",
+  "id": "toolu_01RZDwgNiw9vfKYvf1TChwqZ",
+  "name": "mcp__so-viec__tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "XP-07"
+  }
+}
+
+Host trả về:
+{
+  "tool_use_id": "toolu_01RZDwgNiw9vfKYvf1TChwqZ",
+  "type": "tool_result",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ma\": \"XP-07\", \"tieu_de\": \"Người lớn trông giống nhau\", \"trang_thai\": \"dang-lam\", \"uu_tien\": \"vua\"}"
+    }
+  ]
+}
+
+Mô hình trả lời: Việc số 7 (mã XP-07) có tiêu đề "Người lớn trông giống nhau" đang ở trạng thái **đang làm**, mức ưu tiên **vừa**.
+
+Mã việc phải theo dạng XP-NN, nên tôi đã tra theo mã XP-07.
+
+===== Người dùng: Việc số 7 tới đâu rồi? (mô hình không được cho biết dạng mã) =====
+
+Mô hình claude-haiku-5-5 đề xuất:
+{
+  "type": "tool_use",
+  "id": "toolu_01E9D56Umk97dxpLj4N6vhSt",
+  "name": "mcp__so-viec__tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "7"
+  }
+}
+
+Host trả về:
+{
+  "type": "tool_result",
+  "content": "{\"loi\": [{\"truong\": \"ma_viec\", \"loai\": \"sai_dang\", \"da_nhan\": \"7\", \"can\": \"XP, gạch nối, đúng hai chữ số\"}], \"goi_lai\": true, \"lam_tiep\": \"Chưa chạy. Chỉ sửa các trường nêu trong loi, giữ nguyên trường khác, rồi gọi lại. Không suy ra được giá trị đúng từ lời người dùng thì hỏi lại.\"}",
+  "is_error": true,
+  "tool_use_id": "toolu_01E9D56Umk97dxpLj4N6vhSt"
+}
+
+Mô hình claude-haiku-5-5 đề xuất:
+{
+  "type": "tool_use",
+  "id": "toolu_01TZ449duQ74xfce9ZAGAp2o",
+  "name": "mcp__so-viec__tra_trang_thai_viec",
+  "input": {
+    "ma_viec": "XP-07"
+  }
+}
+
+Host trả về:
+{
+  "tool_use_id": "toolu_01TZ449duQ74xfce9ZAGAp2o",
+  "type": "tool_result",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ma\": \"XP-07\", \"tieu_de\": \"Người lớn trông giống nhau\", \"trang_thai\": \"dang-lam\", \"uu_tien\": \"vua\"}"
+    }
+  ]
+}
+
+Mô hình trả lời: Việc số 7 (mã XP-07), tiêu đề "Người lớn trông giống nhau", đang ở trạng thái **đang làm** và có mức ưu tiên **vừa**.
+
+Mã việc phải theo dạng XP-NN, nên mình đã tra theo XP-07.
 
