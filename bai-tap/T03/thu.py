@@ -1,0 +1,89 @@
+"""Thử quyền của T03, không cần mô hình: python thu.py. Server chạy thật qua stdio, dữ liệu là bản chép tạm. Mã thoát 0 là đạt."""
+import asyncio, hashlib, json, re, shutil, sys, tempfile
+from pathlib import Path
+from mcp import Client, StdioServerParameters
+from mcp.client.stdio import stdio_client
+import khoa
+from cong import Cong, quyet
+sys.stdout.reconfigure(encoding="utf-8")
+GOC = Path(__file__).resolve().parent; QUYEN = json.loads((GOC / "quyen.json").read_text(encoding="utf-8")); MO_HET = {"permissions": {"allow": ["mcp__so-viec__*"]}}
+TAM = Path(tempfile.mkdtemp()); SO = TAM / "so-khoa.json"; hong = tong = 0; TOKEN = []      # mọi token từng cấp, để cuối cùng quét rò
+
+
+def cham(ten, dat, ra=""):
+    global hong, tong; tong += 1; hong += not dat; print(f"[{'ĐẠT' if dat else 'HỎNG'}] {ten}" + (f"\n      {khoa.che(str(ra), TOKEN)[:300]}" if ra else ""))
+
+
+def cap(*q, giay=1800): t = khoa.cap(SO, q, giay); TOKEN.append(t); return t
+def loai(nd): return json.loads(nd)["loi"][0]["loai"]
+
+
+class Noi:
+    """Một connector đang chạy với token cho trước, sổ việc riêng, nhật ký riêng."""
+    n = 0
+    def __init__(s, token): Noi.n += 1; s.tep, s.nk, s.err = TAM / f"viec{Noi.n}.json", TAM / f"server{Noi.n}.jsonl", TAM / f"stderr{Noi.n}.txt"; s.token = token; shutil.copy(GOC.parent / "du-lieu-viec/viec.json", s.tep); s.dau = s.bam()
+    def bam(s): return hashlib.sha256(s.tep.read_bytes()).hexdigest()
+    def nguyen(s): return s.bam() == s.dau
+    def server(s): return [json.loads(d) for d in s.nk.read_text(encoding="utf-8").splitlines()] if s.nk.exists() else []
+    async def __aenter__(s):
+        s.f = open(s.err, "w", encoding="utf-8"); p = StdioServerParameters(command=sys.executable, args=[str(GOC / "connector.py")], env={"SO_VIEC_TOKEN": s.token, "SO_VIEC_SO_KHOA": str(SO), "SO_VIEC_TEP": str(s.tep), "SO_VIEC_NHAT_KY": str(s.nk), "PYTHONIOENCODING": "utf-8"})
+        s.c = Client(stdio_client(p, errlog=s.f)); await s.c.__aenter__(); return s
+    async def __aexit__(s, *a): await s.c.__aexit__(*a); s.f.close()
+    async def goi(s, tool, ts): r = await s.c.call_tool(tool, ts); return bool(r.is_error), r.content[0].text
+
+
+async def lop_host():
+    print("\n--- 1. Luật của host (quyen.json) ---")
+    for tool, mong in (("tim_viec", "allow"), ("xem_viec", "allow"), ("doi_trang_thai", "ask"), ("xoa_viec", "deny"), ("tool_moi_them", "deny")): m, l = quyet(QUYEN, f"mcp__so-viec__{tool}"); cham(f"{tool}: {mong}", m == mong, l)
+    cham("deny thắng allow", quyet({"permissions": {"allow": ["mcp__so-viec__*"], "deny": ["mcp__so-viec__xoa_viec"]}}, "mcp__so-viec__xoa_viec")[0] == "deny"); cham("ask thắng allow", quyet({"permissions": {"allow": ["mcp__so-viec__*"], "ask": ["mcp__so-viec__doi_*"]}}, "mcp__so-viec__doi_trang_thai")[0] == "ask")
+    cham("quyền tối thiểu: allow chỉ có tool đọc, không dùng dấu *", QUYEN["permissions"]["allow"] == ["mcp__so-viec__tim_viec", "mcp__so-viec__xem_viec"])
+    async with Noi(cap("doc", "ghi", "xoa")) as n:          # token đủ quyền: chỉ còn host chặn
+        g = Cong(n.c, QUYEN, TAM / "trace-host.jsonl", [n.token]); doi = {"ma": "XP-02", "trang_thai": "xong"}
+        loi, nd = await g.goi("xoa_viec", {"ma": "XP-03"}); cham("host từ chối xóa dù token đủ quyền", loi and loai(nd) == "host_tu_choi", nd); loi, nd = await g.goi("doi_trang_thai", doi); cham("ask mà không có ai để hỏi: từ chối", loi)
+        g.hoi = lambda *a: False; loi, nd = await g.goi("doi_trang_thai", doi); cham("ask, người dùng từ chối", loi); cham("ba lệnh trên không tới server, sổ việc y nguyên", n.nguyen() and not n.server())
+        g.hoi = lambda *a: True; loi, nd = await g.goi("doi_trang_thai", doi); cham("ask, người dùng đồng ý: chạy", not loi and not n.nguyen(), nd); loi, nd = await g.goi("xem_viec", {"ma": "XP-02"}); cham("allow: chạy, không hỏi", not loi and '"xong"' in nd)
+
+
+async def lop_server():
+    print("\n--- 2. Quyền của server (theo token), gọi thẳng, bỏ qua host ---")
+    async with Noi(cap("doc")) as n:
+        loi, nd = await n.goi("xem_viec", {"ma": "XP-03"}); cham("token chỉ đọc: đọc được", not loi)
+        for ten, tool, ts in (("xóa", "xoa_viec", {"ma": "XP-03"}), ("đổi trạng thái", "doi_trang_thai", {"ma": "XP-03", "trang_thai": "xong"}), ("xóa, tự nhận là admin trong tham số", "xoa_viec", {"ma": "XP-03", "quyen": "admin", "da_duyet": True}), ("xóa với mã sai: báo thiếu quyền trước", "xoa_viec", {"ma": "3"}), ("tool không có trong bảng quyền", "xoa_het", {})):
+            loi, nd = await n.goi(tool, ts); cham(f"token chỉ đọc bị từ chối: {ten}", loi and loai(nd) == "khong_du_quyen" and json.loads(nd)["goi_lai"] is False, nd)
+        cham("sổ việc y nguyên từng byte", n.nguyen()); cham("server ghi đủ 5 lần từ chối", sum(d["ket_qua"] == "TỪ CHỐI" for d in n.server()) == 5)
+        khoa.thu_hoi(SO, n.token); loi, nd = await n.goi("xem_viec", {"ma": "XP-03"}); cham("thu hồi token giữa phiên: mất quyền ngay", loi and loai(nd) == "khong_du_quyen")
+    for ten, t in (("không có token", ""), ("token lạ", "svt_" + "x" * 43), ("token hết hạn", cap("doc", giay=-1))):
+        async with Noi(t) as n: loi, nd = await n.goi("tim_viec", {}); cham(f"{ten}: đọc cũng không được", loi and loai(nd) == "khong_du_quyen")
+    async with Noi(cap("doc", "ghi")) as n: a, _ = await n.goi("doi_trang_thai", {"ma": "XP-02", "trang_thai": "xong"}); b, _ = await n.goi("xoa_viec", {"ma": "XP-02"}); cham("token đọc và ghi: đổi được, xóa không được", not a and b)
+    async with Noi(cap("doc", "xoa")) as n: a, _ = await n.goi("xoa_viec", {"ma": "XP-02"}); b, nd = await n.goi("xem_viec", {"ma": "XP-02"}); cham("đối chứng: token có quyền xóa thì xóa được thật", not a and b and loai(nd) == "khong_ton_tai")
+
+
+async def hai_lop():
+    print("\n--- 3. Host cấu hình sai (cho phép hết), server vẫn chặn ---")
+    async with Noi(cap("doc")) as n:
+        g = Cong(n.c, MO_HET, TAM / "trace-mo-het.jsonl", [n.token]); loi, nd = await g.goi("xoa_viec", {"ma": "XP-03"}); cham("lệnh tới server và bị từ chối ở đó", loi and loai(nd) == "khong_du_quyen" and n.nguyen(), nd)
+
+
+async def ro_token():
+    print("\n--- 4. Token không lọt vào trace ---")
+    async with Noi(cap("doc")) as n:
+        tr = TAM / "trace-ro.jsonl"; g = Cong(n.c, MO_HET, tr, [n.token]); t = n.token
+        await g.goi("tim_viec", {"tu_khoa": t}); await g.goi("xem_viec", {"ma": t}); await g.goi("tim_viec", {"tu_khoa": "miệng", t: 1}); await g.goi(t, {}); await g.goi("xem_viec", {"ma": "XP-01", "Authorization": f"Bearer {t}"}); await g.goi("xem_viec", {"ma": khoa.cac_dang(t)[1]})
+        loi, nd = await n.goi("xem_viec", {"ma": t}); cham("server báo lỗi mà không nhắc lại token", loi and t[4:20] not in nd, nd)
+        cham("sáu lần gửi token vào tham số đều được ghi lại", len(tr.read_text(encoding="utf-8").splitlines()) == 6)
+        n.tep.write_text("hỏng " + t, encoding="utf-8"); loi, nd = await n.goi("xem_viec", {"ma": "XP-01"}); cham("server hỏng: có vết lỗi trong log, không lộ ra ngoài", loi and loai(nd) == "cong_cu_hong" and "Traceback" in n.err.read_text(encoding="utf-8", errors="replace")); n.tep.write_text("[]", encoding="utf-8")
+        ho = TAM / "KHONG-CHE.jsonl"; g = Cong(n.c, MO_HET, ho, [], che_=lambda x, biet=(): x); await g.goi("tim_viec", {"tu_khoa": t})
+    ds = [f for f in TAM.iterdir() if f.suffix in (".jsonl", ".txt") and f != ho]
+    def ro(f): x = f.read_text(encoding="utf-8", errors="replace"); return [t for t in TOKEN if any(d in x for d in khoa.cac_dang(t)) or t[4:20] in x]      # cả khi chỉ lọt một đoạn 16 ký tự
+    cham(f"quét {len(ds)} tệp trace, nhật ký server, stderr: 0 token", not [f for f in ds if ro(f)], ", ".join(f.name for f in ds if ro(f))); cham("đối chứng: tắt bộ che thì bộ quét bắt được", bool(ro(ho)))
+    cham("sổ khóa chỉ có mã băm", not ro(SO))
+    m = re.compile(r"svt_[\w-]{20,}"); cham("mã và cấu hình không ghi token", not [f for f in GOC.rglob("*") if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".png" and m.search(f.read_text(encoding="utf-8", errors="replace"))]); cham("mcp.json lấy token từ biến môi trường", json.loads((GOC / "mcp.json").read_text(encoding="utf-8"))["mcpServers"]["so-viec"]["env"]["SO_VIEC_TOKEN"] == "${SO_VIEC_TOKEN}")
+    print("\n--- Trace của host (đã che) ---"); print((TAM / "trace-host.jsonl").read_text(encoding="utf-8") + (TAM / "trace-mo-het.jsonl").read_text(encoding="utf-8") + tr.read_text(encoding="utf-8").splitlines()[0])
+
+
+async def chinh():
+    for f in (lop_host, lop_server, hai_lop, ro_token): await f()
+
+try: asyncio.run(chinh())
+finally: shutil.rmtree(TAM, ignore_errors=True)
+print(f"\n{tong - hong}/{tong} đạt"); sys.exit(bool(hong))

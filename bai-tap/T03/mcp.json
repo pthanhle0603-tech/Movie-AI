@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "so-viec": {
+      "command": "${SO_VIEC_PYTHON:-python}",
+      "args": ["${SO_VIEC_THU_MUC:-.}/connector.py"],
+      "env": {
+        "SO_VIEC_TOKEN": "${SO_VIEC_TOKEN}",
+        "SO_VIEC_SO_KHOA": "${SO_VIEC_SO_KHOA}",
+        "SO_VIEC_TEP": "${SO_VIEC_TEP:-}",
+        "SO_VIEC_NHAT_KY": "${SO_VIEC_NHAT_KY:-}"
+      }
+    }
+  }
+}
