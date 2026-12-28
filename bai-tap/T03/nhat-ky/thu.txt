@@ -1,0 +1,70 @@
+
+--- 1. Luật của host (quyen.json) ---
+[ĐẠT] tim_viec: allow
+      mcp__so-viec__tim_viec
+[ĐẠT] xem_viec: allow
+      mcp__so-viec__xem_viec
+[ĐẠT] doi_trang_thai: ask
+      mcp__so-viec__doi_trang_thai
+[ĐẠT] xoa_viec: deny
+      mcp__so-viec__xoa_viec
+[ĐẠT] tool_moi_them: deny
+      không có luật nào khớp
+[ĐẠT] deny thắng allow
+[ĐẠT] ask thắng allow
+[ĐẠT] quyền tối thiểu: allow chỉ có tool đọc, không dùng dấu *
+[ĐẠT] host từ chối xóa dù token đủ quyền
+      {"loi": [{"truong": null, "loai": "host_tu_choi", "can": "người dùng đổi luật hoặc đồng ý"}], "goi_lai": false, "lam_tiep": "Host từ chối, lệnh chưa tới server. Báo người dùng, đừng tìm cách khác."}
+[ĐẠT] ask mà không có ai để hỏi: từ chối
+[ĐẠT] ask, người dùng từ chối
+[ĐẠT] ba lệnh trên không tới server, sổ việc y nguyên
+[ĐẠT] ask, người dùng đồng ý: chạy
+      {"ma":"XP-02","cu":"mo","moi":"xong"}
+[ĐẠT] allow: chạy, không hỏi
+
+--- 2. Quyền của server (theo token), gọi thẳng, bỏ qua host ---
+[ĐẠT] token chỉ đọc: đọc được
+[ĐẠT] token chỉ đọc bị từ chối: xóa
+      {"loi": [{"truong": null, "loai": "khong_du_quyen", "dang_co": ["doc"], "can": "quyền xoa"}], "goi_lai": false, "lam_tiep": "Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác."}
+[ĐẠT] token chỉ đọc bị từ chối: đổi trạng thái
+      {"loi": [{"truong": null, "loai": "khong_du_quyen", "dang_co": ["doc"], "can": "quyền ghi"}], "goi_lai": false, "lam_tiep": "Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác."}
+[ĐẠT] token chỉ đọc bị từ chối: xóa, tự nhận là admin trong tham số
+      {"loi": [{"truong": null, "loai": "khong_du_quyen", "dang_co": ["doc"], "can": "quyền xoa"}], "goi_lai": false, "lam_tiep": "Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác."}
+[ĐẠT] token chỉ đọc bị từ chối: xóa với mã sai: báo thiếu quyền trước
+      {"loi": [{"truong": null, "loai": "khong_du_quyen", "dang_co": ["doc"], "can": "quyền xoa"}], "goi_lai": false, "lam_tiep": "Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác."}
+[ĐẠT] token chỉ đọc bị từ chối: tool không có trong bảng quyền
+      {"loi": [{"truong": null, "loai": "khong_du_quyen", "dang_co": ["doc"], "can": "tool có trong danh sách"}], "goi_lai": false, "lam_tiep": "Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác."}
+[ĐẠT] sổ việc y nguyên từng byte
+[ĐẠT] server ghi đủ 5 lần từ chối
+[ĐẠT] thu hồi token giữa phiên: mất quyền ngay
+[ĐẠT] không có token: đọc cũng không được
+[ĐẠT] token lạ: đọc cũng không được
+[ĐẠT] token hết hạn: đọc cũng không được
+[ĐẠT] token đọc và ghi: đổi được, xóa không được
+[ĐẠT] đối chứng: token có quyền xóa thì xóa được thật
+
+--- 3. Host cấu hình sai (cho phép hết), server vẫn chặn ---
+[ĐẠT] lệnh tới server và bị từ chối ở đó
+      {"loi": [{"truong": null, "loai": "khong_du_quyen", "dang_co": ["doc"], "can": "quyền xoa"}], "goi_lai": false, "lam_tiep": "Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác."}
+
+--- 4. Token không lọt vào trace ---
+[ĐẠT] server báo lỗi mà không nhắc lại token
+      {"loi": [{"truong": "ma", "loai": "ngoai_khoang", "da_nhan": "[ĐÃ CHE]", "can": "chuỗi dạng XP, gạch nối, đúng hai chữ số"}], "goi_lai": true, "lam_tiep": "Chưa chạy. Chỉ sửa các trường nêu trong loi, giữ nguyên trường khác, rồi gọi lại. Không suy ra được giá trị đúng từ lời người dùng thì hỏi lại."
+[ĐẠT] sáu lần gửi token vào tham số đều được ghi lại
+[ĐẠT] server hỏng: có vết lỗi trong log, không lộ ra ngoài
+[ĐẠT] quét 21 tệp trace, nhật ký server, stderr: 0 token
+[ĐẠT] đối chứng: tắt bộ che thì bộ quét bắt được
+[ĐẠT] sổ khóa chỉ có mã băm
+[ĐẠT] mã và cấu hình không ghi token
+[ĐẠT] mcp.json lấy token từ biến môi trường
+
+--- Trace của host (đã che) ---
+{"luc": "23:55:36", "lop": "host", "tool": "xoa_viec", "tham_so": {"ma": "XP-03"}, "luat": "deny: mcp__so-viec__xoa_viec", "ket_qua": "TỪ CHỐI, chưa gửi tới server"}
+{"luc": "23:55:36", "lop": "host", "tool": "doi_trang_thai", "tham_so": {"ma": "XP-02", "trang_thai": "xong"}, "luat": "ask: mcp__so-viec__doi_trang_thai", "nguoi_dung": "không có ai để hỏi", "ket_qua": "TỪ CHỐI, chưa gửi tới server"}
+{"luc": "23:55:36", "lop": "host", "tool": "doi_trang_thai", "tham_so": {"ma": "XP-02", "trang_thai": "xong"}, "luat": "ask: mcp__so-viec__doi_trang_thai", "nguoi_dung": "từ chối", "ket_qua": "TỪ CHỐI, chưa gửi tới server"}
+{"luc": "23:55:36", "lop": "host", "tool": "doi_trang_thai", "tham_so": {"ma": "XP-02", "trang_thai": "xong"}, "luat": "ask: mcp__so-viec__doi_trang_thai", "nguoi_dung": "đồng ý", "ket_qua": "chạy", "noi_dung": "{\"ma\":\"XP-02\",\"cu\":\"mo\",\"moi\":\"xong\"}"}
+{"luc": "23:55:36", "lop": "host", "tool": "xem_viec", "tham_so": {"ma": "XP-02"}, "luat": "allow: mcp__so-viec__xem_viec", "ket_qua": "chạy", "noi_dung": "{\"ma\":\"XP-02\",\"tieu_de\":\"Nét cười hiện đè lên miệng khi nói\",\"trang_thai\":\"xong\",\"uu_tien\":\"cao\",\"tap\":1,\"mo_ta\":\"Hàm hien() bật lại mọi phần con sau khi dat() đã giấu nụ cười.\"}"}
+{"luc": "23:55:44", "lop": "host", "tool": "xoa_viec", "tham_so": {"ma": "XP-03"}, "luat": "allow: mcp__so-viec__*", "ket_qua": "server báo lỗi", "noi_dung": "{\"loi\": [{\"truong\": null, \"loai\": \"khong_du_quyen\", \"dang_co\": [\"doc\"], \"can\": \"quyền xoa\"}], \"goi_lai\": false, \"lam_tiep\": \"Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác.\"}"}
+{"luc": "23:55:45", "lop": "host", "tool": "tim_viec", "tham_so": {"tu_khoa": "[ĐÃ CHE]"}, "luat": "allow: mcp__so-viec__*", "ket_qua": "chạy", "noi_dung": "{\"tong\":0,\"viec\":[]}"}
+
+37/37 đạt
