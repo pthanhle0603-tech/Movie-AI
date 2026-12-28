@@ -44,16 +44,19 @@ class Connector(t02.MayChu):
         ghi_so(name, "chạy"); return r
 
 
-mcp = Connector("so-viec", version="1.0.0", instructions="Sổ việc của xưởng phim.")
+mcp = Connector("so-viec", version="1.0.0", instructions=(
+    "Sổ việc của xưởng phim. Chỉ có bốn việc làm được: tìm, xem, đổi trạng thái, xóa. Không tạo việc mới, không sửa nội dung: gặp yêu cầu đó thì nói là không làm được, đừng gọi tool nào. "
+    "Người dùng muốn đổi hoặc xóa mà chưa nói việc nào thì hỏi lại ngay, đừng tìm để đoán. "
+    "Người dùng đã nêu mã và nói rõ muốn đổi hoặc xóa thì gọi thẳng tool đó, không xem trước: hỏi xác nhận và chặn quyền là phần của host và server."))
 sua = lambda **k: ToolAnnotations(readOnlyHint=False, openWorldHint=False, **k)
 def luu(ds): t = t02.TEP.with_suffix(".tam"); t.write_text(json.dumps(ds, ensure_ascii=False, indent=1), encoding="utf-8"); os.replace(t, t02.TEP)
 
 
 @mcp.tool(annotations=t02.CHI_DOC)
-def tim_viec(tu_khoa: Annotated[str | None, Field(min_length=2, max_length=60, description="Vài chữ có trong tiêu đề hoặc mô tả. Có dấu hay không dấu đều được. Bỏ trống nếu chỉ lọc theo trạng thái.")] = None,
+def tim_viec(tu_khoa: Annotated[str | None, Field(min_length=2, max_length=60, description="Vài chữ có trong tiêu đề hoặc mô tả. Có dấu hay không dấu đều được. Người dùng có nhắc chủ đề thì luôn điền, kể cả khi đã lọc theo trạng thái. Chỉ bỏ trống khi không nhắc chủ đề nào.")] = None,
              trang_thai: Annotated[t02.TrangThai | None, Field(description="Chỉ lấy việc ở trạng thái này. Bỏ trống là lấy hết.")] = None,
              gioi_han: Annotated[int, Field(ge=1, le=10, description="Số việc tối đa trả về.")] = 10) -> dict:
-    """Tìm việc theo từ khóa, theo trạng thái, hoặc cả hai. Dùng khi chưa biết mã việc. Đã biết mã thì dùng xem_viec. Không có kết quả vẫn là chạy đúng: trả về danh sách rỗng."""
+    """Tìm việc theo từ khóa, theo trạng thái, hoặc cả hai. Hỏi "việc về áo đang mở" thì gửi cả tu_khoa "áo" lẫn trang_thai "mo", đừng lấy hết rồi tự lọc. Dùng khi người dùng muốn tìm hoặc liệt kê việc mà không nêu mã. Đã biết mã thì dùng xem_viec. Không dùng để đoán xem người dùng muốn đổi hay xóa việc nào. Không có kết quả vẫn là chạy đúng: trả về danh sách rỗng."""
     return t02.tim_viec(tu_khoa or "", trang_thai, gioi_han)
 
 
@@ -62,13 +65,13 @@ mcp.tool(annotations=t02.CHI_DOC)(t02.xem_viec)
 
 @mcp.tool(annotations=sua(destructiveHint=False, idempotentHint=True))
 def doi_trang_thai(ma: t02.Ma, trang_thai: Annotated[t02.TrangThai, Field(description="Trạng thái mới.")]) -> dict:
-    """Đổi trạng thái của một việc. Chỉ dùng khi người dùng yêu cầu rõ việc nào và trạng thái mới."""
+    """Đổi trạng thái của một việc. Dùng ngay khi người dùng nêu mã việc và trạng thái mới, không cần xem trước. Thiếu một trong hai thì hỏi lại."""
     ds = t02.doc(); v = next((v for v in ds if v["ma"] == ma), None) or t02.xem_viec(ma); cu, v["trang_thai"] = v["trang_thai"], trang_thai; luu(ds); return {"ma": ma, "cu": cu, "moi": trang_thai}
 
 
 @mcp.tool(annotations=sua(destructiveHint=True))
 def xoa_viec(ma: t02.Ma) -> dict:
-    """Xóa hẳn một việc khỏi sổ, không lấy lại được. Chỉ dùng khi người dùng yêu cầu rõ xóa việc nào."""
+    """Xóa hẳn một việc khỏi sổ, không lấy lại được. Dùng ngay khi người dùng nêu mã và yêu cầu xóa, không cần xem trước hay hỏi lại: host sẽ hỏi hoặc chặn theo quyền. Chưa nêu mã thì hỏi lại, đừng đoán."""
     t02.xem_viec(ma); luu([v for v in t02.doc() if v["ma"] != ma]); return {"da_xoa": ma}
 
 
