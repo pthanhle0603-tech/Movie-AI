@@ -14,7 +14,7 @@ public class CuaSo {
 }
 '@
 [void][CuaSo]::SetProcessDPIAware()
-$lenh = "/k chcp 65001 >nul & mode con cols=132 lines=46 & title T02& cd /d `"$goc`" & `"$Python`" $Ma & echo xong > `"$dau`""
+$lenh = "/k chcp 65001 >nul & mode con cols=164 lines=60 & title T02& cd /d `"$goc`" & `"$Python`" $Ma & echo xong > `"$dau`""
 $p = Start-Process conhost.exe -ArgumentList "cmd.exe $lenh" -PassThru
 $han = (Get-Date).AddSeconds(150)
 while (-not (Test-Path $dau) -and (Get-Date) -lt $han) { Start-Sleep -Milliseconds 700 }

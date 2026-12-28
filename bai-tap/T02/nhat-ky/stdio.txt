@@ -1,4 +1,4 @@
-Nối qua stdio | máy chủ so-viec-xuong-phim 1.0.0 | giao thức 2026-07-28
+Nối qua stdio | máy chủ so-viec-xuong-phim 1.1.0 | giao thức 2026-07-28
 
 [ĐẠT] tools/list
       tim_viec, xem_viec
@@ -15,11 +15,23 @@ Nối qua stdio | máy chủ so-viec-xuong-phim 1.0.0 | giao thức 2026-07-28
 [ĐẠT] xem một việc: xem_viec({"ma": "XP-04"})
       {"ma":"XP-04","tieu_de":"Chín ảnh đầu cảnh chờ duyệt","trang_thai":"cho-duyet","uu_tien":"vua","tap":2,"mo_ta":"Duyệt xong mới quay thật. Chi phí dự kiến 0 đồng."}
 [ĐẠT] mã sai dạng: xem_viec({"ma": "4"})
-      isError=true  Error executing tool xem_viec: 1 validation error for xem_viecArguments ma String should match pattern '^XP-[0-9]{2}$' [type=string_pattern_mismatch] For further information visit https://errors.pydantic.dev/2.14/v/string_pattern_
+      isError=true  [{"truong": "ma", "loai": "sai_dang", "da_nhan": "4", "can": "chuỗi dạng XP, gạch nối, đúng hai chữ số"}]  goi_lai=true
+[ĐẠT] dính ký tự xuống dòng: xem_viec({"ma": "XP-04\n"})
+      isError=true  [{"truong": "ma", "loai": "ngoai_khoang", "da_nhan": "XP-04\n", "can": "chuỗi dạng XP, gạch nối, đúng hai chữ số"}]  goi_lai=true
+[ĐẠT] thiếu mã: xem_viec({})
+      isError=true  [{"truong": "ma", "loai": "thieu", "can": "chuỗi dạng XP, gạch nối, đúng hai chữ số"}]  goi_lai=true
+[ĐẠT] mã là số: xem_viec({"ma": 4})
+      isError=true  [{"truong": "ma", "loai": "sai_kieu", "da_nhan": 4, "can": "chuỗi dạng XP, gạch nối, đúng hai chữ số"}]  goi_lai=true
 [ĐẠT] mã không có: xem_viec({"ma": "XP-99"})
-      isError=true  Error executing tool xem_viec: Không có việc XP-99. Dùng tim_viec để tìm mã đúng.
+      isError=true  [{"truong": "ma", "loai": "khong_ton_tai", "da_nhan": "XP-99", "can": "mã có trong sổ"}]  goi_lai=false
+[ĐẠT] trường lạ: xem_viec({"ma": "XP-04", "xoa": true})
+      isError=true  [{"truong": "xoa", "loai": "truong_la", "can": "bỏ trường này, chỉ nhận: ma"}]  goi_lai=true
 [ĐẠT] trạng thái lạ: tim_viec({"tu_khoa": "miệng", "trang_thai": "xoa"})
-      isError=true  Error executing tool tim_viec: 1 validation error for tim_viecArguments trang_thai Input should be 'mo', 'dang-lam', 'cho-duyet' or 'xong' [type=literal_error] For further information visit https://errors.pydantic.dev/2.14/v/liter
+      isError=true  [{"truong": "trang_thai", "loai": "gia_tri_la", "da_nhan": "xoa", "can": "một trong: mo, dang-lam, cho-duyet, xong; hoặc bỏ trống"}]  goi_lai=true
+[ĐẠT] sai ba trường, báo cả ba: tim_viec({"tu_khoa": "a", "trang_thai": "xoa", "gioi_han": 99})
+      isError=true  [{"truong": "tu_khoa", "loai": "ngoai_khoang", "da_nhan": "a", "can": "chuỗi từ 2 tới 60 ký tự"}, {"truong": "trang_thai", "loai": "gia_tri_la", "da_nhan": "xoa", "can": "một trong: mo, dang-lam, cho-duyet, xong; hoặc bỏ trống"}, {"truong": "gioi_han", "loai": "ngoai_khoang", "da_nhan": 99, "can": "số nguyên từ 1 tới 10"}]  goi_lai=true
+[ĐẠT] tool lạ: xoa_viec({"ma": "XP-04"})
+      isError=true  [{"truong": "name", "loai": "cong_cu_la", "da_nhan": "xoa_viec", "can": "tim_viec, xem_viec"}]  goi_lai=true
 [ĐẠT] resources/read viec://tap/1
       4 việc của tập 1
 [ĐẠT] đọc địa chỉ không có: lỗi giao thức
