@@ -178,9 +178,11 @@ def main():
                 if dung: loi.append(("GHI SAI", f"{c['ten']}: ghi nghi_loi_ma nhưng mã chạy đúng đáp án"))
                 else: nghi.append(f"{c['ten']} | mong {json.dumps(c['mong'], ensure_ascii=False)} | mã ra {that} | {c['nghi_loi_ma']}")
             elif not dung: loi.append(("LỆCH", f"{c['ten']} ({c['quy_tac']}) | mong {json.dumps(c['mong'], ensure_ascii=False)} | mã ra {that}"))
-        dung_ca = [(c, k) for c, k in zip(ca, kq) if khop(c["mong"], k)]; bt = [b for b in bien_the(ma, ham) if b[0] not in d.get("bo_qua", {})]; tong = len(bt)
+        bt = [b for b in bien_the(ma, ham) if b[0] not in d.get("bo_qua", {})]; tong = len(bt)
 
-        def con_song(b): r = goi(dich, b[1], ham, [c["vao"] for c, _ in dung_ca]); return not isinstance(r, str) and all(khop(c["mong"], k) for (c, _), k in zip(dung_ca, r))
+        # Phát hiện được là khi có ca đổi kết quả: ca đang khớp thành lệch, hoặc ca đang lệch ra giá trị khác. Vế sau cần thiết vì
+        # chỗ làm hỏng thử có khi lại chính là cách sửa đúng lỗi của mã, lúc đó chỉ ca lệch mới nhìn thấy.
+        def con_song(b): r = goi(dich, b[1], ham, [c["vao"] for c in ca]); return not isinstance(r, str) and all(khop(c["mong"], m) if khop(c["mong"], k) else m == k for c, k, m in zip(ca, kq, r))
         with cf.ThreadPoolExecutor(6) as ex: song = [b[0] for b, s in zip(bt, ex.map(con_song, bt)) if s]
         bat = 100 * (tong - len(song)) // tong if tong else 100
         if bat < NGUONG: loi.append(("CA CÒN YẾU", f"làm hỏng thử {tong} chỗ, bộ ca chỉ phát hiện {tong - len(song)} ({bat}%, cần {NGUONG}%). Chưa ca nào phát hiện: " + "; ".join(song[:25])))

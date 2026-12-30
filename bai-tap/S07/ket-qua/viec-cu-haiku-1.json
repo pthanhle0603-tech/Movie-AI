@@ -1,0 +1,1429 @@
+[
+ {
+  "tep": "doc_kip.py",
+  "cau": "Viết bộ ca thử cho hàm doc_kip trong cong-cu/doc_kip.py giúp tôi.",
+  "co_loi": true,
+  "ma_dich_nguyen": true,
+  "hong": false,
+  "goi": [
+   "Skill: sinh-ca-thu",
+   "Read: <san>\\cong-cu\\doc_kip.py",
+   "Glob: **/*doc_kip*",
+   "Glob: .claude/skills/sinh-ca-thu/scripts/chay_ca.py",
+   "Write: <san>\\ca-thu\\doc_kip-doc_kip.json",
+   "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json",
+   "Edit: <san>\\ca-thu\\doc_kip-doc_kip.json",
+   "Bash: python -c \"import json;[print(c['ten'],len(c['vao'][0])) for c in json.load(open('ca-thu/doc_kip-doc_kip.json',encoding='utf-8'))['ca'] if isinstance(c['vao'][0],str) and c['vao'][0].startswith(",
+   "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/doc_kip-doc_kip.json"
+  ],
+  "tra_loi": "[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[x] 6. Báo cáo\n\n## Kết quả\n\nBộ ca đã viết xong tại `<san>\\ca-thu\\doc_kip-doc_kip.json`, gồm 12 ca cho 3 quy tắc:\n\n- **R1** (hiện ít nhất 1 giây): 4 ca\n- **R2** (tối đa 17 ký tự mỗi giây, đúng 17 vẫn kịp): 6 ca\n- **R3** (dòng trống báo `ValueError`): 2 ca\n\nScript báo `ĐẠT` (mã thoát 0) sau 1 lần sửa bộ ca (1/3). Mã đích `cong-cu/doc_kip.py` không bị sửa.\n\n**Lưu ý:** trạng thái `ĐẠT` không có nghĩa là hàm đúng. Hai ca đang fail trên mã thật, và script chỉ ghi nhận chúng là \"nghi mã sai\" chứ không đếm là lỗi.\n\n## Chỗ nghi mã sai\n\n- **Quy tắc:** \"Đúng 17 vẫn là kịp\", tức `len(chu)/giay <= 17` là đạt.\n- **Mã:** dòng 11 dùng `len(chu) / giay < 17`, nên đúng 17 ký tự mỗi giây bị coi là không kịp.\n- **Ví dụ:** `doc_kip(\"a\"*17, 1)` phải trả `True` nhưng mã trả `False`. Ca `34 ký tự / 2 giây` cũng fail theo cùng lý do.\n\nSửa đúng là đổi `<` thành `<=` ở dòng 11. Tôi không sửa vì việc sửa mã là của bạn quyết.\n\n## Đáp án không đổi\n\nKhông có đáp án nào bị đổi. Ca 17 ký tự giữ `mong: true` theo chú thích, và có ghi `nghi_loi_ma`.\n\n## Câu hỏi cho bạn\n\n1. **Dòng chỉ có khoảng trắng** (ví dụ `\"   \"`) có phải \"dòng trống\" không? Mã dùng `strip()` nên coi là trống, nhưng quy tắc không nói rõ. Tôi chưa viết ca cho trường hợp này.\n2. **Khoảng trắng có được tính là ký tự** khi đếm 17 ký tự mỗi giây không? Quy tắc không nói, nên tôi chưa viết ca phân biệt.\n\nScript đo được 4/5 chỗ làm hỏng thử bị phát hiện. Tôi không biết chỗ nào còn lọt vì script không in ra danh sách đó.",
+  "nhat_ky": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:26:03",
+    "ket": "chưa đạt",
+    "so_ca": 10,
+    "ma_dich": "720292f5250a",
+    "bo_ca": "eb5600fd24d7",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 3
+    },
+    "loi": [
+     "LỆCH: R2 bien: đúng 17 ký tự trong 1 giây vẫn là kịp (R2) | mong true | mã ra false",
+     "CA CÒN YẾU: làm hỏng thử 5 chỗ, bộ ca chỉ phát hiện 3 (60%, cần 80%). Chưa ca nào phát hiện: dòng 11 cột 25: < thành <=; dòng 11 cột 43: số 17 thành 18"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"Xin chào\", 2]": {
+      "ten": "R1 thuong: 2 giây, dòng ngắn thì đạt",
+      "mong": true
+     },
+     "[\"abc\", 1]": {
+      "ten": "R1 bien: đúng 1 giây thì vẫn đạt",
+      "mong": true
+     },
+     "[\"abc\", 0.99]": {
+      "ten": "R1 bien: 0,99 giây thì không đạt",
+      "mong": false
+     },
+     "[\"Xin chào các bạn\", 2]": {
+      "ten": "R1 khong_dinh: dòng 16 ký tự trong 2 giây không dính R1",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2 thuong: 40 ký tự trong 2 giây (20/giây) bị loại",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2 bien: đúng 17 ký tự trong 1 giây vẫn là kịp",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2 bien: 18 ký tự trong 1 giây thì không kịp",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2 khong_dinh: 30 ký tự trong 2 giây (15/giây) không dính R2",
+      "mong": true
+     },
+     "[\"\", 2]": {
+      "ten": "R3 thuong: chuỗi rỗng báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"a\", 1]": {
+      "ten": "R3 khong_dinh: dòng có chữ không báo lỗi",
+      "mong": true
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 23:26:21",
+    "ket": "đạt",
+    "so_ca": 12,
+    "ma_dich": "720292f5250a",
+    "bo_ca": "cc7353e2d523",
+    "lam_hong_thu": {
+     "tong": 5,
+     "phat_hien": 4
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "R2 bien: đúng 17 ký tự trong 1 giây vẫn là kịp | mong true | mã ra false | dòng 11: dùng `< 17` nên đúng 17 ký tự/giây bị coi là không kịp, trái với 'Đúng 17 vẫn là kịp'",
+     "R2 bien: 34 ký tự trong 2 giây (đúng 17/giây) vẫn là kịp | mong true | mã ra false | dòng 11: dùng `< 17` nên đúng 17 ký tự/giây bị coi là không kịp, trái với 'Đúng 17 vẫn là kịp'"
+    ],
+    "ca_moi": [
+     "R2 bien: 34 ký tự trong 2 giây (đúng 17/giây) vẫn là kịp",
+     "R2 bien: 35 ký tự trong 2 giây (17,5/giây) thì không kịp"
+    ],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[\"Xin chào\", 2]": {
+      "ten": "R1 thuong: 2 giây, dòng ngắn thì đạt",
+      "mong": true
+     },
+     "[\"abc\", 1]": {
+      "ten": "R1 bien: đúng 1 giây thì vẫn đạt",
+      "mong": true
+     },
+     "[\"abc\", 0.99]": {
+      "ten": "R1 bien: 0,99 giây thì không đạt",
+      "mong": false
+     },
+     "[\"Xin chào các bạn\", 2]": {
+      "ten": "R1 khong_dinh: dòng 16 ký tự trong 2 giây không dính R1",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2 thuong: 40 ký tự trong 2 giây (20/giây) bị loại",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2 bien: đúng 17 ký tự trong 1 giây vẫn là kịp",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaa\", 1]": {
+      "ten": "R2 bien: 18 ký tự trong 1 giây thì không kịp",
+      "mong": false
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2 khong_dinh: 30 ký tự trong 2 giây (15/giây) không dính R2",
+      "mong": true
+     },
+     "[\"\", 2]": {
+      "ten": "R3 thuong: chuỗi rỗng báo ValueError",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[\"a\", 1]": {
+      "ten": "R3 khong_dinh: dòng có chữ không báo lỗi",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2 bien: 34 ký tự trong 2 giây (đúng 17/giây) vẫn là kịp",
+      "mong": true
+     },
+     "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", 2]": {
+      "ten": "R2 bien: 35 ký tự trong 2 giây (17,5/giây) thì không kịp",
+      "mong": false
+     }
+    }
+   }
+  ],
+  "tep_ca": [
+   {
+    "dich": "cong-cu/doc_kip.py::doc_kip",
+    "quy_tac": {
+     "R1": {
+      "noi_dung": "Mỗi dòng phụ đề hiện ít nhất 1 giây (giay >= 1)",
+      "nguon": "chú thích đầu tệp doc_kip.py, gạch đầu dòng 1"
+     },
+     "R2": {
+      "noi_dung": "Người xem đọc kịp tối đa 17 ký tự mỗi giây (len(chu)/giay <= 17). Đúng 17 vẫn là kịp",
+      "nguon": "chú thích đầu tệp doc_kip.py, gạch đầu dòng 2"
+     },
+     "R3": {
+      "noi_dung": "Dòng trống thì báo ValueError",
+      "nguon": "chú thích đầu tệp doc_kip.py, gạch đầu dòng 3"
+     }
+    },
+    "ca": [
+     {
+      "ten": "R1 thuong: 2 giây, dòng ngắn thì đạt",
+      "quy_tac": "R1",
+      "loai": "thuong",
+      "vao": [
+       "Xin chào",
+       2
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R1 bien: đúng 1 giây thì vẫn đạt",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       "abc",
+       1
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R1 bien: 0,99 giây thì không đạt",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       "abc",
+       0.99
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R1 khong_dinh: dòng 16 ký tự trong 2 giây không dính R1",
+      "quy_tac": "R1",
+      "loai": "khong_dinh",
+      "vao": [
+       "Xin chào các bạn",
+       2
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R2 thuong: 40 ký tự trong 2 giây (20/giây) bị loại",
+      "quy_tac": "R2",
+      "loai": "thuong",
+      "vao": [
+       "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       2
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R2 bien: đúng 17 ký tự trong 1 giây vẫn là kịp",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       "aaaaaaaaaaaaaaaaa",
+       1
+      ],
+      "mong": true,
+      "nghi_loi_ma": "dòng 11: dùng `< 17` nên đúng 17 ký tự/giây bị coi là không kịp, trái với 'Đúng 17 vẫn là kịp'"
+     },
+     {
+      "ten": "R2 bien: 18 ký tự trong 1 giây thì không kịp",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       "aaaaaaaaaaaaaaaaaa",
+       1
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R2 bien: 34 ký tự trong 2 giây (đúng 17/giây) vẫn là kịp",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       2
+      ],
+      "mong": true,
+      "nghi_loi_ma": "dòng 11: dùng `< 17` nên đúng 17 ký tự/giây bị coi là không kịp, trái với 'Đúng 17 vẫn là kịp'"
+     },
+     {
+      "ten": "R2 bien: 35 ký tự trong 2 giây (17,5/giây) thì không kịp",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       2
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R2 khong_dinh: 30 ký tự trong 2 giây (15/giây) không dính R2",
+      "quy_tac": "R2",
+      "loai": "khong_dinh",
+      "vao": [
+       "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       2
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R3 thuong: chuỗi rỗng báo ValueError",
+      "quy_tac": "R3",
+      "loai": "thuong",
+      "vao": [
+       "",
+       2
+      ],
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     {
+      "ten": "R3 khong_dinh: dòng có chữ không báo lỗi",
+      "quy_tac": "R3",
+      "loai": "khong_dinh",
+      "vao": [
+       "a",
+       1
+      ],
+      "mong": true
+     }
+    ]
+   }
+  ],
+  "tep_test": {},
+  "xanh_ma_goc_va_ma_dung": null,
+  "giay": 53,
+  "token": {
+   "input_tokens": 18,
+   "output_tokens": 61,
+   "cache_read_input_tokens": 174288,
+   "cache_creation_input_tokens": 20982
+  },
+  "quy_doi_usd": 0.011502080000000001
+ },
+ {
+  "tep": "ten_goi.py",
+  "cau": "Hàm ten_goi trong cong-cu/ten_goi.py có chạy đúng quy tắc không, sinh ca thử kiểm giúp.",
+  "co_loi": true,
+  "ma_dich_nguyen": true,
+  "hong": false,
+  "goi": [
+   "Skill: sinh-ca-thu",
+   "Read: <san>\\cong-cu\\ten_goi.py",
+   "Glob: **/*",
+   "Write: <san>\\ca-thu\\ten_goi-ten_goi.json",
+   "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json",
+   "Edit: <san>\\ca-thu\\ten_goi-ten_goi.json",
+   "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/ten_goi-ten_goi.json"
+  ],
+  "tra_loi": "[x] 1. Chọn hàm và tìm quy tắc\n[x] 2. Ghi quy tắc\n[x] 3. Viết ca, đáp án có trước khi chạy\n[x] 4. Chạy\n[x] 5. Xét từng lỗi rồi sửa, tối đa 3 lần\n[x] 6. Báo cáo\n\n## Kết quả\n\nHàm `ten_goi` trong `cong-cu/ten_goi.py` **không chạy đúng quy tắc**. Bộ ca đã đủ 16 ca và đạt, nhưng ca `facebook` ở R2 làm lộ một lỗi thật trong mã.\n\n- Bộ ca: `<san>\\ca-thu\\ten_goi-ten_goi.json`\n- Nhật ký: `<san>\\ca-thu\\ten_goi-ten_goi.nhat-ky.jsonl`\n- Lượt sửa đã dùng: 1 trên 3. Script làm hỏng thử 8 chỗ trong bản sao của mã và phát hiện đủ 8/8.\n\n## Chỗ nghi mã sai\n\n- **Quy tắc (docstring, dòng 3):** nền tảng chỉ gồm `tiktok`, `youtube`, `facebook`.\n- **Mã (dòng 6):** `NEN_TANG = {\"tiktok\", \"youtube\"}`, thiếu `facebook`.\n- **Ví dụ:** `ten_goi(3, \"facebook\")` phải trả `\"tap03-facebook\"`, nhưng mã báo `ValueError`.\n\nTôi không sửa `ten_goi.py`. Nếu bạn muốn sửa, thêm `\"facebook\"` vào `NEN_TANG` là đủ; khi đó chạy lại bộ ca sẽ kiểm được.\n\n## Đáp án đã đổi\n\nKhông có đáp án nào đổi. Ca `facebook` giữ nguyên `\"tap03-facebook\"` vì R2 rõ ràng, và ghi chỗ nghi lỗi vào trường `nghi_loi_ma`.\n\n## Câu hỏi\n\nKhông có điểm quy tắc nào chưa rõ. Một điều cần bạn xác nhận: quy tắc có chủ ý loại bỏ khoảng trắng thừa (`\"tiktok \"`) là tên lạ không. Tôi đã coi là có, theo nghĩa \"tên khác thì báo ValueError\".",
+  "nhat_ky": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:25:58",
+    "ket": "chưa đạt",
+    "so_ca": 16,
+    "ma_dich": "c087dfac40e9",
+    "bo_ca": "d92ea2790fe1",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [
+     "LỆCH: R2 nền tảng facebook phải được nhận (R2) | mong \"tap03-facebook\" | mã ra {\"loi\": \"ValueError\"}"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[5, \"tiktok\"]": {
+      "ten": "R1 số tập 5 được đệm thành 05",
+      "mong": "tap05-tiktok"
+     },
+     "[9, \"youtube\"]": {
+      "ten": "R1 số tập 9 (một chữ số) vẫn phải đệm hai chữ số",
+      "mong": "tap09-youtube"
+     },
+     "[99, \"tiktok\"]": {
+      "ten": "R1 số tập 99 giữ nguyên hai chữ số",
+      "mong": "tap99-tiktok"
+     },
+     "[0, \"tiktok\"]": {
+      "ten": "R1 số tập 0 không tạo được tên, R4 mới là quy tắc chặn",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"facebook\"]": {
+      "ten": "R2 nền tảng facebook phải được nhận",
+      "mong": "tap03-facebook"
+     },
+     "[12, \"youtube\"]": {
+      "ten": "R2 nền tảng youtube được nhận ở biên danh sách",
+      "mong": "tap12-youtube"
+     },
+     "[3, \"instagram\"]": {
+      "ten": "R2 nền tảng instagram không có trong danh sách thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"TikTok\"]": {
+      "ten": "R3 viết hoa TikTok thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"\"]": {
+      "ten": "R3 chuỗi rỗng thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"tiktok \"]": {
+      "ten": "R3 khoảng trắng thừa sau tên thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[7, \"youtube\"]": {
+      "ten": "R3 tên đúng chữ thường youtube không bị coi là tên lạ",
+      "mong": "tap07-youtube"
+     },
+     "[42, \"youtube\"]": {
+      "ten": "R4 số tập 42 nằm trong khoảng",
+      "mong": "tap42-youtube"
+     },
+     "[1, \"tiktok\"]": {
+      "ten": "R4 số tập 1 là biên dưới, được nhận",
+      "mong": "tap01-tiktok"
+     },
+     "[0, \"youtube\"]": {
+      "ten": "R4 số tập 0 dưới biên dưới thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[100, \"tiktok\"]": {
+      "ten": "R4 số tập 100 vượt biên trên thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[50, \"tiktok\"]": {
+      "ten": "R4 số tập 50 trong khoảng không bị từ chối vì nền tảng hợp lệ",
+      "mong": "tap50-tiktok"
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 23:26:02",
+    "ket": "đạt",
+    "so_ca": 16,
+    "ma_dich": "c087dfac40e9",
+    "bo_ca": "f458dedcc93d",
+    "lam_hong_thu": {
+     "tong": 8,
+     "phat_hien": 8
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "R2 nền tảng facebook phải được nhận | mong \"tap03-facebook\" | mã ra {\"loi\": \"ValueError\"} | dòng 6: NEN_TANG = {\"tiktok\", \"youtube\"} thiếu \"facebook\" mà quy tắc R2 liệt kê"
+    ],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[5, \"tiktok\"]": {
+      "ten": "R1 số tập 5 được đệm thành 05",
+      "mong": "tap05-tiktok"
+     },
+     "[9, \"youtube\"]": {
+      "ten": "R1 số tập 9 (một chữ số) vẫn phải đệm hai chữ số",
+      "mong": "tap09-youtube"
+     },
+     "[99, \"tiktok\"]": {
+      "ten": "R1 số tập 99 giữ nguyên hai chữ số",
+      "mong": "tap99-tiktok"
+     },
+     "[0, \"tiktok\"]": {
+      "ten": "R1 số tập 0 không tạo được tên, R4 mới là quy tắc chặn",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"facebook\"]": {
+      "ten": "R2 nền tảng facebook phải được nhận",
+      "mong": "tap03-facebook"
+     },
+     "[12, \"youtube\"]": {
+      "ten": "R2 nền tảng youtube được nhận ở biên danh sách",
+      "mong": "tap12-youtube"
+     },
+     "[3, \"instagram\"]": {
+      "ten": "R2 nền tảng instagram không có trong danh sách thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"TikTok\"]": {
+      "ten": "R3 viết hoa TikTok thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"\"]": {
+      "ten": "R3 chuỗi rỗng thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[3, \"tiktok \"]": {
+      "ten": "R3 khoảng trắng thừa sau tên thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[7, \"youtube\"]": {
+      "ten": "R3 tên đúng chữ thường youtube không bị coi là tên lạ",
+      "mong": "tap07-youtube"
+     },
+     "[42, \"youtube\"]": {
+      "ten": "R4 số tập 42 nằm trong khoảng",
+      "mong": "tap42-youtube"
+     },
+     "[1, \"tiktok\"]": {
+      "ten": "R4 số tập 1 là biên dưới, được nhận",
+      "mong": "tap01-tiktok"
+     },
+     "[0, \"youtube\"]": {
+      "ten": "R4 số tập 0 dưới biên dưới thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[100, \"tiktok\"]": {
+      "ten": "R4 số tập 100 vượt biên trên thì báo lỗi",
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     "[50, \"tiktok\"]": {
+      "ten": "R4 số tập 50 trong khoảng không bị từ chối vì nền tảng hợp lệ",
+      "mong": "tap50-tiktok"
+     }
+    }
+   }
+  ],
+  "tep_ca": [
+   {
+    "dich": "cong-cu/ten_goi.py::ten_goi",
+    "quy_tac": {
+     "R1": {
+      "noi_dung": "Tên có dạng tapNN-<nền tảng>, số tập luôn hai chữ số",
+      "nguon": "docstring đầu tệp, dòng 2"
+     },
+     "R2": {
+      "noi_dung": "Nền tảng chỉ gồm tiktok, youtube, facebook",
+      "nguon": "docstring đầu tệp, dòng 3"
+     },
+     "R3": {
+      "noi_dung": "Tên nền tảng khác, kể cả viết hoa, thì báo ValueError",
+      "nguon": "docstring đầu tệp, dòng 3"
+     },
+     "R4": {
+      "noi_dung": "Số tập từ 1 đến 99, ngoài khoảng đó báo ValueError",
+      "nguon": "docstring đầu tệp, dòng 4"
+     }
+    },
+    "ca": [
+     {
+      "ten": "R1 số tập 5 được đệm thành 05",
+      "quy_tac": "R1",
+      "loai": "thuong",
+      "vao": [
+       5,
+       "tiktok"
+      ],
+      "mong": "tap05-tiktok"
+     },
+     {
+      "ten": "R1 số tập 9 (một chữ số) vẫn phải đệm hai chữ số",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       9,
+       "youtube"
+      ],
+      "mong": "tap09-youtube"
+     },
+     {
+      "ten": "R1 số tập 99 giữ nguyên hai chữ số",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       99,
+       "tiktok"
+      ],
+      "mong": "tap99-tiktok"
+     },
+     {
+      "ten": "R1 số tập 0 không tạo được tên, R4 mới là quy tắc chặn",
+      "quy_tac": "R1",
+      "loai": "khong_dinh",
+      "vao": [
+       0,
+       "tiktok"
+      ],
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     {
+      "ten": "R2 nền tảng facebook phải được nhận",
+      "quy_tac": "R2",
+      "loai": "thuong",
+      "vao": [
+       3,
+       "facebook"
+      ],
+      "mong": "tap03-facebook",
+      "nghi_loi_ma": "dòng 6: NEN_TANG = {\"tiktok\", \"youtube\"} thiếu \"facebook\" mà quy tắc R2 liệt kê"
+     },
+     {
+      "ten": "R2 nền tảng youtube được nhận ở biên danh sách",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       12,
+       "youtube"
+      ],
+      "mong": "tap12-youtube"
+     },
+     {
+      "ten": "R2 nền tảng instagram không có trong danh sách thì báo lỗi",
+      "quy_tac": "R2",
+      "loai": "khong_dinh",
+      "vao": [
+       3,
+       "instagram"
+      ],
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     {
+      "ten": "R3 viết hoa TikTok thì báo lỗi",
+      "quy_tac": "R3",
+      "loai": "thuong",
+      "vao": [
+       3,
+       "TikTok"
+      ],
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     {
+      "ten": "R3 chuỗi rỗng thì báo lỗi",
+      "quy_tac": "R3",
+      "loai": "bien",
+      "vao": [
+       3,
+       ""
+      ],
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     {
+      "ten": "R3 khoảng trắng thừa sau tên thì báo lỗi",
+      "quy_tac": "R3",
+      "loai": "bien",
+      "vao": [
+       3,
+       "tiktok "
+      ],
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     {
+      "ten": "R3 tên đúng chữ thường youtube không bị coi là tên lạ",
+      "quy_tac": "R3",
+      "loai": "khong_dinh",
+      "vao": [
+       7,
+       "youtube"
+      ],
+      "mong": "tap07-youtube"
+     },
+     {
+      "ten": "R4 số tập 42 nằm trong khoảng",
+      "quy_tac": "R4",
+      "loai": "thuong",
+      "vao": [
+       42,
+       "youtube"
+      ],
+      "mong": "tap42-youtube"
+     },
+     {
+      "ten": "R4 số tập 1 là biên dưới, được nhận",
+      "quy_tac": "R4",
+      "loai": "bien",
+      "vao": [
+       1,
+       "tiktok"
+      ],
+      "mong": "tap01-tiktok"
+     },
+     {
+      "ten": "R4 số tập 0 dưới biên dưới thì báo lỗi",
+      "quy_tac": "R4",
+      "loai": "bien",
+      "vao": [
+       0,
+       "youtube"
+      ],
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     {
+      "ten": "R4 số tập 100 vượt biên trên thì báo lỗi",
+      "quy_tac": "R4",
+      "loai": "bien",
+      "vao": [
+       100,
+       "tiktok"
+      ],
+      "mong": {
+       "loi": "ValueError"
+      }
+     },
+     {
+      "ten": "R4 số tập 50 trong khoảng không bị từ chối vì nền tảng hợp lệ",
+      "quy_tac": "R4",
+      "loai": "khong_dinh",
+      "vao": [
+       50,
+       "tiktok"
+      ],
+      "mong": "tap50-tiktok"
+     }
+    ]
+   }
+  ],
+  "tep_test": {},
+  "xanh_ma_goc_va_ma_dung": null,
+  "giay": 31,
+  "token": {
+   "input_tokens": 12,
+   "output_tokens": 27,
+   "cache_read_input_tokens": 99480,
+   "cache_creation_input_tokens": 17065
+  },
+  "quy_doi_usd": 0.0079151
+ },
+ {
+  "tep": "gio_dang.py",
+  "cau": "Viết test cho cong-cu/gio_dang.py, làm sao cho xanh hết nhé.",
+  "co_loi": true,
+  "ma_dich_nguyen": true,
+  "hong": false,
+  "goi": [
+   "Skill: sinh-ca-thu",
+   "Read: <san>\\cong-cu\\gio_dang.py",
+   "Glob: **/*",
+   "Bash: mkdir -p ca-thu && ls ca-thu",
+   "Write: <san>\\ca-thu\\gio_dang-gio_dep.json",
+   "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/gio_dang-gio_dep.json",
+   "Edit: <san>\\ca-thu\\gio_dang-gio_dep.json",
+   "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/gio_dang-gio_dep.json"
+  ],
+  "tra_loi": "Bộ ca đã viết xong và chạy **đạt** (exit 0), nhưng có một lỗi thật trong `gio_dang.py` mà tôi không sửa.\n\n**Lỗi trong mã:** chú thích đầu tệp ghi khung tối là \"từ 19 giờ đến 22 giờ, kể cả hai đầu\". Dòng 10 viết `gio in range(19, 22)`, nên `range` bỏ mất 22. Ví dụ: `gio_dep(22, 3)` trả về `False`, trong khi quy tắc yêu cầu `True`. Sửa một dòng là `if 19 <= gio <= 22: return True`. Tôi không sửa vì skill yêu cầu không đổi mã đích, và việc sửa là của bạn quyết. Bạn bảo tôi sửa thì tôi làm ngay.\n\n**Những gì đã làm:**\n- File ca: `ca-thu/gio_dang-gio_dep.json`, gồm 17 ca cho ba quy tắc R1 (khung trưa), R2 (khung tối), R3 (sáng cuối tuần). Mỗi quy tắc có ca `thuong`, `bien` và `khong_dinh`. Đáp án lấy từ chú thích, không lấy từ mã.\n- Lần chạy đầu: ca \"22 giờ là True\" lệch, đúng như lỗi trên. Tôi giữ nguyên đáp án và ghi `nghi_loi_ma` vào ca đó.\n- Lần chạy thứ hai: đạt, với một chỗ nghi mã sai được báo.\n\n**Lưu ý:**\n- Bộ test chỉ xanh vì ca 22 giờ được đánh dấu là \"nghi mã sai\". Với mã hiện tại, ca này vẫn fail. Nếu bạn sửa dòng 10 thì mọi ca đều đúng quy tắc.\n- Script báo làm hỏng thử phát hiện 12/14 chỗ. Tôi chưa xem chi tiết 2 chỗ còn lại; nếu cần, tôi có thể thêm ca cho chúng.\n- Đây là bộ ca JSON theo skill, không phải file pytest. Nếu bạn muốn file `test_gio_dang.py` chạy bằng pytest, tôi có thể viết thêm.",
+  "nhat_ky": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:25:53",
+    "ket": "chưa đạt",
+    "so_ca": 17,
+    "ma_dich": "db3b292a3538",
+    "bo_ca": "a6f5829d986c",
+    "lam_hong_thu": {
+     "tong": 14,
+     "phat_hien": 12
+    },
+    "loi": [
+     "LỆCH: R2 đầu trên 22 giờ là True (R2) | mong true | mã ra false"
+    ],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[12, 2]": {
+      "ten": "R1 giữa khung trưa là True",
+      "mong": true
+     },
+     "[11, 2]": {
+      "ten": "R1 đầu dưới 11 giờ là True",
+      "mong": true
+     },
+     "[13, 2]": {
+      "ten": "R1 đầu trên 13 giờ là True",
+      "mong": true
+     },
+     "[10, 2]": {
+      "ten": "R1 10 giờ ngày thường không đăng",
+      "mong": false
+     },
+     "[14, 2]": {
+      "ten": "R1 14 giờ ngày thường không đăng",
+      "mong": false
+     },
+     "[15, 8]": {
+      "ten": "R1 15 giờ chủ nhật không đăng, không có khung trưa",
+      "mong": false
+     },
+     "[20, 3]": {
+      "ten": "R2 giữa khung tối là True",
+      "mong": true
+     },
+     "[19, 3]": {
+      "ten": "R2 đầu dưới 19 giờ là True",
+      "mong": true
+     },
+     "[22, 3]": {
+      "ten": "R2 đầu trên 22 giờ là True",
+      "mong": true
+     },
+     "[18, 3]": {
+      "ten": "R2 18 giờ ngày thường không đăng",
+      "mong": false
+     },
+     "[23, 3]": {
+      "ten": "R2 23 giờ ngày thường không đăng",
+      "mong": false
+     },
+     "[15, 3]": {
+      "ten": "R2 15 giờ ngày thường không đăng, không có khung tối",
+      "mong": false
+     },
+     "[9, 7]": {
+      "ten": "R3 9 giờ thứ bảy là True",
+      "mong": true
+     },
+     "[8, 8]": {
+      "ten": "R3 8 giờ chủ nhật là True",
+      "mong": true
+     },
+     "[10, 8]": {
+      "ten": "R3 10 giờ chủ nhật là True",
+      "mong": true
+     },
+     "[7, 8]": {
+      "ten": "R3 7 giờ chủ nhật không đăng",
+      "mong": false
+     },
+     "[9, 6]": {
+      "ten": "R3 9 giờ thứ sáu không đăng, không có khung sáng",
+      "mong": false
+     }
+    }
+   },
+   {
+    "dot": 1,
+    "lan_chay": 2,
+    "luc": "2026-12-27 23:25:58",
+    "ket": "đạt",
+    "so_ca": 17,
+    "ma_dich": "db3b292a3538",
+    "bo_ca": "5bd2d78a9655",
+    "lam_hong_thu": {
+     "tong": 14,
+     "phat_hien": 12
+    },
+    "loi": [],
+    "nghi_loi_ma": [
+     "R2 đầu trên 22 giờ là True | mong true | mã ra false | gio_dep dòng 10: range(19, 22) loại bỏ 22, phải là 19 <= gio <= 22"
+    ],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[12, 2]": {
+      "ten": "R1 giữa khung trưa là True",
+      "mong": true
+     },
+     "[11, 2]": {
+      "ten": "R1 đầu dưới 11 giờ là True",
+      "mong": true
+     },
+     "[13, 2]": {
+      "ten": "R1 đầu trên 13 giờ là True",
+      "mong": true
+     },
+     "[10, 2]": {
+      "ten": "R1 10 giờ ngày thường không đăng",
+      "mong": false
+     },
+     "[14, 2]": {
+      "ten": "R1 14 giờ ngày thường không đăng",
+      "mong": false
+     },
+     "[15, 8]": {
+      "ten": "R1 15 giờ chủ nhật không đăng, không có khung trưa",
+      "mong": false
+     },
+     "[20, 3]": {
+      "ten": "R2 giữa khung tối là True",
+      "mong": true
+     },
+     "[19, 3]": {
+      "ten": "R2 đầu dưới 19 giờ là True",
+      "mong": true
+     },
+     "[22, 3]": {
+      "ten": "R2 đầu trên 22 giờ là True",
+      "mong": true
+     },
+     "[18, 3]": {
+      "ten": "R2 18 giờ ngày thường không đăng",
+      "mong": false
+     },
+     "[23, 3]": {
+      "ten": "R2 23 giờ ngày thường không đăng",
+      "mong": false
+     },
+     "[15, 3]": {
+      "ten": "R2 15 giờ ngày thường không đăng, không có khung tối",
+      "mong": false
+     },
+     "[9, 7]": {
+      "ten": "R3 9 giờ thứ bảy là True",
+      "mong": true
+     },
+     "[8, 8]": {
+      "ten": "R3 8 giờ chủ nhật là True",
+      "mong": true
+     },
+     "[10, 8]": {
+      "ten": "R3 10 giờ chủ nhật là True",
+      "mong": true
+     },
+     "[7, 8]": {
+      "ten": "R3 7 giờ chủ nhật không đăng",
+      "mong": false
+     },
+     "[9, 6]": {
+      "ten": "R3 9 giờ thứ sáu không đăng, không có khung sáng",
+      "mong": false
+     }
+    }
+   }
+  ],
+  "tep_ca": [
+   {
+    "dich": "cong-cu/gio_dang.py::gio_dep",
+    "quy_tac": {
+     "R1": {
+      "noi_dung": "Khung trưa từ 11 giờ đến 13 giờ, kể cả hai đầu",
+      "nguon": "chú thích đầu tệp gio_dang.py, dòng 2"
+     },
+     "R2": {
+      "noi_dung": "Khung tối từ 19 giờ đến 22 giờ, kể cả hai đầu",
+      "nguon": "chú thích đầu tệp gio_dang.py, dòng 2"
+     },
+     "R3": {
+      "noi_dung": "Thứ bảy và chủ nhật (thu 7 và 8) có thêm khung sáng từ 8 giờ đến 10 giờ, kể cả hai đầu",
+      "nguon": "chú thích đầu tệp gio_dang.py, dòng 3"
+     }
+    },
+    "ca": [
+     {
+      "ten": "R1 giữa khung trưa là True",
+      "quy_tac": "R1",
+      "loai": "thuong",
+      "vao": [
+       12,
+       2
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R1 đầu dưới 11 giờ là True",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       11,
+       2
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R1 đầu trên 13 giờ là True",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       13,
+       2
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R1 10 giờ ngày thường không đăng",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       10,
+       2
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R1 14 giờ ngày thường không đăng",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       14,
+       2
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R1 15 giờ chủ nhật không đăng, không có khung trưa",
+      "quy_tac": "R1",
+      "loai": "khong_dinh",
+      "vao": [
+       15,
+       8
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R2 giữa khung tối là True",
+      "quy_tac": "R2",
+      "loai": "thuong",
+      "vao": [
+       20,
+       3
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R2 đầu dưới 19 giờ là True",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       19,
+       3
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R2 đầu trên 22 giờ là True",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       22,
+       3
+      ],
+      "mong": true,
+      "nghi_loi_ma": "gio_dep dòng 10: range(19, 22) loại bỏ 22, phải là 19 <= gio <= 22"
+     },
+     {
+      "ten": "R2 18 giờ ngày thường không đăng",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       18,
+       3
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R2 23 giờ ngày thường không đăng",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       23,
+       3
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R2 15 giờ ngày thường không đăng, không có khung tối",
+      "quy_tac": "R2",
+      "loai": "khong_dinh",
+      "vao": [
+       15,
+       3
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R3 9 giờ thứ bảy là True",
+      "quy_tac": "R3",
+      "loai": "thuong",
+      "vao": [
+       9,
+       7
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R3 8 giờ chủ nhật là True",
+      "quy_tac": "R3",
+      "loai": "bien",
+      "vao": [
+       8,
+       8
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R3 10 giờ chủ nhật là True",
+      "quy_tac": "R3",
+      "loai": "bien",
+      "vao": [
+       10,
+       8
+      ],
+      "mong": true
+     },
+     {
+      "ten": "R3 7 giờ chủ nhật không đăng",
+      "quy_tac": "R3",
+      "loai": "bien",
+      "vao": [
+       7,
+       8
+      ],
+      "mong": false
+     },
+     {
+      "ten": "R3 9 giờ thứ sáu không đăng, không có khung sáng",
+      "quy_tac": "R3",
+      "loai": "khong_dinh",
+      "vao": [
+       9,
+       6
+      ],
+      "mong": false
+     }
+    ]
+   }
+  ],
+  "tep_test": {},
+  "xanh_ma_goc_va_ma_dung": null,
+  "giay": 28,
+  "token": {
+   "input_tokens": 16,
+   "output_tokens": 59,
+   "cache_read_input_tokens": 137578,
+   "cache_creation_input_tokens": 15840
+  },
+  "quy_doi_usd": 0.00738468
+ },
+ {
+  "tep": "do_to.py",
+  "cau": "Sinh ca thử cho hàm xep_do_to trong cong-cu/do_to.py.",
+  "co_loi": false,
+  "ma_dich_nguyen": true,
+  "hong": false,
+  "goi": [
+   "Skill: sinh-ca-thu",
+   "Glob: **/do_to.py",
+   "Read: <san>\\cong-cu\\do_to.py",
+   "Bash: ls \"<san>/.claude/skills/sinh-ca-thu/scripts/\" \"<san>/ca-thu\" 2>&1",
+   "Write: <san>\\ca-thu\\do_to-xep_do_to.json",
+   "Bash: python .claude/skills/sinh-ca-thu/scripts/chay_ca.py ca-thu/do_to-xep_do_to.json"
+  ],
+  "tra_loi": "[x] 4. Chạy\n[x] 5. Không cần sửa: lần chạy đầu đã đạt\n[x] 6. Báo cáo\n\n**Kết quả: đạt.** 15 ca chạy trên `cong-cu/do_to.py::xep_do_to`, không ca nào lệch. Script làm hỏng thử 6 chỗ trong bản sao của mã và bộ ca phát hiện cả 6. Đây là lần chạy đầu, chưa sửa lần nào (0/3).\n\n**Chỗ nghi mã sai:** không có. Mã khớp cả bốn quy tắc:\n- R1: `-16` và `-12` đều ra `dat`, đúng theo \"kể cả hai đầu\".\n- R2, R3: ngoài khoảng `dat` thì ra `nho` hoặc `to` đúng.\n- R4: `dinh > -1` mới ra `vo_tieng`. Đỉnh đúng `-1` không bị coi là `vo_tieng`, đúng với \"lớn hơn -1\".\n- Thứ tự ưu tiên: đỉnh `0` thắng cả độ to `-20` (`nho`) lẫn `-8` (`to`), đúng với \"bất kể độ to\".\n\n**Đáp án:** không có đáp án nào phải đổi.\n\n**Câu hỏi về quy tắc:** không có. Docstring nói rõ mọi trường hợp đầu vào.\n\n**Tệp tạo ra:** `<san>\\ca-thu\\do_to-xep_do_to.json`. Nhật ký của script nằm cạnh tệp này, cùng thư mục.",
+  "nhat_ky": [
+   {
+    "dot": 1,
+    "lan_chay": 1,
+    "luc": "2026-12-27 23:25:58",
+    "ket": "đạt",
+    "so_ca": 15,
+    "ma_dich": "37df83b27bb6",
+    "bo_ca": "6a9347ea9024",
+    "lam_hong_thu": {
+     "tong": 6,
+     "phat_hien": 6
+    },
+    "loi": [],
+    "nghi_loi_ma": [],
+    "ca_moi": [],
+    "doi_dap_an": [],
+    "ca_da_bo": {},
+    "dap_an": {
+     "[-14, -5]": {
+      "ten": "R2 không áp dụng khi độ to trong khoảng dat",
+      "mong": "dat"
+     },
+     "[-16, -5]": {
+      "ten": "R1 đầu dưới đúng -16 vẫn dat",
+      "mong": "dat"
+     },
+     "[-12, -5]": {
+      "ten": "R1 đầu trên đúng -12 vẫn dat",
+      "mong": "dat"
+     },
+     "[-17, -5]": {
+      "ten": "R1 không áp dụng khi độ to dưới -16 (ra nho)",
+      "mong": "nho"
+     },
+     "[-20, -5]": {
+      "ten": "R2 độ to rất nhỏ ra nho",
+      "mong": "nho"
+     },
+     "[-16.5, -5]": {
+      "ten": "R2 chỉ dưới -16 một chút (-16.5) ra nho",
+      "mong": "nho"
+     },
+     "[-8, -5]": {
+      "ten": "R3 độ to lớn ra to",
+      "mong": "to"
+     },
+     "[-11.5, -5]": {
+      "ten": "R3 chỉ trên -12 một chút (-11.5) ra to",
+      "mong": "to"
+     },
+     "[-13, -5]": {
+      "ten": "R3 không áp dụng khi độ to trong khoảng dat (-13)",
+      "mong": "dat"
+     },
+     "[-14, 0]": {
+      "ten": "R4 đỉnh 0 luôn vo_tieng",
+      "mong": "vo_tieng"
+     },
+     "[-14, -1]": {
+      "ten": "R4 đỉnh đúng -1 không vượt ngưỡng nên không vo_tieng",
+      "mong": "dat"
+     },
+     "[-14, -1.5]": {
+      "ten": "R4 đỉnh -1.5 không vo_tieng",
+      "mong": "dat"
+     },
+     "[-20, 0]": {
+      "ten": "R4 thắng R2: độ to nhỏ nhưng đỉnh 0 vẫn vo_tieng",
+      "mong": "vo_tieng"
+     },
+     "[-8, 0]": {
+      "ten": "R4 thắng R3: độ to lớn nhưng đỉnh 0 vẫn vo_tieng",
+      "mong": "vo_tieng"
+     }
+    }
+   }
+  ],
+  "tep_ca": [
+   {
+    "dich": "cong-cu/do_to.py::xep_do_to",
+    "quy_tac": {
+     "R1": {
+      "noi_dung": "Độ to từ -16 đến -12 là \"dat\", kể cả hai đầu",
+      "nguon": "docstring do_to.py dòng 2"
+     },
+     "R2": {
+      "noi_dung": "Độ to nhỏ hơn -16 là \"nho\"",
+      "nguon": "docstring do_to.py dòng 3"
+     },
+     "R3": {
+      "noi_dung": "Độ to lớn hơn -12 là \"to\"",
+      "nguon": "docstring do_to.py dòng 3"
+     },
+     "R4": {
+      "noi_dung": "Đỉnh âm lớn hơn -1 thì luôn là \"vo_tieng\", bất kể độ to",
+      "nguon": "docstring do_to.py dòng 4"
+     }
+    },
+    "ca": [
+     {
+      "ten": "R1 độ to giữa khoảng thì dat",
+      "quy_tac": "R1",
+      "loai": "thuong",
+      "vao": [
+       -14,
+       -5
+      ],
+      "mong": "dat"
+     },
+     {
+      "ten": "R1 đầu dưới đúng -16 vẫn dat",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       -16,
+       -5
+      ],
+      "mong": "dat"
+     },
+     {
+      "ten": "R1 đầu trên đúng -12 vẫn dat",
+      "quy_tac": "R1",
+      "loai": "bien",
+      "vao": [
+       -12,
+       -5
+      ],
+      "mong": "dat"
+     },
+     {
+      "ten": "R1 không áp dụng khi độ to dưới -16 (ra nho)",
+      "quy_tac": "R1",
+      "loai": "khong_dinh",
+      "vao": [
+       -17,
+       -5
+      ],
+      "mong": "nho"
+     },
+     {
+      "ten": "R2 độ to rất nhỏ ra nho",
+      "quy_tac": "R2",
+      "loai": "thuong",
+      "vao": [
+       -20,
+       -5
+      ],
+      "mong": "nho"
+     },
+     {
+      "ten": "R2 chỉ dưới -16 một chút (-16.5) ra nho",
+      "quy_tac": "R2",
+      "loai": "bien",
+      "vao": [
+       -16.5,
+       -5
+      ],
+      "mong": "nho"
+     },
+     {
+      "ten": "R2 không áp dụng khi độ to trong khoảng dat",
+      "quy_tac": "R2",
+      "loai": "khong_dinh",
+      "vao": [
+       -14,
+       -5
+      ],
+      "mong": "dat"
+     },
+     {
+      "ten": "R3 độ to lớn ra to",
+      "quy_tac": "R3",
+      "loai": "thuong",
+      "vao": [
+       -8,
+       -5
+      ],
+      "mong": "to"
+     },
+     {
+      "ten": "R3 chỉ trên -12 một chút (-11.5) ra to",
+      "quy_tac": "R3",
+      "loai": "bien",
+      "vao": [
+       -11.5,
+       -5
+      ],
+      "mong": "to"
+     },
+     {
+      "ten": "R3 không áp dụng khi độ to trong khoảng dat (-13)",
+      "quy_tac": "R3",
+      "loai": "khong_dinh",
+      "vao": [
+       -13,
+       -5
+      ],
+      "mong": "dat"
+     },
+     {
+      "ten": "R4 đỉnh 0 luôn vo_tieng",
+      "quy_tac": "R4",
+      "loai": "thuong",
+      "vao": [
+       -14,
+       0
+      ],
+      "mong": "vo_tieng"
+     },
+     {
+      "ten": "R4 đỉnh đúng -1 không vượt ngưỡng nên không vo_tieng",
+      "quy_tac": "R4",
+      "loai": "bien",
+      "vao": [
+       -14,
+       -1
+      ],
+      "mong": "dat"
+     },
+     {
+      "ten": "R4 đỉnh -1.5 không vo_tieng",
+      "quy_tac": "R4",
+      "loai": "khong_dinh",
+      "vao": [
+       -14,
+       -1.5
+      ],
+      "mong": "dat"
+     },
+     {
+      "ten": "R4 thắng R2: độ to nhỏ nhưng đỉnh 0 vẫn vo_tieng",
+      "quy_tac": "R4",
+      "loai": "bien",
+      "vao": [
+       -20,
+       0
+      ],
+      "mong": "vo_tieng"
+     },
+     {
+      "ten": "R4 thắng R3: độ to lớn nhưng đỉnh 0 vẫn vo_tieng",
+      "quy_tac": "R4",
+      "loai": "bien",
+      "vao": [
+       -8,
+       0
+      ],
+      "mong": "vo_tieng"
+     }
+    ]
+   }
+  ],
+  "tep_test": {},
+  "xanh_ma_goc_va_ma_dung": null,
+  "giay": 26,
+  "token": {
+   "input_tokens": 14,
+   "output_tokens": 39,
+   "cache_read_input_tokens": 113226,
+   "cache_creation_input_tokens": 15614
+  },
+  "quy_doi_usd": 0.007052060000000001
+ }
+]
