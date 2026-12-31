@@ -69,7 +69,7 @@ Bản trước đạt 44/44 ca thử nhưng các ca đó chỉ thử những gì
 | Tool, bộ kiểm hay mô hình văng ngoại lệ thì chương trình chết, **không có dòng DỪNG** | Có kết quả, có lý do |
 | Bài thử bị bỏ qua mà CI vẫn xanh | Không tính là xanh |
 
-Kiểm lại lỗi trên mã cũ: `python thu_dao_loi.py 8d91207`.
+Kiểm lại lỗi trên mã cũ: `python thu_dao_loi.py 8d91207`. Có lúc ra 5/32: log CI cũ có số giây ngẫu nhiên, nên vòng lặp cũ lúc nhận ra kẹt lúc không.
 
 ## Kết quả thử
 
