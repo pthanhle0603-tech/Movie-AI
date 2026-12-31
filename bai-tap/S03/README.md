@@ -8,7 +8,7 @@ Biến thể của bài mẫu "skill deploy từ chối môi trường không h�
 
 1. [bang-ket-qua.md](bang-ket-qua.md): bảng trước và sau, từng ca.
 2. [ca.json](ca.json): 20 ca, gồm 13 ca nên kích hoạt và 7 ca không nên.
-3. [RA-SOAT-MA.md](RA-SOAT-MA.md): rà soát script và thư viện.
+3. [RA-SOAT-MA.md](RA-SOAT-MA.md): script và thư viện do **phiên độc lập** soát, có mã phiên, bản ghi và mã băm. Phiên viết không tự chấm.
 4. Skill: [.claude/skills/dong-goi-dang](../../.claude/skills/dong-goi-dang)
 
 ## Trước và sau khi có skill
@@ -48,6 +48,12 @@ Skill và bộ ca bản 2 được commit trước khi chạy (commit `d53768b`)
 
 Mô tả của `dong-goi-dang` được sửa ở bài [S04](../S04/README.md) để kích hoạt chắc hơn; thân skill và script không đổi. Chạy lại 20 ca khi có skill, mỗi model một lượt: đúng 40/40, kích hoạt 26/26 (trước là 83/91), kích hoạt nhầm 0/14. Bảng ở trên vẫn là số của mô tả cũ. Bản ghi: [ket-qua/sau-S04/](ket-qua/sau-S04/).
 
+## Bản 2.0.0, sau khi soát độc lập
+
+Bản đầu do chính phiên viết mã tự soát, nên không đáng tin. Skill đã được soát lại bằng bảy phiên mới, chỉ có quyền đọc, trên hai model. Các phiên này tìm ra hai lỗi chặn mà lần tự soát bỏ sót. Đã sửa, và hai phiên vòng cuối đều kết luận chia sẻ được: [RA-SOAT-MA.md](RA-SOAT-MA.md).
+
+Chạy lại 20 ca khi có skill bản 2.0.0, mỗi model một lượt: đúng 40/40, kích hoạt 26/26, kích hoạt nhầm 0/14. Bảng trước và sau ở trên là số của bản 1.0.0. Bản ghi: [ket-qua/ban-2.0.0/](ket-qua/ban-2.0.0/).
+
 ## Còn hạn chế
 
 - Ai sửa được cả `ho-so/nguoi-duyet.txt` hoặc mã của skill thì vẫn vượt được chốt. Thay đổi đó hiện ra trong git, nhưng skill không tự chặn.
@@ -59,6 +65,8 @@ Mô tả của `dong-goi-dang` được sửa ở bài [S04](../S04/README.md) �
 
 ```
 python thu_script.py            # thử script và soát mã, cần Python 3 và ssh-keygen
+python thu_phat_hien.py       # tái hiện từng lỗi phiên soát tìm ra
+python soat_doc_lap.py --doi-chieu   # skill đang có đúng là bản đã được soát
 python cham.py                  # chấm lại bản ghi đang có
 python chay.py co 1 haiku       # chạy agent; "chua" là khi chưa có skill; model: haiku hoặc sonnet
 ```

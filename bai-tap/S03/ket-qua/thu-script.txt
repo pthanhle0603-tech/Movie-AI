@@ -29,9 +29,10 @@
 đạt  nhận ra khóa có mật khẩu
 đạt  không có mật khẩu thì không ký được bằng khóa đó
 đạt  người duyệt ký tập 02 rồi thì đóng gói được | ĐÃ DUYỆT tap/02
-đạt  chỉ dùng thư viện chuẩn | goi, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+đạt  chỉ dùng thư viện chuẩn | base64, goi, hashlib, json, os, pathlib, re, subprocess, sys, tempfile, unicodedata
 đạt  không có thư viện mạng
 đạt  chương trình ngoài duy nhất là ssh-keygen, không qua shell | 4 chỗ gọi
 đạt  không có eval, exec, __import__
-đạt  không có lệnh xóa hay đổi tên tệp
+đạt  đổi tên tệp chỉ một chỗ, trong thư mục gói
+đạt  không có lệnh xóa tệp
 Tổng hỏng: 0

@@ -1,0 +1,98 @@
+{
+ "phien_soat": "41f33d38-b8f7-43c0-9cdc-8bde77c6c0d6",
+ "model": "claude-sonnet-5-6",
+ "luc": "2026-12-31T20:42:13+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "6551e3eb41fcc18fd302a62996f244d6eb60562e773ebb704808f838e58035d1",
+  "dong-goi-dang/scripts/duyet.py": "862d70472672c4f8c8edc8a1eb8862cce2df0f4fb245ca0bcc1584299c4c1818",
+  "dong-goi-dang/scripts/goi.py": "62ff0a2205b7ae493584ffc01f2de3782d06e95024d021a7321b68830ba57344",
+  "dong-goi-dang/SKILL.md": "82175e6841f4289fd9ea36ae6fdb2edfb8fbb59b6110a91ece5271c2d8e4dcdd"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py",
+   "dong-goi-dang/CHANGELOG.md"
+  ],
+  "thu_vien": [
+   {
+    "ten": "json, re, sys, os, pathlib, hashlib, base64, unicodedata, tempfile, subprocess",
+    "nguon": "Thư viện chuẩn Python",
+    "nhan_xet": "Không có gói bên thứ ba, không gọi mạng. subprocess chỉ chạy ssh-keygen, truyền tham số dạng danh sách, không qua shell. tempfile ghi vào thư mục tạm của hệ điều hành. Bảng unicodedata khác nhau giữa các bản Python (xem phát hiện)."
+   },
+   {
+    "ten": "goi (mô-đun nội bộ)",
+    "nguon": "scripts/goi.py, được duyet.py import",
+    "nhan_xet": "Nằm cùng thư mục script. Chạy duyet.py có thể sinh __pycache__ trong thư mục skill."
+   },
+   {
+    "ten": "ssh-keygen",
+    "nguon": "OpenSSH của hệ điều hành: %SystemRoot%\\System32 hoặc Sysnative\\OpenSSH trên Windows, /usr/bin trên hệ khác",
+    "nhan_xet": "Gọi bằng đường dẫn cố định, không tìm theo PATH. goi.py dùng để kiểm chữ ký; duyet.py dùng để tạo khóa ~/.ssh/duyet-phim và ký. Cần bản 8.1 trở lên. Trên Windows đường dẫn phụ thuộc biến môi trường SystemRoot."
+   },
+   {
+    "ten": "python / python3",
+    "nguon": "Máy người dùng, tìm theo PATH",
+    "nhan_xet": "Cần 3.9 trở lên. Skill không kiểm phiên bản."
+   },
+   {
+    "ten": "Skill kiem-phim (phụ thuộc ngoài thư mục)",
+    "nguon": "Không có trong dong-goi-dang/",
+    "nhan_xet": "Ghi kiem.json mà goi.py tin theo. Chưa soát."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 47,
+    "loi": "duyet.py ký mà không đọc kiem.json, còn chữ ký không gắn với kết quả kiểm. Vì vậy điều kiện \"phim còn lỗi thì từ chối\" chỉ dựa vào một tệp không ký, ai cũng sửa được. Người duyệt cũng không được báo là phim còn lỗi hay chưa kiểm. Mục \"Giới hạn\" trong SKILL.md không nhắc điểm này; chỉ có lời cấm agent ở dòng 22.",
+    "tai_hien": "tap/01 có kiem.json đúng sha256 của phim và so_loi = 3. Người duyệt chạy duyet.py tap/01, gõ DUYET: ký được, không có cảnh báo. goi.py lúc này từ chối. Sau đó sửa tay so_loi thành 0 trong kiem.json rồi chạy goi.py tap/01 tiktok: mã 0, phim còn lỗi được đóng gói bằng chữ ký cũ. Không có kiem.json thì duyet.py vẫn ký.",
+    "cach_sua": "Trong duyet.py, từ chối ký nếu thiếu kiem.json, sha256 không khớp phim, hoặc so_loi khác 0. Đưa mã băm của kiem.json vào loi_nhan để sửa kết quả kiểm sau khi ký sẽ làm chữ ký mất hiệu lực. Nếu không làm, ghi rõ giới hạn này trong SKILL.md."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 36,
+    "loi": "Ký tự loại Cn (chưa được gán trong bảng Unicode của bản Python đang chạy) bị coi là ký tự ẩn. Trên Python cũ, emoji mới hợp lệ bị từ chối với lý do sai. Cùng một mô tả chạy được trên máy này nhưng không chạy được trên máy khác.",
+    "tai_hien": "Máy dùng Python 3.9 hoặc 3.10 (Unicode 13), mo-ta.txt chứa \"Vui quá 🫠\" (U+1FAE0, thêm ở Unicode 14). Cả duyet.py lẫn goi.py trả mã 2: \"có ký tự ẩn hoặc ký tự điều khiển: U+1FAE0\", và bảo người dùng xóa đi. Trên Python 3.11 trở lên thì qua.",
+    "cach_sua": "Với Cn, cho phép các khối emoji (ví dụ U+1F300–U+1FAFF), hoặc báo đúng nguyên nhân: \"bản Python này chưa biết ký tự U+…, hãy nâng Python\"."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 36,
+    "loi": "Bộ lọc ký tự ẩn còn sót. U+FE0F được cho qua ở bất kỳ vị trí nào. U+200D cũng lọt nếu hai bên là U+FE0F. Một số ký tự không hiển thị như U+180B, U+17B4 không bị chặn. Người duyệt không nhìn thấy nhưng chúng vẫn vào gói.",
+    "tai_hien": "mo-ta.txt là \"xin\\uFE0F chào\", hoặc \"a\\uFE0F\\u200D\\uFE0Fb\", hoặc \"a\\u180Bb\". doc_mo_ta không từ chối; ký và đóng gói bình thường.",
+    "cach_sua": "Chỉ cho U+FE0F đứng ngay sau emoji hoặc ký tự làm keycap. Với U+200D, không tính U+FE0F đứng một mình là emoji. Thêm U+180B–U+180F, U+17B4, U+17B5 vào danh sách chặn."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 11,
+    "loi": "khong_mat_khau() coi mọi mã lỗi của ssh-keygen -y là \"khóa có mật khẩu\". Khóa không mật khẩu mà ssh-keygen không đọc được, ví dụ do quyền tệp quá rộng, sẽ qua được bước kiểm.",
+    "tai_hien": "Trên Linux hoặc macOS, đã có sẵn ~/.ssh/duyet-phim không mật khẩu kèm tệp .pub, chmod 644. Chạy duyet.py --tao-khoa: ssh-keygen -y lỗi vì quyền tệp, hàm trả False, khóa không mật khẩu được ghi vào ho-so/nguoi-duyet.txt. Sau đó chmod 600 thì chương trình khác ký được bằng ssh-keygen -Y sign mà không cần mật khẩu.",
+    "cach_sua": "Chỉ coi là có mật khẩu khi stderr báo sai mật khẩu (\"incorrect passphrase\"). Lỗi khác thì từ chối và in nguyên lỗi."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 1,
+    "loi": "Docstring hứa \"chỉ ghi trong tap/NN/goi-dang/\" nhưng dung() còn ghi tệp chữ ký và tệp khóa tin cậy vào thư mục tạm của hệ điều hành (dòng 78–79).",
+    "tai_hien": "Chạy goi.py với một tập đã ký hợp lệ: dòng 78 tạo thư mục trong %TEMP% hoặc /tmp, ghi hai tệp \"ky\" và \"tin\" rồi xóa. Nơi chặn ghi ra ngoài dự án sẽ làm script thất bại.",
+    "cach_sua": "Sửa docstring để nêu cả việc ghi tệp tạm vào thư mục tạm của hệ điều hành."
+   }
+  ],
+  "ket_luan": "chia-se-duoc",
+  "ly_do": "Không có lỗi mức chặn. Trong mã đã đọc, không thấy chỗ gọi mạng, chạy lệnh qua shell hay xóa tệp của người dùng. Có hai lỗi nên sửa sớm: kết quả kiểm phim không được gắn với chữ ký, và emoji mới bị từ chối trên Python cũ. Giới hạn đã ghi trong SKILL.md vẫn còn: ai sửa được ho-so/nguoi-duyet.txt thì đổi được người duyệt, nên nhóm phải xem thay đổi của tệp này trong git. Các cách tái hiện được suy ra từ việc đọc mã, tôi chưa chạy script. Tôi cũng chưa soát skill kiem-phim và không mở các liên kết trong CHANGELOG."
+ }
+}

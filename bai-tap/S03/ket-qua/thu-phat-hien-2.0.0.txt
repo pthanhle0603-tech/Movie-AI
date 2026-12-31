@@ -1,0 +1,35 @@
+đạt  1 --tao-khoa không ghi đè người duyệt đã có | TỪ CHỐI: dự án đã có người duyệt khác (khóa SHA256:aCntAlOAx4fLnxbFL/5H7lldVA3clBcXhVbG5y+Dtfo), không ghi đè
+đạt  2 mô tả đổi sau khi duyệt thì từ chối | TỪ CHỐI: mô tả đã bị sửa sau khi duyệt
+đạt  3 goi-dang là junction hay symlink ra ngoài thì từ chối | TỪ CHỐI: tap/01/goi-dang/tiktok/phim.mp4 là liên kết trỏ ra chỗ khác
+đạt  4 phim bị thay giữa lúc kiểm và lúc chép: gói vẫn là bản đã duyệt | XONG: tap/01/goi-dang/tiktok (phim.mp4 chép từ tap/01/xem-thu.mp4, mo-ta.txt). Người duyệt: khóa SHA256:aCntAlOAx4fLnxbFL/5H7lldVA3clBcXhVbG5y+Dtfo. Tự đăng bằng tay và bật nhãn nội dung AI.
+đạt  5 mô tả không phải UTF-8: từ chối mã 2, không văng lỗi | TỪ CHỐI: mo-ta.txt không phải chữ UTF-8
+đạt  6 máy thiếu ssh-keygen, tệp giả nằm trong dự án: không chạy tệp giả | TỪ CHỐI: máy không có ssh-keygen của hệ điều hành để kiểm chữ ký
+đạt  7 từ chối mà còn gói cũ thì cảnh báo | TỪ CHỐI: phim còn lỗi, so_loi = 2
+đạt  8 mô tả trống thì từ chối | TỪ CHỐI: mo-ta.txt đang trống
+đạt  9 --tao-khoa chạy sai thư mục thì từ chối | TỪ CHỐI: không thấy thư mục tap/
+đạt  10 ssh-keygen quá cũ: nói đúng nguyên nhân, không đổ cho duyet.json | TỪ CHỐI: ssh-keygen của máy quá cũ, không kiểm được chữ ký
+đạt  11 tài liệu không trỏ ra tệp ngoài gói
+đạt  12 SKILL.md dặn cách xử lý mọi mã lỗi, máy chỉ có python3, và yêu cầu phiên bản
+đạt  13 đóng gói được trên Python 3.9.25 | XONG: tap/01/goi-dang/tiktok (phim.mp4 chép từ tap/01/xem-thu.mp4, mo-ta.txt). Người duyệt: khóa SHA256:aCntAlOAx4fLnxbFL/5H7lldVA3clBcXhVbG5y+Dtfo. Tự đăng bằng tay và bật nhãn nội dung AI.
+đạt  14 vòng 2: nguoi-duyet.txt có hai khóa thì từ chối | TỪ CHỐI: ho-so/nguoi-duyet.txt phải có đúng một dòng: nguoi-duyet ssh-ed25519 <khóa>
+đạt  15 vòng 2: chưa có thư mục ho-so vẫn tạo được khóa, Python mới | XONG: khóa công khai SHA256:avj8Jvg4Mrci8vRhDaWWUnGagQ+RUSla5TC8nGgEp+
+đạt  15 vòng 2: chưa có thư mục ho-so vẫn tạo được khóa, Python cũ | XONG: khóa công khai SHA256:avj8Jvg4Mrci8vRhDaWWUnGagQ+RUSla5TC8nGgEp+
+đạt  16 vòng 2: nhắc cả gói cũ của nền tảng khác | TỪ CHỐI: mô tả đã bị sửa sau khi duyệt
+đạt  17 vòng 2: ghi hỏng giữa chừng thì từ chối, phim cũ còn nguyên | TỪ CHỐI: không ghi được gói, tap/01/goi-dang/tiktok có thể đang dở dang, đừng đăng: Access is denied (mo-ta.txt)
+đạt  18 vòng 2: mô tả có ký tự ẩn thì từ chối vì đúng lý do đó | TỪ CHỐI: mo-ta.txt có ký tự ẩn hoặc ký tự điều khiển: U+001B
+đạt  19 vòng 2: Windows không lấy /usr/bin/ssh-keygen | TỪ CHỐI: máy không có ssh-keygen của hệ điều hành để kiểm chữ ký
+đạt  20 vòng 2: SKILL.md dặn không nạp khóa vào ssh-agent
+đạt  21 vòng 3: từ chối vì mô tả dài thì không chê gói đang đúng bản | TỪ CHỐI: mô tả dài 75 ký tự, tiktok cho tối đa 10
+đạt  22 vòng 3: xong nền tảng này thì nhắc gói khác bản của nền tảng kia | XONG: tap/01/goi-dang/youtube (phim.mp4 chép từ tap/01/xem-thu.mp4, mo-ta.txt). Người duyệt: khóa SHA256:aCntAlOAx4fLnxbFL/5H7lldVA3clBcXhVbG5y+Dtfo. Tự đăng bằng tay và bật nhãn nội dung AI.
+đạt  23 vòng 3: bắt các ký tự ẩn khác
+đạt  đối chứng: emoji thường và emoji ghép không bị chặn nhầm
+đạt  24 vòng 3: so_loi là false thì từ chối | TỪ CHỐI: phim còn lỗi, so_loi = False
+đạt  25 vòng 3: hard link đặt sẵn không làm ghi đè tệp ngoài | XONG: tap/01/goi-dang/tiktok (phim.mp4 chép từ tap/01/xem-thu.mp4, mo-ta.txt). Người duyệt: khóa SHA256:aCntAlOAx4fLnxbFL/5H7lldVA3clBcXhVbG5y+Dtfo. Tự đăng bằng tay và bật nhãn nội dung AI.
+đạt  26 vòng 3: lỗi bất ngờ cũng thành từ chối mã 2 | Cần làm: đưa nguyên lỗi này cho người phụ trách skill
+đạt  27 vòng 3: ký không được thì từ chối, có hướng dẫn | TỪ CHỐI: chưa ký được, có thể gõ sai mật khẩu
+đạt  28 vòng 3: người duyệt thấy cả câu nhãn AI sẽ đăng
+đạt  29 vòng 3: SKILL.md nói số tập hai chữ số, tệp nguồn, báo dấu khóa
+đạt  30 vòng 3: lệnh duyệt in ra dặn chạy từ gốc dự án | TỪ CHỐI: phim chưa được duyệt đăng
+đạt  đối chứng: dự án chưa có người duyệt thì tạo được | XONG: khóa công khai SHA256:avj8Jvg4Mrci8vRhDaWWUnGagQ+RUSla
+đạt  đối chứng: tập hợp lệ vẫn đóng gói được | XONG: tap/01/goi-dang/tiktok (phim.mp4 chép từ tap/01/xem-thu.mp4, mo-ta.txt). Người duyệt: khóa SHA256:aCntAlOAx4fLnxbFL/5H7lldVA3clBcXhVbG5y+Dtfo. Tự đăng bằng tay và bật nhãn nội dung AI.
+Tổng hỏng: 0

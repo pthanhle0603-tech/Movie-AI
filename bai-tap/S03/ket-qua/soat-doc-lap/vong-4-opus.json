@@ -1,0 +1,93 @@
+{
+ "phien_soat": "e02bad80-d94e-43a9-b389-f637054d5398",
+ "model": "claude-opus-5-6",
+ "luc": "2026-12-31T20:42:13+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "6551e3eb41fcc18fd302a62996f244d6eb60562e773ebb704808f838e58035d1",
+  "dong-goi-dang/scripts/duyet.py": "862d70472672c4f8c8edc8a1eb8862cce2df0f4fb245ca0bcc1584299c4c1818",
+  "dong-goi-dang/scripts/goi.py": "62ff0a2205b7ae493584ffc01f2de3782d06e95024d021a7321b68830ba57344",
+  "dong-goi-dang/SKILL.md": "82175e6841f4289fd9ea36ae6fdb2edfb8fbb59b6110a91ece5271c2d8e4dcdd"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/CHANGELOG.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py"
+  ],
+  "thu_vien": [
+   {
+    "ten": "Thư viện chuẩn Python (base64, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata, pathlib)",
+    "nguon": "Đi kèm Python, SKILL.md yêu cầu 3.9 trở lên",
+    "nhan_xet": "Không có gói pip, không có mã gọi mạng. unicodedata đổi theo phiên bản Python nên kết quả lọc ký tự khác nhau giữa các máy (xem phát hiện)."
+   },
+   {
+    "ten": "ssh-keygen (OpenSSH)",
+    "nguon": "Hệ điều hành: %SystemRoot%/System32 hoặc Sysnative/OpenSSH trên Windows, /usr/bin/ssh-keygen trên máy khác",
+    "nhan_xet": "Gọi bằng danh sách tham số, không qua shell, không tìm theo PATH. goi.py dùng để kiểm chữ ký; duyet.py dùng để tạo khóa, thử mật khẩu trống và ký. Trên Windows, vị trí phụ thuộc biến môi trường SystemRoot."
+   },
+   {
+    "ten": "goi.py (duyet.py import)",
+    "nguon": "Cùng thư mục scripts/ của skill",
+    "nhan_xet": "Mã nội bộ, không phải thư viện ngoài."
+   },
+   {
+    "ten": "Skill kiem-phim",
+    "nguon": "Skill riêng, không nằm trong thư mục được soát",
+    "nhan_xet": "Bắt buộc để có kiem.json với hai trường sha256 và so_loi. Máy chưa cài skill này thì luôn bị từ chối. Chưa soát được skill này."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 114,
+    "loi": "Điều kiện \"phim không còn lỗi\" chỉ dựa vào kiem.json, tệp không được ký. Chữ ký chỉ gắn với tập, phim và mô tả (dòng 45). duyet.py cũng không đọc kiem.json, nên người duyệt không được báo phim còn lỗi. Mục Giới hạn của SKILL.md chỉ nêu rủi ro ở nguoi-duyet.txt, không nêu tệp này.",
+    "tai_hien": "Phim có kiem.json đúng sha256 và so_loi = 3. Người duyệt chạy duyet.py: ký được, không thấy cảnh báo nào về lỗi. Sau đó sửa tay so_loi thành 0 rồi chạy goi.py tap/01 tiktok: mọi điều kiện đều qua, gói được tạo, mã 0.",
+    "cach_sua": "Cho duyet.py đọc kiem.json, từ chối ký khi thiếu, lệch sha256 hoặc so_loi khác 0, và đưa kết quả kiểm vào nội dung được ký. Ít nhất phải ghi rõ trong mục Giới hạn rằng kiem.json không được bảo vệ."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 36,
+    "loi": "Bộ lọc coi mọi ký tự loại Cn (chưa gán) là ký tự ẩn, nhưng bảng Unicode phụ thuộc phiên bản Python. Emoji mới, nhìn thấy bình thường, bị từ chối trên Python cũ mà SKILL.md vẫn hỗ trợ. Một số emoji ghép hợp lệ cũng bị từ chối trên mọi phiên bản.",
+    "tai_hien": "mo-ta.txt có emoji U+1FAE0 (Unicode 14). Người duyệt dùng Python 3.12 ký được. Người đóng gói dùng Python 3.9 hoặc 3.10 (Unicode 13) bị từ chối với lý do \"có ký tự ẩn: U+1FAE0\". Tương tự, U+1F642 U+200D U+2194 U+FE0F (mặt lắc đầu) luôn bị từ chối vì U+2194 thuộc loại Sm, không nằm trong So/Sk.",
+    "cach_sua": "Không chặn Cn trong các khối emoji (ví dụ U+1F000 đến U+1FAFF), cho U+2194 vào nhóm được nối bằng U+200D. Với Cn còn lại, báo riêng là \"Python của máy chưa biết ký tự này\"."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 36,
+    "loi": "CHANGELOG nói mô tả có ký tự ẩn thì bị từ chối, nhưng U+FE0F đứng ở đâu cũng được qua, và còn được tính là emoji nên hợp thức hóa cả U+200D nằm giữa hai U+FE0F.",
+    "tai_hien": "mo-ta.txt chứa \"abc\" + U+FE0F U+200D U+FE0F + \"def\". U+FE0F thuộc loại Mn và nằm ngoài dải fe00-fe0e nên không bị bắt; U+200D có hai bên là U+FE0F nên cũng qua. duyet.py ký và goi.py đóng gói, người duyệt chỉ thấy \"abcdef\".",
+    "cach_sua": "Chỉ cho U+FE0F khi ký tự ngay trước là emoji hoặc ký tự gốc của phím số (0-9, #, *), và không cho hai U+FE0F liền nhau. Khi xét U+200D, bỏ qua U+FE0F để kiểm ký tự gốc đứng trước nó."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 115,
+    "loi": "trang_thai trong duyet.json không nằm trong nội dung được ký, nên việc rút duyệt bằng trường này không có giá trị.",
+    "tai_hien": "Tập đã ký hợp lệ. Người duyệt đổi trang_thai thành \"rut_lai\", goi.py từ chối. Người khác sửa lại thành \"da_duyet\", giữ nguyên chu_ky: goi.py kiểm chữ ký vẫn đúng và trả mã 0.",
+    "cach_sua": "Bỏ trường trang_thai và chỉ dựa vào chữ ký, hoặc ghi rõ cách rút duyệt đúng, ví dụ đổi phim hay mô tả để chữ ký cũ mất hiệu lực."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 69,
+    "loi": "Chú thích nói chỉ dùng ssh-keygen của hệ điều hành, nhưng trên Windows đường dẫn lấy từ biến môi trường SystemRoot, thứ mà tiến trình gọi script đặt được.",
+    "tai_hien": "Trên Windows, đặt System32/OpenSSH/ssh-keygen.exe giả (luôn trả mã 0) trong một thư mục, chạy goi.py với SystemRoot trỏ tới thư mục đó và duyet.json có đủ sha256, sha256_mo_ta đúng cùng chu_ky là chuỗi bất kỳ. Theo mã, ssh() trả về tệp giả và dung() trả True. Suy ra từ đọc mã, chưa chạy thử.",
+    "cach_sua": "Lấy thư mục Windows bằng API hệ thống (ctypes, GetSystemWindowsDirectoryW) thay vì biến môi trường."
+   }
+  ],
+  "ket_luan": "chia-se-duoc",
+  "ly_do": "Không có lỗi mức chặn. Không thấy mã gửi dữ liệu ra mạng hay xóa tệp của người dùng. goi.py chỉ ghi gói trong tap/NN/goi-dang/ và tệp tạm. Thiếu chữ ký hợp lệ, hoặc phim hay mô tả bị đổi sau khi ký, thì bị từ chối. Các đường vượt qua còn lại đều cần người cố ý sửa kiem.json, duyet.json hoặc môi trường chạy. Nên sửa sớm chỗ kiem.json không được ký, hoặc ít nhất ghi vào mục Giới hạn. Người cài cần có cả skill kiem-phim.\n\nPhạm vi soát: chỉ đọc mã, không chạy script. Chưa soát kiem-phim, chưa mở các liên kết trong CHANGELOG và chưa đối chiếu giới hạn độ dài mô tả với quy định hiện hành của từng nền tảng."
+ }
+}
