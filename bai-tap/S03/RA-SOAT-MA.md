@@ -48,8 +48,8 @@ Bản 3.0.0 làm đúng bốn việc đó. Sau vòng 6, chủ dự án yêu cầ
 | Hỏi đáp, bản 2.0.0 | `b87dbe1e` | Opus 5.6 | 0 | 2 | 2 | Chia sẻ được, nên sửa trước |
 | 5 | `de2f61e0` | Opus 5.6 | 0 | 3 | 1 | Chia sẻ được |
 | 5 | `38405f19` | Sonnet 5.6 | 0 | 2 | 2 | Sửa rồi chia sẻ |
-| 6, bản cuối | `4b9efa06` | Opus 5.6 | 0 | 1 | 2 | **Chia sẻ được** |
-| 6, bản cuối | `1cc8d8cc` | Sonnet 5.6 | 0 | 1 | 1 | **Chia sẻ được** |
+| 6, bản 3.0.0 | `4b9efa06` | Opus 5.6 | 0 | 1 | 2 | Chia sẻ được |
+| 6, bản 3.0.0 | `1cc8d8cc` | Sonnet 5.6 | 0 | 1 | 1 | Chia sẻ được |
 | 7, bản cuối | `4a0a6397` | Opus 5.6 | 0 | 0 | 2 | **Chia sẻ được** |
 | 7, bản cuối | `661b1c95` | Sonnet 5.6 | 0 | 1 | 3 | **Chia sẻ được** |
 
