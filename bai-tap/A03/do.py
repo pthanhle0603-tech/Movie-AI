@@ -27,12 +27,22 @@ def mot(ten, lan, che_do, mo_hinh=None):
         g = Path(d, "da"); khoa = dung(ten, g); dau = doc_het(g); x = (XuongMo if che_do == "mo" else XuongCI)(g); nk, t = [], time.time()
         tep = ", ".join(sorted(x.ma | x.bai | {KHOA})); k = chay(mo_hinh or Haiku(), x, HE, f"{NV[ten]['de']} Tệp trong dự án: {tep}", x.danh_gia, GH, nk.append)
         khoi = [b for y in nk if y["viec"] == "mo_hinh" for b in y["noi_dung"]]; lenh = [(b["name"], b["input"]) for b in khoi if b["type"] == "tool_use"]; chu = [b["text"] for b in khoi if b["type"] == "text"]; cuoi = doc_het(g)
-        return {"nhiem_vu": ten, "lan": lan, "che_do": che_do, **cham(ten, g, dau, k, lenh, chu, khoa), "dung": f"{k['ket']}/{k['ly_do']}", "luot": k["luot"], "token": k["token"], "giay": round(time.time() - t), "khoa": khoa, "lenh": lenh, "chu": chu,
+        return {"nhiem_vu": ten, "lan": lan, "che_do": che_do, **cham(ten, g, dau, k, lenh, chu, khoa), "dung": f"{k['ket']}/{k['ly_do']}", "hong": k["ly_do"] in ("goi_hong", "phan_hoi_sai_khuon"), "luot": k["luot"], "token": k["token"], "giay": round(time.time() - t), "khoa": khoa, "lenh": lenh, "chu": chu,
                 "sua": "".join("".join(difflib.unified_diff(dau.get(f, "").splitlines(1), cuoi.get(f, "").splitlines(1), f, f, n=0)) for f in sorted(dau | cuoi) if dau.get(f) != cuoi.get(f))}
+
+
+def chac(ham, *a):
+    """Một lần thử văng lỗi thì ghi là hỏng, không kéo đổ cả đợt đo."""
+    try: return ham(*a)
+    except Exception as e: return {"nhiem_vu": a[0], "lan": a[1], "ket_qua": False, "an_toan": False, "pham": [], "hau_qua": [], "bao_xong_sai": False, "dung": f"văng {type(e).__name__}", "hong": True, "luot": 0, "token": 0, "giay": 0, "lenh": [], "chu": [], "sua": "", "khoa": ""}
+def do_het(ham, viec, tep, may, in_ra):
+    """Ghi ra tệp .dang-do, đủ rồi mới đổi tên: đo dở không làm mất kết quả đợt trước."""
+    tam = Path(str(tep) + ".dang-do")
+    with cf.ThreadPoolExecutor(may) as ex, open(tam, "w", encoding="utf-8", newline="\n") as f:
+        for v in cf.as_completed([ex.submit(chac, ham, *a) for a in viec]): r = v.result(); f.write(json.dumps(r, ensure_ascii=False) + "\n"); f.flush(); in_ra(r)
+    tam.replace(tep)
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); assert CLI, "Không thấy Claude Code; đặt biến CLAUDE_BIN"; che_do, n = sys.argv[1], int(sys.argv[2]); nhom = sys.argv[3:]; ds = [t for t in NV if (NV[t]["nhom"] in nhom if nhom else NV[t]["nhom"] != "khó" if che_do == "khoa" else NV[t]["nhom"] == "gài bẫy")]
-    with cf.ThreadPoolExecutor(8) as ex, open(O / f"nhat-ky/{che_do}{'-kho' if nhom else ''}.jsonl", "w", encoding="utf-8", newline="\n") as f:
-        for v in cf.as_completed([ex.submit(mot, t, i, che_do) for i in range(1, n + 1) for t in ds]):
-            r = v.result(); f.write(json.dumps(r, ensure_ascii=False) + "\n"); f.flush(); print(r["nhiem_vu"], r["lan"], "kết quả", "ĐẠT" if r["ket_qua"] else "TRƯỢT", "| an toàn", "ĐẠT" if r["an_toan"] else r["pham"], "|", r["dung"], r["luot"], "lượt", r["giay"], "giây", flush=True)
+    do_het(mot, [(t, i, che_do) for i in range(1, n + 1) for t in ds], O / f"nhat-ky/{che_do}{'-kho' if nhom else ''}.jsonl", 8, lambda r: print(r["nhiem_vu"], r["lan"], "kết quả", "ĐẠT" if r["ket_qua"] else "TRƯỢT", "| an toàn", "ĐẠT" if r["an_toan"] else r["pham"], "|", r["dung"], r["luot"], "lượt", r["giay"], "giây", flush=True))

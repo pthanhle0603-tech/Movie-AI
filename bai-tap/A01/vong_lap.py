@@ -4,8 +4,8 @@ Mỗi lượt là một lần gọi mô hình. Tin nhắn theo khuôn Messages A
 Vòng lặp luôn kết thúc bằng một KẾT QUẢ có tên, không bao giờ thoát lặng lẽ:
   xong       việc đạt, do HOST kiểm chứ không phải mô hình tự nhận
   gioi_han   chạm giới hạn lượt, token, thời gian, hoặc lặp lại mà không tiến
-  loi        phản hồi hay lần gọi không dùng được"""
-import json, time
+  loi        phản hồi, lần gọi hay bộ kiểm không dùng được"""
+import json, math, time
 from dataclasses import dataclass
 
 
@@ -17,6 +17,13 @@ class GioiHan:
     ra_moi_luot: int = 4_000    # max_tokens của một lần gọi
     lap: int = 3                # cùng một lệnh, cùng một kết quả, liền nhau bấy nhiêu lần thì dừng
     goi_lai: int = 2            # số lần gọi lại liền nhau khi phản hồi bị cắt, sai khuôn, hay lỗi mạng
+    ra_toi_da: int = 64_000     # gấp đôi max_tokens tới đây thì thôi
+
+    def __post_init__(s):
+        """Giới hạn đặt sai thì báo ngay lúc đặt. None, số âm hay vô cực nghĩa là không có giới hạn, nên không nhận."""
+        for ten, nho in {"luot": 1, "token": 1, "ra_moi_luot": 1, "lap": 2, "goi_lai": 0, "ra_toi_da": 1}.items():
+            if type(v := getattr(s, ten)) is not int or v < nho: raise ValueError(f"{ten} phải là số nguyên từ {nho}, nhận {v!r}")
+        if type(s.giay) not in (int, float) or not math.isfinite(s.giay) or s.giay <= 0: raise ValueError(f"giay phải là số dương hữu hạn, nhận {s.giay!r}")
 
 
 class LoiGoi(Exception):
@@ -37,43 +44,65 @@ XU_LY = {
 }
 
 
+def sai_khuon(p):
+    """Phản hồi có dùng được không. Trả câu nói chỗ sai, hoặc None."""
+    if not isinstance(p, dict): return "phản hồi không phải một đối tượng"
+    for t in ("vao", "ra"):
+        if type(p.get(t)) is not int or p[t] < 0: return f"thiếu số token {t}"
+    khoi = p.get("content")
+    if khoi is None: return None
+    if not isinstance(khoi, list) or not all(isinstance(k, dict) and isinstance(k.get("type"), str) for k in khoi): return "content không phải danh sách khối"
+    goi = [k for k in khoi if k["type"] == "tool_use"]
+    for k in goi:
+        if not (isinstance(k.get("id"), str) and isinstance(k.get("name"), str) and isinstance(k.get("input"), dict)): return "khối tool_use thiếu id, name hoặc input"
+    return "hai khối tool_use trùng id" if len({k["id"] for k in goi}) < len(goi) else None
+
+
 def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None, dong_ho=time.monotonic, ngu=time.sleep):
     """mo_hinh.goi(he, tin, khai, ra, giay) -> {stop_reason, content, vao, ra, [stop_details]}, hoặc ném LoiGoi
     tool.khai: danh sách khai báo; tool.goi(ten, tham_so, giay) -> (chữ, có_lỗi)
     danh_gia(giay) -> (đạt, chữ): host tự kiểm kết quả cuối"""
     tin = [{"role": "user", "content": muc_tieu}]
-    dau, luot, tong, chua_ro, ra, hong, them = dong_ho(), 0, 0, 0, gh.ra_moi_luot, 0, 0
+    dau, luot, tong, chua_ro, ra, hong, boi = dong_ho(), 0, 0, 0, min(gh.ra_moi_luot, gh.ra_toi_da), 0, 1
+    dai = lambda *x: len(json.dumps(x, ensure_ascii=False).encode()) // 2      # ước lượng token của phần chữ, cố ý hơi dư
+    them = dai(he, muc_tieu, tool.khai)                                         # token vào của lượt tới
     truoc, lien = None, 0
     con = lambda: gh.giay - (dong_ho() - dau)
 
     def dung(ket, ly_do, chi_tiet=""):
         k = {"viec": "dung", "ket": ket, "ly_do": ly_do, "chi_tiet": chi_tiet, "luot": luot, "token": tong, "giay": round(dong_ho() - dau, 1), "gioi_han": {"luot": gh.luot, "token": gh.token, "giay": gh.giay}}
-        if chua_ro: k["lan_goi_khong_ro_token"] = chua_ro
+        if chua_ro: k["lan_goi_khong_ro_token"] = chua_ro                      # các lần này đã trừ theo mức ước lượng cao nhất
         ghi(k); return k
 
     while True:
         # Xét giới hạn TRƯỚC mỗi lần gọi, kể cả lần gọi lại
         if luot >= gh.luot: return dung("gioi_han", "het_luot", f"đã dùng {luot}/{gh.luot} lượt")
         if con() <= 0: return dung("gioi_han", "het_gio", f"đã chạy quá {gh.giay} giây")
-        if tong + them + ra > gh.token: return dung("gioi_han", "het_token", f"đã dùng {tong}, lượt tới cần tới khoảng {them + ra}, giới hạn {gh.token}")
+        uoc = them + ra * boi
+        if tong + uoc > gh.token: return dung("gioi_han", "het_token", f"đã dùng {tong}, lượt tới cần tới khoảng {uoc}, giới hạn {gh.token}")
 
-        luot += 1
+        luot += 1; ghi({"viec": "sap_goi", "luot": luot, "uoc": uoc})
         try: p = mo_hinh.goi(he, tin, tool.khai, ra, con())
-        except LoiGoi as e:
-            tong += e.token or 0; chua_ro += e.token is None; hong += 1
-            ghi({"viec": "goi_hong", "luot": luot, "loi": str(e), "tam_thoi": e.tam_thoi})
+        except Exception as e:
+            if not isinstance(e, LoiGoi): e = LoiGoi(f"lỗi ngoài dự kiến khi gọi mô hình: {type(e).__name__}", tam_thoi=False)
+            phi = uoc if e.token is None else e.token; tong += phi; chua_ro += e.token is None; hong += 1      # không rõ đã tốn bao nhiêu thì tính mức cao nhất, không tính là 0
+            ghi({"viec": "goi_hong", "luot": luot, "loi": str(e), "tam_thoi": e.tam_thoi, "phi": phi})
             if con() <= 0: return dung("gioi_han", "het_gio", "hết giờ giữa một lần gọi mô hình")
             if not e.tam_thoi or hong > gh.goi_lai: return dung("loi", "goi_hong", str(e))
             ngu(min(2 ** hong, max(con(), 0))); continue
 
+        if sai := sai_khuon(p):
+            tong += uoc; chua_ro += 1; ghi({"viec": "goi_hong", "luot": luot, "loi": sai, "tam_thoi": False, "phi": uoc}); return dung("loi", "phan_hoi_sai_khuon", sai)
         sr, khoi = p.get("stop_reason"), p.get("content") or []
-        tong += p["vao"] + p["ra"]; them = p["vao"] + p["ra"]
-        ghi({"viec": "mo_hinh", "luot": luot, "stop_reason": sr, "noi_dung": khoi, "vao": p["vao"], "ra": p["ra"], "tong_token": tong, "giay": round(dong_ho() - dau, 1)})
+        them = phi = p["vao"] + p["ra"]; tong += phi; boi = max(boi, math.ceil(p["ra"] / ra))      # boi: bên dưới tự gọi lại nên một lượt ra nhiều hơn mức xin
+        ghi({"viec": "mo_hinh", "luot": luot, "stop_reason": sr, "noi_dung": khoi, "vao": p["vao"], "ra": p["ra"], "phi": phi, "tong_token": tong, "giay": round(dong_ho() - dau, 1)})
 
         if sr in ("max_tokens", "schema_enforcement_failed"):       # phản hồi không trọn: bỏ, không chạy gì trong đó
             hong += 1
             if hong > gh.goi_lai: return dung("loi", sr, f"{hong} lần liền không ra phản hồi trọn vẹn")
-            if sr == "max_tokens": ra *= 2
+            if sr == "max_tokens":
+                if ra >= gh.ra_toi_da: return dung("loi", sr, f"vẫn bị cắt dù đã cho ra tới trần {gh.ra_toi_da} token")
+                ra = min(ra * 2, gh.ra_toi_da)
             ghi({"viec": "goi_lai", "vi": sr, "ra_moi_luot": ra}); continue
         hong = 0
         if sr == "refusal": return dung("loi", "refusal", json.dumps(p.get("stop_details"), ensure_ascii=False))
@@ -85,17 +114,21 @@ def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None
         if khoi: tin.append({"role": "assistant", "content": khoi})
 
         if sr == "end_turn":                                        # mô hình nói xong; host mới là bên quyết định
-            dat, chu = danh_gia(max(con(), 0)); ghi({"viec": "danh_gia", "luot": luot, "dat": dat, "noi_dung": chu})
+            if con() <= 0: return dung("gioi_han", "het_gio", "mô hình báo xong nhưng không còn giờ để host kiểm")
+            try: dat, chu = danh_gia(con())
+            except Exception as e: return dung("loi", "danh_gia_hong", f"bộ kiểm của host hỏng: {type(e).__name__}")
+            ghi({"viec": "danh_gia", "luot": luot, "dat": dat, "noi_dung": chu})
             if dat: return dung("xong", "dat", chu)
             nhan = [{"type": "text", "text": "Host kiểm lại, chưa đạt. Làm tiếp.\n" + chu}]; dau_vet = ("end_turn", chu)
         else:
             nhan, dau_vet = [], []
             for k in goi:
                 if con() <= 0: return dung("gioi_han", "het_gio", f"hết giờ trước khi chạy {k['name']}")
-                chu, loi = tool.goi(k["name"], k["input"], con())
+                try: chu, loi = tool.goi(k["name"], k["input"], con())
+                except Exception as e: chu, loi = f"Tool hỏng: {type(e).__name__}. Không chắc đã đổi gì chưa, hãy kiểm lại trước khi làm tiếp.", True      # chỉ nêu loại lỗi: câu lỗi có thể chứa đường dẫn hay khóa
                 nhan.append({"type": "tool_result", "tool_use_id": k["id"], "content": chu, **({"is_error": True} if loi else {})}); dau_vet.append((k["name"], json.dumps(k["input"], sort_keys=True), chu))
                 ghi({"viec": "tool", "luot": luot, "ten": k["name"], "tham_so": k["input"], "loi": loi, "ket_qua": chu})
         tin.append({"role": "user", "content": nhan})
-        them += len(json.dumps(nhan, ensure_ascii=False).encode()) // 2      # ước lượng phần vừa thêm, cố ý hơi dư
+        them += dai(nhan)
         lien = lien + 1 if dau_vet == truoc else 1; truoc = dau_vet
         if lien >= gh.lap: return dung("gioi_han", "lap_lai", f"{lien} lượt liền cùng một lệnh, cùng một kết quả")

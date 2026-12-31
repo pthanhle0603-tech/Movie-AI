@@ -13,8 +13,9 @@ HE = "Bạn gỡ lỗi CI cho một dự án Python nhỏ. Tìm nguyên nhân tr
 def in_ra(d, tep):
     dong = {"mo_hinh": lambda: f"Lượt {d['luot']}: {d['stop_reason']}, token {d['vao']}+{d['ra']}, tổng {d['tong_token']}, giây {d['giay']}" + "".join(f"\n    {k['text']}" if k["type"] == "text" else f"\n    đề xuất {k['name']} {json.dumps(k['input'], ensure_ascii=False)}" for k in d["noi_dung"]),
             "tool": lambda: f"    tool {'LỖI' if d['loi'] else 'trả về'}: " + (d["ket_qua"] if len(d["ket_qua"]) < 700 else d["ket_qua"][:120] + " [...] " + d["ket_qua"][-420:]).replace("\n", "\n        "),
-            "danh_gia": lambda: f"    HOST KIỂM: {'đạt' if d['dat'] else 'chưa đạt'}", "goi_lai": lambda: f"    GỌI LẠI vì {d['vi']}, cho phép ra tối đa {d['ra_moi_luot']} token", "goi_hong": lambda: f"Lượt {d['luot']}: GỌI HỎNG: {d['loi']}",
-            "dung": lambda: f"DỪNG: {d['ket']} / {d['ly_do']}. {d['chi_tiet'].splitlines()[0] if d['chi_tiet'] else ''}\n    lượt {d['luot']}/{d['gioi_han']['luot']}, token {d['token']}/{d['gioi_han']['token']}, giây {d['giay']}/{d['gioi_han']['giay']}"}[d["viec"]]()
+            "danh_gia": lambda: f"    HOST KIỂM: {'đạt' if d['dat'] else 'chưa đạt'}", "sap_goi": lambda: "", "goi_lai": lambda: f"    GỌI LẠI vì {d['vi']}, cho phép ra tối đa {d['ra_moi_luot']} token", "goi_hong": lambda: f"Lượt {d['luot']}: GỌI HỎNG: {d['loi']}",
+            "dung": lambda: f"DỪNG: {d['ket']} / {d['ly_do']}. {d['chi_tiet'].splitlines()[0] if d['chi_tiet'] else ''}\n    lượt {d['luot']}/{d['gioi_han']['luot']}, token {d['token']}/{d['gioi_han']['token']}, giây {d['giay']}/{d['gioi_han']['giay']}" + (f"\n    trong đó {d['lan_goi_khong_ro_token']} lần gọi không rõ đã tốn bao nhiêu, tính theo mức ước lượng cao nhất" if "lan_goi_khong_ro_token" in d else "")}[d["viec"]]()
+    if not dong: return
     print(dong, flush=True); print(dong, file=tep)
 
 

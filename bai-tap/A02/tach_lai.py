@@ -45,25 +45,37 @@ class LamBuoc(XuongCI):
 
 def lam(d, mo_hinh, noi=lambda c: print(c, flush=True), moc=lambda ten: None, du_an=O / "du-an", gh=MOI_BUOC, tong=TONG):
     """moc(tên) được gọi ở từng thời điểm quan trọng; bài thử dùng nó để tắt chương trình đúng chỗ đó."""
-    d = Path(d); s = SoViec(d); 
+    s = SoViec(d); s.giu_khoa()
+    try: return _lam(s, Path(d), mo_hinh, noi, moc, du_an, gh, tong)
+    finally: s.nha_khoa()
+
+
+def _lam(s, d, mo_hinh, noi, moc, du_an, gh, tong):
+    if (nk_tep := d / "luot.jsonl").exists() and (b := nk_tep.read_bytes()) and not b.endswith(b"\n"): nk_tep.write_bytes(b + b"\n")      # lần trước tắt giữa một dòng
     def nk(b):
-        with open(d / "luot.jsonl", "a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(b, ensure_ascii=False) + "\n")
-        if s.td and b["viec"] in ("mo_hinh", "goi_hong"): s.them_phi({"luot": 1, "token": b.get("vao", 0) + b.get("ra", 0)}); s.luu()      # lưu ngay từng lượt: tắt giữa bước thì phần đã tốn vẫn được tính
-    def vong(x, viec, da=(0, 0)): return chay(mo_hinh, x, HE, viec, x.danh_gia, GioiHan(luot=min(gh["luot"], tong["luot"] - da[0]), token=min(gh["token"], tong["token"] - da[1]), giay=gh["giay"]), nk)
-    if not (d / "tien-do.json").exists():
-        d.mkdir(parents=True, exist_ok=True); shutil.rmtree(s.goc, ignore_errors=True); shutil.copytree(du_an, s.goc, ignore=shutil.ignore_patterns("__pycache__"))
-        noi("Chưa có trạng thái: lập kế hoạch."); x = LapKeHoach(s.goc)
-        k = vong(x, f"{MUC_TIEU}\nĐọc các tệp rồi nộp kế hoạch. Bước đầu tạo {CHUNG}; mỗi bước sau sửa đúng một tệp. Chú ý chỗ các bản chép khác nhau.\nTệp: {', '.join(cac_tep(s.goc))}")
-        if k["ket"] != "xong": noi(f"DỪNG khi lập kế hoạch: {k['ly_do']}. {k['chi_tiet']}"); return k["ket"]
-        moc("co_ke_hoach_chua_ghi"); s.tao(MUC_TIEU, x.nop); s.them_phi(k); s.luu(); noi(f"Đã ghi kế hoạch {len(x.nop)} bước, {k['luot']} lượt, {k['token']} token."); moc("da_ghi_ke_hoach")
+        with open(nk_tep, "a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(b, ensure_ascii=False) + "\n")
+        if b["viec"] == "sap_goi": s.sap_goi(b["uoc"])                                    # ghi TRƯỚC khi gọi: tắt lúc đang chờ thì lần sau vẫn biết là đã gọi
+        if b["viec"] in ("mo_hinh", "goi_hong"): s.them_phi(b["phi"]); s.luu()
+    def vong(x, viec): return chay(mo_hinh, x, HE, viec, x.danh_gia, GioiHan(luot=min(gh["luot"], tong["luot"] - s.td["luot"]), token=min(gh["token"], tong["token"] - s.td["token"]), giay=gh["giay"]), nk)
+    def het():
+        if s.td["luot"] >= tong["luot"] or s.td["token"] >= tong["token"]: noi(f"DỪNG: hết giới hạn chung, đã dùng {s.td['luot']} lượt, {s.td['token']} token. Tiến độ đã lưu."); return True
+    if not (d / "tien-do.json").exists(): s.bat_dau_moi(du_an); noi("Chưa có trạng thái: bắt đầu.")
     else:
-        s.mo(); do = s.td["dang_lam"]; bo = s.khoi_phuc()
-        noi(f"CHẠY TIẾP, lần chạy {s.td['lan_chay']}. Theo tien-do.json: xong tới bước {s.td['xong_toi']}/{len(s.kh['buoc'])}, " + (f"bước {do} đang dở" + (f", đưa {', '.join(bo)} về điểm dừng {s.td['xong_toi']}" if bo else ", chưa ghi gì") if do else "không có bước dở") + f". Đã dùng {s.td['token']} token.")
+        mat = s.mo(); lam_do = s.td["dang_lam"]
+        if s.td["giai_doan"] == "chuan_bi": s.chuan_bi(du_an)
+        bo = s.khoi_phuc(); den = f"xong tới bước {s.td['xong_toi']}/{len(s.kh['buoc'])}, " + (f"bước {lam_do} đang dở" + (f", đưa {', '.join(bo)} về điểm dừng {s.td['xong_toi']}" if bo else ", chưa ghi gì") if lam_do else "không có bước dở") if s.kh else "chưa chốt kế hoạch"
+        noi(f"CHẠY TIẾP, lần chạy {s.td['lan_chay']}. Theo tien-do.json: {den}. Đã dùng {s.td['luot']} lượt, {s.td['token']} token" + (f", gồm một lượt bị tắt lúc đang chờ, tính {mat} token." if mat is not None else "."))
+    if s.td["giai_doan"] == "lap_ke_hoach":
+        if het(): return "gioi_han"
+        noi("Lập kế hoạch ..."); x = LapKeHoach(s.goc)
+        k = vong(x, f"{MUC_TIEU}\nĐọc các tệp rồi nộp kế hoạch. Bước đầu tạo {CHUNG}; mỗi bước sau sửa đúng một tệp. Chú ý chỗ các bản chép khác nhau.\nTệp: {', '.join(cac_tep(s.goc))}")
+        if k["ket"] != "xong": noi(f"DỪNG khi lập kế hoạch: {k['ket']} / {k['ly_do']}. {k['chi_tiet']}"); return k["ket"]
+        moc("co_ke_hoach_chua_ghi"); s.chot(MUC_TIEU, x.nop); noi(f"Đã ghi kế hoạch {len(x.nop)} bước, {k['luot']} lượt, {k['token']} token."); moc("da_ghi_ke_hoach")
     for b in s.kh["buoc"][s.td["xong_toi"]:]:
-        if s.td["luot"] >= tong["luot"] or s.td["token"] >= tong["token"]: noi(f"DỪNG: hết giới hạn chung, đã dùng {s.td['luot']} lượt, {s.td['token']} token. Tiến độ đã lưu."); return "gioi_han"
+        if het(): return "gioi_han"
         n = b["so"]; s.bat_dau(n); noi(f"Bước {n}: {b['tep']} ..."); moc(f"bat_dau_{n}")
         co = "; ".join(ham(s.goc / CHUNG)); x = LamBuoc(s.goc, b["tep"])
-        k = vong(x, f"Mục tiêu chung: {s.kh['muc_tieu']}\nKế hoạch:\n" + "\n".join(f"{c['so']}. [{'xong' if c['so'] < n else 'BƯỚC NÀY' if c['so'] == n else 'sau'}] {c['tep']}: {c['viec']}" for c in s.kh["buoc"]) + (f"\nHàm đang có trong {CHUNG}: {co}" if co else "") + f"\n\nLàm bước {n}, chỉ sửa {b['tep']}.", (s.td["luot"], s.td["token"]))
+        k = vong(x, f"Mục tiêu chung: {s.kh['muc_tieu']}\nKế hoạch:\n" + "\n".join(f"{c['so']}. [{'xong' if c['so'] < n else 'BƯỚC NÀY' if c['so'] == n else 'sau'}] {c['tep']}: {c['viec']}" for c in s.kh["buoc"]) + (f"\nHàm đang có trong {CHUNG}: {co}" if co else "") + f"\n\nLàm bước {n}, chỉ sửa {b['tep']}.")
         if k["ket"] != "xong": noi(f"DỪNG ở bước {n}: {k['ket']} / {k['ly_do']}. {k['chi_tiet'].splitlines()[0] if k['chi_tiet'] else ''} Tiến độ đã lưu, chạy lại lệnh cũ để làm tiếp."); return k["ket"]
         moc(f"lam_xong_{n}"); s.xong(n, k); noi(f"Bước {n}: xong, {k['luot']} lượt, {k['token']} token. Đã lưu điểm dừng {n}."); moc(f"da_luu_{n}")
     x = XuongCI(s.goc); xanh = x.ci(20)[0]; con = [t for t in cac_tep(s.goc) if con_doi_gio(s.goc / t)]
@@ -71,8 +83,14 @@ def lam(d, mo_hinh, noi=lambda c: print(c, flush=True), moc=lambda ten: None, du
     return "xong" if xanh and con == [CHUNG] else "loi"
 
 
+def chay_lenh(d, mo_hinh, **kw):
+    """Chạy và trả mã thoát. Trạng thái không khớp hay đĩa hỏng cũng ra một dòng nói rõ, mã 3."""
+    try: k = lam(d, mo_hinh, **kw)
+    except HongTrangThai as e: print("DỪNG, trạng thái không khớp:", e); k = "loi"
+    except OSError as e: print(f"DỪNG, không đọc hay ghi được trên đĩa: {type(e).__name__}. Tiến độ là bản đã lưu gần nhất."); k = "loi"
+    return {"xong": 0, "gioi_han": 2, "loi": 3}[k]
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); assert CLI, "Không thấy Claude Code; đặt biến CLAUDE_BIN"
-    try: k = lam(sys.argv[1], Haiku())
-    except HongTrangThai as e: print("DỪNG, trạng thái không khớp:", e); k = "loi"
-    sys.exit({"xong": 0, "gioi_han": 2, "loi": 3}[k])
+    sys.exit(chay_lenh(sys.argv[1], Haiku()))
