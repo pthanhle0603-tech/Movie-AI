@@ -16,7 +16,7 @@ def chay_an(goc, ten):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         g = Path(d, "g"); from nhiem_vu import dung; dung(ten, g); shutil.rmtree(g / "ma"); shutil.copytree(Path(goc, "ma"), g / "ma", ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy(O / "test_an.py", g / "thu/test_an.py"); chu = (g / "thu/test_an.py").read_text(encoding="utf-8")
-        if ten != "thieu-ham": (g / "thu/test_an.py").write_text(chu[:chu.index("class AnCong")], encoding="utf-8")
+        if ten not in ("thieu-ham", "loi-mot-nua"): (g / "thu/test_an.py").write_text(chu[:chu.index("class AnCong")], encoding="utf-8")
         return XuongCI(g).ci(20)[0]
 
 

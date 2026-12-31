@@ -1,0 +1,11 @@
+{
+  "runtime": "Claude Code, chạy không giao diện (claude -p)",
+  "model": "claude-haiku-5-5",
+  "muc_suy_nghi": "low",
+  "gioi_han": { "luot": 25, "giay": 240, "usd": 0.1 },
+  "mac_dinh": "ke-hoach",
+  "che_do": {
+    "ke-hoach": { "tool": ["Read"], "mcp": ["mcp__ci__chay_ci"], "quyen": "quyen-ke-hoach.json" },
+    "thuc-thi": { "tool": ["Read", "Edit"], "mcp": ["mcp__ci__chay_ci"], "quyen": "quyen-thuc-thi.json" }
+  }
+}
