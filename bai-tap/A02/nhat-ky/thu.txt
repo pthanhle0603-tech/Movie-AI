@@ -1,0 +1,35 @@
+--- 1. Chạy liền một mạch ---
+[ĐẠT] sáu bước xong, CI xanh, chỉ còn một tệp đổi giờ  (KIỂM CUỐI: CI XANH, tệp còn tự đổi giờ: ma/thoi_gian.py. Tổng 14 lượt, 2100 token, 1 lần chạy.)
+--- 2. Tắt hẳn ở từng thời điểm, rồi chạy tiếp ---
+[ĐẠT] có kế hoạch mà chưa ghi  (chạy tiếp từ bước 1, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
+[ĐẠT] vừa ghi kế hoạch  (chạy tiếp từ bước 1, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
+[ĐẠT] vừa bắt đầu bước 1  (chạy tiếp từ bước 1, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
+[ĐẠT] giữa bước 1, tệp mới đã tạo  (chạy tiếp từ bước 1, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
+[ĐẠT] giữa bước 4, tệp đã sửa mà chưa kiểm  (chạy tiếp từ bước 4, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
+[ĐẠT] bước 4 làm xong mà chưa lưu  (chạy tiếp từ bước 4, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
+[ĐẠT] bước 4 đã chép điểm dừng, tiến độ chưa trỏ sang  (chạy tiếp từ bước 4, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
+[ĐẠT] bước 4 vừa lưu  (chạy tiếp từ bước 5, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
+[ĐẠT] bước cuối vừa lưu  (chạy tiếp từ bước 7, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
+[ĐẠT] tắt bốn lần liền rồi chạy tiếp  (5 lần chạy)
+[ĐẠT] nhật ký ghi rõ bước nào do lần chạy nào làm
+[ĐẠT] lượt đã tốn ở bước bị tắt vẫn được tính vào giới hạn chung  (22 lượt, chạy liền chỉ cần 14)
+[ĐẠT] chạy lại khi đã xong: không gọi mô hình thêm lần nào
+--- 3. Trạng thái không khớp thì dừng, không đoán ---
+[ĐẠT] người dùng sửa một tệp khác giữa chừng: không ghi đè  (HỎNG TRẠNG THÁI: tệp đổi ngoài kế hoạch: ma/srt.py. Xem lại rồi chạy tiếp, chương trình không tự ghi đè)
+[ĐẠT] bài thử bị đổi giữa chừng  (HỎNG TRẠNG THÁI: tệp đổi ngoài kế hoạch: thu/test_phu_de.py. Xem lại rồi chạy tiếp, chương trình không tự ghi đè)
+[ĐẠT] kế hoạch bị sửa sau khi chốt  (HỎNG TRẠNG THÁI: kế hoạch đã bị sửa sau khi chốt)
+[ĐẠT] tien-do.json hỏng  (HỎNG TRẠNG THÁI: không đọc được trạng thái: Unterminated string starting at: line 1 column 2 (char 1))
+[ĐẠT] điểm dừng bị mất  (HỎNG TRẠNG THÁI: điểm dừng 3 thiếu hoặc đã bị sửa)
+[ĐẠT] chết giữa lúc ghi: bản cũ còn nguyên
+--- 4. Kế hoạch và giới hạn ---
+[ĐẠT] kế hoạch thiếu một tệp: trả lại, nêu tệp cần
+[ĐẠT] kế hoạch để tệp chung ở cuối: trả lại
+[ĐẠT] kế hoạch đòi sửa bài thử: trả lại
+[ĐẠT] lúc lập kế hoạch không có tool sửa
+[ĐẠT] đang ở bước srt thì không sửa được tệp vtt
+[ĐẠT] import thiếu tên gói: lỗi chỉ ra cách viết đúng
+[ĐẠT] chưa gom mà báo xong: host không nhận
+[ĐẠT] giới hạn chung cộng dồn qua các lần chạy: chạy lại không được cấp thêm  (7 lần gọi)
+[ĐẠT] tăng giới hạn thì làm tiếp tới xong
+
+29/29 đạt

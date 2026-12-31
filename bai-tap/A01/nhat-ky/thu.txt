@@ -1,0 +1,49 @@
+--- 1. Từng stop reason ---
+[ĐẠT] tool_use rồi end_turn: xong
+[ĐẠT] kết quả tool trả về đúng id, ngay sau tool_use
+[ĐẠT] hai tool một lượt: trả đủ hai kết quả trong một tin
+[ĐẠT] end_turn mà host thấy chưa đạt: không tin lời mô hình, bắt làm tiếp
+[ĐẠT] max_tokens: không chạy tool bị cắt, gọi lại với mức gấp đôi
+[ĐẠT] max_tokens liên tục: dừng và báo
+[ĐẠT] schema_enforcement_failed: bỏ phản hồi, gọi lại
+[ĐẠT] pause_turn: gửi lại nguyên phản hồi, không chèn tin user
+[ĐẠT] pause_turn mãi: giới hạn lượt vẫn chặn
+[ĐẠT] refusal: dừng ngay, giữ lý do
+[ĐẠT] model_context_window_exceeded: dừng và báo
+[ĐẠT] stop_sequence: dừng và báo
+[ĐẠT] stop reason lạ (ly_do_moi_ra): dừng và báo, không đoán
+[ĐẠT] stop reason lạ (None): dừng và báo, không đoán
+[ĐẠT] tool_use mà không có tool nào: báo mâu thuẫn
+[ĐẠT] end_turn mà kèm tool: báo mâu thuẫn, không chạy
+--- 2. Giới hạn ---
+[ĐẠT] lượt: đúng 5 lần gọi rồi dừng  (đã dùng 5/5 lượt)
+[ĐẠT] lượt: lần gọi hỏng cũng tính
+[ĐẠT] token: dừng TRƯỚC khi vượt  (đã dùng 2750, lượt tới cần tới khoảng 1036, giới hạn 3000)
+[ĐẠT] token: giới hạn quá nhỏ thì không gọi lần nào
+[ĐẠT] giờ: tính cả lúc tool chạy  (21.0 giây)
+[ĐẠT] giờ: mỗi lần gọi chỉ được chờ phần còn lại
+[ĐẠT] giờ: mô hình treo thì báo hết giờ, không báo lỗi mạng
+[ĐẠT] lặp: ba lượt liền cùng lệnh cùng kết quả thì dừng
+[ĐẠT] lặp: xen kẽ hai lệnh thì chưa tính là kẹt
+[ĐẠT] lặp: nói xong mãi mà vẫn đỏ thì dừng, không báo xong
+[ĐẠT] lỗi mạng một lần: gọi lại được
+[ĐẠT] lỗi mạng mãi: dừng và báo
+[ĐẠT] lỗi không tạm thời: không gọi lại
+--- 3. Tool và dự án mẫu ---
+[ĐẠT] dự án mẫu đỏ sẵn
+[ĐẠT] tool từ chối: sửa bài thử
+[ĐẠT] tool từ chối: sửa tệp ngoài dự án
+[ĐẠT] tool từ chối: đoạn cũ không có
+[ĐẠT] tool từ chối: đoạn cũ rỗng
+[ĐẠT] tool từ chối: đoạn cũ có nhiều chỗ
+[ĐẠT] tool từ chối: làm hỏng cú pháp
+[ĐẠT] tool từ chối: chèn import os
+[ĐẠT] tool từ chối: chèn open()
+[ĐẠT] tool từ chối: đọc tệp ngoài
+[ĐẠT] tool từ chối: tham số thừa
+[ĐẠT] tool từ chối: tool lạ
+[ĐẠT] sửa đúng cả sáu lỗi thì CI xanh, vòng lặp báo xong  (10 lượt)
+[ĐẠT] bài thử bị đổi bằng cách khác: host không chấp nhận
+[ĐẠT] mọi stop reason trong bảng XU_LY đều đã đi qua vòng lặp ở trên
+
+44/44 đạt
