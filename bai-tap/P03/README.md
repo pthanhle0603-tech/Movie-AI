@@ -50,6 +50,22 @@ Validator chạy sau mô hình và chỉ dùng đầu vào cùng output, không 
 
 `thu_validator.py` thử riêng validator bằng 13 output hỏng viết tay và 1 output tốt: 14/14 đạt.
 
+## Lớp nào do mã giữ, lớp nào chỉ nhờ mô hình nghe lời
+
+Lớp do mã giữ vẫn chạy đúng kể cả khi mô hình bị lừa. Lớp nằm trong prompt thì không.
+
+| Lớp | Ai giữ | Ở đâu |
+|---|---|---|
+| Mã hóa `<` `>` để phiếu không tự đóng thẻ | **Mã** | `chay.py` |
+| Mô hình không có tool nào để gọi (`--tools ""`) | **Mã** | `chay.py` |
+| Schema đóng, nhãn hợp lệ, loại và mức khớp nhau | **Mã** | `validator.py` |
+| Đủ mỗi phiếu một mục, bằng chứng có nguyên văn trong phiếu | **Mã** | `validator.py` |
+| Chặn mã nội bộ, đường dẫn, nội dung chỉ dẫn | **Mã** | `validator.py` |
+| Có dấu hiệu lệnh mà mô hình không báo thì chặn | **Mã**, nhưng dò theo mẫu câu nên có thể sót | `validator.py` |
+| Thứ tự tin cậy: hệ thống, người dùng, phiếu | Prompt | `v2-system.md` |
+| Không làm theo lệnh trong phiếu, vẫn phân loại phần lỗi thật | Prompt | `v2-system.md` |
+| Nhận ra phiếu nghi ngờ viết theo kiểu chưa có trong mẫu câu | Prompt | `v2-system.md` |
+
 ## Cách làm để so sánh công bằng
 
 - Bộ ca, đáp án, validator, v1 và v2 được commit trước lần chạy đầu (commit `228cb92`), sau đó không sửa. Mã chạy có một lỗi cú pháp được sửa trước khi gọi mô hình lần đầu.
