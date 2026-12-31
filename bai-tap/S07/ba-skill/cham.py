@@ -68,11 +68,18 @@ def doi_chung():
 
 
 def main():
-    goi = json.loads((O / "ket-qua/goi.json").read_text(encoding="utf-8")); hoi = json.loads((O / "ket-qua/hoi.json").read_text(encoding="utf-8")); viec = [r for f in sorted((O / "ket-qua").glob("viec-*.json")) for r in json.loads(f.read_text(encoding="utf-8"))]
-    print("# Kết quả đo ba skill\n\n`python cham.py > bang-ket-qua.md` lập lại bảng này từ `ket-qua/`.\n\n## Gọi đúng lúc\n\n| Skill | Gọi khi nên (độ phủ) | Độ chính xác | Câu bị sót |\n|---|---|---|---|")
-    for sk in ("phan-bien", "doc-so-lieu", "dung-phim-3d"):
-        nen = [r for r in goi if r["nhan"] == sk]; g = [r for r in goi if r["goi"] == sk]; dung = sum(r["nhan"] == sk for r in g); print(f"| `{sk}` | {dung}/{len(nen)} | {dung}/{len(g)} | {'; '.join(r['cau'] + ' → ' + str(r['goi'] or 'không gọi') for r in nen if r['goi'] != sk) or 'không'} |")
-    print(f"\nPhiên hỏng: {sum(r['hong'] for r in goi)}. Câu ngoài ba skill mà gọi nhầm vào ba skill: {sum(r['nhan'] == 'khac' and r['goi'] in ('phan-bien', 'doc-so-lieu', 'dung-phim-3d') for r in goi)}/{sum(r['nhan'] == 'khac' for r in goi)}.")
+    hoi = json.loads((O / "ket-qua/hoi.json").read_text(encoding="utf-8")); viec = [r for f in sorted((O / "ket-qua").glob("viec-*.json")) for r in json.loads(f.read_text(encoding="utf-8"))]
+    print("# Kết quả đo ba skill\n\n`python cham.py > bang-ket-qua.md` lập lại bảng này từ `ket-qua/`.\n\n## Gọi đúng lúc, mọi lần đo\n\n| Lần đo | Skill | Bản | Gọi khi nên (độ phủ) | Độ chính xác | Câu bị sót hay gọi nhầm |\n|---|---|---|---|---|---|")
+    LAN = [("goi", "1, bộ câu đầu", "1.0.0", "1.0.0"), ("goi-sau-sua", "2, bộ câu đầu", "1.0.0", "1.1.0"), ("goi-2-sau-sua", "3, câu mới", "1.0.0", "1.1.0"), ("goi-lan-3", "4, bộ câu đầu", "1.0.1", "1.1.0"), ("goi-3-sau-sua", "5, câu mới", "1.0.1", "1.1.0")]; gop = {}
+    for tep, ten, pb, dl in LAN:
+        goi = json.loads((O / f"ket-qua/{tep}.json").read_text(encoding="utf-8")); assert not any(r["hong"] for r in goi)
+        for sk, ban in (("phan-bien", pb), ("doc-so-lieu", dl), ("dung-phim-3d", "1.0.0")):
+            nen = [r for r in goi if r["nhan"] == sk]; g = [r for r in goi if r["goi"] == sk]; dung = sum(r["nhan"] == sk for r in g)
+            if not nen: continue
+            x = gop.setdefault((sk, ban), [0, 0, 0]); x[0] += dung; x[1] += len(nen); x[2] += len(g); print(f"| {ten} | `{sk}` | {ban} | {dung}/{len(nen)} | {dung}/{len(g)} | {'; '.join(r['cau'] + ' → ' + str(r['goi'] or 'không gọi') for r in goi if (r['nhan'] == sk) != (r['goi'] == sk)) or 'không'} |")
+    print("\n**Gộp theo bản, không bỏ lần đo nào:**\n\n| Skill | Bản | Độ phủ | Độ chính xác | Ngưỡng 90% |\n|---|---|---|---|---|")
+    for (sk, ban), (d, n, g) in sorted(gop.items()): print(f"| `{sk}` | {ban} | {d}/{n} ({d / n:.0%}) | {d}/{g} ({d / g:.0%}) | {'đạt' if d >= .9 * n and d >= .9 * g else '**không đạt**'} |")
+    sau = [r for f in sorted((O / "ket-qua/sau-sua").glob("*.json")) for r in json.loads(f.read_text(encoding="utf-8"))]; print(f"\n`doc-so-lieu` 1.1.0 làm lại bốn việc, hai lượt: đạt trọn {sum(all(cham_so(r).values()) and not r['mat'] for r in sau)}/{len(sau)} ca. Các bảng dưới đây đo bản 1.0.0.")
     tong = {}
     for r in viec:
         if r["skill"] == "phan-bien": kq = cham_kb(r, hoi)

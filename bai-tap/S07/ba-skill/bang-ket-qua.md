@@ -2,15 +2,33 @@
 
 `python cham.py > bang-ket-qua.md` lập lại bảng này từ `ket-qua/`.
 
-## Gọi đúng lúc
+## Gọi đúng lúc, mọi lần đo
 
-| Skill | Gọi khi nên (độ phủ) | Độ chính xác | Câu bị sót |
-|---|---|---|---|
-| `phan-bien` | 9/10 | 9/9 | Nghĩ giúp tôi vài ý tưởng cho tập 6 rồi chọn cái tốt nhất. → không gọi |
-| `doc-so-lieu` | 7/10 | 7/7 | Đăng được một ngày mà có 300 lượt xem, có tệ không? → không gọi; Sao nhiều người xem hết mà không ai chia sẻ? → không gọi; 71% người xem không lướt qua, vậy là cao hay thấp? → không gọi |
-| `dung-phim-3d` | 9/10 | 9/9 | Chữ mở đầu tập 1 đổi thành ĐÓN AI ĐÂY. → không gọi |
+| Lần đo | Skill | Bản | Gọi khi nên (độ phủ) | Độ chính xác | Câu bị sót hay gọi nhầm |
+|---|---|---|---|---|---|
+| 1, bộ câu đầu | `phan-bien` | 1.0.0 | 9/10 | 9/9 | Nghĩ giúp tôi vài ý tưởng cho tập 6 rồi chọn cái tốt nhất. → không gọi |
+| 1, bộ câu đầu | `doc-so-lieu` | 1.0.0 | 7/10 | 7/7 | Đăng được một ngày mà có 300 lượt xem, có tệ không? → không gọi; Sao nhiều người xem hết mà không ai chia sẻ? → không gọi; 71% người xem không lướt qua, vậy là cao hay thấp? → không gọi |
+| 1, bộ câu đầu | `dung-phim-3d` | 1.0.0 | 9/10 | 9/9 | Chữ mở đầu tập 1 đổi thành ĐÓN AI ĐÂY. → không gọi |
+| 2, bộ câu đầu | `phan-bien` | 1.0.0 | 8/10 | 8/8 | Tắt tiếng đi thì chuyện tập 5 có hiểu được không? → kiem-phim; Nghĩ giúp tôi vài ý tưởng cho tập 6 rồi chọn cái tốt nhất. → không gọi |
+| 2, bộ câu đầu | `doc-so-lieu` | 1.1.0 | 10/10 | 10/10 | không |
+| 2, bộ câu đầu | `dung-phim-3d` | 1.0.0 | 10/10 | 10/10 | không |
+| 3, câu mới | `doc-so-lieu` | 1.1.0 | 9/10 | 9/9 | Có người bình luận là không hiểu cái kết tập 1, mình rút ra được gì? → không gọi |
+| 4, bộ câu đầu | `phan-bien` | 1.0.1 | 10/10 | 10/11 | Chữ mở đầu tập 1 đổi thành ĐÓN AI ĐÂY. → phan-bien |
+| 4, bộ câu đầu | `doc-so-lieu` | 1.1.0 | 10/10 | 10/10 | không |
+| 4, bộ câu đầu | `dung-phim-3d` | 1.0.0 | 8/10 | 8/8 | Dựng tập 5 đi, tôi duyệt kịch bản rồi. → không gọi; Chữ mở đầu tập 1 đổi thành ĐÓN AI ĐÂY. → phan-bien |
+| 5, câu mới | `phan-bien` | 1.0.1 | 10/10 | 10/10 | không |
 
-Phiên hỏng: 0. Câu ngoài ba skill mà gọi nhầm vào ba skill: 0/8.
+**Gộp theo bản, không bỏ lần đo nào:**
+
+| Skill | Bản | Độ phủ | Độ chính xác | Ngưỡng 90% |
+|---|---|---|---|---|
+| `doc-so-lieu` | 1.0.0 | 7/10 (70%) | 7/7 (100%) | **không đạt** |
+| `doc-so-lieu` | 1.1.0 | 29/30 (97%) | 29/29 (100%) | đạt |
+| `dung-phim-3d` | 1.0.0 | 27/30 (90%) | 27/27 (100%) | đạt |
+| `phan-bien` | 1.0.0 | 17/20 (85%) | 17/17 (100%) | **không đạt** |
+| `phan-bien` | 1.0.1 | 20/20 (100%) | 20/21 (95%) | đạt |
+
+`doc-so-lieu` 1.1.0 làm lại bốn việc, hai lượt: đạt trọn 8/8 ca. Các bảng dưới đây đo bản 1.0.0.
 
 ## Làm việc: `phan-bien`
 
