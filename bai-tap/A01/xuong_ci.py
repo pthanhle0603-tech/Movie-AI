@@ -22,7 +22,7 @@ def soat_ma(ma, duoc_import):
 class XuongCI:
     def __init__(s, goc, sua=None, them=()):
         s.goc = Path(goc).resolve(); s.ma = {p.relative_to(s.goc).as_posix() for p in s.goc.glob("ma/*.py")}; s.bai = {p.relative_to(s.goc).as_posix() for p in s.goc.glob("thu/*.py")}
-        s.sua = set(s.ma if sua is None else sua); s.them = set(them); s.dau_bai = s._bam_bai()
+        s.sua = set(s.ma if sua is None else sua); s.them = set(them); s.duoc_import = {"re", "math", "ma"}; s.dau_bai = s._bam_bai()
         s.khai = [
             {"name": "chay_ci", "description": "Chạy toàn bộ bài thử, trả về log. Dùng để biết lỗi gì và để kiểm sau khi sửa.", "input_schema": _k()},
             {"name": "doc_tep", "description": "Đọc một tệp mã hoặc bài thử. Đọc trước khi sửa.", "input_schema": _k(duong_dan="ví dụ ma/srt.py")},
@@ -59,6 +59,6 @@ class XuongCI:
             chu = (s.goc / dd).read_text(encoding="utf-8")
             if not ts["cu"] or (n := chu.count(ts["cu"])) != 1: return loi("cu", "khong_khop", "đoạn xuất hiện đúng một lần trong tệp" + (f", đoạn đã gửi xuất hiện {n} lần" if ts["cu"] else ""))
             moi = chu.replace(ts["cu"], ts["moi"])
-        if e := soat_ma(moi, {"re", "math", "ma"}): return loi("noi_dung" if ten == "tao_tep" else "moi", "ma_khong_duoc_nhan", e)
+        if e := soat_ma(moi, s.duoc_import): return loi("noi_dung" if ten == "tao_tep" else "moi", "ma_khong_duoc_nhan", e)
         (s.goc / dd).write_text(moi, encoding="utf-8", newline="\n"); s.ma.add(dd); s.sua.add(dd)
         return f"Đã ghi {dd}.", False
