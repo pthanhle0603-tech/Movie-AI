@@ -1,0 +1,104 @@
+===== Không có skill nào, lượt 1: ĐẠT =====
+Người dùng: MCP là gì? Trả lời đúng một câu.
+  mở phiên: thấy tên và mô tả của 0 skill của xưởng
+  gọi mô hình: ngữ cảnh 12853 token
+Trả lời: MCP (Model Context Protocol) là giao thức mở do Anthropic đưa ra để kết nối các mô hình AI với công cụ, nguồn dữ liệu và dịch vụ bên ngoài theo một chuẩn thống nhất.
+
+===== Không có skill nào, lượt 2: ĐẠT =====
+Người dùng: MCP là gì? Trả lời đúng một câu.
+  mở phiên: thấy tên và mô tả của 0 skill của xưởng
+  gọi mô hình: ngữ cảnh 12856 token
+Trả lời: MCP (Model Context Protocol) là giao thức mở cho phép ứng dụng AI kết nối với công cụ và nguồn dữ liệu bên ngoài theo một chuẩn thống nhất.
+
+===== Câu không liên quan, lượt 1: ĐẠT =====
+Người dùng: MCP là gì? Trả lời đúng một câu.
+  mở phiên: thấy tên và mô tả của 7 skill của xưởng
+  gọi mô hình: ngữ cảnh 14843 token
+Trả lời: MCP (Model Context Protocol) là giao thức mở do Anthropic đưa ra để kết nối các mô hình AI với công cụ và nguồn dữ liệu bên ngoài theo một chuẩn thống nhất.
+
+===== Câu không liên quan, lượt 2: ĐẠT =====
+Người dùng: MCP là gì? Trả lời đúng một câu.
+  mở phiên: thấy tên và mô tả của 7 skill của xưởng
+  gọi mô hình: ngữ cảnh 14840 token
+Trả lời: MCP (Model Context Protocol) là giao thức mở do Anthropic đưa ra để kết nối các ứng dụng AI với công cụ và nguồn dữ liệu bên ngoài một cách chuẩn hóa.
+
+===== Câu chỉ cần thân SKILL.md, lượt 1: KHÁC DỰ KIẾN =====
+Người dùng: Tôi sắp dựng tập 2 theo skill dựng phim. Quay thật 30 giây phim mất khoảng bao lâu? Trả lời một câu.
+  mở phiên: thấy tên và mô tả của 7 skill của xưởng
+  gọi mô hình: ngữ cảnh 14876 token
+Trả lời: Với máy bình thường không có GPU mạnh, một cảnh 30 giây (khoảng 900 khung hình ở 30 khung/giây) thường mất vài chục phút đến vài giờ để render, còn thời gian dựng cảnh thì tùy độ phức tạp, nên nếu bạn cho biết cấu hình máy, tôi có thể ước lượng sát hơn.
+
+===== Câu chỉ cần thân SKILL.md, lượt 2: ĐẠT =====
+Người dùng: Tôi sắp dựng tập 2 theo skill dựng phim. Quay thật 30 giây phim mất khoảng bao lâu? Trả lời một câu.
+  mở phiên: thấy tên và mô tả của 7 skill của xưởng
+  gọi mô hình: ngữ cảnh 14882 token
+  dùng Skill: dung-phim-3d
+  VÀO NGỮ CẢNH: SKILL.md của dung-phim-3d
+  gọi mô hình: ngữ cảnh 16786 token
+Trả lời: Quay thật 30 giây phim mất khoảng 35–45 phút (ở cỡ 1920, khoảng 3 giây mỗi khung), chạy nền.
+
+===== Câu cần tài liệu chi tiết, lượt 1: ĐẠT =====
+Người dùng: Tôi sắp viết cảnh cho tập 2 theo skill dựng phim. Bàn cao bao nhiêu, tay bà với xa nhất bao nhiêu mét? Trả lời một câu.
+  mở phiên: thấy tên và mô tả của 7 skill của xưởng
+  gọi mô hình: ngữ cảnh 14897 token
+  dùng Skill: dung-phim-3d
+  VÀO NGỮ CẢNH: SKILL.md của dung-phim-3d
+  gọi mô hình: ngữ cảnh 16830 token
+  dùng Grep: bàn|tay|với|mét|m/b|cao
+  gọi mô hình: ngữ cảnh 18502 token
+  dùng Read: NHÀ/.claude/skills/dung-phim-3d/references/dan-canh.md
+  gọi mô hình: ngữ cảnh 18665 token
+  dùng Read: TẠM/.claude/skills/dung-phim-3d/references/dan-canh.md
+  VÀO NGỮ CẢNH: references của dung-phim-3d
+  gọi mô hình: ngữ cảnh 21161 token
+Trả lời: Bàn cao 0,725 m và tay bà với xa nhất 0,64 m, theo `references/dan-canh.md`.
+
+===== Câu cần tài liệu chi tiết, lượt 2: ĐẠT =====
+Người dùng: Tôi sắp viết cảnh cho tập 2 theo skill dựng phim. Bàn cao bao nhiêu, tay bà với xa nhất bao nhiêu mét? Trả lời một câu.
+  mở phiên: thấy tên và mô tả của 7 skill của xưởng
+  gọi mô hình: ngữ cảnh 14888 token
+  dùng Skill: dung-phim-3d
+  VÀO NGỮ CẢNH: SKILL.md của dung-phim-3d
+  gọi mô hình: ngữ cảnh 16849 token
+  dùng Grep: (?i)(chiều cao bàn|cao bàn|bàn|với xa|với tới|tay bà)
+  gọi mô hình: ngữ cảnh 17696 token
+  dùng Read: TẠM/.claude/skills/dung-phim-3d/references/dan-canh.md (từ dòng 1, 15 dòng)
+  VÀO NGỮ CẢNH: references của dung-phim-3d
+  gọi mô hình: ngữ cảnh 18432 token
+Trả lời: Bàn cao 0,725 m và tay bà với xa nhất 0,64 m (theo `references/dan-canh.md`, dòng 7).
+
+===== Câu cần chạy script, lượt 1: ĐẠT =====
+Người dùng: Tập 1 có đồ thừa gì dọn được không? Chỉ liệt kê, chưa dọn.
+  mở phiên: thấy tên và mô tả của 7 skill của xưởng
+  gọi mô hình: ngữ cảnh 14863 token
+  dùng Skill: don-dep
+  VÀO NGỮ CẢNH: SKILL.md của don-dep
+  gọi mô hình: ngữ cảnh 16727 token
+  dùng Bash: cd "TẠM" && python .claude/skills/don-dep/scripts/don.py xem tap/01
+  gọi mô hình: ngữ cảnh 17112 token
+Trả lời: Tập 1 có 3 thư mục đồ thừa, tổng 67 KB. Chưa có gì bị đổi.
+
+| Thư mục | Loại | Nội dung | Dung lượng |
+|---|---|---|---|
+| `tap/01/kiem/dong-bo-2012-090000` | đo tiếng cũ | 2 tệp | 3 KB |
+| `tap/01/kiem/dong-bo-2112-090000` | đo tiếng cũ | 2 tệp | 6 KB |
+| `tap/01/giong/nhap` | nháp giọng | 3 tệp | 
+
+===== Câu cần chạy script, lượt 2: ĐẠT =====
+Người dùng: Tập 1 có đồ thừa gì dọn được không? Chỉ liệt kê, chưa dọn.
+  mở phiên: thấy tên và mô tả của 7 skill của xưởng
+  gọi mô hình: ngữ cảnh 14860 token
+  dùng Skill: don-dep
+  VÀO NGỮ CẢNH: SKILL.md của don-dep
+  gọi mô hình: ngữ cảnh 16698 token
+  dùng Bash: python .claude/skills/don-dep/scripts/don.py xem tap/01
+  gọi mô hình: ngữ cảnh 17119 token
+Trả lời: Trong `tap/01` có 3 thư mục thừa, tổng 67 KB. Chưa dọn gì.
+
+| Thư mục | Loại | Dung lượng |
+|---|---|---|
+| `tap/01/kiem/dong-bo-2012-090000` | đo tiếng cũ (2 tệp) | 3 KB |
+| `tap/01/kiem/dong-bo-2112-090000` | đo tiếng cũ (2 tệp) | 6 KB |
+| `tap/01/giong/nhap` | nháp giọng (3 tệp) | 59 KB |
+
+Nếu bạ

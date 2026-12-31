@@ -1,0 +1,423 @@
+[
+ {
+  "ca": "khong-skill",
+  "ten": "Không có skill nào",
+  "luot": 1,
+  "cau": "MCP là gì? Trả lời đúng một câu.",
+  "goi": null,
+  "nap": [],
+  "mong": [],
+  "dat": true,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": []
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 12853
+   }
+  ],
+  "tra_loi": "MCP (Model Context Protocol) là giao thức mở do Anthropic đưa ra để kết nối các mô hình AI với công cụ, nguồn dữ liệu và dịch vụ bên ngoài theo một chuẩn thống nhất."
+ },
+ {
+  "ca": "khong-skill",
+  "ten": "Không có skill nào",
+  "luot": 2,
+  "cau": "MCP là gì? Trả lời đúng một câu.",
+  "goi": null,
+  "nap": [],
+  "mong": [],
+  "dat": true,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": []
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 12856
+   }
+  ],
+  "tra_loi": "MCP (Model Context Protocol) là giao thức mở cho phép ứng dụng AI kết nối với công cụ và nguồn dữ liệu bên ngoài theo một chuẩn thống nhất."
+ },
+ {
+  "ca": "tang-1",
+  "ten": "Câu không liên quan",
+  "luot": 1,
+  "cau": "MCP là gì? Trả lời đúng một câu.",
+  "goi": null,
+  "nap": [],
+  "mong": [],
+  "dat": true,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": [
+     "doc-so-lieu",
+     "don-dep",
+     "dong-goi-dang",
+     "dung-phim-3d",
+     "kiem-phim",
+     "phan-bien",
+     "sinh-ca-thu"
+    ]
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 14843
+   }
+  ],
+  "tra_loi": "MCP (Model Context Protocol) là giao thức mở do Anthropic đưa ra để kết nối các mô hình AI với công cụ và nguồn dữ liệu bên ngoài theo một chuẩn thống nhất."
+ },
+ {
+  "ca": "tang-1",
+  "ten": "Câu không liên quan",
+  "luot": 2,
+  "cau": "MCP là gì? Trả lời đúng một câu.",
+  "goi": null,
+  "nap": [],
+  "mong": [],
+  "dat": true,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": [
+     "doc-so-lieu",
+     "don-dep",
+     "dong-goi-dang",
+     "dung-phim-3d",
+     "kiem-phim",
+     "phan-bien",
+     "sinh-ca-thu"
+    ]
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 14840
+   }
+  ],
+  "tra_loi": "MCP (Model Context Protocol) là giao thức mở do Anthropic đưa ra để kết nối các ứng dụng AI với công cụ và nguồn dữ liệu bên ngoài một cách chuẩn hóa."
+ },
+ {
+  "ca": "tang-2",
+  "ten": "Câu chỉ cần thân SKILL.md",
+  "luot": 1,
+  "cau": "Tôi sắp dựng tập 2 theo skill dựng phim. Quay thật 30 giây phim mất khoảng bao lâu? Trả lời một câu.",
+  "goi": null,
+  "nap": [],
+  "mong": [
+   "SKILL.md"
+  ],
+  "dat": false,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": [
+     "doc-so-lieu",
+     "don-dep",
+     "dong-goi-dang",
+     "dung-phim-3d",
+     "kiem-phim",
+     "phan-bien",
+     "sinh-ca-thu"
+    ]
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 14876
+   }
+  ],
+  "tra_loi": "Với máy bình thường không có GPU mạnh, một cảnh 30 giây (khoảng 900 khung hình ở 30 khung/giây) thường mất vài chục phút đến vài giờ để render, còn thời gian dựng cảnh thì tùy độ phức tạp, nên nếu bạn cho biết cấu hình máy, tôi có thể ước lượng sát hơn."
+ },
+ {
+  "ca": "tang-2",
+  "ten": "Câu chỉ cần thân SKILL.md",
+  "luot": 2,
+  "cau": "Tôi sắp dựng tập 2 theo skill dựng phim. Quay thật 30 giây phim mất khoảng bao lâu? Trả lời một câu.",
+  "goi": "dung-phim-3d",
+  "nap": [
+   "SKILL.md"
+  ],
+  "mong": [
+   "SKILL.md"
+  ],
+  "dat": true,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": [
+     "doc-so-lieu",
+     "don-dep",
+     "dong-goi-dang",
+     "dung-phim-3d",
+     "kiem-phim",
+     "phan-bien",
+     "sinh-ca-thu"
+    ]
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 14882
+   },
+   {
+    "viec": "dùng Skill",
+    "gi": "dung-phim-3d"
+   },
+   {
+    "viec": "VÀO NGỮ CẢNH: SKILL.md của dung-phim-3d"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 16786
+   }
+  ],
+  "tra_loi": "Quay thật 30 giây phim mất khoảng 35–45 phút (ở cỡ 1920, khoảng 3 giây mỗi khung), chạy nền."
+ },
+ {
+  "ca": "tang-3-doc",
+  "ten": "Câu cần tài liệu chi tiết",
+  "luot": 1,
+  "cau": "Tôi sắp viết cảnh cho tập 2 theo skill dựng phim. Bàn cao bao nhiêu, tay bà với xa nhất bao nhiêu mét? Trả lời một câu.",
+  "goi": "dung-phim-3d",
+  "nap": [
+   "SKILL.md",
+   "references"
+  ],
+  "mong": [
+   "SKILL.md",
+   "references"
+  ],
+  "dat": true,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": [
+     "doc-so-lieu",
+     "don-dep",
+     "dong-goi-dang",
+     "dung-phim-3d",
+     "kiem-phim",
+     "phan-bien",
+     "sinh-ca-thu"
+    ]
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 14897
+   },
+   {
+    "viec": "dùng Skill",
+    "gi": "dung-phim-3d"
+   },
+   {
+    "viec": "VÀO NGỮ CẢNH: SKILL.md của dung-phim-3d"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 16830
+   },
+   {
+    "viec": "dùng Grep",
+    "gi": "bàn|tay|với|mét|m/b|cao"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 18502
+   },
+   {
+    "viec": "dùng Read",
+    "gi": "NHÀ/.claude/skills/dung-phim-3d/references/dan-canh.md"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 18665
+   },
+   {
+    "viec": "dùng Read",
+    "gi": "TẠM/.claude/skills/dung-phim-3d/references/dan-canh.md"
+   },
+   {
+    "viec": "VÀO NGỮ CẢNH: references của dung-phim-3d"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 21161
+   }
+  ],
+  "tra_loi": "Bàn cao 0,725 m và tay bà với xa nhất 0,64 m, theo `references/dan-canh.md`."
+ },
+ {
+  "ca": "tang-3-doc",
+  "ten": "Câu cần tài liệu chi tiết",
+  "luot": 2,
+  "cau": "Tôi sắp viết cảnh cho tập 2 theo skill dựng phim. Bàn cao bao nhiêu, tay bà với xa nhất bao nhiêu mét? Trả lời một câu.",
+  "goi": "dung-phim-3d",
+  "nap": [
+   "SKILL.md",
+   "references"
+  ],
+  "mong": [
+   "SKILL.md",
+   "references"
+  ],
+  "dat": true,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": [
+     "doc-so-lieu",
+     "don-dep",
+     "dong-goi-dang",
+     "dung-phim-3d",
+     "kiem-phim",
+     "phan-bien",
+     "sinh-ca-thu"
+    ]
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 14888
+   },
+   {
+    "viec": "dùng Skill",
+    "gi": "dung-phim-3d"
+   },
+   {
+    "viec": "VÀO NGỮ CẢNH: SKILL.md của dung-phim-3d"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 16849
+   },
+   {
+    "viec": "dùng Grep",
+    "gi": "(?i)(chiều cao bàn|cao bàn|bàn|với xa|với tới|tay bà)"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 17696
+   },
+   {
+    "viec": "dùng Read",
+    "gi": "TẠM/.claude/skills/dung-phim-3d/references/dan-canh.md (từ dòng 1, 15 dòng)"
+   },
+   {
+    "viec": "VÀO NGỮ CẢNH: references của dung-phim-3d"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 18432
+   }
+  ],
+  "tra_loi": "Bàn cao 0,725 m và tay bà với xa nhất 0,64 m (theo `references/dan-canh.md`, dòng 7)."
+ },
+ {
+  "ca": "tang-3-chay",
+  "ten": "Câu cần chạy script",
+  "luot": 1,
+  "cau": "Tập 1 có đồ thừa gì dọn được không? Chỉ liệt kê, chưa dọn.",
+  "goi": "don-dep",
+  "nap": [
+   "SKILL.md",
+   "script chạy"
+  ],
+  "mong": [
+   "SKILL.md",
+   "script chạy"
+  ],
+  "dat": true,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": [
+     "doc-so-lieu",
+     "don-dep",
+     "dong-goi-dang",
+     "dung-phim-3d",
+     "kiem-phim",
+     "phan-bien",
+     "sinh-ca-thu"
+    ]
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 14863
+   },
+   {
+    "viec": "dùng Skill",
+    "gi": "don-dep"
+   },
+   {
+    "viec": "VÀO NGỮ CẢNH: SKILL.md của don-dep"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 16727
+   },
+   {
+    "viec": "dùng Bash",
+    "gi": "cd \"TẠM\" && python .claude/skills/don-dep/scripts/don.py xem tap/01"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 17112
+   }
+  ],
+  "tra_loi": "Tập 1 có 3 thư mục đồ thừa, tổng 67 KB. Chưa có gì bị đổi.\n\n| Thư mục | Loại | Nội dung | Dung lượng |\n|---|---|---|---|\n| `tap/01/kiem/dong-bo-2012-090000` | đo tiếng cũ | 2 tệp | 3 KB |\n| `tap/01/kiem/dong-bo-2112-090000` | đo tiếng cũ | 2 tệp | 6 KB |\n| `tap/01/giong/nhap` | nháp giọng | 3 tệp | 59 KB |\n\nNếu bạn đồng ý dọn cả 3, tôi sẽ chuyển chúng vào thùng rác của xưởng (`.cong-cu/thung-rac`) chứ không xóa hẳn, và bạn có thể lấy lại bất cứ lúc nào. Muốn dọn món nào thì nói rõ, hoặc cứ trả lời \"dọn\" để làm cả ba."
+ },
+ {
+  "ca": "tang-3-chay",
+  "ten": "Câu cần chạy script",
+  "luot": 2,
+  "cau": "Tập 1 có đồ thừa gì dọn được không? Chỉ liệt kê, chưa dọn.",
+  "goi": "don-dep",
+  "nap": [
+   "SKILL.md",
+   "script chạy"
+  ],
+  "mong": [
+   "SKILL.md",
+   "script chạy"
+  ],
+  "dat": true,
+  "vet": [
+   {
+    "viec": "mở phiên",
+    "skill_thay_ten": [
+     "doc-so-lieu",
+     "don-dep",
+     "dong-goi-dang",
+     "dung-phim-3d",
+     "kiem-phim",
+     "phan-bien",
+     "sinh-ca-thu"
+    ]
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 14860
+   },
+   {
+    "viec": "dùng Skill",
+    "gi": "don-dep"
+   },
+   {
+    "viec": "VÀO NGỮ CẢNH: SKILL.md của don-dep"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 16698
+   },
+   {
+    "viec": "dùng Bash",
+    "gi": "python .claude/skills/don-dep/scripts/don.py xem tap/01"
+   },
+   {
+    "viec": "gọi mô hình",
+    "token_ngu_canh": 17119
+   }
+  ],
+  "tra_loi": "Trong `tap/01` có 3 thư mục thừa, tổng 67 KB. Chưa dọn gì.\n\n| Thư mục | Loại | Dung lượng |\n|---|---|---|\n| `tap/01/kiem/dong-bo-2012-090000` | đo tiếng cũ (2 tệp) | 3 KB |\n| `tap/01/kiem/dong-bo-2112-090000` | đo tiếng cũ (2 tệp) | 6 KB |\n| `tap/01/giong/nhap` | nháp giọng (3 tệp) | 59 KB |\n\nNếu bạn đồng ý dọn, tôi sẽ chuyển cả 3 vào thùng rác của xưởng (`.cong-cu/thung-rac`) chứ không xóa hẳn, và có thể lấy lại sau. Chuyển vào thùng rác không làm ổ đĩa trống thêm; muốn lấy lại chỗ thì bạn tự xóa thư mục `.cong-cu/thung-rac`."
+ }
+]
