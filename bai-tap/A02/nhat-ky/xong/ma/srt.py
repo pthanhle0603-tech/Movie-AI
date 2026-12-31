@@ -1,8 +1,10 @@
 """Xuất phụ đề .srt."""
 
 
-from ma.thoi_gian import giay_sang_moc
+from ma.thoi_gian import moc_srt
+
+_moc = moc_srt
 
 
 def xuat(cau):
-    return "\n".join(f"{i}\n{giay_sang_moc(c['bat_dau'])} --> {giay_sang_moc(c['ket_thuc'])}\n{c['chu']}\n" for i, c in enumerate(cau, 1))
+    return "\n".join(f"{i}\n{_moc(c['bat_dau'])} --> {_moc(c['ket_thuc'])}\n{c['chu']}\n" for i, c in enumerate(cau, 1))

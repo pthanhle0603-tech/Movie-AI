@@ -8,10 +8,10 @@ Agent tách lại mã nhiều tệp. Trong [du-an](du-an), năm tệp chép cùn
 
 | | Chuyện gì xảy ra |
 |---|---|
-| Lần chạy 1 | Lập kế hoạch 6 bước, xong bước 1 và 2. Đang sửa `ma/doi.py` ở bước 3 thì tiến trình bị tắt ngang |
-| Trên đĩa | Xong tới bước 2, bước 3 đang dở, đã dùng 139.554 token |
-| Lần chạy 2, cùng lệnh | Trả `ma/doi.py` về điểm dừng 2, làm bước 3 tới 6. Không làm lại bước 1, 2 |
-| Kết quả | CI xanh, chỉ còn tệp chung biết đổi giờ. Tổng 47 lượt, 268.492 token |
+| Lần chạy 1 | Lập kế hoạch 6 bước, xong bước 1 và 2. Đang làm bước 3, đã sửa `ma/doi.py`, thì tiến trình bị tắt ngang |
+| Trên đĩa | Xong tới bước 2, bước 3 đang dở, một lượt đang chờ mô hình trả lời |
+| Lần chạy 2, cùng lệnh | Trả `ma/doi.py` về điểm dừng 2, làm bước 3 tới 6. Không làm lại bước 1, 2. Lượt đang chờ được tính vào giới hạn |
+| Kết quả | CI xanh, chỉ còn tệp chung biết đổi giờ. Tổng 40 lượt, 191.127 token |
 
 Tiến trình thứ hai không có gì trong bộ nhớ từ lần đầu. Mọi thứ nó biết đều đọc từ đĩa.
 
@@ -20,20 +20,39 @@ Tiến trình thứ hai không có gì trong bộ nhớ từ lần đầu. Mọi
 | Tệp | Nội dung | Ghi khi nào |
 |---|---|---|
 | `ke-hoach.json` | Mục tiêu, các bước. Có mã băm, chốt rồi không sửa | Một lần |
-| `tien-do.json` | Bước đã xong, bước đang làm, mã băm từng tệp, lượt và token đã dùng | Sau mỗi lượt và mỗi bước |
+| `tien-do.json` | Giai đoạn, bước đã xong, bước đang làm, lượt đang chờ, mã băm từng tệp, lượt và token đã dùng | Trước và sau mỗi lượt, sau mỗi bước |
 | `diem-dung/N/` | Bản chép mã sau bước N | Sau mỗi bước |
+| `bo-do/` | Tệp dở bị bỏ khi chạy tiếp, giữ lại để xem | Lúc chạy tiếp |
 | `KE-HOACH.md` | Hai tệp đầu viết lại cho người đọc | Cùng lúc với tiến độ |
 
 - **Tắt lúc nào cũng còn một bản trọn vẹn.** Mỗi tệp ghi ra bản tạm rồi mới đổi tên đè lên. Điểm dừng được chép xong thì `tien-do.json` mới trỏ sang.
 - **Bước dở thì bỏ, làm lại từ điểm dừng.** Không cố đoán xem nó đã làm được bao nhiêu.
-- **Chỉ xóa phần dở của chính agent.** Nếu tệp khác bị người dùng sửa giữa chừng thì dừng và báo, không ghi đè.
-- **Giới hạn chung cộng dồn.** Tắt rồi chạy lại không được cấp thêm lượt hay token.
+- **Chỉ xóa phần dở của chính agent.** Nếu tệp khác bị người dùng sửa, kể cả trong lúc đang chạy, thì dừng và báo, không ghi đè.
+- **Mất `tien-do.json` thì dừng.** Mã còn đó có thể là phần đã làm, nên không tự xóa để bắt đầu lại.
+- **Mỗi thư mục một tiến trình.** Khóa của hệ điều hành, tắt ngang thì tự nhả.
+- **Giới hạn chung cộng dồn.** Tính cả lúc lập kế hoạch và lượt đang chờ. Tắt rồi chạy lại không được cấp thêm.
 
 ## Giữ mục tiêu qua nhiều bước
 
 - Mô hình nộp kế hoạch qua một tool. Thiếu tệp, thừa tệp hay sai thứ tự thì host trả lại, kèm lý do.
 - Mỗi bước là một vòng lặp của [A01](../A01) với ngữ cảnh mới. Đề bài gồm mục tiêu chung, cả kế hoạch có đánh dấu, và tên hàm đang có trong tệp chung.
 - Mỗi bước chỉ sửa được đúng một tệp. Host quyết định bước đã xong: CI xanh và tệp không còn tự đổi giờ.
+
+## Lỗi tôi tự tìm ra ở bản nộp trước
+
+Tôi viết [17 ca](thu_dao_loi.py) nhắm vào hai tiêu chí của bài, chạy trên cả hai bản. **Bản trước đạt [2/17](nhat-ky/dao-loi-ban-cu.txt), bản này đạt [17/17](nhat-ky/dao-loi-moi.txt).** Những lỗi nặng nhất:
+
+| Bản trước | Bản này |
+|---|---|
+| Mất `tien-do.json` thì **xóa hết mã đã làm** rồi bắt đầu lại. Thư mục có sẵn `ma-nguon` của người khác cũng bị xóa | Dừng và báo |
+| Lập kế hoạch hỏng thì mỗi lần chạy lại được cấp giới hạn mới: đặt 6 lượt, ba lần chạy đã gọi **18** | Gọi đúng 6 |
+| Người dùng sửa tệp khác trong lúc chạy thì phần đó bị nuốt vào điểm dừng | Dừng và báo |
+| Hai tiến trình chạy cùng lúc trên một thư mục | Cái sau bị từ chối |
+| `tien-do.json` ghi số token âm vẫn chạy | Dừng, nói rõ trường nào sai |
+
+Kiểm lại lỗi trên mã cũ: `python thu_dao_loi.py 8d91207`.
+
+**Tắt ở mọi chỗ, không chỉ ở chỗ chọn sẵn.** Một lần chạy trọn ghi xuống đĩa 94 lần. Tôi giết tiến trình ngay trước và ngay sau từng lần đó, rồi chạy tiếp: [188/188](nhat-ky/tat-moi-cho.txt) xong, mã cuối giống từng byte bản chạy liền, không làm lại bước đã xong, không tính thiếu lượt.
 
 ## Kết quả thử
 
@@ -50,15 +69,17 @@ Tiến trình thứ hai không có gì trong bộ nhớ từ lần đầu. Mọi
 ```
 pip install -r ../T02/requirements.txt
 python thu.py                 # 29 ca, không gọi mô hình
+python thu_dao_loi.py         # 17 ca đào lỗi, không gọi mô hình
+python thu_tat_moi_cho.py     # tắt ở 188 chỗ, khoảng 40 giây
 python tach_lai.py <thư mục>  # Haiku thật, cần Claude Code. Tắt lúc nào cũng được, gõ lại lệnh này để chạy tiếp
 python chay_tat.py            # chạy, tự tắt ngang ở bước 3, rồi chạy tiếp
 ```
 
 ## Còn hạn chế
 
-- Tắt trong lúc lập kế hoạch thì phải lập lại từ đầu, và token của phần đó không được tính.
-- Lượt đang chờ mô hình trả lời lúc bị tắt cũng không được tính.
+- Tắt trong lúc lập kế hoạch thì phải lập lại từ đầu. Phần đã tốn vẫn được tính.
+- Lượt đang chờ lúc bị tắt thì không biết thật ra tốn bao nhiêu, nên trừ mức ước lượng cao nhất.
+- Tắt ở đây là giết tiến trình. Chưa thử rút điện thật.
 - Kế hoạch chốt rồi không tự đổi. Giữa chừng thấy kế hoạch sai thì phải bắt đầu lại.
-- Không chặn hai tiến trình cùng chạy trên một thư mục.
-- Lần chạy thật bị tắt mới làm trọn vẹn một lần, với một mô hình, trên một dự án nhỏ.
+- Lần chạy thật bị tắt mới làm trọn vẹn hai lần (bản trước và bản này), với một mô hình, trên một dự án nhỏ.
 - Có AI (Claude Code) trợ giúp viết mã và ca thử.

@@ -1,0 +1,38 @@
+--- 1. Lỗi bất ngờ vẫn phải ra một kết quả có tên ---
+[ĐẠT] tool văng ngoại lệ: thành kết quả lỗi cho mô hình, vòng lặp đi tiếp  (xong/dat, 2 lượt, 300 token)
+[ĐẠT] bộ kiểm của host văng ngoại lệ  (loi/danh_gia_hong, 1 lượt, 150 token)
+[ĐẠT] lần gọi mô hình văng lỗi lạ  (loi/goi_hong, 1 lượt, 4011 token)
+[ĐẠT] phản hồi thiếu số token  (loi/phan_hoi_sai_khuon, 1 lượt, 4011 token)
+[ĐẠT] khối tool_use thiếu tham số  (loi/phan_hoi_sai_khuon, 1 lượt, 4011 token)
+[ĐẠT] content không phải danh sách khối  (loi/phan_hoi_sai_khuon, 1 lượt, 4011 token)
+--- 2. Giới hạn phải giữ được ---
+[ĐẠT] lần gọi không rõ tốn bao nhiêu vẫn bị trừ vào hạn mức token  (het_token sau 6 lần gọi, 3 lần không rõ token)
+[ĐẠT] gấp đôi max_tokens có trần  (đã xin tới 64000 token một lượt)
+[ĐẠT] giới hạn đặt là None: từ chối ngay  (token phải là số nguyên từ 1, nhận None)
+[ĐẠT] giới hạn đặt là âm: từ chối ngay  (luot phải là số nguyên từ 1, nhận -1)
+[ĐẠT] giới hạn đặt là vô cực: từ chối ngay  (giay phải là số dương hữu hạn, nhận inf)
+[ĐẠT] giới hạn đặt là không phải số: từ chối ngay  (giay phải là số dương hữu hạn, nhận nan)
+[ĐẠT] mô hình nói xong khi đã hết giờ: báo hết giờ, không chấm oan là chưa đạt  (het_gio, host kiểm 0 lần với 0 giây còn lại)
+[ĐẠT] mô hình treo kèm tiến trình con: vẫn dừng đúng giờ (đồng hồ thật)  (giới hạn 2 giây, dừng sau 2.2 giây)
+--- 3. Stop reason thật từ Claude Code không được đổi tên hay nuốt mất ---
+[ĐẠT] hết ngữ cảnh  (loi/model_context_window_exceeded, 1 lượt, 110 token)
+[ĐẠT] stop reason mới chưa ai biết  (loi/stop_reason_la, 1 lượt, 110 token)
+[ĐẠT] max_tokens mà không có cờ lỗi của Claude Code  (loi/max_tokens, 3 lượt, 330 token)
+[ĐẠT] chưa đăng nhập: gọi lại vô ích nên dừng ngay  (goi_hong sau 1 lần gọi)
+[ĐẠT] tên mô hình sai (404): gọi lại vô ích nên dừng ngay  (goi_hong sau 1 lần gọi)
+--- 4. Không báo xong oan, không bỏ sót kẹt ---
+[ĐẠT] đối chứng, mất mạng: vẫn gọi lại hai lần  (goi_hong sau 3 lần gọi)
+[ĐẠT] đối chứng, phản hồi bình thường: vẫn xong  (xong/dat, 1 lượt, 110 token)
+[ĐẠT] đối chứng, mã bình thường dùng re và math: vẫn được nhận  (nhận)
+[ĐẠT] chạy CI mãi mà không sửa gì: nhận ra là kẹt  (gioi_han/lap_lai, 3 lượt, 450 token)
+[ĐẠT] cùng một mã thì log CI giống hệt nhau, để so được  (6 lần chạy cùng một mã cho ra 1 log khác nhau)
+[ĐẠT] mã thoát giữa chừng với mã 0: CI không được xanh  (CI ĐỎ, FAILED (errors=1))
+[ĐẠT] mã bỏ qua bài thử: CI không được xanh  (CI ĐỎ, OK (skipped=1))
+[ĐẠT] có bài thử bị bỏ qua: CI không được xanh  (CI ĐỎ, OK (skipped=1))
+[ĐẠT] mã lách qua thư viện được phép để tới sys: ['import re', 'x = re.enum.sys.modules']  (từ chối)
+[ĐẠT] mã lách qua thư viện được phép để tới sys: ['from re import functools', 'x = functools']  (từ chối)
+[ĐẠT] mã lách qua thư viện được phép để tới sys: ['import re', 'x = re._compiler']  (từ chối)
+[ĐẠT] mã lách qua thư viện được phép để tới sys: ['from ma.gio import re as r', 'x = r.copyreg']  (từ chối)
+[ĐẠT] mã lách qua thư viện được phép để tới sys: ['g = (i for i in [])', 'x = g.gi_frame.f_builtins']  (từ chối)
+
+Bản đang có: 32/32 đạt

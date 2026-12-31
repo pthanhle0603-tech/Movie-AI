@@ -1,8 +1,11 @@
 """Tool cho agent gỡ lỗi CI, làm trên một bản chép của dự án. Agent chỉ sửa được mã, không sửa được bài thử."""
-import ast, hashlib, json, os, subprocess, sys
+import ast, hashlib, json, math, os, re, subprocess, sys
 from pathlib import Path
+from types import ModuleType
 from jsonschema import Draft202012Validator
-CAM_GOI = {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint", "getattr", "globals", "vars"}
+from tien_trinh import chay_han_gio
+CAM_GOI = {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint", "getattr", "globals", "vars", "setattr", "delattr", "locals"}
+CAM_THUOC = {t for m in (re, math) for t, v in vars(m).items() if isinstance(v, ModuleType)} | {"gi_frame", "cr_frame", "ag_frame", "f_back", "f_globals", "f_builtins", "f_locals", "tb_frame"}      # re.enum.sys.modules cũng dẫn tới os
 LAM_TIEP = "Chưa đổi gì. Sửa các trường nêu trong loi rồi gọi lại."
 def _k(**p): return {"type": "object", "additionalProperties": False, "required": list(p), "properties": {a: {"type": "string", "description": b} for a, b in p.items()}}
 
@@ -15,7 +18,8 @@ def soat_ma(ma, duoc_import):
         ten = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or "."] if isinstance(n, ast.ImportFrom) else []
         if xau := [t for t in ten if t.split(".")[0] not in duoc_import]: return f"không import được {', '.join(xau)}. Tệp trong dự án thì viết: from ma.<tên tệp> import <hàm>. Thư viện ngoài chỉ có: {', '.join(sorted(duoc_import - {'ma'}))}"
         if isinstance(n, ast.Name) and n.id in CAM_GOI: return f"không được dùng {n.id}"
-        if isinstance(n, ast.Attribute) and n.attr.startswith("__"): return f"không được dùng {n.attr}"
+        if isinstance(n, ast.Attribute) and (n.attr.startswith("__") or n.attr in CAM_THUOC): return f"không được dùng {n.attr}"
+        if isinstance(n, ast.ImportFrom) and (xau := [a.name for a in n.names if a.name in CAM_THUOC or a.name.startswith("__")]): return f"không được import {', '.join(xau)}"
     return None
 
 
@@ -33,9 +37,10 @@ class XuongCI:
 
     def ci(s, giay):
         mt = {k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "PATH", "TEMP", "TMP")}      # không đưa khóa hay biến riêng của máy vào mã mô hình viết
-        try: r = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "thu", "-t", "."], cwd=s.goc, env={**mt, "PYTHONIOENCODING": "utf-8"}, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=max(min(giay, 20), .1))
-        except subprocess.TimeoutExpired: return False, "CI ĐỎ: chạy quá giờ, có thể có vòng lặp vô tận"
-        log = r.stderr.replace(str(s.goc) + os.sep, "").replace("\\", "/"); xanh = r.returncode == 0 and "Ran 0 tests" not in log
+        try: ma, _, log = chay_han_gio([sys.executable, "-B", "-m", "unittest", "discover", "-s", "thu", "-t", "."], max(min(giay, 20), .1), cwd=s.goc, env={**mt, "PYTHONIOENCODING": "utf-8"})
+        except subprocess.TimeoutExpired: return False, "CI ĐỎ: chạy quá 20 giây, có thể có vòng lặp vô tận" if giay >= 20 else f"CI CHƯA RÕ: chỉ còn {giay:.1f} giây, không đủ để chạy xong"
+        log = log.replace(str(s.goc) + os.sep, "").replace("\\", "/"); log = re.sub(r"^(Ran \d+ tests?) in [\d.]+s$", r"\1", log, flags=re.M)      # bỏ số giây: cùng một mã thì cùng một log, vòng lặp mới so được mà nhận ra là kẹt
+        xanh = ma == 0 and bool(re.search(r"^Ran [1-9]\d* tests?$", log, re.M)) and log.rstrip().endswith("\nOK")      # "OK (skipped=1)" không phải xanh
         return xanh, ("CI XANH\n" if xanh else "CI ĐỎ\n") + "\n".join(d for d in log.splitlines() if set(d) - set("^~ "))[-3500:]
 
     def danh_gia(s, giay):

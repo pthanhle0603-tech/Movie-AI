@@ -12,7 +12,7 @@ MO_TA = "Chạy toàn bộ bài thử của dự án, trả về log. Dùng đ�
 
 def chay_ci(goc):
     x = XuongCI(goc)
-    for tep in sorted(x.ma):
+    for tep in sorted(p.relative_to(x.goc).as_posix() for p in x.goc.glob("ma/**/*.py")):
         if e := soat_ma((x.goc / tep).read_text(encoding="utf-8"), x.duoc_import): return f"CI KHÔNG CHẠY: {tep}: {e}", True
     return x.ci(20)[1], False
 

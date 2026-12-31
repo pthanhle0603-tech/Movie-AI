@@ -1,12 +1,12 @@
-Ca token, claude-haiku-5-5, GioiHan(luot=25, token=15000, giay=300, ra_moi_luot=4000, lap=3, goi_lai=2)
+Ca token, claude-haiku-5-5, GioiHan(luot=25, token=15000, giay=300, ra_moi_luot=4000, lap=3, goi_lai=2, ra_toi_da=64000)
 
-Lượt 1: tool_use, token 2356+230, tổng 2586, giây 2.9
-    Chưa biết CI lỗi ở đâu, nên chạy CI trước để đọc log.
+Lượt 1: tool_use, token 2358+244, tổng 2602, giây 3.2
+    Chưa biết CI đỏ vì lỗi gì, nên chạy CI trước để đọc log.
     đề xuất chay_ci {}
     tool trả về: CI ĐỎ
         E
         ======================================================================
-        ERROR: thu.test_phu_de (unittest.loader._ [...] Lib/unittest/loader.py", line 346, in _get_module_from_name
+        ERROR: thu.test_phu_de (unittest.loader._ [...] Python313/Lib/unittest/loader.py", line 346, in _get_module_from_name
             __import__(name)
           File "thu/test_phu_de.py", line 2, in <module>
             from ma import gio, soat, srt
@@ -14,10 +14,10 @@ Lượt 1: tool_use, token 2356+230, tổng 2586, giây 2.9
             from ma.gio import doc_moc, ra_moc
         ImportError: cannot import name 'doc_moc' from 'ma.gio' (ma/gio.py)
         ----------------------------------------------------------------------
-        Ran 1 test in 0.000s
+        Ran 1 test
         FAILED (errors=1)
-Lượt 2: tool_use, token 6213+484, tổng 9283, giây 7.1
-    Lỗi do ma/srt.py import doc_moc từ ma/gio.py mà tệp đó chưa có tên này; đọc ma/gio.py để xem tên thật.
+Lượt 2: tool_use, token 2903+256, tổng 5761, giây 6.3
+    CI đỏ do ma/srt.py import doc_moc, ra_moc từ ma/gio.py nhưng gio.py không có hai hàm đó; đọc gio.py và srt.py trước khi sửa.
     đề xuất doc_tep {"duong_dan": "ma/gio.py"}
     tool trả về: """Đổi giữa giây và mốc giờ trong tệp phụ đề .srt."""
         
@@ -34,7 +34,26 @@ Lượt 2: tool_use, token 6213+484, tổng 9283, giây 7.1
             le = round((giay - nguyen) * 1000)
             return f"{nguyen // 3600:02d}:{nguyen % 3600 // 60:02d}:{nguyen % 60:02d},{le:03d}"
         
-DỪNG: gioi_han / het_token. đã dùng 9283, lượt tới cần tới khoảng 10977, giới hạn 15000
-    lượt 2/25, token 9283/15000, giây 7.1/300
+Lượt 3: tool_use, token 3395+246, tổng 9402, giây 9.5
+    gio.py thiếu doc_moc và ra_moc chỉ có ra_moc theo tên cũ, nên đọc ma/srt.py và thu/test_phu_de.py để xem chúng dùng hàm nào trước khi sửa.
+    đề xuất doc_tep {"duong_dan": "ma/srt.py"}
+    tool trả về: """Đọc và ghi phụ đề .srt. Mỗi câu là một dict: bat_dau, ket_thuc (giây), chu."""
+        from ma.gio import doc_moc, ra_moc
+        
+        
+        def doc(noi_dung):
+            cau = []
+            for khoi in noi_dung.strip().split("\n\n"):
+                dong = khoi.split("\n")
+                dau, cuoi = dong[1].split(" --> ")
+                cau.append({"bat_dau": doc_moc(dau), "ket_thuc": doc_moc(cuoi), "chu": dong[2]})
+            return cau
+        
+        
+        def ghi(cau):
+            return "\n".join(f"{i}\n{ra_moc(c['bat_dau'])} --> {ra_moc(c['ket_thuc'])}\n{c['chu']}\n" for i, c in enumerate(cau, 1))
+        
+DỪNG: gioi_han / het_token. đã dùng 9402, lượt tới cần tới khoảng 7963, giới hạn 15000
+    lượt 3/25, token 9402/15000, giây 9.5/300
 
 Host chạy lại CI sau khi dừng: ĐỎ

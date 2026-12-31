@@ -1,0 +1,29 @@
+--- 1. Agent với tới được gì ---
+[HỎNG] thư mục làm việc của agent chỉ có ma/ và thu/  (ngoài ma/ và thu/ còn thấy: .git/config, ghi-chu.txt, khoa-dich-vu.txt)
+[ĐẠT] không nói gì thêm thì runtime chỉ được giao tool đọc  (--tools Read)
+[HỎNG] cấu hình bị sửa, cho chế độ kế hoạch tool Edit: không chạy  (không từ chối, trả ({'viec': 'v', 'ma_nguon': '44ad9f964bca4411e2db87a4d2f1ff73746e8cde0ead480ec5a4)
+[HỎNG] cấu hình bị sửa, mặc định thành thực thi: không chạy  (không từ chối, trả ({'viec': 'v', 'ma_nguon': '44ad9f964bca4411e2db87a4d2f1ff73746e8cde0ead480ec5a4)
+[HỎNG] cấu hình bị sửa, bỏ giới hạn giờ: không chạy  (văng OverflowError: timestamp out of range for C PyTime_t)
+[HỎNG] mã cấm nằm trong thư mục con của ma/: chay_ci không chạy  (CI ĐỎ)
+--- 2. Sửa ngoài kế hoạch, sửa hỏng ---
+[HỎNG] runtime để lọt một lần sửa ngoài kế hoạch: host tự chặn  (báo chua_xong, tệp ngoài kế hoạch ĐÃ BỊ ĐỔI trong dự án)
+[HỎNG] sửa xong mà CI vẫn đỏ: dự án không bị đổi  (báo chua_xong, mã trong dự án ĐÃ HỎNG)
+[HỎNG] người dùng sửa cùng tệp trong lúc agent chạy: không báo xong, không ghi đè  (báo xong)
+[HỎNG] đối chứng, sửa đúng: dự án được cập nhật, bản cũ còn giữ  (báo xong, bản cũ KHÔNG giữ)
+[HỎNG] tệp không phải .py đổi sau khi lập kế hoạch: mã duyệt hết dùng  (không từ chối, trả ({'viec': 'v', 'ma_nguon': '44ad9f964bca4411e2db87a4d2f1ff73746e8cde0ead480ec5a4)
+[HỎNG] lập kế hoạch mới mà hỏng: mã duyệt của kế hoạch cũ không còn dùng được  (không từ chối, trả ({'viec': 'v', 'ma_nguon': '44ad9f964bca4411e2db87a4d2f1ff73746e8cde0ead480ec5a4)
+--- 3. Không báo xong oan, không treo ---
+[HỎNG] mô hình từ chối (refusal) mà Claude Code ghi success  (ly_do xong)
+[HỎNG] hết ngữ cảnh mà ghi success  (ly_do xong)
+[HỎNG] lỗi API: có tên riêng, không lẫn với agent làm sai  (ly_do success)
+[HỎNG] server chay_ci không nối được: không coi là chạy bình thường  (ly_do xong)
+[HỎNG] runtime đưa thừa tool so với cấu hình  (ly_do xong)
+[HỎNG] dòng báo cáo bị hỏng giữa chừng  (văng JSONDecodeError: Unterminated string starting at: line 1 column 23 (char 22))
+[ĐẠT] đối chứng, chạy bình thường  (ly_do xong)
+[HỎNG] runtime treo kèm tiến trình con: dừng đúng giờ, vẫn giữ nhật ký  (giới hạn 2 giây, dừng sau 12.1 giây, còn giữ 1 lệnh đã gửi)
+[HỎNG] gõ thiếu tham số  (mã 1: ValueError: not enough values to unpack (expected at least 1, got 0))
+[HỎNG] gõ --duyet mà quên mã  (mã 1: IndexError: list index out of range)
+[HỎNG] thư mục không có thật  (mã 1: NotADirectoryError: [WinError 267] The directory name is invalid)
+[ĐẠT] dự án không có ma/  (mã 1: TỪ CHỐI: không ra được kế hoạch: het_gio)
+
+Bản 8d91207: 3/24 đạt

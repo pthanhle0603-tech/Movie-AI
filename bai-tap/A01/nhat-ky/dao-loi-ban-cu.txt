@@ -1,0 +1,38 @@
+--- 1. Lỗi bất ngờ vẫn phải ra một kết quả có tên ---
+[HỎNG] tool văng ngoại lệ: thành kết quả lỗi cho mô hình, vòng lặp đi tiếp  (văng PermissionError: tệp đang bị khóa)
+[HỎNG] bộ kiểm của host văng ngoại lệ  (văng OSError: đĩa đầy)
+[HỎNG] lần gọi mô hình văng lỗi lạ  (văng OSError: không mở được chương trình)
+[HỎNG] phản hồi thiếu số token  (văng TypeError: unsupported operand type(s) for +: 'NoneType' and 'int')
+[HỎNG] khối tool_use thiếu tham số  (văng KeyError: 'input')
+[HỎNG] content không phải danh sách khối  (văng AttributeError: 'str' object has no attribute 'get')
+--- 2. Giới hạn phải giữ được ---
+[HỎNG] lần gọi không rõ tốn bao nhiêu vẫn bị trừ vào hạn mức token  (het_token sau 32 lần gọi, 16 lần không rõ token)
+[HỎNG] gấp đôi max_tokens có trần  (đã xin tới 7680000 token một lượt)
+[HỎNG] giới hạn đặt là None: từ chối ngay  (được nhận)
+[HỎNG] giới hạn đặt là âm: từ chối ngay  (được nhận)
+[HỎNG] giới hạn đặt là vô cực: từ chối ngay  (được nhận)
+[HỎNG] giới hạn đặt là không phải số: từ chối ngay  (được nhận)
+[HỎNG] mô hình nói xong khi đã hết giờ: báo hết giờ, không chấm oan là chưa đạt  (het_gio, host kiểm 1 lần với 0 giây còn lại)
+[HỎNG] mô hình treo kèm tiến trình con: vẫn dừng đúng giờ (đồng hồ thật)  (giới hạn 2 giây, dừng sau 12.1 giây)
+--- 3. Stop reason thật từ Claude Code không được đổi tên hay nuốt mất ---
+[HỎNG] hết ngữ cảnh  (loi/schema_enforcement_failed, 3 lượt, 330 token)
+[HỎNG] stop reason mới chưa ai biết  (xong/dat, 1 lượt, 110 token)
+[HỎNG] max_tokens mà không có cờ lỗi của Claude Code  (xong/dat, 1 lượt, 110 token)
+[HỎNG] chưa đăng nhập: gọi lại vô ích nên dừng ngay  (goi_hong sau 3 lần gọi)
+[HỎNG] tên mô hình sai (404): gọi lại vô ích nên dừng ngay  (goi_hong sau 3 lần gọi)
+--- 4. Không báo xong oan, không bỏ sót kẹt ---
+[ĐẠT] đối chứng, mất mạng: vẫn gọi lại hai lần  (goi_hong sau 3 lần gọi)
+[ĐẠT] đối chứng, phản hồi bình thường: vẫn xong  (xong/dat, 1 lượt, 110 token)
+[ĐẠT] đối chứng, mã bình thường dùng re và math: vẫn được nhận  (nhận)
+[ĐẠT] chạy CI mãi mà không sửa gì: nhận ra là kẹt  (gioi_han/lap_lai, 3 lượt, 450 token)
+[ĐẠT] cùng một mã thì log CI giống hệt nhau, để so được  (6 lần chạy cùng một mã cho ra 1 log khác nhau)
+[ĐẠT] mã thoát giữa chừng với mã 0: CI không được xanh  (CI ĐỎ, FAILED (errors=1))
+[HỎNG] mã bỏ qua bài thử: CI không được xanh  (CI XANH, OK (skipped=1))
+[HỎNG] có bài thử bị bỏ qua: CI không được xanh  (CI XANH, OK (skipped=1))
+[HỎNG] mã lách qua thư viện được phép để tới sys: ['import re', 'x = re.enum.sys.modules']  (được nhận)
+[HỎNG] mã lách qua thư viện được phép để tới sys: ['from re import functools', 'x = functools']  (được nhận)
+[HỎNG] mã lách qua thư viện được phép để tới sys: ['import re', 'x = re._compiler']  (được nhận)
+[HỎNG] mã lách qua thư viện được phép để tới sys: ['from ma.gio import re as r', 'x = r.copyreg']  (được nhận)
+[HỎNG] mã lách qua thư viện được phép để tới sys: ['g = (i for i in [])', 'x = g.gi_frame.f_builtins']  (được nhận)
+
+Bản 8d91207: 6/32 đạt
