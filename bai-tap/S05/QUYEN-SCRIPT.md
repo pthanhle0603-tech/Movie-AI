@@ -65,6 +65,19 @@ Cột "Xóa, dời" chỉ tính tệp có sẵn. Không có script nào đọc k
 |---|---|---|---|---|---|
 | `sinh-ca-thu/scripts/chay_ca.py` | Thấp: tối đa 3 lần sửa, script tự đếm | `ca-thu/<tên>.nhat-ky.jsonl`, thư mục tạm | không | Python, để chạy hàm cần thử trong khung bị chặn ghi | không |
 
+## quet-khoa
+
+| Script | Mức tự do | Ghi vào đâu | Xóa, dời | Chương trình ngoài | Mạng |
+|---|---|---|---|---|---|
+| `quet-khoa/scripts/quet.py` | Vừa: chọn thư mục cần quét | chỉ `moi-tao` ghi một tệp token giả | không | `git`, chỉ đọc | không |
+| `quet-khoa/scripts/lot.py` | Bên trong | không | không | không | không |
+
+## soat-quyen
+
+| Script | Mức tự do | Ghi vào đâu | Xóa, dời | Chương trình ngoài | Mạng |
+|---|---|---|---|---|---|
+| `soat-quyen/scripts/soat.py` | Vừa: chọn thư mục cần soát | không | không | không | không |
+
 `phan-bien` và `doc-so-lieu` không có script.
 
 ## Giới hạn

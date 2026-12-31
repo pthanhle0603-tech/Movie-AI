@@ -4,7 +4,7 @@
 
 Dọn dẹp là việc dễ gây hỏng nhất trong xưởng: gõ nhầm một lệnh là mất kịch bản hay phim. Vì vậy agent không được tự chọn tệp hay tự nghĩ lệnh xóa. Nó chỉ gọi được ba lệnh có sẵn.
 
-**Quyền và mức tự do của mọi script trong xưởng (26 script):** [QUYEN-SCRIPT.md](QUYEN-SCRIPT.md). `soat_quyen_script.py` so bảng đó với mã, khai thiếu hay khai sai thì báo lỗi.
+**Quyền và mức tự do của mọi script trong xưởng (29 script):** [QUYEN-SCRIPT.md](QUYEN-SCRIPT.md). `soat_quyen_script.py` so bảng đó với mã, khai thiếu hay khai sai thì báo lỗi.
 
 ## Bảng quyền của don-dep
 
