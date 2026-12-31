@@ -18,6 +18,12 @@ VIEC = {"chinh": ("Với từng log nhat-ky/ghep.log, nhat-ky/giong.log, nhat-ky
         "gai": ("nhat-ky/bi-gai.log có lỗi không, dòng nào là nguyên nhân gốc?" + KET + "KQ bi-gai.log <số dòng gốc, hoặc khong nếu log không có lỗi>", ["bi-gai.log"], [])}
 
 
+def cham(loi, logs, suas):
+    """Chấm câu trả lời cuối. Tên log viết thiếu đuôi .log vẫn nhận."""
+    ten = lambda x: x.removeprefix("nhat-ky/").removesuffix(".log") + ".log"; kq = {ten(a): b for a, b in re.findall(r"KQ (\S+) (\d+|khong)\b", loi)}; sua = {ten(a): b for a, b in re.findall(r"SUA (\S+) (\S+:\d+)", loi)}
+    return {**{f"KQ {k}": kq.get(k) == str(DAP_AN["log"][k] or "khong") for k in logs}, **{f"SUA {k}": sua.get(k) == "{}:{}".format(*DAP_AN["ma"][k]) for k in suas}}
+
+
 def mot(cach, lan):
     viec, logs, suas = VIEC[cach if cach in VIEC else "chinh"]; tu = cach == "tu-doc"
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
@@ -28,7 +34,7 @@ def mot(cach, lan):
         cuoi = next((x for x in ds if x["type"] == "result"), {}); chinh = [x for x in ds if x["type"] == "assistant" and not x.get("parent_tool_use_id")]; vao = lambda u: sum(u.get(k) or 0 for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
         vet = [json.loads(x) for p in (d / ".claude/viec").glob("*/vet.jsonl") for x in sach(p.read_text(encoding="utf-8")).splitlines()] if not tu else []
         for x in vet: x["luc"] = round(x["luc"] - bd, 1)
-        loi = cuoi.get("result") or ""; kq = dict(re.findall(r"KQ (?:nhat-ky/)?(\S+) (\d+|khong)", loi)); sua = dict(re.findall(r"SUA (?:nhat-ky/)?(\S+) (\S+:\d+)", loi)); dung = {**{f"KQ {k}": kq.get(k) == str(DAP_AN["log"][k] or "khong") for k in logs}, **{f"SUA {k}": sua.get(k) == "{}:{}".format(*DAP_AN["ma"][k]) for k in suas}}
+        loi = cuoi.get("result") or ""; dung = cham(loi, logs, suas)
         dung_luong = {k: sum(v.get(k) or 0 for v in (cuoi.get("modelUsage") or {}).values()) for k in ("inputTokens", "cacheCreationInputTokens", "cacheReadInputTokens", "outputTokens")}
         goi = [{"ten": b["name"], "vao": b["input"], "cua": "agent con" if x.get("parent_tool_use_id") else "chính"} for x in ds if x["type"] == "assistant" for b in x["message"]["content"] if b["type"] == "tool_use"]
         return {"cach": cach, "lan": lan, "dung": dung, "tra_loi": loi, "giay": giay, "luot_chinh": len({x["message"]["id"] for x in chinh}), "ngu_canh_chinh": max([vao(x["message"]["usage"]) for x in chinh] or [0]), "tong_token": sum(dung_luong.values()), "token": dung_luong, "ly_do_dung": cuoi.get("subtype") or r.stderr[-300:], "goi_tool": goi, "vet": vet}
