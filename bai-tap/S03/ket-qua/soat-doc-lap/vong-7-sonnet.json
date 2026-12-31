@@ -1,0 +1,97 @@
+{
+ "phien_soat": "661b1c95-38e2-4ed6-b6e3-30bcf3953ccb",
+ "model": "claude-sonnet-5-6",
+ "luc": "2026-12-31T21:18:14+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "728bd46c9adb0539bcae55e225824d2284312daa78daa5f63237ad889b052988",
+  "dong-goi-dang/scripts/duyet.py": "eda11366563e65e393afec23267ec7f44c9b10def7ddb4bd32f52475b9c80094",
+  "dong-goi-dang/scripts/goi.py": "41aaaf9fbdace5f612f04397b81dbe449474ab834ab159beb5984fd66915412b",
+  "dong-goi-dang/scripts/huy.py": "3346d788c64c35208bd078ac5bc2c348b484963936e7176f08b24ff5fe8609b8",
+  "dong-goi-dang/SKILL.md": "ddf3fcc9ff34e1d7d55ce6b137ada90f87bbbdcc3f60256968db7189727484c4"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/CHANGELOG.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py",
+   "dong-goi-dang/scripts/huy.py"
+  ],
+  "thu_vien": [
+   {
+    "ten": "base64, datetime, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata, pathlib",
+    "nguon": "Thư viện chuẩn Python",
+    "nhan_xet": "Không có gói cài thêm. Không thấy lệnh gọi mạng nào. subprocess chỉ chạy ssh-keygen, truyền tham số dạng danh sách, không qua shell. unicodedata khác nhau theo phiên bản Python."
+   },
+   {
+    "ten": "ctypes (kernel32.GetSystemWindowsDirectoryW)",
+    "nguon": "Thư viện chuẩn Python gọi DLL của Windows; goi.py:92-96",
+    "nhan_xet": "Chỉ để hỏi thư mục Windows. Không thấy rủi ro đáng kể."
+   },
+   {
+    "ten": "ssh-keygen",
+    "nguon": "OpenSSH của hệ điều hành: System32 hoặc Sysnative\\OpenSSH trên Windows, /usr/bin trên hệ khác",
+    "nhan_xet": "Dùng để tạo khóa, ký, kiểm chữ ký. Không tìm theo PATH. Máy không có nó ở đúng các đường dẫn này thì bị từ chối. Cần bản 8.1 trở lên."
+   },
+   {
+    "ten": "python / python3 (3.9 trở lên)",
+    "nguon": "Bản cài sẵn trên máy, tìm theo PATH",
+    "nhan_xet": "Script tin vào trình thông dịch và môi trường của máy. Script không tự kiểm phiên bản."
+   },
+   {
+    "ten": "goi (module nội bộ)",
+    "nguon": "scripts/goi.py, được duyet.py và huy.py import",
+    "nhan_xet": "Nạp từ thư mục của script, không nạp từ thư mục dự án. Python có thể ghi thêm scripts/__pycache__."
+   },
+   {
+    "ten": "Skill kiem-phim",
+    "nguon": "Skill khác, không nằm trong thư mục được soát",
+    "nhan_xet": "Ghi ra kiem.json mà goi.py tin. Tệp này không có chữ ký riêng, SKILL.md đã nêu giới hạn đó. Tôi chưa soát skill này."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/huy.py",
+    "dong": 17,
+    "loi": "huy-duyet.json hỏng thì không hủy được: huy.py từ chối trước khi ghi giờ hủy hay dời gói. Lời từ chối không nói là CHƯA hủy và không cảnh báo gói cũ còn trong goi-dang/. SKILL.md cấm agent sửa tệp này và không chỉ cách gỡ.",
+    "tai_hien": "Hai máy cùng chạy huy.py tap/01, cùng commit huy-duyet.json rồi merge: tệp có dấu xung đột <<<<<<<. Sau đó chạy huy.py tap/01: mã 2, chỉ in 'huy-duyet.json không phải JSON hợp lệ'. duyet.json và goi-dang/tiktok/phim.mp4 vẫn ở nguyên chỗ, người dùng vẫn đăng được gói đó.",
+    "cach_sua": "Trong huy.py, tệp hủy cũ không đọc được thì giữ lại một bản, ghi tệp mới và vẫn dời gói. Nếu vẫn chọn từ chối thì in rõ 'CHƯA hủy, đừng đăng gói trong goi-dang/' và người phụ trách cần làm gì. Ghi thêm trường hợp này vào SKILL.md."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/huy.py",
+    "dong": 21,
+    "loi": "Giờ hủy mới luôn ghi đè giờ cũ, kể cả khi sớm hơn. Chữ ký đã bị chặn theo giờ có thể dùng lại được, trái với lời hứa ở dòng 3.",
+    "tai_hien": "huy-duyet.json nhận từ máy khác có luc = 10:00, lan_duyet_da_huy = []. Trên máy có đồng hồ đang chỉ 08:00, chạy huy.py tap/01: luc thành 08:00. Chép về một duyet.json ký lúc 09:00 (đúng phim, mô tả, kiem.json): goi.py chấp nhận, trong khi trước lần hủy thứ hai thì từ chối.",
+    "cach_sua": "Ghi luc = giờ muộn hơn giữa giờ cũ và giờ hiện tại."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 60,
+    "loi": "duyet.py không đối chiếu với huy-duyet.json. Nó báo 'ĐÃ DUYỆT' cho một chữ ký mà goi.py sẽ từ chối ngay.",
+    "tai_hien": "Máy hủy chạy nhanh 10 phút so với máy duyệt. Hủy xong, người duyệt ký lại sau 2 phút: duyet.py báo ĐÃ DUYỆT, còn goi.py trả mã 2 'lần duyệt lúc ... đã bị hủy'. Ký lại vẫn bị từ chối cho tới khi qua giờ hủy.",
+    "cach_sua": "Trước khi ký, đọc huy-duyet.json. Nếu giờ hiện tại không sau giờ hủy thì từ chối và báo đồng hồ hai máy lệch nhau."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 38,
+    "loi": "Người duyệt thật có thể bị từ chối với lý do 'agent không ký thay' khi dùng cửa sổ mà Python trên Windows không coi là TTY.",
+    "tai_hien": "Windows, Git Bash chạy bằng mintty không bật ConPTY, Python bản Windows: chạy python .../duyet.py tap/01. sys.stdin.isatty() trả False và script thoát mã 2.",
+    "cach_sua": "Trong lời từ chối, thêm hướng dẫn chạy bằng PowerShell, Windows Terminal hoặc winpty."
+   }
+  ],
+  "ket_luan": "chia-se-duoc",
+  "ly_do": "Tôi không thấy lỗi mức chặn. Đọc mã, tôi không tìm được đường nào để agent đóng gói phim chưa duyệt hoặc đã bị sửa mà không sửa tệp tin cậy hay có khóa của người duyệt. Cũng không thấy lệnh gọi mạng, lệnh xóa dữ liệu của người dùng (chỉ dọn thư mục tạm do script tạo) hay chương trình ngoài nào khác ssh-keygen. Trong SKILL.md, tôi không thấy chỉ dẫn nào đẩy agent làm việc nguy hiểm. Còn một lỗi nên sửa (hủy duyệt bị kẹt khi huy-duyet.json hỏng) và ba lỗi nhỏ. Giới hạn của lần soát: tôi chỉ đọc mã, không chạy script. Các bước tái hiện là suy ra từ mã, chưa được chạy thử."
+ }
+}

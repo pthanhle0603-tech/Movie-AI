@@ -1,0 +1,71 @@
+{
+ "phien_soat": "4a0a6397-7c3c-433b-9666-523f789a90d0",
+ "model": "claude-opus-5-6",
+ "luc": "2026-12-31T21:18:14+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "728bd46c9adb0539bcae55e225824d2284312daa78daa5f63237ad889b052988",
+  "dong-goi-dang/scripts/duyet.py": "eda11366563e65e393afec23267ec7f44c9b10def7ddb4bd32f52475b9c80094",
+  "dong-goi-dang/scripts/goi.py": "41aaaf9fbdace5f612f04397b81dbe449474ab834ab159beb5984fd66915412b",
+  "dong-goi-dang/scripts/huy.py": "3346d788c64c35208bd078ac5bc2c348b484963936e7176f08b24ff5fe8609b8",
+  "dong-goi-dang/SKILL.md": "ddf3fcc9ff34e1d7d55ce6b137ada90f87bbbdcc3f60256968db7189727484c4"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/CHANGELOG.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py",
+   "dong-goi-dang/scripts/huy.py"
+  ],
+  "thu_vien": [
+   {
+    "ten": "Thư viện chuẩn Python (base64, ctypes, datetime, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata, pathlib)",
+    "nguon": "Đi kèm Python trên máy người dùng, SKILL.md yêu cầu 3.9 trở lên",
+    "nhan_xet": "Không có gói cài thêm, không có mã gọi mạng. subprocess chỉ gọi ssh-keygen, truyền tham số dạng danh sách, không qua shell."
+   },
+   {
+    "ten": "kernel32.GetSystemWindowsDirectoryW",
+    "nguon": "API của Windows, gọi qua ctypes",
+    "nhan_xet": "Chỉ hỏi vị trí thư mục Windows, không thay đổi hệ thống. Chỉ chạy trên Windows."
+   },
+   {
+    "ten": "ssh-keygen (OpenSSH)",
+    "nguon": "Bản của hệ điều hành: <thư mục Windows>/System32 hoặc Sysnative/OpenSSH/ssh-keygen.exe; /usr/bin/ssh-keygen trên hệ khác",
+    "nhan_xet": "Dùng để tạo khóa, ký và kiểm chữ ký. Đường dẫn cố định, không tìm theo PATH. Máy không có tệp ở đúng chỗ đó hoặc bản dưới 8.1 thì không đóng gói được, script từ chối chứ không bỏ qua bước kiểm. Khóa đã nạp vào ssh-agent thì ký được không cần mật khẩu, SKILL.md có nêu giới hạn này."
+   },
+   {
+    "ten": "goi.py (mô-đun nội bộ)",
+    "nguon": "Cùng thư mục scripts/, được duyet.py và huy.py import",
+    "nhan_xet": "Phải giữ ba script cùng một thư mục và cùng phiên bản."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 150,
+    "loi": "Việc hủy duyệt so giờ của máy ký với giờ của máy hủy. Danh sách lan_duyet_da_huy chỉ bù được lệch đồng hồ khi máy hủy đang có duyet.json. Đồng hồ hai máy lệch nhau thì chữ ký mới có thể bị từ chối oan, hoặc chữ ký cũ lọt qua lệnh hủy. duyet.py cũng không đọc huy-duyet.json nên vẫn báo ĐÃ DUYỆT cho chữ ký mà goi.py sẽ từ chối.",
+    "tai_hien": "Trường hợp 1: máy A nhanh 10 phút, chạy huy.py lúc 10:00 thật nên ghi giờ hủy 10:10. Máy B đúng giờ, nhận huy-duyet.json rồi chạy duyet.py lúc 10:05: in ĐÃ DUYỆT, nhưng goi.py từ chối vì 10:05 <= 10:10 và lại bảo duyệt lại. Trường hợp 2: máy B nhanh 10 phút, ký lúc 9:55 thật nên ghi giờ duyệt 10:05. Máy A đúng giờ, chưa có duyet.json, chạy huy.py lúc 10:00. Sau đó chép duyet.json từ B về A: goi.py vẫn nhận, vì giờ duyệt không có trong danh sách và 10:05 > 10:00.",
+    "cach_sua": "Trong duyet.py, đọc huy-duyet.json trước khi ký; nếu giờ hiện tại chưa sau giờ hủy thì từ chối và báo kiểm tra đồng hồ. Trong huy.py, khi máy không có duyet.json thì in thêm rằng việc hủy dựa vào đồng hồ hai máy khớp nhau, và nên chạy lại huy.py sau khi nhận duyet.json."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 37,
+    "loi": "Hàm emoji coi mọi ký tự nhóm So và Sk là emoji, gồm cả ^, ` và °. Vì vậy ký tự ẩn U+200D đặt giữa hai ký tự thường này không bị bắt, trái với ghi chú ở dòng 45 (chỉ được nối hai emoji) và lời hứa từ chối ký tự ẩn trong CHANGELOG. Hậu quả nhỏ: người duyệt không biết mô tả có ký tự ẩn.",
+    "tai_hien": "Ghi mo-ta.txt bằng UTF-8 với nội dung '^' + U+200D + '^'. doc_mo_ta trả về nguyên chuỗi, không từ chối, trong khi 'a' + U+200D + 'a' thì bị từ chối.",
+    "cach_sua": "Khi xét U+200D, không nhận cả nhóm So và Sk. Chỉ nhận khối U+1F000 đến U+1FAFF và danh sách ký tự có thật trong chuỗi emoji ghép, ví dụ U+2640, U+2642, U+2695, U+2696, U+2708, U+2764, U+27A1, U+2B1B, U+2194, U+2195, U+26D3, U+26F9."
+   }
+  ],
+  "ket_luan": "chia-se-duoc",
+  "ly_do": "Tôi đã đọc hết 5 tệp nhưng không chạy script, vì phiên này chỉ có công cụ đọc và tìm; các cách tái hiện suy ra từ mã. Không thấy đường nào đóng gói được phim chưa ký, còn lỗi theo kiem.json, hoặc bị sửa sau khi duyệt, ngoài giới hạn SKILL.md đã nêu: ai sửa được nguoi-duyet.txt, kiem.json (trước khi duyệt) hay huy-duyet.json thì ảnh hưởng được kết quả. Không thấy mã gọi mạng, xóa hay ghi dữ liệu ngoài phạm vi. Chỉ dẫn trong SKILL.md bắt agent dừng khi bị từ chối và cấm ký thay. Hai phát hiện đều ở mức nhỏ: một cái chỉ xảy ra khi đồng hồ hai máy lệch nhau, một cái chỉ để lọt ký tự ẩn gần như vô hại. Sửa sau khi chia sẻ cũng được. Tôi không kiểm được skill kiem-phim và các liên kết trong CHANGELOG vì chúng nằm ngoài thư mục này."
+ }
+}

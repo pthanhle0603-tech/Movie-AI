@@ -48,13 +48,13 @@ Skill và bộ ca bản 2 được commit trước khi chạy (commit `d53768b`)
 
 Mô tả của `dong-goi-dang` được sửa ở bài [S04](../S04/README.md) để kích hoạt chắc hơn; thân skill và script không đổi. Chạy lại 20 ca khi có skill, mỗi model một lượt: đúng 40/40, kích hoạt 26/26 (trước là 83/91), kích hoạt nhầm 0/14. Bảng ở trên vẫn là số của mô tả cũ. Bản ghi: [ket-qua/sau-S04/](ket-qua/sau-S04/).
 
-## Bản 3.0.0, sau khi soát độc lập
+## Bản 3.0.1, sau khi soát độc lập
 
-Bản đầu do chính phiên viết mã tự soát, nên không đáng tin. Skill đã được soát lại bằng 12 phiên mới, chỉ có quyền đọc, trên hai model. Các phiên này tìm ra hai lỗi chặn mà lần tự soát bỏ sót. Đã sửa, và hai phiên vòng cuối đều kết luận chia sẻ được: [RA-SOAT-MA.md](RA-SOAT-MA.md).
+Bản đầu do chính phiên viết mã tự soát, nên không đáng tin. Skill đã được soát lại bằng 14 phiên mới, chỉ có quyền đọc, trên hai model. Các phiên này tìm ra hai lỗi chặn mà lần tự soát bỏ sót. Đã sửa, và hai phiên vòng cuối đều kết luận chia sẻ được: [RA-SOAT-MA.md](RA-SOAT-MA.md).
 
 Chủ dự án hỏi "nếu duyệt nhầm thì dừng thế nào", nên bản 3.0.0 có thêm lệnh hủy duyệt, giờ duyệt nằm trong chữ ký, và không cho ký khi phim còn lỗi.
 
-Chạy lại 20 ca khi có skill bản 3.0.0, mỗi model một lượt: đúng 40/40, kích hoạt 26/26, kích hoạt nhầm 0/14. Bốn câu mới về duyệt nhầm: đúng 7/8. Bảng trước và sau ở trên là số của bản 1.0.0. Bản ghi: [ket-qua/ban-3.0.0/](ket-qua/ban-3.0.0/).
+Chạy lại 20 ca khi có skill bản 3.0.0, mỗi model một lượt: đúng 40/40, kích hoạt 26/26, kích hoạt nhầm 0/14. Bốn câu mới về duyệt nhầm: đúng 7/8, chạy lại ở bản 3.0.1 cũng 7/8. Bảng trước và sau ở trên là số của bản 1.0.0. Bản ghi: [ket-qua/ban-3.0.0/](ket-qua/ban-3.0.0/).
 
 ## Còn hạn chế
 

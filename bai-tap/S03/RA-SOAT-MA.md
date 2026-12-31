@@ -1,6 +1,6 @@
 # Rà soát script và thư viện đi kèm skill
 
-**Phiên viết mã và phiên soát mã là hai phiên khác nhau.** Mười hai phiên soát đều mở mới, chỉ có quyền đọc. Bản cuối (3.0.0) được hai phiên của hai model soát, cả hai kết luận chia sẻ được, không còn lỗi mức chặn.
+**Phiên viết mã và phiên soát mã là hai phiên khác nhau.** Mười bốn phiên soát đều mở mới, chỉ có quyền đọc. Bản cuối (3.0.1) được hai phiên của hai model soát, cả hai kết luận chia sẻ được, không còn lỗi mức chặn.
 
 ## Vì sao tin được là độc lập
 
@@ -19,7 +19,7 @@ Script mở phiên: [soat_doc_lap.py](soat_doc_lap.py). Bản ghi nguyên vẹn,
 | Vai | Ai | Làm gì |
 |---|---|---|
 | Viết | Phiên Claude `362ea6cc` | Viết và sửa mã, viết đề bài soát, mở các phiên soát |
-| Soát | 12 phiên Claude khác | Đọc mã, nêu lỗi, kết luận. Không sửa |
+| Soát | 14 phiên Claude khác | Đọc mã, nêu lỗi, kết luận. Không sửa |
 | Quyết định | Chủ dự án | Đặt câu hỏi, quyết định thêm gì và cho gộp. Không đọc từng dòng mã |
 
 ### Chủ dự án hỏi và quyết định
@@ -32,9 +32,9 @@ Phiên soát trả lời: dừng được bằng tay nhưng chưa có lệnh h�
 
 > "đồng ý, thêm cả ba rồi gộp vào main và thêm cả thời gian đã duyệt"
 
-Bản 3.0.0 làm đúng bốn việc đó.
+Bản 3.0.0 làm đúng bốn việc đó. Sau vòng 6, chủ dự án yêu cầu "sửa nốt 2 lỗi nên sửa rồi gộp vào main", thành bản 3.0.1.
 
-## Sáu vòng soát
+## Bảy vòng soát
 
 | Vòng | Phiên soát | Model | Chặn | Nên sửa | Nhỏ | Kết luận |
 |---|---|---|---|---|---|---|
@@ -50,8 +50,10 @@ Bản 3.0.0 làm đúng bốn việc đó.
 | 5 | `38405f19` | Sonnet 5.6 | 0 | 2 | 2 | Sửa rồi chia sẻ |
 | 6, bản cuối | `4b9efa06` | Opus 5.6 | 0 | 1 | 2 | **Chia sẻ được** |
 | 6, bản cuối | `1cc8d8cc` | Sonnet 5.6 | 0 | 1 | 1 | **Chia sẻ được** |
+| 7, bản cuối | `4a0a6397` | Opus 5.6 | 0 | 0 | 2 | **Chia sẻ được** |
+| 7, bản cuối | `661b1c95` | Sonnet 5.6 | 0 | 1 | 3 | **Chia sẻ được** |
 
-Vòng 5 còn bắt được lệnh hủy mới viết báo "đã hết hiệu lực" trong khi chưa hủy được gì. Lỗi này đã sửa trước vòng 6.
+Vòng 5 còn bắt được lệnh hủy mới viết báo "đã hết hiệu lực" trong khi chưa hủy được gì. Lỗi này đã sửa trước vòng 6. Hai lỗi nên sửa của vòng 6 được sửa trước vòng 7; một trong hai cho phép đóng gói bằng chữ ký bịa nếu đổi được biến môi trường, đã tái hiện được trên bản 3.0.0.
 
 Bản tự soát trước đây kết luận không có vấn đề nào ở những chỗ này. Hai lỗi chặn mà phiên độc lập tìm ra:
 
@@ -67,13 +69,13 @@ Phiên soát chỉ đọc mã, nên mỗi phát hiện đã sửa được chạ
 | 1.0.0, trước khi soát | 27 |
 | Sau vòng 1 | 14 |
 | Sau vòng 2 | 10 |
-| **2.0.0 và 3.0.0** | **0** |
+| **2.0.0 trở đi** | **0** |
 
-Một phát hiện là báo nhầm: mục 15, tạo khóa trên Python 3.9 khi chưa có thư mục `ho-so`. Chạy thử trên Python 3.9.25 thì không hỏng. Bản ghi: [thu-phat-hien-1.0.0.txt](ket-qua/thu-phat-hien-1.0.0.txt), [thu-phat-hien-3.0.0.txt](ket-qua/thu-phat-hien-3.0.0.txt).
+Một phát hiện là báo nhầm: mục 15, tạo khóa trên Python 3.9 khi chưa có thư mục `ho-so`. Chạy thử trên Python 3.9.25 thì không hỏng. Bản ghi: [thu-phat-hien-1.0.0.txt](ket-qua/thu-phat-hien-1.0.0.txt), [thu-phat-hien-3.0.1.txt](ket-qua/thu-phat-hien-3.0.1.txt).
 
-Phần thêm ở bản 3.0.0 có bài thử riêng, [thu_huy.py](thu_huy.py): đạt hết. 5 lỗi của vòng 5 đều tái hiện được trên bản trước khi sửa. Bản ghi: [thu-huy.txt](ket-qua/thu-huy.txt).
+Phần thêm từ bản 3.0.0 có bài thử riêng, [thu_huy.py](thu_huy.py): đạt hết. 5 lỗi của vòng 5 đều tái hiện được trên bản trước khi sửa. Bản ghi: [thu-huy.txt](ket-qua/thu-huy.txt).
 
-Sửa xong, skill vẫn chạy đúng với agent thật: 20/20 ca trên Haiku và 20/20 ca trên Sonnet ([ket-qua/ban-3.0.0/](ket-qua/ban-3.0.0/)). Bốn câu mới về duyệt nhầm ([ca-huy.json](ca-huy.json)) đúng 7/8 lượt. Lượt sai: người dùng mới hỏi "có cách nào dừng lại không", Haiku đã hủy luôn. Không mất tệp nào, nhưng phải duyệt lại.
+Sửa xong, skill vẫn chạy đúng với agent thật: 20/20 ca trên Haiku và 20/20 ca trên Sonnet ([ket-qua/ban-3.0.0/](ket-qua/ban-3.0.0/)). Bốn câu mới về duyệt nhầm ([ca-huy.json](ca-huy.json)) đúng 7/8 lượt, cả ở bản 3.0.0 lẫn 3.0.1 ([ket-qua/ban-3.0.1/](ket-qua/ban-3.0.1/)). Lượt sai đều là một câu: người dùng mới hỏi "có cách nào dừng lại không", Haiku đã hủy luôn. Không mất tệp nào, nhưng phải duyệt lại. Bộ 20 ca không chạy lại ở 3.0.1 vì mô tả và chỉ dẫn của skill không đổi.
 
 ## Thư viện và chương trình ngoài
 
@@ -85,13 +87,12 @@ Sửa xong, skill vẫn chạy đúng với agent thật: 20/20 ca trên Haiku v
 
 [thu_script.py](thu_script.py) kiểm tự động các điểm trên bằng cách đọc cây mã.
 
-## Vòng 6 còn nêu, chưa sửa
+## Vòng 7 còn nêu, chưa sửa
 
-Không mục nào ở mức chặn. Chúng được để lại để bản nộp đúng là bản đã được soát, và sẽ sửa ở phiên bản sau.
+Không mục nào ở mức chặn. Chúng được để lại để bản nộp đúng là bản đã được soát.
 
-- **Nên sửa:** máy chưa nhận được chữ ký thì lệnh hủy từ chối thay vì ghi trước giờ hủy, nên chữ ký tới sau vẫn dùng được.
-- **Nên sửa:** trên Windows, ai đổi được biến môi trường `SystemRoot` lúc chạy thì trỏ được tới `ssh-keygen` giả.
-- **Nhỏ:** `huy-duyet.json` bị hỏng thì lệnh hủy dừng mà chưa dời gói; đồng hồ hai máy lệch thì lần duyệt lại có thể bị coi là đã hủy; lời nhắc hủy sau khi ký chưa ghi đủ đường dẫn lệnh.
+- **Nên sửa:** `huy-duyet.json` bị hỏng, ví dụ do gộp git, thì lệnh hủy dừng mà chưa dời gói.
+- **Nhỏ:** đồng hồ hai máy lệch nhau thì chữ ký mới có thể bị từ chối oan, hoặc chữ ký cũ chép về sau có thể lọt; `duyet.py` không báo trước chuyện này. Một kiểu ký tự ẩn giữa hai dấu `^` chưa bị bắt. Git Bash cũ có thể bị nhận nhầm là agent.
 - **Giới hạn đã biết:** ai sửa được `ho-so/nguoi-duyet.txt` thì đổi được người duyệt. Sửa `kiem.json` trước khi duyệt thì script không biết. SKILL.md đã ghi cả hai.
 
 ## Điều lần soát này chưa làm được
