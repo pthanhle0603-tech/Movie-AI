@@ -1,0 +1,37 @@
+[ĐẠT] Cả tệp chung một mã trace, trùng tên tệp, số span liên tục
+[ĐẠT] Mỗi lần gọi mô hình một span, kể cả lần hỏng và lần bị cắt
+[ĐẠT] Lần gọi thành công nào cũng có token vào, ra, mili giây và stop_reason
+[ĐẠT] Tool nào cũng có tên, tham số, mili giây, và trỏ về đúng lần gọi đã đề xuất nó
+[ĐẠT] Dòng cuối có lý do dừng, khớp với kết quả của vòng lặp
+[ĐẠT] Hai lần chạy là hai mã trace
+[ĐẠT] Token trong vết cộng lại bằng token vòng lặp đếm
+[ĐẠT] Tool ném lỗi thì vẫn có span, có tên lỗi, và lỗi vẫn ném ra ngoài
+[ĐẠT] Giết tiến trình giữa chừng: mọi việc đã xong vẫn còn trong vết, và bị nhận ra là đứt
+[ĐẠT] Che khóa Anthropic ở giá trị, trong danh sách, ở tên khóa, giữa log
+[ĐẠT] Che khóa GitHub ở giá trị, trong danh sách, ở tên khóa, giữa log
+[ĐẠT] Che token GitHub kiểu mới ở giá trị, trong danh sách, ở tên khóa, giữa log
+[ĐẠT] Che khóa AWS ở giá trị, trong danh sách, ở tên khóa, giữa log
+[ĐẠT] Che JWT ở giá trị, trong danh sách, ở tên khóa, giữa log
+[ĐẠT] Che khóa Slack ở giá trị, trong danh sách, ở tên khóa, giữa log
+[ĐẠT] Che mật khẩu trong: password=…
+[ĐẠT] Che mật khẩu trong: "api_key": "…"
+[ĐẠT] Che mật khẩu trong: Authorization: Bearer …
+[ĐẠT] Che mật khẩu trong: postgres://an:…@db/phim
+[ĐẠT] Che mật khẩu trong: MAT_KHAU: …
+[ĐẠT] Che mật khẩu trong: --token=…
+[ĐẠT] Che giá trị của biến môi trường mang tên nhạy cảm dù không theo mẫu nào
+[ĐẠT] Che tên thư mục người dùng, giữ phần sau
+[ĐẠT] Chữ bình thường không bị che nhầm
+[ĐẠT] Mật khẩu mô hình viết vào tham số tool không xuống tới tệp vết
+[ĐẠT] 24 vết thật trong kho: không có khóa, không có tên thư mục người dùng, đều có đủ trường
+[ĐẠT] Vết sạch thì không báo lỗi gì
+[ĐẠT] Kết thúc lạ thì ra khong_ro chứ không bị bỏ qua
+[ĐẠT] Lỗi tool lạ thì ra khong_ro
+[ĐẠT] Kết quả tool bị cắt ngắn trong vết vẫn phân loại được
+[ĐẠT] Đọc lại sau khi tệp đã đổi thì không tính là đọc thừa
+[ĐẠT] Cổng ca đánh giá, không phá gì: xanh
+[ĐẠT] Cổng ca đánh giá, bỏ giới hạn lặp: đỏ
+[ĐẠT] Cổng ca đánh giá, phân loại nhầm lỗi sửa: đỏ
+[ĐẠT] Cổng ca đánh giá, host tin lời mô hình: đỏ
+[ĐẠT] Cổng ca đánh giá, thêm loại lỗi mà quên viết ca: đỏ
+36/36 mục đạt

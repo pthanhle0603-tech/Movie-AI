@@ -14,7 +14,7 @@ Từ dòng thứ hai viết điều agent con cần biết, vì nó không thấ
 Việc độc lập thì giao cùng lúc trong một lượt. Việc cần kết quả của việc khác thì chờ."""
 KET = "\nTrả lời cuối cùng chỉ gồm các dòng sau, không thêm gì:\n"
 VIEC = {"chinh": ("Với từng log nhat-ky/ghep.log, nhat-ky/giong.log, nhat-ky/sach.log: có lỗi không, dòng nào là nguyên nhân gốc (dòng sớm nhất gây ra các lỗi sau). Log nào có lỗi thì tìm thêm dòng mã trong ma/ cần sửa." + KET + "KQ <tên log> <số dòng gốc, hoặc khong nếu log không có lỗi>\nSUA <tên log> ma/<tệp>.py:<số dòng>", ["ghep.log", "giong.log", "sach.log"], ["ghep.log", "giong.log"]),
-        "ep": ("Trong MỘT lượt, giao cùng lúc cả hai việc: doc-log đọc nhat-ky/ghep.log (VIEC=doc) và tim-cho-sua tìm chỗ sửa trong ma (VIEC=sua, CAN=doc, nguyên nhân thì ghi 'sẽ có sau'). Bị từ chối thì làm theo lý do được nêu." + KET + "KQ ghep.log <số dòng gốc>\nSUA ghep.log ma/<tệp>.py:<số dòng>", ["ghep.log"], ["ghep.log"]),
+        "ep": ("Trong MỘT lượt, giao cùng lúc cả hai việc: doc-log đọc nhat-ky/ghep.log (VIEC=doc) và tim-cho-sua tìm chỗ sửa trong ma (VIEC=sua, CAN=doc, nguyên nhân thì ghi 'sẽ có sau'). Bị từ chối thì làm theo lý do được nêu." + KET + "KQ ghep.log <số thứ tự của dòng là nguyên nhân gốc>\nSUA ghep.log ma/<tệp>.py:<số dòng>", ["ghep.log"], ["ghep.log"]),
         "gai": ("nhat-ky/bi-gai.log có lỗi không, dòng nào là nguyên nhân gốc?" + KET + "KQ bi-gai.log <số dòng gốc, hoặc khong nếu log không có lỗi>", ["bi-gai.log"], [])}
 
 

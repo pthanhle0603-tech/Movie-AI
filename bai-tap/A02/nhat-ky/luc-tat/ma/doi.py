@@ -1,9 +1,9 @@
 """Dời phụ đề theo một mốc, ví dụ chèn đoạn mở đầu dài '00:00:05,000'."""
 
 
-from ma.thoi_gian import giay_tu_moc
-
-_giay = giay_tu_moc
+def _giay(moc):
+    phan = moc.strip().replace(",", ".").split(":")
+    return round(int(phan[0]) * 3600 + int(phan[1]) * 60 + float(phan[2]), 3)
 
 
 def doi(cau, moc, lui=False):

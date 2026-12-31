@@ -3,7 +3,8 @@
 import json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 import san
-sys.stdout.reconfigure(encoding="utf-8"); so = sys.argv[1]; goc = san.SKILL.parents[2] / "tap" / so
+sys.stdout.reconfigure(encoding="utf-8"); so = sys.argv[1] if len(sys.argv) == 2 else sys.exit("Cần số tập, ví dụ: python thu_chuoi_that.py 01"); goc = san.SKILL.parents[2] / "tap" / so
+if thieu := [f for f in ("xem-thu.mp4", "kiem.json") if not (goc / f).is_file()]: sys.exit(f"Thiếu {', '.join(thieu)} trong tap/{so}. Kho không chứa phim; dựng tập và chạy skill kiem-phim trước.")
 with tempfile.TemporaryDirectory() as t:
     d = Path(t) / "tap" / so; d.mkdir(parents=True); (Path(t) / "ho-so").mkdir()
     for f in ("xem-thu.mp4", "kiem.json"): shutil.copyfile(goc / f, d / f)

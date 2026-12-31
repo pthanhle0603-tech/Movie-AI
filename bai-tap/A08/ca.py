@@ -54,7 +54,7 @@ if __name__ == "__main__":
         for a, ds in g.items():
             f = CA / f"{a}.json"
             if f.exists() and json.loads(f.read_text(encoding="utf-8"))["nguon"] == "that": continue
-            _, tr, sp, kb = min(ds); ca = {"loai": a, "nguon": "that", "trace": tr, "span": sp, "kich_ban": kb}; f.write_text(json.dumps({**ca, "mong": chieu(ca)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); print("thêm ca", a)
+            _, tr, sp, kb = min(ds); ca = {"loai": a, "nguon": "that", "trace": tr, "span": sp, "kich_ban": kb, **({"dut_sau": min(ds)[0]} if a == "dut_giua_chung" else {})}; f.write_text(json.dumps({**ca, "mong": chieu(ca)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); print("thêm ca", a)
     hong = [f"[THIẾU CA] {a}: đã gặp thật {len(ds)} lần" for a, ds in g.items() if not (CA / f"{a}.json").exists()] + [f"[THIẾU CA] {a}: chưa có ca nào" for a in LOAI if not (CA / f"{a}.json").exists() and a not in g]
     for f in sorted(CA.glob("*.json")):
         ca = json.loads(f.read_text(encoding="utf-8")); r = chieu(ca); ok = r == ca["mong"] and ca["loai"] in r["loai"] and ca["loai"] == f.stem; print(f"[{'ĐẠT' if ok else 'HỎNG'}] {ca['loai']:<16} {'gặp thật, vết ' + ca['trace'][:8] if ca['nguon'] == 'that' else 'dựng sẵn'}  {r['ket']}/{r['ly_do']}")

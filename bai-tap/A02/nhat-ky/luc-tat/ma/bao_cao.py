@@ -1,9 +1,7 @@
 """Báo cáo ngắn về một tệp phụ đề."""
 
 
-from ma.thoi_gian import moc_srt
-
-_moc = moc_srt
+from ma.thoi_gian import moc_srt as _moc
 
 
 def bao_cao(cau):

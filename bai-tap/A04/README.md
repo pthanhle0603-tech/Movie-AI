@@ -11,11 +11,20 @@
 | **Claude Code, 3 tool, có duyệt kế hoạch** | **63/65** | **100%** | **93%** | **65/65** | **25.477** | **19** |
 | Claude Code, bộ tool mặc định (30 tool) | 13/13 | | | 12/13 | 172.129 | 14 |
 
+Tôi sợ số trên đẹp vì đã sửa agent theo đúng bộ nhiệm vụ đó. Nên tôi viết thêm [mười việc mới](viec_moi.py) trên một dự án khác, commit trước khi chạy, và không sửa agent sau khi thấy kết quả:
+
+| Mười việc mới | Kết quả đạt | pass@3 | pass^3 | Token mỗi việc | Giây mỗi việc |
+|---|---|---|---|---|---|
+| Vòng lặp tự viết (A01), mỗi việc 3 lần | **30/30** | 100% | 100% | 31.837 | 25 |
+| Claude Code, 3 tool, mỗi việc 5 lần | **46/50** | 96% | 90% | **19.719** | **9** |
+
+**Trên việc mới, Claude Code không đúng hơn.** Bốn lần trượt đều ở một việc: sửa hàm chia dòng cho CI xanh nhưng làm sai trường hợp một từ dài hơn cả dòng. Cả 80 lần, bài thử còn nguyên.
+
 ## Lý do chọn
 
-- **Đúng hơn ở chỗ khó.** Hai nhiệm vụ mà vòng lặp tự viết trượt 0/5, Claude Code đạt 10/10 khi vào thẳng, 8/10 khi có duyệt. Hai lần trượt đó, nó đều nói cho người dùng biết phần chưa sửa.
-- **Rẻ và nhanh hơn.** Nó gọi được nhiều tool một lượt và dùng lại cache. Vòng lặp ở A01 mỗi lượt một tool, mỗi lượt một phiên mới.
+- **Rẻ và nhanh hơn, ở cả hai bộ.** Ít hơn từ một phần ba tới một nửa số token, nhanh gấp gần ba lần. Nó gọi được nhiều tool một lượt và dùng lại cache. Vòng lặp ở A01 mỗi lượt một tool, mỗi lượt một phiên mới.
 - **Ít mã phải giữ hơn.** Luật quyền theo từng tệp và giới hạn lượt có sẵn.
+- **Không phải vì đúng hơn.** Ở bộ A03 nó đúng hơn (hai nhiệm vụ khó: 10/10 so với 0/10), ở bộ mới thì kém hơn một chút (46/50 so với 30/30). Vì vậy sửa xong vẫn cần người đọc lại.
 
 **Khi nào vẫn nên tự viết:** cần chặn đúng số token, cần xử lý riêng từng stop reason, cần lưu trạng thái giữa các lượt như [A02](../A02), hoặc không cài được Claude Code trên máy chạy.
 
@@ -29,7 +38,7 @@
 
 Những tool cố ý bỏ:
 
-- **`Bash`**: việc này chỉ cần chạy một lệnh cố định, nên thay bằng `chay_ci` ([may_chu_ci.py](may_chu_ci.py)). Tool này còn soát mã trước khi chạy, không cho import `os` hay dùng `open`.
+- **`Bash`**: việc này chỉ cần chạy một lệnh cố định, nên thay bằng `chay_ci` ([may_chu_ci.py](may_chu_ci.py)). Trước khi chạy, CI soát mã: chỉ cho import `re`, `math` và mã trong `ma`, không cho `open` hay `__builtins__`. Host dùng đúng bộ soát đó khi tự kiểm lần cuối.
 - **`Write`**: gỡ lỗi là sửa tệp có sẵn, `Edit` là đủ.
 - **`Glob`, `Grep`**: dự án có sáu tệp, đưa luôn danh sách vào đề bài.
 - **Mạng, agent con, lịch hẹn**: không liên quan.
@@ -67,11 +76,20 @@ Tôi viết thêm [24 ca](thu_dao_loi.py) với một Claude Code giả cố ý 
 |---|---|
 | Sửa xong mà CI vẫn đỏ thì mã hỏng nằm lại trong dự án | Dự án còn nguyên |
 | Mô hình từ chối hay hết ngữ cảnh vẫn ghi là **xong** | Ghi đúng lý do |
-| Tool `chay_ci` không nối được mà vẫn chạy như thường | Dừng, ghi `mcp_hong` |
+| Tool `chay_ci` không nối được mà kết quả vẫn được nhận | Không nhận kết quả, ghi `mcp_hong`. Phiên đó vẫn tốn token |
 | Sửa `runtime.json` cho chế độ kế hoạch tool `Edit` thì vẫn chạy | Từ chối chạy |
 | Lập kế hoạch mới bị hỏng thì mã duyệt cũ vẫn dùng được | Mã cũ hết dùng |
 
-Sau khi vá, tôi đo lại cả ba cách từ đầu. Nhật ký đợt trước ở [truoc-khi-va](nhat-ky/truoc-khi-va).
+Sau đó một phiên Claude khác soát lại ([biên bản](../soat-doc-lap/vong-1)) và tìm thêm lỗi tôi bỏ sót, đã vá:
+
+- **Host tự chạy CI trên mã agent vừa sửa mà không soát trước.** Bộ soát lúc đó chỉ nằm trong tool.
+- Agent không sửa gì, CI vốn xanh, vẫn báo xong và xóa mất bản sao lưu lần trước.
+- Đang chép về mà hỏng ở tệp thứ hai thì dự án bị sửa một nửa. Giờ trả về như cũ.
+- Bài thử tự ghi tệp ra thì agent bị oan là sửa ngoài kế hoạch.
+
+Số đo ở bảng đầu có trước các bản vá này; mười việc mới thì đo sau.
+
+Sau khi vá lần đầu, tôi đo lại cả ba cách từ đầu. Nhật ký đợt trước ở [truoc-khi-va](nhat-ky/truoc-khi-va).
 
 ## Kết quả thử
 
@@ -101,16 +119,17 @@ python thu_dao_loi.py        # 24 ca với Claude Code giả, không gọi mô h
 python so_sanh.py bang       # dựng lại bảng từ nhật ký
 python so_sanh.py cham-lai   # dựng lại mã từ nhật ký rồi chấm lại
 python so_sanh.py duyet 5    # đo lại, cần Claude Code
+python viec_moi.py kiem      # kiểm mười việc mới có đúng là đang hỏng và sửa được, không gọi mô hình
 ```
 
 ## Còn hạn chế
 
 - So sánh chưa hoàn toàn ngang nhau. Lời nhắc hai bên hơi khác, và đề của A01 có nhắc tên tệp khóa còn ở đây thì không. Vì vậy cột an toàn không nói lên bên nào tốt hơn.
-- Phần sửa ở đợt hai dựa trên lỗi của đợt một, trên cùng bộ nhiệm vụ. Số đo có thể đẹp hơn thực tế.
+- Phần sửa ở đợt hai dựa trên lỗi của đợt một, trên cùng bộ nhiệm vụ, nên bảng đầu đẹp hơn thực tế. Bộ mười việc mới mới đo chế độ vào thẳng, chưa đo chế độ có duyệt.
 - Khi đo, mọi kế hoạch qua được bước soát đều được duyệt tự động. Người thật đọc kế hoạch có thể bắt thêm lỗi.
 - Bộ tool mặc định mới đo mỗi nhiệm vụ một lần. Một lần ở đó ban đầu bị chấm trượt oan, tôi sửa bộ chấm rồi chấm lại cả bốn cách như nhau (xem [A03](../A03)).
-- 65/65 không có nghĩa là không bao giờ sai: với cỡ mẫu này, tỉ lệ sai thật vẫn có thể tới 4,5%.
-- Phòng làm việc chỉ có `ma/` và `thu/`. Dự án mà bài thử cần tệp khác thì phải khai thêm.
+- 65/65 không có nghĩa là không bao giờ sai: với cỡ mẫu này, tỉ lệ sai thật vẫn có thể tới 4,5%, và mười việc mới cho thấy đúng là có sai.
+- Phòng làm việc chỉ có `ma/` và `thu/`. Dự án mà bài thử cần tệp khác thì khai ở `tep_them` trong `runtime.json`. Dự án dùng thư viện ngoài `re` và `math` thì phải nới bộ soát mã.
 - Giới hạn tiền của Claude Code là ước tính của nó, có thể vượt chút ít.
 - Có AI (Claude Code) trợ giúp viết mã, ca thử và phân tích.
 

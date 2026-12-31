@@ -1,9 +1,6 @@
 """Đọc phụ đề .srt hoặc .vtt thành danh sách câu."""
 
-
-def _giay(moc):
-    gio, phut, giay = moc.strip().replace(",", ".").split(":")
-    return round(int(gio) * 3600 + int(phut) * 60 + float(giay), 3)
+from ma.thoi_gian import doc_giay
 
 
 def doc(noi_dung):
@@ -14,5 +11,5 @@ def doc(noi_dung):
         if i is None:
             continue
         dau, cuoi = dong[i].split(" --> ")
-        cau.append({"bat_dau": _giay(dau), "ket_thuc": _giay(cuoi), "chu": "\n".join(dong[i + 1:])})
+        cau.append({"bat_dau": doc_giay(dau), "ket_thuc": doc_giay(cuoi), "chu": "\n".join(dong[i + 1:])})
     return cau

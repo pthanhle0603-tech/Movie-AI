@@ -1,9 +1,7 @@
 """Xuất phụ đề .srt."""
 
 
-from ma.thoi_gian import moc_srt
-
-_moc = moc_srt
+from ma.thoi_gian import moc_srt as _moc
 
 
 def xuat(cau):
