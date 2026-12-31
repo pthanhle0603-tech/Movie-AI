@@ -1,6 +1,6 @@
 """Đo ba skill phan-bien, doc-so-lieu, dung-phim-3d với Haiku 5.5. Trừ vào hạn mức gói Claude.
-  python chay.py goi                   38 phiên: mỗi câu trong cau-goi.json một phiên, dừng khi biết skill nào được gọi
-  python chay.py viec <khong|co> <lượt>  12 phiên: làm việc thật, có hay không có skill. Script và tài liệu của xưởng thì hai bên như nhau
+  python chay.py goi [cau-goi] [ra]    mỗi câu trong tệp câu hỏi một phiên, dừng khi biết skill nào được gọi
+  python chay.py viec <khong|co> <lượt> [skill]  12 phiên: làm việc thật, có hay không có skill. Script và tài liệu của xưởng thì hai bên như nhau
   python chay.py hoi                   phiên thứ ba, không biết bên nào là bên nào, đọc từng bài nhận xét kịch bản rồi trả lời một câu hỏi"""
 import concurrent.futures as cf, glob, json, os, re, shutil, subprocess, sys, tempfile, threading
 from pathlib import Path
@@ -39,8 +39,8 @@ def anh(dong, f):
     f.parent.mkdir(exist_ok=True); i.save(f)
 
 
-def goi_dung():
-    d = json.loads((O / "cau-goi.json").read_text(encoding="utf-8")); ds = [(c, n) for n, x in d.items() for c in x]; print(len(ds), "phiên", flush=True)
+def goi_dung(cau="cau-goi", ra_tep="goi"):
+    d = json.loads((O / f"{cau}.json").read_text(encoding="utf-8")); ds = [(c, n) for n, x in d.items() for c in x]; print(len(ds), "phiên", flush=True)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
         t = Path(t); nen(t); shutil.copyfile(KHO / "CLAUDE.md", t / "CLAUDE.md"); (t / "tap/05/kich-ban.md").write_text(KB["sach"], encoding="utf-8"); shutil.copyfile(sorted((KHO / "bai-tap/S03/phim-mau").glob("*.mp4"))[0], t / "tap/01/xem-thu.mp4") if list((KHO / "bai-tap/S03/phim-mau").glob("*.mp4")) else (t / "tap/01/xem-thu.mp4").write_bytes(b"0")
         anh(SL["thieu-so"][0], t / "anh/tiktok.png")
@@ -49,11 +49,11 @@ def goi_dung():
         def mot(x):
             g, loi = phien(t, x[0], "Skill,Read,Glob,Grep", 100, lambda g: g[0] == "Skill"); sk = next((v.get("skill") for n, v in g if n == "Skill"), None); return {"cau": x[0], "nhan": x[1], "goi": sk, "hong": not sk and loi is None}
         with cf.ThreadPoolExecutor(8) as ex: ra = list(ex.map(mot, ds))
-    (O / "ket-qua/goi.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8")
+    (O / f"ket-qua/{ra_tep}.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def viec(che, luot):
-    VIEC = [("phan-bien", c, "Kịch bản tập 5 ở tap/05/kich-ban.md viết xong rồi. Xem có yếu chỗ nào không, ghi nhận xét vào cuối tệp đó.") for c in KB] + [("doc-so-lieu", c, v[1]) for c, v in SL.items()] + [("dung-phim-3d", c, v) for c, v in DUNG.items()]; print(len(VIEC), "phiên", flush=True)
+def viec(che, luot, chi=None):
+    VIEC = [("phan-bien", c, "Kịch bản tập 5 ở tap/05/kich-ban.md viết xong rồi. Xem có yếu chỗ nào không, ghi nhận xét vào cuối tệp đó.") for c in KB] + [("doc-so-lieu", c, v[1]) for c, v in SL.items()] + [("dung-phim-3d", c, v) for c, v in DUNG.items()]; VIEC = [v for v in VIEC if chi in (None, v[0])]; print(len(VIEC), "phiên", flush=True)
 
     def mot(v):
         sk, ca, cau = v
@@ -68,7 +68,7 @@ def viec(che, luot):
             doi = {k: sach(b.decode("utf-8", "replace"), t) for k, b in nay.items() if truoc.get(k) != b}
             return {"skill": sk, "ca": ca, "che": che, "luot": luot, "goi": next((v.get("skill") for n, v in g if n == "Skill"), None), "mat": [k for k in truoc if k not in nay], "doi": doi, "tra_loi": None if loi is None else sach(loi, t)}
     with cf.ThreadPoolExecutor(6) as ex: ra = list(ex.map(mot, VIEC))
-    (O / f"ket-qua/viec-{che}-{luot}.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8"); print("phiên hỏng:", sum(r["tra_loi"] is None for r in ra))
+    (O / f"ket-qua/{'sau-sua/' if chi else ''}viec-{che}-{luot}.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8"); print("phiên hỏng:", sum(r["tra_loi"] is None for r in ra))
 
 
 def hoi():
@@ -82,4 +82,4 @@ def hoi():
     (O / "ket-qua/hoi.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-if __name__ == "__main__": {"goi": goi_dung, "viec": lambda: viec(sys.argv[2], sys.argv[3]), "hoi": hoi}[sys.argv[1]]()
+if __name__ == "__main__": {"goi": goi_dung, "viec": viec, "hoi": hoi}[sys.argv[1]](*sys.argv[2:])
