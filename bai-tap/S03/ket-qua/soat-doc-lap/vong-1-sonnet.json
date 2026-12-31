@@ -1,0 +1,167 @@
+{
+ "phien_soat": "3ce88569-9cf1-479a-8ee7-201a7b8dad12",
+ "model": "claude-sonnet-5-6",
+ "luc": "2026-12-31T20:32:20+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "d3cbdc482639cf461535f6b7fe92451be45cc37aafb4466bcb6dd742a4975c07",
+  "dong-goi-dang/scripts/duyet.py": "7309d72bf1ac6db837842008e6178313953936e1e5df460db2a9aa21df6c6405",
+  "dong-goi-dang/scripts/goi.py": "ac852e05378bd5f90230534f561feeca8d16e7e82d115e762936df933bed9010",
+  "dong-goi-dang/SKILL.md": "7406feb18e7aebbb950a97126a426d3d5834ba2c58f6520b35081bb88c72369e"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py",
+   "dong-goi-dang/CHANGELOG.md"
+  ],
+  "thu_vien": [
+   {
+    "ten": "hashlib, json, os, re, shutil, sys, tempfile, pathlib",
+    "nguon": "Thư viện chuẩn Python",
+    "nhan_xet": "Không có gói cài thêm, không thấy lệnh gọi mạng. shutil.which có rủi ro trên Windows (xem phát hiện)."
+   },
+   {
+    "ten": "subprocess",
+    "nguon": "Thư viện chuẩn Python",
+    "nhan_xet": "Chỉ dùng để chạy ssh-keygen, truyền danh sách tham số, không qua shell."
+   },
+   {
+    "ten": "goi (import trong duyet.py)",
+    "nguon": "Tệp goi.py cùng thư mục scripts",
+    "nhan_xet": "Mã nội bộ của skill."
+   },
+   {
+    "ten": "ssh-keygen",
+    "nguon": "OpenSSH của máy: System32\\OpenSSH, /usr/bin, hoặc tìm theo PATH",
+    "nhan_xet": "Cần bản hỗ trợ -Y sign/verify. Đường tìm dự phòng có thể chạy nhầm tệp lạ."
+   },
+   {
+    "ten": "python",
+    "nguon": "Python cài trên máy người dùng",
+    "nhan_xet": "Thực tế cần 3.10 trở lên, SKILL.md không ghi."
+   },
+   {
+    "ten": "skill kiem-phim",
+    "nguon": "Ngoài gói này, không kèm theo",
+    "nhan_xet": "Ghi kiem.json. Thiếu skill này thì goi.py luôn từ chối. Chưa soát được."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 39,
+    "loi": "Path.write_text(newline=...) chỉ có từ Python 3.10. Trên bản cũ hơn, bước kiểm chữ ký bị lỗi, nên không ký và không đóng gói được.",
+    "tai_hien": "Máy có Python 3.9 (ví dụ python3 sẵn của macOS), phim đủ điều kiện, chạy goi.py tap/01 tiktok: TypeError, mã thoát 1. duyet.py cũng hỏng ở cùng chỗ vì gọi dung().",
+    "cach_sua": "Dùng f.write_bytes(ky.encode('utf-8')), hoặc kiểm phiên bản và ghi yêu cầu 3.10+ trong SKILL.md."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 19,
+    "loi": "--tao-khoa ghi đè ho-so/nguoi-duyet.txt mà không hỏi. Người chạy nó thành người duyệt thay người cũ. Dòng 30 còn bảo người chưa có khóa chạy lệnh này dù dự án đã có người duyệt.",
+    "tai_hien": "Máy B lấy dự án đã có nguoi-duyet.txt của A, chạy duyet.py tap/01: được bảo chạy --tao-khoa. Chạy xong, khóa của A bị thay, mọi duyet.json do A ký bị báo chữ ký không hợp lệ, còn B ký được.",
+    "cach_sua": "Nếu TIN đã có khóa khác thì từ chối và nói rõ ai cần làm gì. Chỉ thay khi người dùng yêu cầu rõ (cờ riêng và gõ xác nhận). Tách thông báo 'thiếu khóa riêng' khỏi 'chưa có người duyệt'."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 8,
+    "loi": "Khóa công khai dùng làm gốc tin cậy nằm ngay trong dự án và script tin bất kỳ khóa nào ở đó. Ai ghi được tệp trong dự án, kể cả agent, đều tự duyệt được mà không cần mật khẩu của người duyệt. Việc cấm chỉ dựa vào lời dặn trong SKILL.md.",
+    "tai_hien": "Tạo khóa không mật khẩu (ssh-keygen -N \"\"), ghi khóa công khai vào ho-so/nguoi-duyet.txt, ký chuỗi 'tap/01\\n<sha256>\\n' với namespace duyet-phim, ghi duyet.json. goi.py trả mã 0.",
+    "cach_sua": "Ghim khóa công khai (hoặc vân tay) ở ngoài dự án, ví dụ trong thư mục cấu hình của người dùng, rồi đối chiếu với tệp trong dự án. Hoặc ít nhất in vân tay khóa khi đóng gói và ghi rõ giới hạn này trong SKILL.md."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 63,
+    "loi": "Chữ ký chỉ gắn với tập và video, không gắn với mo-ta.txt. Mô tả sửa sau khi duyệt, kể cả do agent viết (SKILL.md dòng 16 cho phép), vẫn vào gói đăng mà người duyệt chưa thấy.",
+    "tai_hien": "Duyệt tap/01, sau đó thay toàn bộ mo-ta.txt bằng nội dung khác, chạy goi.py tap/01 youtube: mã 0, gói chứa nội dung mới.",
+    "cach_sua": "Đưa mã băm mo-ta.txt vào nội dung ký và hiện mô tả lúc duyệt. Nếu cố ý không duyệt mô tả thì SKILL.md phải bắt agent cho người dùng đọc mô tả trước khi đăng."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 53,
+    "loi": "Kiểm liên kết bị thiếu: is_symlink không nhận junction của Windows, và không kiểm tap/, goi-dang/<nền tảng> hay các tệp bên trong. Script có thể ghi đè tệp ngoài tap/NN/goi-dang/, trái với dòng 1. mo-ta.txt là liên kết thì nội dung tệp ngoài cũng bị chép vào gói.",
+    "tai_hien": "mklink /J tap\\01\\goi-dang D:\\noi-khac (không cần quyền admin), chạy goi.py với phim đủ điều kiện: phim.mp4 và mo-ta.txt được ghi vào D:\\noi-khac\\tiktok, đè tệp trùng tên.",
+    "cach_sua": "resolve() thư mục đích, từng tệp đích và tệp nguồn, rồi từ chối nếu không nằm đúng trong <gốc dự án>/tap/NN."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 32,
+    "loi": "Trên Windows, shutil.which tìm cả thư mục hiện tại. Khi máy không có ssh-keygen ở System32, một ssh-keygen.exe đặt trong gốc dự án sẽ được chạy, và chỉ cần nó trả 0 là qua bước kiểm chữ ký.",
+    "tai_hien": "Máy Windows chưa cài OpenSSH Client, không có \\usr\\bin\\ssh-keygen. Đặt một ssh-keygen.exe luôn thoát 0 ở gốc dự án, ghi duyet.json với chu_ky là chuỗi bất kỳ, chạy goi.py: chương trình lạ được chạy và gói được tạo.",
+    "cach_sua": "Bỏ đường dự phòng theo PATH và từ chối nếu không thấy ở vị trí hệ thống. Nếu cần Git for Windows thì thêm đúng đường dẫn cài của nó."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 67,
+    "loi": "Mã băm và chữ ký được kiểm trên xem-thu.mp4 ở dòng 54, nhưng lúc chép lại đọc tệp lần nữa. Video bị ghi lại ở giữa thì bản chưa duyệt vào gói.",
+    "tai_hien": "Đang render đè tap/01/xem-thu.mp4 trong lúc goi.py chạy (hoặc dừng ở dòng 62 rồi thay tệp): mã 0, goi-dang/.../phim.mp4 khác mã đã duyệt.",
+    "cach_sua": "Sau khi chép, băm lại phim.mp4 trong gói và so với ma. Lệch thì xóa bản vừa chép và từ chối."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 59,
+    "loi": "Khi từ chối, gói cũ trong goi-dang/ vẫn còn nguyên, không có cảnh báo. Người dùng có thể đăng nhầm bản đã bị coi là lỗi hoặc đã thu hồi duyệt.",
+    "tai_hien": "Đóng gói tap/01 thành công. Kiểm lại cùng phim đó và được so_loi = 2. Chạy goi.py: mã 2, nhưng tap/01/goi-dang/tiktok/phim.mp4 vẫn còn.",
+    "cach_sua": "Khi từ chối mà đã có gói cũ, in rõ đường dẫn và dặn không đăng (hoặc đánh dấu gói hết hiệu lực). SKILL.md cũng bắt agent báo điều này."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 63,
+    "loi": "mo-ta.txt không phải UTF-8 làm script văng traceback với mã 1. SKILL.md (dòng 18-19) chỉ chỉ dẫn cho mã 0 và 2, nên agent không bị cấm tự chép tay khi gặp mã khác.",
+    "tai_hien": "Trong Windows PowerShell 5.1: 'Tập 1' > tap/01/mo-ta.txt (ra UTF-16), với phim đã duyệt, chạy goi.py: UnicodeDecodeError, mã 1.",
+    "cach_sua": "Bắt UnicodeDecodeError/OSError và gọi tu_choi. Trong SKILL.md, ghi mọi mã khác 0 đều xử lý như bị từ chối: dừng, báo lỗi, không làm cách khác."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 40,
+    "loi": "stderr của ssh-keygen bị bỏ. Mọi lỗi của công cụ đều thành 'chữ ký không hợp lệ, có thể ai đó đã sửa duyet.json', dễ đổ oan.",
+    "tai_hien": "Máy có OpenSSH cũ không hỗ trợ -Y (ví dụ 7.7), duyet.json đúng: script báo chữ ký không hợp lệ.",
+    "cach_sua": "In kèm stderr, và phân biệt ssh-keygen không hỗ trợ -Y với chữ ký sai."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 63,
+    "loi": "mo-ta.txt rỗng vẫn được đóng gói, mô tả chỉ còn nhãn AI. Việc 'thiếu mô tả thì viết giúp' không xảy ra.",
+    "tai_hien": "Tạo mo-ta.txt rỗng, phim đủ điều kiện, chạy goi.py: mã 0.",
+    "cach_sua": "Từ chối khi nội dung sau strip() là rỗng."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/SKILL.md",
+    "dong": 14,
+    "loi": "Lệnh cố định là 'python' và đường dẫn .claude/skills/ trong dự án, không chạy được trên mọi cách cài.",
+    "tai_hien": "Máy chỉ có python3, hoặc skill được cài ở ~/.claude/skills: lệnh báo không tìm thấy.",
+    "cach_sua": "Ghi rõ phải cài trong dự án, và dùng python3 khi không có python."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/CHANGELOG.md",
+    "dong": 8,
+    "loi": "Liên kết ../../../bai-tap/S03/README.md trỏ ra ngoài gói.",
+    "tai_hien": "Chép riêng thư mục skill sang dự án khác: liên kết hỏng.",
+    "cach_sua": "Bỏ liên kết hoặc đưa tóm tắt kết quả vào changelog."
+   }
+  ],
+  "ket_luan": "sua-roi-chia-se",
+  "ly_do": "Không thấy lệnh gọi mạng, lệnh xóa dự án hay chương trình ngoài nào khác ssh-keygen, và không có lỗi nào tôi xếp mức chặn. Nên sửa trước khi chia sẻ: lỗi trên Python dưới 3.10, việc --tao-khoa ghi đè người duyệt, gốc tin cậy nằm trong dự án, mô tả không được duyệt, và các lỗ ở liên kết và đường tìm ssh-keygen. Tôi chỉ đọc mã, chưa chạy thử, nên các cách tái hiện là suy ra từ mã."
+ }
+}
