@@ -1,0 +1,117 @@
+{
+ "phien_soat": "4c199667-92c7-481c-9295-6d1262e55d8a",
+ "model": "claude-sonnet-5-6",
+ "luc": "2026-12-31T20:37:06+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "d5267460f18738e17baff2ffa5867323cbfc8a597e7864adbcbec4fad77946c8",
+  "dong-goi-dang/scripts/duyet.py": "4cff1307eadf864d8ba036b7fdf1da56a1cac0fba180cd7a2a176d4ad2f45295",
+  "dong-goi-dang/scripts/goi.py": "5a2bfa67384dacf325a5bc3b0542f7102b1c990113b59eadf13255fe0fba6f81",
+  "dong-goi-dang/SKILL.md": "d5fc05dc39af2c20366d746665b88dcb0cc3a1a9c28878e07e8b67744dd857ca"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py",
+   "dong-goi-dang/CHANGELOG.md"
+  ],
+  "thu_vien": [
+   {
+    "ten": "base64, hashlib, json, os, re, subprocess, sys, tempfile, pathlib",
+    "nguon": "Thư viện chuẩn Python",
+    "nhan_xet": "Không cần cài thêm, không thấy lệnh gọi mạng. Riêng pathlib.resolve() cư xử khác trên Python 3.9 Windows (xem phát hiện)."
+   },
+   {
+    "ten": "goi (duyet.py import goi.py)",
+    "nguon": "Tệp trong chính skill, scripts/goi.py",
+    "nhan_xet": "Mã nội bộ. Khi import, Python có thể ghi __pycache__ vào thư mục scripts."
+   },
+   {
+    "ten": "ssh-keygen",
+    "nguon": "OpenSSH của hệ điều hành: %SystemRoot%\\System32\\OpenSSH\\ssh-keygen.exe hoặc /usr/bin/ssh-keygen, bản 8.1 trở lên",
+    "nhan_xet": "Dùng để tạo khóa, ký và kiểm chữ ký. Rủi ro: đường dẫn /usr/bin trên Windows, Python 32-bit không thấy System32, ssh-agent ký không hỏi mật khẩu (xem phát hiện)."
+   },
+   {
+    "ten": "python / python3",
+    "nguon": "Trình thông dịch người dùng tự cài, gọi qua PATH",
+    "nhan_xet": "Skill không kiểm phiên bản. Yêu cầu khai báo là 3.9 trở lên."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 44,
+    "loi": "Dấu khóa in ra không chắc là của khóa đã ký. dau_khoa() chỉ lấy khóa đầu tiên trong nguoi-duyet.txt, còn ssh-keygen -Y verify (dòng 60) chấp nhận mọi dòng có principal nguoi-duyet. Việc đối chiếu dấu khóa mà SKILL.md dòng 28 hứa vì thế bị vượt qua. duyet.py dòng 18 và 41 cũng chỉ xét khóa đầu.",
+    "tai_hien": "Giữ dòng 1 là khóa người duyệt thật. Thêm dòng 2 `nguoi-duyet ssh-ed25519 <khóa B>`. Ký phim bằng khóa B (ssh-keygen -Y sign -n duyet-phim) rồi ghi duyet.json. goi.py in XONG kèm dấu khóa của người duyệt thật.",
+    "cach_sua": "Bắt nguoi-duyet.txt có đúng một dòng, đúng dạng `nguoi-duyet ssh-ed25519 <base64>`, không thì từ chối. Kiểm chữ ký và tính dấu khóa từ cùng nội dung đã đọc đó."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 39,
+    "loi": "Trên Python 3.9 Windows, resolve() trả nguyên đường dẫn tương đối khi không thành phần nào của đường dẫn tồn tại (bpo-38671). Dự án chưa có ho-so/ vì thế bị báo nhầm là liên kết, và duyet.py --tao-khoa (dòng 34) không bao giờ tạo được khóa. Trái với yêu cầu '3.9 trở lên' ở SKILL.md dòng 26.",
+    "tai_hien": "Windows, Python 3.9, dự án có tap/ nhưng chưa có ho-so/. Chạy `python .../duyet.py --tao-khoa`, kết quả là 'TỪ CHỐI: ho-so/nguoi-duyet.txt là liên kết trỏ ra chỗ khác'. Suy từ mã CPython 3.9, chưa chạy thử.",
+    "cach_sua": "So `os.path.realpath(Path.cwd() / p)` với `os.path.join(os.path.realpath(Path.cwd()), p)`, tức luôn đưa vào đường dẫn tuyệt đối, rồi thử lại trên 3.9."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 74,
+    "loi": "Cảnh báo gói cũ chỉ xét nền tảng đang gọi. Gói cũ của nền tảng khác vẫn nằm đó mà không được nhắc. Gọi sai tên nền tảng (dòng 69) thì không nhắc gói nào.",
+    "tai_hien": "Đóng gói tap/01 cho tiktok, sau đó sửa xem-thu.mp4, rồi chạy `goi.py tap/01 youtube`. Script từ chối nhưng không nhắc goi-dang/tiktok/ chứa bản cũ.",
+    "cach_sua": "Ngay sau khi xác nhận tập hợp lệ, quét cả ba thư mục goi-dang/* và đưa mọi gói đang có vào GOI_CU."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 90,
+    "loi": "Ghi gói không nguyên khối. Lỗi giữa chừng để lại phim mới đi với mô tả cũ, hoặc tệp bị cụt. Script thoát mã 1 nên cũng không in cảnh báo gói cũ.",
+    "tai_hien": "Đã có gói tiktok. Đặt goi-dang/tiktok/mo-ta.txt thành chỉ đọc, sửa phim và mô tả, duyệt lại, chạy goi.py. phim.mp4 bị thay, ghi mo-ta.txt ném PermissionError, gói còn lại là một cặp chưa ai duyệt.",
+    "cach_sua": "Ghi cả hai tệp vào thư mục tạm trong goi-dang/ rồi mới đổi tên vào chỗ. Bắt OSError, xóa phần dở và gọi tu_choi."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 48,
+    "loi": "Lời hứa 'agent không ký được vì cần mật khẩu' (dòng 1) sai khi khóa đã nạp vào ssh-agent: ssh-keygen -Y sign dùng agent và không hỏi mật khẩu. Dịch vụ ssh-agent của Windows còn giữ khóa qua khởi động lại. khong_mat_khau() không phát hiện được trường hợp này.",
+    "tai_hien": "Người duyệt chạy `ssh-add ~/.ssh/duyet-phim`. Sau đó một tiến trình không có terminal chạy `ssh-keygen -Y sign -f ~/.ssh/duyet-phim -n duyet-phim loi` và ghi duyet.json. Không bị hỏi mật khẩu, goi.py chấp nhận. Suy từ hành vi OpenSSH, chưa chạy thử.",
+    "cach_sua": "Trong tao_khoa và lúc ký, chạy ssh-add -L và từ chối nếu khóa duyệt đang nằm trong agent. Ghi rõ trong SKILL.md là không ssh-add khóa này. Muốn chặn chắc thì dùng khóa FIDO (ed25519-sk), phải chạm thiết bị mới ký."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 44,
+    "loi": "Mô tả được in thô ra terminal. Mã điều khiển ANSI có thể giấu một phần chữ, nên người duyệt ký cả nội dung mình không thấy.",
+    "tai_hien": "mo-ta.txt chứa `Tập 1\\x1b[8m nội dung ẩn\\x1b[0m` (ký tự ESC thật). Trên terminal hỗ trợ SGR 8, phần giữa bị ẩn nhưng vẫn được ký và chép vào gói.",
+    "cach_sua": "Trong doc_mo_ta, từ chối ký tự điều khiển và ký tự định dạng, trừ xuống dòng, tab và ZWJ cho emoji."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 50,
+    "loi": "Trên Windows không có OpenSSH Client, script thử tiếp /usr/bin/ssh-keygen, tức \\usr\\bin\\ở gốc ổ đĩa hiện tại. Đây không phải bản của hệ điều hành, trái với docstring dòng 49.",
+    "tai_hien": "Máy Windows thiếu System32\\OpenSSH, dự án ở D:. Đặt D:\\usr\\bin\\ssh-keygen (tệp bất kỳ) và D:\\usr\\bin\\ssh-keygen.exe (bản giả luôn trả 0). Script chạy bản giả và chữ ký nào cũng qua. Suy từ mã, chưa chạy thử.",
+    "cach_sua": "Chọn đúng một đường dẫn theo os.name: 'nt' dùng System32, còn lại dùng /usr/bin."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 50,
+    "loi": "Python 32-bit trên Windows 64-bit bị chuyển hướng System32 sang SysWOW64, nên báo không có ssh-keygen dù máy đã cài.",
+    "tai_hien": "Windows 64-bit đã cài OpenSSH Client, chạy goi.py bằng Python 32-bit với một tập đủ điều kiện. Kết quả là 'máy không có ssh-keygen của hệ điều hành'.",
+    "cach_sua": "Thêm %SystemRoot%\\Sysnative\\OpenSSH\\ssh-keygen.exe vào danh sách đường dẫn thử trên Windows."
+   }
+  ],
+  "ket_luan": "sua-roi-chia-se",
+  "ly_do": "Còn một lỗi chặn: nguoi-duyet.txt có thêm khóa thứ hai thì chữ ký của khóa đó được nhận, trong khi script vẫn in dấu khóa của người duyệt thật. Sửa lỗi này trước khi chia sẻ; các lỗi còn lại nên sửa nhưng không chặn. Tôi chỉ đọc mã, chưa chạy script nào, nên mọi cách tái hiện đều suy từ mã và cần chạy thử để xác nhận. Tôi không mở các liên kết trong CHANGELOG."
+ }
+}
