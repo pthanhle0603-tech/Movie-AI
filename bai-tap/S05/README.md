@@ -4,7 +4,9 @@
 
 Dọn dẹp là việc dễ gây hỏng nhất trong xưởng: gõ nhầm một lệnh là mất kịch bản hay phim. Vì vậy agent không được tự chọn tệp hay tự nghĩ lệnh xóa. Nó chỉ gọi được ba lệnh có sẵn.
 
-## Bảng quyền
+**Quyền và mức tự do của mọi script trong xưởng (26 script):** [QUYEN-SCRIPT.md](QUYEN-SCRIPT.md). `soat_quyen_script.py` so bảng đó với mã, khai thiếu hay khai sai thì báo lỗi.
+
+## Bảng quyền của don-dep
 
 | Quyền | Mức | Vì sao cần |
 |---|---|---|
@@ -76,6 +78,7 @@ Chi tiết: [bang-ket-qua.md](bang-ket-qua.md), bản ghi từng phiên trong [k
 ## Chạy lại
 
 ```
+python soat_quyen_script.py       # so bảng quyền của mọi script với mã
 python thu_script.py              # thử script, chỉ cần Python 3
 python cham.py                    # lập lại bảng từ ket-qua/
 python chay.py v5 1 haiku         # trò chuyện với agent thật

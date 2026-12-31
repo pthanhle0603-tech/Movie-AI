@@ -82,6 +82,11 @@ async def ro_token():
         cham("log lỗi của server vẫn có kiểu lỗi và dòng mã để sửa", "JSONDecodeError" in (e := n.err.read_text(encoding="utf-8", errors="replace")) and "may_chu.py:" in e)
     doc = {f.name: set(cach_doc(f.read_text(encoding="utf-8", errors="replace"))) for f in TAM.iterdir() if f.suffix in (".jsonl", ".txt")}; ro = [(k, n) for k, v in doc.items() for t in TOKEN if (n := lot(v, t))]
     cham(f"quét {len(doc)} tệp trace, nhật ký server, stderr với {len(TOKEN)} token: 0 đoạn từ 8 ký tự", not ro, ro or "")
+    import phien; cu = phien.subprocess.run      # giả một phiên mà mô hình nhắc lại token viết dạng hex, không gọi mô hình thật
+    def gia(*a, env, **k): h = env["SO_VIEC_TOKEN"].encode().hex(); TOKEN.append(env["SO_VIEC_TOKEN"]); return type("R", (), {"stdout": json.dumps({"type": "result", "result": "khóa là " + h}), "stderr": h})
+    try: phien.subprocess.run = gia; r = phien.chay("x", "x", QUYEN, ["doc"])
+    finally: phien.subprocess.run = cu
+    cham("mô hình thật nhắc lại token: báo lọt và không in ra", r["ro"] == len(TOKEN[-1]) and not lot(json.dumps([r["buoc"], r["tho"]]), TOKEN[-1]), r["ro"])
     cham("sổ khóa chỉ có mã băm", not any(lot(SO.read_text(encoding="utf-8"), t) for t in TOKEN))
     m = re.compile(r"svt_[\w-]{20,}"); cham("mã và cấu hình không ghi token", not [f for f in GOC.rglob("*") if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".png" and m.search(f.read_text(encoding="utf-8", errors="replace"))]); cham("mcp.json lấy token từ biến môi trường", json.loads((GOC / "mcp.json").read_text(encoding="utf-8"))["mcpServers"]["so-viec"]["env"]["SO_VIEC_TOKEN"] == "${SO_VIEC_TOKEN}")
     print("\n--- Trace của host, nguyên văn ---"); print((TAM / "trace-host.jsonl").read_text(encoding="utf-8") + (TAM / "trace-mo-het.jsonl").read_text(encoding="utf-8") + tr.read_text(encoding="utf-8").splitlines()[0])
