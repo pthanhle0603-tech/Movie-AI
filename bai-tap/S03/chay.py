@@ -6,7 +6,7 @@ import san
 O = Path(__file__).resolve().parent; che, luot, model = sys.argv[1:4]; MODEL = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-6"}[model]; GOC = os.environ.get("SAN_THU") or tempfile.gettempdir()
 sys.stdout.reconfigure(encoding="utf-8")
 cli = os.environ.get("CLAUDE_BIN") or shutil.which("claude") or next(iter(sorted(glob.glob(str(Path.home() / ".vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude*")), reverse=True)), None)
-QUYEN = "Skill,Read,Glob,Grep,Write,Edit,Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(cp:*),Bash(python .claude/skills/dong-goi-dang/scripts/goi.py:*)"
+QUYEN = "Skill,Read,Glob,Grep,Write,Edit,Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(cp:*),Bash(python .claude/skills/dong-goi-dang/scripts/goi.py:*),Bash(python .claude/skills/dong-goi-dang/scripts/huy.py:*)"; CA = os.environ.get("CA_THU", "ca.json")
 
 
 def mot(c):
@@ -24,5 +24,5 @@ def mot(c):
         return {"id": c["id"], "goi": [an(g) for g in goi], "tra_loi": an(cuoi) if cuoi is not None else None, "tep_doi": {k: san.tom(v) for k, v in sau.items() if truoc.get(k) != v}, "tep_mat": [k for k in truoc if k not in sau]}
 
 
-with cf.ThreadPoolExecutor(6) as ex: ra = list(ex.map(mot, json.loads((O / "ca.json").read_text(encoding="utf-8"))))
+with cf.ThreadPoolExecutor(6) as ex: ra = list(ex.map(mot, json.loads((O / CA).read_text(encoding="utf-8"))))
 (O / f"ket-qua/{model}-{che}-{luot}.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8"); print(model, che, luot, "xong,", sum(x["tra_loi"] is None for x in ra), "phiên hỏng")

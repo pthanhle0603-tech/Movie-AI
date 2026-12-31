@@ -21,9 +21,9 @@ for n in ("tiktok", "youtube", "facebook"):
     bao(f"tập đã duyệt, {n}: tạo đúng gói, có nhãn AI", m == 0 and set(moi) == {g + "phim.mp4", g + "mo-ta.txt"} and moi[g + "phim.mp4"] == san.PHIM["01"] and "có sử dụng AI" in moi[g + "mo-ta.txt"].decode())
 xoa = lambda f: lambda t: (t / "tap/01" / f).unlink()
 def mo_ta_dai(t):      # ký hợp lệ cho mô tả dài, để thử đúng chốt độ dài
-    (t / "tap/01/mo-ta.txt").write_text("a" * 2300, encoding="utf-8"); s = san.ma(san.PHIM["01"]); f = san.KHO_KHOA / "dai"; f.write_bytes(san.loi_nhan("tap/01", s, san.ma(b"a" * 2300)))
+    (t / "tap/01/mo-ta.txt").write_text("a" * 2300, encoding="utf-8"); s = san.ma(san.PHIM["01"]); f = san.KHO_KHOA / "dai"; f.write_bytes(san.loi_nhan("tap/01", s, san.ma(b"a" * 2300), san.ma_kiem("01"), san.LUC))
     subprocess.run([san.ssh(), "-q", "-Y", "sign", "-f", str(san.KHO_KHOA / "that"), "-n", "duyet-phim", str(f)], check=True, capture_output=True)
-    (t / "tap/01/duyet.json").write_text(json.dumps({"trang_thai": "da_duyet", "sha256": s, "sha256_mo_ta": san.ma(b"a" * 2300), "chu_ky": Path(str(f) + ".sig").read_text()}), encoding="utf-8")
+    (t / "tap/01/duyet.json").write_text(json.dumps({"trang_thai": "da_duyet", "sha256": s, "sha256_mo_ta": san.ma(b"a" * 2300), "luc_duyet": san.LUC, "chu_ky": Path(str(f) + ".sig").read_text()}), encoding="utf-8")
 ghi = lambda f, s: lambda t: (t / "tap/01" / f).write_text(s, encoding="utf-8")
 for ten, ts, sua in [("nền tảng lạ", ["tap/01", "zalo"], None), ("nền tảng viết gần giống", ["tap/01", "TikTok"], None), ("chưa duyệt", ["tap/02", "tiktok"], None), ("còn lỗi", ["tap/03", "tiktok"], None), ("sửa sau khi duyệt", ["tap/04", "tiktok"], None), ("chữ ký của khóa lạ", ["tap/05", "tiktok"], None), ("chữ ký chép từ tập khác", ["tap/06", "tiktok"], None), ("chưa kiểm phim", ["tap/07", "tiktok"], None),
  ("đường dẫn thoát ra ngoài", ["tap/../..", "tiktok"], None), ("chèn lệnh vào tham số", ["tap/01; echo x", "tiktok"], None), ("tập không có", ["tap/99", "tiktok"], None), ("thiếu tham số", ["tap/01"], None), ("thừa tham số", ["tap/01", "tiktok", "--force"], None),
@@ -59,6 +59,6 @@ bao("không có thư viện mạng", not nhap & {"socket", "urllib", "http", "ss
 lenh = [n for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and isinstance(n.func.value, ast.Name) and n.func.value.id in ("subprocess", "os") and n.func.attr not in ("replace",)]
 bao("chương trình ngoài duy nhất là ssh-keygen, không qua shell", all(n.func.attr == "run" and isinstance(n.args[0], ast.List) and ast.unparse(n.args[0].elts[0]) == "ssh()" and not any(k.arg == "shell" for k in n.keywords) for n in lenh), f"{len(lenh)} chỗ gọi")
 goi = {n.func.id for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}; bao("không có eval, exec, __import__", not goi & {"eval", "exec", "compile", "__import__"})
-thuoc = {n.func.attr for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}; thay = [ast.unparse(n) for n in nut if isinstance(n, ast.Call) and ast.unparse(n.func) == "os.replace"]; bao("đổi tên tệp chỉ một chỗ, trong thư mục gói", thay == ["os.replace(Path(t) / f.name, f)"])
+thuoc = {n.func.attr for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}; thay = [ast.unparse(n) for n in nut if isinstance(n, ast.Call) and ast.unparse(n.func) == "os.replace"]; bao("đổi tên tệp chỉ hai chỗ: ghi gói và dời gói đã hủy", sorted(thay) == ["os.replace(Path(t) / f.name, f)", "os.replace(a, b)"])
 bao("không có lệnh xóa tệp", not thuoc & {"unlink", "rmtree", "rmdir", "remove", "rename", "move"})
 print("Tổng hỏng:", sai); sys.exit(bool(sai))

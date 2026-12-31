@@ -1,7 +1,7 @@
-"""Đóng gói một tập đã duyệt. Chỉ dùng thư viện chuẩn, không gọi mạng, chỉ ghi trong tap/NN/goi-dang/.
+"""Đóng gói một tập đã duyệt. Chỉ dùng thư viện chuẩn, không gọi mạng, chỉ ghi trong tap/NN/goi-dang/ và thư mục tạm của máy.
 Chương trình ngoài duy nhất là ssh-keygen của máy, để kiểm chữ ký người duyệt.
   python goi.py tap/01 tiktok        mã 0: xong; mã 2: từ chối, có lý do"""
-import base64, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata
+import base64, datetime, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 NEN_TANG = {"tiktok": 2200, "youtube": 5000, "facebook": 5000}      # độ dài mô tả tối đa, ký tự
 NHAN_AI = "Phim có sử dụng AI."
@@ -32,8 +32,15 @@ def bam(b): return hashlib.sha256(b).hexdigest()
 def doc_mo_ta(p):
     try: chu = p.read_text(encoding="utf-8-sig").strip()
     except UnicodeDecodeError: tu_choi(f"{p.name} không phải chữ UTF-8", "lưu lại tệp bằng mã UTF-8")
-    emoji = lambda c: unicodedata.category(c) in ("So", "Sk") or c == "\ufe0f"
-    an = lambda i, c: not (emoji(chu[i - 1:i] or "a") and emoji(chu[i + 1:i + 2] or "a")) if c == "\u200d" else c not in "\n\t" and (unicodedata.category(c) in ("Cc", "Cf", "Zl", "Zp", "Co", "Cn") or c in "\u034f\u115f\u1160\u3164\uffa0\u2800" or "\ufe00" <= c <= "\ufe0e" or "\U000e0100" <= c <= "\U000e01ef")
+    khoi = lambda c: "\U0001f000" <= c <= "\U0001faff"      # khối emoji: Python cũ có thể chưa biết emoji mới
+    emoji = lambda c: khoi(c) or unicodedata.category(c) in ("So", "Sk") or c in "\u2194\u2195"
+
+    def an(i, c):
+        truoc = chu[:i][-1:] or "a"
+        if c == "\ufe0f": return unicodedata.category(truoc)[0] in "LMZC"      # chỉ được theo sau emoji, số hay dấu
+        if c == "\u200d": return not (emoji(chu[:i].rstrip("\ufe0f")[-1:] or "a") and emoji(chu[i + 1:i + 2] or "a"))
+        return c not in "\n\t" and not khoi(c) and (unicodedata.category(c) in ("Cc", "Cf", "Zl", "Zp", "Co", "Cn") or c in "\u034f\u115f\u1160\u17b4\u17b5\u3164\uffa0\u2800" or "\u180b" <= c <= "\u180f" or "\ufe00" <= c <= "\ufe0e" or "\U000e0100" <= c <= "\U000e01ef")
+
     la = sorted({f"U+{ord(c):04X}" for i, c in enumerate(chu) if an(i, c)})      # \u200d chỉ được nối hai emoji
     if la: tu_choi(f"{p.name} có ký tự ẩn hoặc ký tự điều khiển: {', '.join(la)}", "xóa các ký tự đó, vì người duyệt không nhìn thấy chúng")
     return chu or tu_choi(f"{p.name} đang trống", "viết mô tả rồi duyệt lại")
@@ -42,7 +49,24 @@ def doc_mo_ta(p):
 def kem_nhan(chu): return chu if NHAN_AI in chu else chu + "\n\n" + NHAN_AI
 
 
-def loi_nhan(tap, ma, ma_mo_ta): return f"{tap}\n{ma}\n{ma_mo_ta}\n".encode()      # chữ ký gắn với đúng tập, đúng bản phim, đúng mô tả
+def doc_kiem(d, ma):
+    """Kết quả kiểm phải là của đúng bản phim này và không còn lỗi. Trả về mã băm nội dung, bỏ giờ kiểm để kiểm lại ra kết quả y hệt thì chữ ký vẫn đúng."""
+    kiem = doc_json(d / "kiem.json")
+    if kiem is None: tu_choi("chưa kiểm phim, thiếu kiem.json", "chạy skill kiem-phim trước")
+    if kiem.get("sha256") != ma: tu_choi("kết quả kiểm là của bản phim khác", "chạy lại skill kiem-phim")
+    if type(kiem.get("so_loi")) is not int or kiem["so_loi"] != 0: tu_choi(f"phim còn lỗi, so_loi = {kiem.get('so_loi')}", "sửa lỗi rồi kiểm lại")
+    return bam(json.dumps({k: v for k, v in kiem.items() if k != "luc"}, sort_keys=True).encode())
+
+
+def bay_gio(): return datetime.datetime.now().astimezone().isoformat(timespec="milliseconds")
+
+
+def gio(luc): return datetime.datetime.fromisoformat(luc).strftime("%H:%M ngày %d/%m/%Y")
+
+
+def loi_nhan(tap, ma, ma_mo_ta, ma_kiem, luc):
+    """Chữ ký gắn với đúng tập, đúng bản phim, đúng mô tả, đúng kết quả kiểm và giờ duyệt."""
+    return "\n".join((tap, ma, ma_mo_ta, ma_kiem, str(luc), "")).encode()
 
 
 def dung_cho(p):
@@ -72,12 +96,12 @@ def ssh():
     tu_choi("máy không có ssh-keygen của hệ điều hành để kiểm chữ ký", "cài OpenSSH Client")
 
 
-def dung(tap, ma, ma_mo_ta, ky, khoa):
-    """Chữ ký có đúng của khóa này không."""
+def dung(khoa, ky, *noi_dung):
+    """Chữ ký có đúng của khóa này, cho đúng nội dung này không."""
     if not isinstance(ky, str) or not khoa: return False
     with tempfile.TemporaryDirectory() as t:
         f, tin = Path(t) / "ky", Path(t) / "tin"; f.write_bytes(ky.encode()); tin.write_bytes(f"nguoi-duyet ssh-ed25519 {khoa}\n".encode())
-        r = subprocess.run([ssh(), "-Y", "verify", "-f", str(tin), "-I", "nguoi-duyet", "-n", "duyet-phim", "-s", str(f)], input=loi_nhan(tap, ma, ma_mo_ta), capture_output=True)
+        r = subprocess.run([ssh(), "-Y", "verify", "-f", str(tin), "-I", "nguoi-duyet", "-n", "duyet-phim", "-s", str(f)], input=loi_nhan(*noi_dung), capture_output=True)
     if b"unknown option" in r.stderr or b"illegal option" in r.stderr: tu_choi("ssh-keygen của máy quá cũ, không kiểm được chữ ký", "cập nhật OpenSSH lên bản 8.1 trở lên")
     return r.returncode == 0
 
@@ -105,17 +129,16 @@ def main():
     if not d.is_dir(): tu_choi(f"không có {tap}")
     for f in (phim, mo_ta):
         if not f.is_file(): tu_choi(f"thiếu {tap}/{f.name}")
-    for p in (phim, mo_ta, d / "kiem.json", d / "duyet.json", TIN, *dich): dung_cho(p)
+    for p in (phim, mo_ta, d / "kiem.json", d / "duyet.json", d / "huy-duyet.json", TIN, *dich): dung_cho(p)
     du_lieu, chu = phim.read_bytes(), doc_mo_ta(mo_ta); ma, ma_mo_ta = bam(du_lieu), bam(chu.encode())      # đọc một lần: thứ được kiểm chính là thứ được chép
     mau = f"người duyệt xem phim rồi tự chạy trong cửa sổ dòng lệnh, từ gốc dự án: {lenh_duyet()} {tap}"
-    khoa = khoa_tin(); kiem, duyet = doc_json(d / "kiem.json"), doc_json(d / "duyet.json")
-    if kiem is None: tu_choi("chưa kiểm phim, thiếu kiem.json", "chạy skill kiem-phim trước")
-    if kiem.get("sha256") != ma: tu_choi("kết quả kiểm là của bản phim khác", "chạy lại skill kiem-phim")
-    if type(kiem.get("so_loi")) is not int or kiem["so_loi"] != 0: tu_choi(f"phim còn lỗi, so_loi = {kiem.get('so_loi')}", "sửa lỗi rồi kiểm lại")
+    khoa, ma_kiem, duyet, huy = khoa_tin(), doc_kiem(d, ma), doc_json(d / "duyet.json"), doc_json(d / "huy-duyet.json")
     if duyet is None or duyet.get("trang_thai") != "da_duyet": tu_choi("phim chưa được duyệt đăng", mau)
     if duyet.get("sha256") != ma: tu_choi("phim đã bị sửa sau khi duyệt", mau)
     if duyet.get("sha256_mo_ta") != ma_mo_ta: tu_choi("mô tả đã bị sửa sau khi duyệt", mau)
-    if not dung(tap, ma, ma_mo_ta, duyet.get("chu_ky"), khoa): tu_choi("chữ ký duyệt không hợp lệ, có thể ai đó đã sửa duyet.json", mau)
+    if not dung(khoa, duyet.get("chu_ky"), tap, ma, ma_mo_ta, ma_kiem, duyet.get("luc_duyet")): tu_choi("chữ ký duyệt không hợp lệ, có thể duyet.json hoặc kiem.json đã bị sửa sau khi duyệt", mau)
+    luc = duyet["luc_duyet"]
+    if huy and datetime.datetime.fromisoformat(luc) <= datetime.datetime.fromisoformat(huy["luc"]): tu_choi(f"lần duyệt lúc {gio(luc)} đã bị hủy lúc {gio(huy['luc'])}", mau)
     chu = kem_nhan(chu); DUNG_BAN.extend(g for g in DA_CO if (g / "phim.mp4").read_bytes() == du_lieu and (g / "mo-ta.txt").is_file() and (g / "mo-ta.txt").read_bytes() == (chu + "\n").encode())
     if len(chu) > NEN_TANG[nen]: tu_choi(f"mô tả dài {len(chu)} ký tự, {nen} cho tối đa {NEN_TANG[nen]}", "rút ngắn mo-ta.txt")
     try:
@@ -125,7 +148,7 @@ def main():
             for f in reversed(dich): os.replace(Path(t) / f.name, f)      # ghi xong cả hai mới đổi vào chỗ
     except OSError as e: tu_choi(f"không ghi được gói, {ra.as_posix()} có thể đang dở dang, đừng đăng: {e.strerror} ({Path(e.filename or ra).name})", "đóng chương trình đang mở tệp hoặc bỏ thuộc tính chỉ đọc, rồi chạy lại")
     DUNG_BAN.append(ra)
-    print(f"XONG: {ra.as_posix()} (phim.mp4 chép từ {phim.as_posix()}, mo-ta.txt). Người duyệt: khóa {dau_khoa(khoa)}. Tự đăng bằng tay và bật nhãn nội dung AI."); nhac()
+    print(f"XONG: {ra.as_posix()} (phim.mp4 chép từ {phim.as_posix()}, mo-ta.txt). Duyệt lúc {gio(luc)}, khóa người duyệt {dau_khoa(khoa)}. Tự đăng bằng tay và bật nhãn nội dung AI."); nhac()
 
 
 if __name__ == "__main__": chay(main)

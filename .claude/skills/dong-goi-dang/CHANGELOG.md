@@ -1,5 +1,13 @@
 # Changelog: dong-goi-dang
 
+## 3.0.0 (2026-12-31)
+
+- Thêm `huy.py`: hủy duyệt khi duyệt nhầm. Chữ ký cũ hết hiệu lực, gói được dời đi chứ không xóa.
+- Chữ ký gắn thêm kết quả kiểm và giờ duyệt. Chữ ký của bản 2.0.0 phải ký lại.
+- `duyet.py` hiện giờ phim được sửa lần cuối, và không cho ký khi phim chưa kiểm hoặc còn lỗi.
+- Nhận emoji mới trên Python cũ, bắt thêm ký tự ẩn hiếm. Khóa không đọc được thì báo đúng lý do.
+- Đánh giá: [bản soát độc lập](https://github.com/pthanhle0603-tech/Movie-AI/blob/main/bai-tap/S03/RA-SOAT-MA.md).
+
 ## 2.0.0 (2026-12-31)
 
 Sửa theo các phiên soát mã độc lập.
