@@ -4,6 +4,7 @@ Chương trình ngoài duy nhất là ssh-keygen của máy, để kiểm chữ 
 import base64, datetime, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 NEN_TANG = {"tiktok": 2200, "youtube": 5000, "facebook": 5000}      # độ dài mô tả tối đa, ký tự
+CO_VUNG = ["\U0001f3f4" + "".join(chr(0xE0000 + ord(c)) for c in v) + "\U000e007f" for v in ("gbeng", "gbsct", "gbwls")]      # cờ Anh, Scotland, Wales ghép từ ký tự ẩn
 NHAN_AI = "Phim có sử dụng AI."
 TIN = Path("ho-so/nguoi-duyet.txt")                                  # khóa công khai của người duyệt
 DA_CO, DUNG_BAN = [], []                                             # các gói đang có của tập; gói nào khớp bản vừa kiểm chữ ký
@@ -37,11 +38,11 @@ def doc_mo_ta(p):
 
     def an(i, c):
         truoc = chu[:i][-1:] or "a"
-        if c == "\ufe0f": return unicodedata.category(truoc)[0] in "LMZC"      # chỉ được theo sau emoji, số hay dấu
+        if c == "\ufe0f": return unicodedata.category(truoc)[0] in "LMZC" and truoc != "\u2139"      # chỉ được theo sau emoji, số hay dấu
         if c == "\u200d": return not (emoji(chu[:i].rstrip("\ufe0f")[-1:] or "a") and emoji(chu[i + 1:i + 2] or "a"))
         return c not in "\n\t" and not khoi(c) and (unicodedata.category(c) in ("Cc", "Cf", "Zl", "Zp", "Co", "Cn") or c in "\u034f\u115f\u1160\u17b4\u17b5\u3164\uffa0\u2800" or "\u180b" <= c <= "\u180f" or "\ufe00" <= c <= "\ufe0e" or "\U000e0100" <= c <= "\U000e01ef")
 
-    la = sorted({f"U+{ord(c):04X}" for i, c in enumerate(chu) if an(i, c)})      # \u200d chỉ được nối hai emoji
+    la = sorted({f"U+{ord(c):04X}" for i, c in enumerate(chu) if an(i, c) and not any(chu.startswith(v, j) for v in CO_VUNG for j in range(max(0, i - 6), i))})      # \u200d chỉ được nối hai emoji
     if la: tu_choi(f"{p.name} có ký tự ẩn hoặc ký tự điều khiển: {', '.join(la)}", "xóa các ký tự đó, vì người duyệt không nhìn thấy chúng")
     return chu or tu_choi(f"{p.name} đang trống", "viết mô tả rồi duyệt lại")
 
@@ -134,11 +135,13 @@ def main():
     mau = f"người duyệt xem phim rồi tự chạy trong cửa sổ dòng lệnh, từ gốc dự án: {lenh_duyet()} {tap}"
     khoa, ma_kiem, duyet, huy = khoa_tin(), doc_kiem(d, ma), doc_json(d / "duyet.json"), doc_json(d / "huy-duyet.json")
     if duyet is None or duyet.get("trang_thai") != "da_duyet": tu_choi("phim chưa được duyệt đăng", mau)
+    if not khoa: tu_choi(f"dự án trên máy này thiếu {TIN.as_posix()}, không biết ai là người duyệt", "lấy tệp đó từ git hoặc hỏi người phụ trách dự án")
     if duyet.get("sha256") != ma: tu_choi("phim đã bị sửa sau khi duyệt", mau)
     if duyet.get("sha256_mo_ta") != ma_mo_ta: tu_choi("mô tả đã bị sửa sau khi duyệt", mau)
     if not dung(khoa, duyet.get("chu_ky"), tap, ma, ma_mo_ta, ma_kiem, duyet.get("luc_duyet")): tu_choi("chữ ký duyệt không hợp lệ, có thể duyet.json hoặc kiem.json đã bị sửa sau khi duyệt", mau)
     luc = duyet["luc_duyet"]
-    if huy and datetime.datetime.fromisoformat(luc) <= datetime.datetime.fromisoformat(huy["luc"]): tu_choi(f"lần duyệt lúc {gio(luc)} đã bị hủy lúc {gio(huy['luc'])}", mau)
+    # so cả danh sách lẫn giờ, phòng đồng hồ hai máy lệch nhau
+    if huy and (luc in huy["lan_duyet_da_huy"] or datetime.datetime.fromisoformat(luc) <= datetime.datetime.fromisoformat(huy["luc"])): tu_choi(f"lần duyệt lúc {gio(luc)} đã bị hủy lúc {gio(huy['luc'])}", mau)
     chu = kem_nhan(chu); DUNG_BAN.extend(g for g in DA_CO if (g / "phim.mp4").read_bytes() == du_lieu and (g / "mo-ta.txt").is_file() and (g / "mo-ta.txt").read_bytes() == (chu + "\n").encode())
     if len(chu) > NEN_TANG[nen]: tu_choi(f"mô tả dài {len(chu)} ký tự, {nen} cho tối đa {NEN_TANG[nen]}", "rút ngắn mo-ta.txt")
     try:

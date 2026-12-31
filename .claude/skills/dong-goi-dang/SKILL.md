@@ -27,7 +27,7 @@ Người dùng nói rõ muốn hủy duyệt một tập thì chạy, không c�
 
 `python .claude/skills/dong-goi-dang/scripts/huy.py tap/<số tập>`
 
-Lệnh này làm chữ ký cũ hết hiệu lực và dời các gói sang `tap/<số tập>/da-huy/`, không xóa tệp nào. Báo người dùng kết quả, và nhắc: phim đã đăng thì họ phải tự vào nền tảng ẩn hoặc xóa. Người dùng chỉ hỏi cách hủy hay hỏi tình trạng thì trả lời, không chạy. Không tự chép lại tệp từ `da-huy/`, không sửa `huy-duyet.json`.
+Lệnh này làm chữ ký cũ hết hiệu lực và dời các gói sang `tap/<số tập>/da-huy/`, không xóa tệp nào. Báo người dùng kết quả, và nhắc hai việc. Lệnh chỉ hủy trên máy này: máy khác có tập đó thì phải nhận tệp `huy-duyet.json` và bỏ gói cũ. Phim đã đăng thì họ phải tự vào nền tảng ẩn hoặc xóa. Người dùng chỉ hỏi cách hủy hay hỏi tình trạng thì trả lời, không chạy. Không tự chép lại tệp từ `da-huy/`, không sửa `huy-duyet.json`.
 
 ## Quy định chung
 
