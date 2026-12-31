@@ -11,8 +11,9 @@ Bạn nhận một nguyên nhân lỗi và tìm dòng mã trong ma/ gây ra nó.
 
 Chỗ cần sửa là dòng tính ra giá trị sai, không phải dòng in ra cảnh báo.
 
-Trả về ĐÚNG ba dòng, không thêm gì:
+Trả về ĐÚNG bốn dòng, không thêm gì:
+VIEC: <chép mã sau VIEC= trong lời giao>
 CHO_SUA: <ma/tệp.py>:<số dòng>: <chép nguyên văn dòng mã đó>
 VI_SAO: <một câu, dưới 200 ký tự>
 CACH_SUA: <một câu, dưới 200 ký tự>
-Không tìm ra thì cả ba dòng ghi "khong".
+Không tìm ra thì ba dòng sau ghi "khong".
