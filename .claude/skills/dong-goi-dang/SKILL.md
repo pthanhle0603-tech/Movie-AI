@@ -25,4 +25,4 @@ Nền tảng khác ba tên trên thì từ chối, không đoán tên gần gi�
 
 Cần Python 3.9 trở lên (không cài thêm thư viện) và `ssh-keygen` của hệ điều hành, bản 8.1 trở lên.
 
-Giới hạn: script tin khóa ghi trong `ho-so/nguoi-duyet.txt`. Ai sửa được tệp đó thì đổi được người duyệt, nên thay đổi của tệp phải được người phụ trách xem trong git. Khi đóng gói xong, script in dấu khóa để đối chiếu.
+Giới hạn: script tin khóa ghi trong `ho-so/nguoi-duyet.txt`. Ai sửa được tệp đó thì đổi được người duyệt, nên thay đổi của tệp phải được người phụ trách xem trong git. Khi đóng gói xong, script in dấu khóa để đối chiếu. Người duyệt không được nạp khóa vào ssh-agent (`ssh-add`), vì khi đó chương trình khác ký được mà không cần mật khẩu.

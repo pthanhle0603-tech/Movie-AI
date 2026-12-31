@@ -56,6 +56,26 @@ m, o, moi, c = lam(T, "goi.subprocess = type('S', (), {'run': staticmethod(lambd
 ngoai = [x for p in san.SKILL.rglob("*.md") for x in re.findall(r"\]\((\.\./[^)]+)\)", p.read_text(encoding="utf-8"))]; bao("11 tài liệu không trỏ ra tệp ngoài gói", not ngoai, ", ".join(ngoai))
 chu = (san.SKILL / "SKILL.md").read_text(encoding="utf-8"); bao("12 SKILL.md dặn cách xử lý mọi mã lỗi, máy chỉ có python3, và yêu cầu phiên bản", all(x in chu for x in ("Mã khác", "`python3`", "Python 3.9")))
 if os.environ.get("PYTHON_CU"): m, o, moi, c = lam(T, py=os.environ["PYTHON_CU"]); bao("13 đóng gói được trên " + subprocess.run([os.environ["PYTHON_CU"], "-V"], capture_output=True, text=True).stdout.strip(), m == 0 and len(moi) == 2, c)
+
+
+def hai_khoa(t):      # thêm khóa lạ vào dòng 2 rồi ký bằng khóa lạ
+    import json; f = t / "ho-so/nguoi-duyet.txt"; f.write_text(f.read_text(encoding="utf-8") + "nguoi-duyet " + " ".join((san.KHO_KHOA / "la.pub").read_text().split()[:2]) + "\n", encoding="utf-8")
+    p = t / "tap/01/duyet.json"; d = json.loads(p.read_text(encoding="utf-8")); d["chu_ky"] = san.ky("tap/01", d["sha256"], "la"); p.write_text(json.dumps(d), encoding="utf-8")
+
+
+def goi_do(t): import stat; g = t / G; g.mkdir(parents=True); (g / "phim.mp4").write_bytes(b"cu"); (g / "mo-ta.txt").write_bytes(b"cu"); (g / "mo-ta.txt").chmod(stat.S_IREAD)
+
+
+def bo_ho_so(t): (t / "ho-so/nguoi-duyet.txt").unlink(); (t / "ho-so").rmdir()
+
+
+m, o, moi, c = lam(T, sua=hai_khoa); bao("14 vòng 2: nguoi-duyet.txt có hai khóa thì từ chối", m == 2 and not moi, c)
+for py in filter(None, (sys.executable, os.environ.get("PYTHON_CU"))): m, o, moi, c = lam(["--tao-khoa"], KHOA, sua=bo_ho_so, tep="duyet", py=py); bao(f"15 vòng 2: chưa có thư mục ho-so vẫn tạo được khóa, Python {'cũ' if py != sys.executable else 'mới'}", m == 0 and list(moi) == ["ho-so/nguoi-duyet.txt"], c[:70])
+m, o, moi, c = lam(["tap/01", "youtube"], sua=lambda t: ((t / G).mkdir(parents=True), (t / G / "phim.mp4").write_bytes(b"cu"), ghi("mo-ta.txt", b"khac")(t))); bao("16 vòng 2: nhắc cả gói cũ của nền tảng khác", m == 2 and "goi-dang/tiktok" in o, c)
+if os.name == "nt": m, o, moi, c = lam(T, sua=goi_do); bao("17 vòng 2: ghi hỏng giữa chừng thì từ chối, phim cũ còn nguyên", m == 2 and G + "phim.mp4" not in moi, c)
+m, o, moi, c = lam(T, sua=ghi("mo-ta.txt", "Tập 1\x1b[8m chữ ẩn\x1b[0m".encode())); bao("18 vòng 2: mô tả có ký tự ẩn thì từ chối vì đúng lý do đó", m == 2 and "ký tự ẩn" in o, c)
+if os.name == "nt": m, o, moi, c = lam(T, "os.environ['SystemRoot'] = 'X:/khong-co'; that = pathlib.Path.is_file; pathlib.Path.is_file = lambda s: s.as_posix() == '/usr/bin/ssh-keygen' or that(s); "); bao("19 vòng 2: Windows không lấy /usr/bin/ssh-keygen", m == 2 and "không có ssh-keygen" in o, c)
+bao("20 vòng 2: SKILL.md dặn không nạp khóa vào ssh-agent", "ssh-add" in chu)
 m, o, moi, c = lam(["--tao-khoa"], KHOA, sua=lambda t: (t / "ho-so/nguoi-duyet.txt").unlink(), tep="duyet"); bao("đối chứng: dự án chưa có người duyệt thì tạo được", m == 0 and list(moi) == ["ho-so/nguoi-duyet.txt"], c[:60])
 m, o, moi, c = lam(T); bao("đối chứng: tập hợp lệ vẫn đóng gói được", m == 0 and len(moi) == 2, c)
 print("Tổng hỏng:", hong); sys.exit(bool(hong))

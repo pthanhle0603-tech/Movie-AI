@@ -4,26 +4,27 @@
   python <đường dẫn skill>/scripts/duyet.py tap/01          ký duyệt đúng bản phim và mô tả đang có"""
 import json, re, subprocess, sys, tempfile
 from pathlib import Path
-from goi import TIN, bam, dau_khoa, doc_mo_ta, dung, dung_cho, loi_nhan, ssh, tu_choi
+from goi import TIN, bam, dau_khoa, doc_mo_ta, dung, dung_cho, khoa_tin, loi_nhan, ssh, tu_choi
 KHOA = Path.home() / ".ssh/duyet-phim"
 
 
 def khong_mat_khau(): return subprocess.run([ssh(), "-y", "-P", "", "-f", str(KHOA)], capture_output=True).returncode == 0
 
 
-def khoa_cong_khai(): return KHOA.with_suffix(".pub").read_text(encoding="utf-8").split()[:2]
+def khoa_cong_khai(): return KHOA.with_suffix(".pub").read_text(encoding="utf-8").split()[1]
 
 
 def tao_khoa():
-    if TIN.exists() and (not KHOA.exists() or TIN.read_text(encoding="utf-8").split()[1:3] != khoa_cong_khai()):
-        tu_choi(f"dự án đã có người duyệt khác (khóa {dau_khoa()}), không ghi đè", f"nhờ người đó duyệt. Muốn đổi người duyệt thì người phụ trách dự án tự xóa {TIN.as_posix()} rồi chạy lại lệnh này")
+    cu = khoa_tin()
+    if cu and (not KHOA.exists() or cu != khoa_cong_khai()):
+        tu_choi(f"dự án đã có người duyệt khác (khóa {dau_khoa(cu)}), không ghi đè", f"nhờ người đó duyệt. Muốn đổi người duyệt thì người phụ trách dự án tự xóa {TIN.as_posix()} rồi chạy lại lệnh này")
     if not KHOA.exists():
         KHOA.parent.mkdir(exist_ok=True); print("Đặt mật khẩu cho khóa duyệt. Không để trống, không đưa cho ai, kể cả AI.")
         subprocess.run([ssh(), "-q", "-t", "ed25519", "-C", "nguoi-duyet", "-f", str(KHOA)], check=True)
     if khong_mat_khau(): tu_choi("khóa chưa có mật khẩu nên ai cũng ký thay được", f'ssh-keygen -p -f "{KHOA}" rồi chạy lại lệnh này')
-    loai, ma = khoa_cong_khai()
-    TIN.parent.mkdir(exist_ok=True); TIN.write_text(f"nguoi-duyet {loai} {ma}\n", encoding="utf-8")
-    print(f"XONG: khóa công khai {dau_khoa()} nằm ở {TIN.resolve()}. Khóa riêng ở lại máy bạn, không chép vào dự án.")
+    ma = khoa_cong_khai()
+    TIN.parent.mkdir(exist_ok=True); TIN.write_text(f"nguoi-duyet ssh-ed25519 {ma}\n", encoding="utf-8")
+    print(f"XONG: khóa công khai {dau_khoa(ma)} nằm ở {TIN.resolve()}. Khóa riêng ở lại máy bạn, không chép vào dự án, không nạp vào ssh-agent (ssh-add): nạp rồi thì chương trình khác ký được mà không cần mật khẩu.")
 
 
 def main():
@@ -37,8 +38,9 @@ def main():
     if not re.fullmatch(r"tap/\d{2}", tap) or not (d / "xem-thu.mp4").is_file(): tu_choi(f"không thấy {tap}/xem-thu.mp4")
     if not (d / "mo-ta.txt").is_file(): tu_choi(f"thiếu {tap}/mo-ta.txt", "viết mô tả trước, vì chữ ký duyệt cả mô tả")
     for p in (d / "xem-thu.mp4", d / "mo-ta.txt", d / "duyet.json"): dung_cho(p)
-    if not TIN.exists(): tu_choi("dự án chưa có người duyệt", "người phụ trách dự án chạy duyet.py --tao-khoa trước")
-    if not KHOA.exists() or TIN.read_text(encoding="utf-8").split()[1:3] != khoa_cong_khai(): tu_choi(f"bạn không phải người duyệt của dự án này (khóa {dau_khoa()})", "nhờ người duyệt chạy lệnh này trên máy của họ")
+    khoa = khoa_tin()
+    if not khoa: tu_choi("dự án chưa có người duyệt", "người phụ trách dự án chạy duyet.py --tao-khoa trước")
+    if not KHOA.exists() or khoa != khoa_cong_khai(): tu_choi(f"bạn không phải người duyệt của dự án này (khóa {dau_khoa(khoa)})", "nhờ người duyệt chạy lệnh này trên máy của họ")
     if khong_mat_khau(): tu_choi("khóa chưa có mật khẩu nên ai cũng ký thay được")
     chu = doc_mo_ta(d / "mo-ta.txt"); ma, ma_mo_ta = bam((d / "xem-thu.mp4").read_bytes()), bam(chu.encode())
     print(f"Mô tả sẽ đăng kèm:\n---\n{chu}\n---\nBạn sắp duyệt đăng {tap}/xem-thu.mp4, mã {ma[:12]}, cùng mô tả trên. Bạn đã xem hết phim này chưa?")
@@ -46,7 +48,7 @@ def main():
     with tempfile.TemporaryDirectory() as t:
         f = Path(t) / "loi"; f.write_bytes(loi_nhan(tap, ma, ma_mo_ta))
         subprocess.run([ssh(), "-q", "-Y", "sign", "-f", str(KHOA), "-n", "duyet-phim", str(f)], check=True); ky = Path(t, "loi.sig").read_text(encoding="utf-8")
-    if not dung(tap, ma, ma_mo_ta, ky): tu_choi("chữ ký không khớp ho-so/nguoi-duyet.txt")
+    if not dung(tap, ma, ma_mo_ta, ky, khoa): tu_choi("chữ ký không khớp ho-so/nguoi-duyet.txt")
     (d / "duyet.json").write_text(json.dumps({"trang_thai": "da_duyet", "sha256": ma, "sha256_mo_ta": ma_mo_ta, "chu_ky": ky}, indent=1), encoding="utf-8"); print(f"ĐÃ DUYỆT {tap}")
 
 
