@@ -22,6 +22,11 @@ def duyet(t, tap=T):
     r = subprocess.run([sys.executable, "-B", "-c", m], cwd=t, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=30, env={**os.environ, "SSH_ASKPASS": str(hoi), "SSH_ASKPASS_REQUIRE": "force", "DISPLAY": "x"}); return r.returncode, r.stdout + r.stderr
 
 
+def exe_gia(noi):
+    """Bản sao một chương trình Windows luôn trả mã 0, đóng vai ssh-keygen giả."""
+    import shutil; d = noi / "System32/OpenSSH"; d.mkdir(parents=True); shutil.copy(Path(os.environ["SystemRoot"]) / "System32/rundll32.exe", d / "ssh-keygen.exe")
+
+
 def KY(luc):
     f = san.KHO_KHOA / "nhanh"; f.write_bytes(loi_nhan(T, san.ma(san.PHIM["01"]), san.ma(san.mo_ta("01").encode()), san.ma_kiem("01"), luc)); Path(str(f) + ".sig").unlink(missing_ok=True)
     subprocess.run([san.ssh(), "-q", "-Y", "sign", "-f", str(san.KHO_KHOA / "that"), "-n", "duyet-phim", str(f)], check=True, capture_output=True); return Path(str(f) + ".sig").read_text(encoding="utf-8")
@@ -49,7 +54,7 @@ bao("hủy: không mất tệp nào, phim gốc còn nguyên", sum("/da-huy/" in
 m, o = lenh(g, "goi", T, "tiktok"); bao("hủy rồi thì không đóng gói được", m == 2, o.splitlines()[0])
 dj.write_text(cu, encoding="utf-8"); m, o = lenh(g, "goi", T, "tiktok"); bao("chép lại chữ ký cũ sau khi hủy vẫn bị từ chối", m == 2 and "đã bị hủy" in o, o.splitlines()[0])
 m, o = duyet(g); m2, o2 = lenh(g, "goi", T, "tiktok"); bao("duyệt lại sau khi hủy thì đóng gói được", m == m2 == 0, o2.splitlines()[0])
-m, o = lenh(g, "huy", T); bao("hủy lần hai vẫn được", m == 0, o.splitlines()[0]); m, o = lenh(g, "huy", T); bao("không còn gì để hủy thì nói rõ", m == 2, o.splitlines()[0]); t.cleanup()
+m, o = lenh(g, "huy", T); bao("hủy lần hai vẫn được", m == 0, o.splitlines()[0]); m, o = lenh(g, "huy", T); bao("không còn gì để dời thì nói rõ", m == 0 and "không có chữ ký hay gói nào" in o, o.splitlines()[0]); t.cleanup()
 
 t, g = moi(); duyet(g); so = g / T / "huy-duyet.json"; so.write_text('{"luc": "2020-01-01T00:00:00.000+07:00", "lan_duyet_da_huy": []}'); so.chmod(stat.S_IREAD)
 m, o = lenh(g, "huy", T); m2, _ = lenh(g, "goi", T, "tiktok"); bao("vòng 5: không ghi được giờ hủy thì nói rõ là CHƯA hủy", m == 2 and "CHƯA hủy" in o and "hết hiệu lực" not in o and m2 == 0, o.splitlines()[0]); so.chmod(stat.S_IREAD | stat.S_IWRITE); t.cleanup()
@@ -60,6 +65,11 @@ f.write_text("nguoi-duyet " + " ".join((san.KHO_KHOA / "that.pub").read_text(enc
 cu = that.read_text(encoding="utf-8"); a, _ = lenh(g, "goi", T, "tiktok"); lenh(g, "huy", T); that.write_text(cu, encoding="utf-8"); m, o = lenh(g, "goi", T, "tiktok"); bao("vòng 5: đồng hồ người duyệt chạy nhanh, chữ ký đã hủy vẫn không dùng lại được", a == 0 and m == 2 and "bị hủy" in o, o.splitlines()[0])
 m, o = lenh(g, "huy", T); bao("vòng 5: lời in nhắc máy khác cũng phải hủy", "Máy khác" in o)
 f.unlink(); that.write_text(cu, encoding="utf-8"); m, o = lenh(g, "goi", T, "tiktok"); bao("vòng 5: thiếu tệp người duyệt thì báo đúng lý do", m == 2 and "nguoi-duyet.txt" in o.splitlines()[0], o.splitlines()[0]); t.cleanup()
+t, g = moi(); duyet(g); f = g / T / "duyet.json"; cu = f.read_text(encoding="utf-8"); f.unlink(); m, o = lenh(g, "huy", T); f.write_text(cu, encoding="utf-8"); m2, o2 = lenh(g, "goi", T, "tiktok")
+bao("vòng 6: hủy trước khi nhận chữ ký từ máy khác, chữ ký tới sau vẫn bị từ chối", m2 == 2 and "bị hủy" in o2, o.splitlines()[0]); t.cleanup()
+if os.name == "nt":
+    t, g = moi(); duyet(g); sua(g / T / "duyet.json", chu_ky="x"); exe_gia(g / "gia"); r = subprocess.run([sys.executable, "-B", str(MA / "goi.py"), T, "tiktok"], cwd=g, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "SystemRoot": str(g / "gia")})
+    bao("vòng 6: đổi SystemRoot trỏ tới ssh-keygen giả thì chữ ký bịa vẫn bị từ chối", r.returncode == 2 and "chữ ký" in r.stdout, (r.stdout + r.stderr).splitlines()[0]); t.cleanup()
 lot = []
 for e in ("ℹ️ Tập 1", "\U0001f3f4\U000e0067\U000e0062\U000e0065\U000e006e\U000e0067\U000e007f Tập 1", "🫠 1️⃣ ↔️ 👩🏽‍🚀"):
     t, g = moi(); (g / T / "mo-ta.txt").write_text(e, encoding="utf-8"); m, o = lenh(g, "goi", T, "tiktok"); lot += [e] if "ký tự ẩn" in o else []; t.cleanup()

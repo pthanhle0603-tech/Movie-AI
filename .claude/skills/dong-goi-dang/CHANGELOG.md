@@ -1,5 +1,11 @@
 # Changelog: dong-goi-dang
 
+## 3.0.1 (2026-12-31)
+
+- Hủy được cả khi chữ ký còn nằm ở máy khác: vẫn ghi giờ hủy, chữ ký ký trước giờ đó mà chép về sau thì bị từ chối.
+- Trên Windows, hỏi thẳng hệ điều hành chỗ đặt `ssh-keygen`, không tin biến môi trường `SystemRoot`.
+- Đánh giá: [bản soát độc lập](https://github.com/pthanhle0603-tech/Movie-AI/blob/main/bai-tap/S03/RA-SOAT-MA.md).
+
 ## 3.0.0 (2026-12-31)
 
 - Thêm `huy.py`: hủy duyệt khi duyệt nhầm. Chữ ký cũ hết hiệu lực, gói được dời đi chứ không xóa.

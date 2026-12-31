@@ -89,10 +89,16 @@ def dau_khoa(khoa):
     except ValueError: return "không đọc được"
 
 
+def thu_muc_windows():
+    """Hỏi thẳng Windows, không tin biến môi trường SystemRoot: chương trình gọi script đổi được biến đó."""
+    import ctypes
+    b = ctypes.create_unicode_buffer(260); n = ctypes.windll.kernel32.GetSystemWindowsDirectoryW(b, 260)
+    return Path(b.value) if 0 < n < 260 else tu_choi("không hỏi được Windows nằm ở thư mục nào", "đưa lỗi này cho người phụ trách skill")
+
+
 def ssh():
     """Chỉ dùng bản của hệ điều hành. Không tìm theo PATH: trên Windows nó tìm cả trong thư mục dự án, nơi ai cũng đặt được tệp giả."""
-    win = Path(os.environ.get("SystemRoot", "C:/Windows"))
-    for p in ([win / f"{x}/OpenSSH/ssh-keygen.exe" for x in ("System32", "Sysnative")] if os.name == "nt" else [Path("/usr/bin/ssh-keygen")]):      # Sysnative: cho Python 32-bit
+    for p in ([thu_muc_windows() / f"{x}/OpenSSH/ssh-keygen.exe" for x in ("System32", "Sysnative")] if os.name == "nt" else [Path("/usr/bin/ssh-keygen")]):      # Sysnative: cho Python 32-bit
         if p.is_file(): return str(p)
     tu_choi("máy không có ssh-keygen của hệ điều hành để kiểm chữ ký", "cài OpenSSH Client")
 

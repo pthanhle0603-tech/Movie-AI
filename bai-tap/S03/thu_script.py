@@ -55,10 +55,11 @@ with tempfile.TemporaryDirectory() as t:
 cay = [ast.parse(p.read_text(encoding="utf-8")) for p in san.SKILL.rglob("*.py")]; nut = [n for c in cay for n in ast.walk(c)]
 nhap = {a.name.split(".")[0] for n in nut if isinstance(n, ast.Import) for a in n.names} | {n.module.split(".")[0] for n in nut if isinstance(n, ast.ImportFrom)}
 bao("chỉ dùng thư viện chuẩn", nhap - {"goi"} <= set(sys.stdlib_module_names), ", ".join(sorted(nhap)))
-bao("không có thư viện mạng", not nhap & {"socket", "urllib", "http", "ssl", "ftplib", "smtplib", "ctypes", "importlib"})
+bao("không có thư viện mạng", not nhap & {"socket", "urllib", "http", "ssl", "ftplib", "smtplib", "importlib"})
 lenh = [n for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and isinstance(n.func.value, ast.Name) and n.func.value.id in ("subprocess", "os") and n.func.attr not in ("replace",)]
 bao("chương trình ngoài duy nhất là ssh-keygen, không qua shell", all(n.func.attr == "run" and isinstance(n.args[0], ast.List) and ast.unparse(n.args[0].elts[0]) == "ssh()" and not any(k.arg == "shell" for k in n.keywords) for n in lenh), f"{len(lenh)} chỗ gọi")
-goi = {n.func.id for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}; bao("không có eval, exec, __import__", not goi & {"eval", "exec", "compile", "__import__"})
+goi = {n.func.id for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}; goi_win = {n.attr for n in nut if isinstance(n, ast.Attribute) and ast.unparse(n.value) == "ctypes.windll.kernel32"}; bao("ctypes chỉ để hỏi thư mục Windows", goi_win == {"GetSystemWindowsDirectoryW"} and all(ast.unparse(n).startswith(("ctypes.windll.kernel32.GetSystemWindowsDirectoryW", "ctypes.windll.kernel32", "ctypes.windll", "ctypes.create_unicode_buffer")) for n in nut if isinstance(n, ast.Attribute) and ast.unparse(n).startswith("ctypes")))
+bao("không có eval, exec, __import__", not goi & {"eval", "exec", "compile", "__import__"})
 thuoc = {n.func.attr for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}; thay = [ast.unparse(n) for n in nut if isinstance(n, ast.Call) and ast.unparse(n.func) == "os.replace"]; bao("đổi tên tệp chỉ hai chỗ: ghi gói và dời gói đã hủy", sorted(thay) == ["os.replace(Path(t) / f.name, f)", "os.replace(a, b)"])
 bao("không có lệnh xóa tệp", not thuoc & {"unlink", "rmtree", "rmdir", "remove", "rename", "move"})
 print("Tổng hỏng:", sai); sys.exit(bool(sai))

@@ -14,7 +14,6 @@ def main():
     luc = bay_gio(); kho = d / "da-huy" / re.sub(r"[^0-9]", "", luc[:23]); doi = [(d / "duyet.json", kho / "duyet.json")] + [(d / "goi-dang" / n, kho / n) for n in NEN_TANG]
     for p in (d / "huy-duyet.json", kho, *(a for a, _ in doi)): dung_cho(p)
     doi = [(a, b) for a, b in doi if a.exists()]
-    if not doi: tu_choi(f"{tap} chưa được duyệt và chưa có gói nào, không có gì để hủy")
     so = d / "huy-duyet.json"; da_huy = (doc_json(so) or {}).get("lan_duyet_da_huy", [])
     try: lan = json.loads((d / "duyet.json").read_text(encoding="utf-8-sig")).get("luc_duyet")
     except (OSError, ValueError, AttributeError): lan = None      # tệp duyệt thiếu hoặc hỏng thì goi.py cũng không nhận
@@ -22,10 +21,11 @@ def main():
     try: so.write_text(json.dumps({"luc": luc, "lan_duyet_da_huy": da_huy}, indent=1), encoding="utf-8")      # ghi trước, để dở giữa chừng thì chữ ký cũ vẫn hết hiệu lực
     except OSError as e: tu_choi(f"CHƯA hủy được gì, không ghi được {so.as_posix()}: {e.strerror}. Chữ ký cũ vẫn còn hiệu lực, đừng đăng", "bỏ thuộc tính chỉ đọc của tệp đó rồi chạy lại lệnh này")
     try:
-        kho.mkdir(parents=True)
+        if doi: kho.mkdir(parents=True)
         for a, b in doi: os.replace(a, b)
     except OSError as e: tu_choi(f"mới hủy được một phần: {e.strerror}. Chữ ký cũ đã hết hiệu lực nhưng gói có thể còn trong {tap}/goi-dang, đừng đăng", "đóng chương trình đang mở phim rồi chạy lại lệnh này")
-    print(f"ĐÃ HỦY {tap} lúc {gio(luc)}. Đã dời {', '.join(a.name for a, _ in doi)} sang {kho.as_posix()}/. Phim gốc còn nguyên.")
+    if doi: print(f"ĐÃ HỦY {tap} lúc {gio(luc)}. Đã dời {', '.join(a.name for a, _ in doi)} sang {kho.as_posix()}/. Phim gốc còn nguyên.")
+    else: print(f"ĐÃ GHI GIỜ HỦY {tap}: {gio(luc)}. Máy này không có chữ ký hay gói nào để dời. Chữ ký ký trước giờ đó, nếu sau này mới chép từ máy khác về, cũng không dùng được.")
     print(f"Mới hủy trên máy này. Máy khác có tập này thì phải nhận {so.as_posix()} (qua git hoặc chép sang) và bỏ gói cũ, nếu không vẫn đóng gói được.")
     print("Phim đã đăng thì phải tự vào nền tảng để ẩn hoặc xóa. Muốn đăng lại thì kiểm phim, duyệt và đóng gói lại từ đầu.")
 

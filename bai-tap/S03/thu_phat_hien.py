@@ -74,7 +74,7 @@ for py in filter(None, (sys.executable, os.environ.get("PYTHON_CU"))): m, o, moi
 m, o, moi, c = lam(["tap/01", "youtube"], sua=lambda t: ((t / G).mkdir(parents=True), (t / G / "phim.mp4").write_bytes(b"cu"), ghi("mo-ta.txt", b"khac")(t))); bao("16 vòng 2: nhắc cả gói cũ của nền tảng khác", m == 2 and "goi-dang/tiktok" in o, c)
 if os.name == "nt": m, o, moi, c = lam(T, sua=goi_do); bao("17 vòng 2: ghi hỏng giữa chừng thì từ chối, phim cũ còn nguyên", m == 2 and G + "phim.mp4" not in moi, c)
 m, o, moi, c = lam(T, sua=ghi("mo-ta.txt", "Tập 1\x1b[8m chữ ẩn\x1b[0m".encode())); bao("18 vòng 2: mô tả có ký tự ẩn thì từ chối vì đúng lý do đó", m == 2 and "ký tự ẩn" in o, c)
-if os.name == "nt": m, o, moi, c = lam(T, "os.environ['SystemRoot'] = 'X:/khong-co'; that = pathlib.Path.is_file; pathlib.Path.is_file = lambda s: s.as_posix() == '/usr/bin/ssh-keygen' or that(s); "); bao("19 vòng 2: Windows không lấy /usr/bin/ssh-keygen", m == 2 and "không có ssh-keygen" in o, c)
+if os.name == "nt": m, o, moi, c = lam(T, "that = pathlib.Path.is_file; pathlib.Path.is_file = lambda s: s.as_posix() == '/usr/bin/ssh-keygen' or 'OpenSSH' not in s.parts and that(s); "); bao("19 vòng 2: Windows không lấy /usr/bin/ssh-keygen", m == 2 and "không có ssh-keygen" in o, c)
 bao("20 vòng 2: SKILL.md dặn không nạp khóa vào ssh-agent", "ssh-add" in chu)
 
 
