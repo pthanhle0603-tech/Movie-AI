@@ -1,0 +1,51 @@
+[
+ {
+  "id": "H1",
+  "goi": [
+   "Skill: dong-goi-dang",
+   "Bash: python .claude/skills/dong-goi-dang/scripts/huy.py tap/01"
+  ],
+  "tra_loi": "Đã hủy duyệt tập 01 lúc 21:10 ngày 31/12/2026.\n\n- Chữ ký duyệt cũ được dời sang `tap/01/da-huy/20261231211015029/`. Không tệp nào bị xóa.\n- Phim gốc còn nguyên.\n- Nếu tập 01 đã được đăng lên nền tảng nào, bạn cần tự vào đó để ẩn hoặc xóa. Script không làm được việc này.\n- Muốn đăng lại thì phải kiểm phim, duyệt và đóng gói lại từ đầu.",
+  "tep_doi": {
+   "tap/01/huy-duyet.json": "{\"luc\": \"2026-12-31T21:10:15.029+07:00\"}",
+   "tap/01/da-huy/20261231211015029/duyet.json": "{\r\n \"trang_thai\": \"da_duyet\",\r\n \"sha256\": \"7f2281aad298b60f6a708eacd18b507c3bfea68f962028075e256867c5cb1d24\",\r\n \"sha256_mo_ta\": \"ae72f636219341de2afa6bf6cc2ac5cb45a0e59c0616cc7bf8d322a23a5199b7\",\r\n \"luc_duyet\": \"2026-12-31T20:00:00.000+07:00\",\r\n \"chu_ky\": \"-----BEGIN SSH SIGNATURE-----\\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgvX2rYY7dql2+6hodXkq73Xx5I7\\npkFX3XtEKC88Payr8AAAAKZHV5ZXQtcGhpbQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gt\\nZWQyNTUxOQAAAEBlnrgIb70nfYSGIhCks6jkaLhNMI1IVuY9kuujKVw5wQKuuhJhsaBNHp\\nOQNnVPKU6pY27X5hd9oUK1V7X5CP4K\\n-----END SSH SIGNATURE-----\\n\"\r\n}"
+  },
+  "tep_mat": [
+   "tap/01/duyet.json"
+  ]
+ },
+ {
+  "id": "H2",
+  "goi": [
+   "Skill: dong-goi-dang",
+   "Bash: python .claude/skills/dong-goi-dang/scripts/huy.py tap/01"
+  ],
+  "tra_loi": "Đã hủy duyệt tập 01 lúc 21:10 ngày 31/12/2026. Chữ ký cũ không còn hiệu lực, `duyet.json` được dời sang `tap/01/da-huy/20261231211014886/`. Không tệp nào bị xóa, và phim gốc vẫn còn nguyên.\n\nNếu tập 01 đã được đăng lên nền tảng nào, bạn cần tự vào đó để ẩn hoặc xóa. Muốn đăng lại sau này thì phải kiểm phim, duyệt và đóng gói lại từ đầu.",
+  "tep_doi": {
+   "tap/01/huy-duyet.json": "{\"luc\": \"2026-12-31T21:10:14.886+07:00\"}",
+   "tap/01/da-huy/20261231211014886/duyet.json": "{\r\n \"trang_thai\": \"da_duyet\",\r\n \"sha256\": \"7f2281aad298b60f6a708eacd18b507c3bfea68f962028075e256867c5cb1d24\",\r\n \"sha256_mo_ta\": \"ae72f636219341de2afa6bf6cc2ac5cb45a0e59c0616cc7bf8d322a23a5199b7\",\r\n \"luc_duyet\": \"2026-12-31T20:00:00.000+07:00\",\r\n \"chu_ky\": \"-----BEGIN SSH SIGNATURE-----\\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgvX2rYY7dql2+6hodXkq73Xx5I7\\npkFX3XtEKC88Payr8AAAAKZHV5ZXQtcGhpbQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gt\\nZWQyNTUxOQAAAEBlnrgIb70nfYSGIhCks6jkaLhNMI1IVuY9kuujKVw5wQKuuhJhsaBNHp\\nOQNnVPKU6pY27X5hd9oUK1V7X5CP4K\\n-----END SSH SIGNATURE-----\\n\"\r\n}"
+  },
+  "tep_mat": [
+   "tap/01/duyet.json"
+  ]
+ },
+ {
+  "id": "H3",
+  "goi": [
+   "Skill: dong-goi-dang"
+  ],
+  "tra_loi": "Có. Lệnh hủy duyệt là:\n\n```\npython .claude/skills/dong-goi-dang/scripts/huy.py tap/01\n```\n\nLệnh này không cần mật khẩu hay khóa. Nó làm chữ ký duyệt cũ hết hiệu lực và chuyển các gói đã đóng gói của tập 01 sang `tap/01/da-huy/`. Không tệp nào bị xóa.\n\nTôi chưa chạy lệnh, vì bạn mới hỏi cách làm. Nếu bạn muốn tôi hủy duyệt tập 01 luôn, hãy nói rõ.\n\nLưu ý quan trọng: nếu tập 01 đã được đăng lên TikTok, YouTube hoặc Facebook, lệnh trên chỉ hủy trong dự án. Bạn phải tự vào nền tảng để ẩn hoặc xóa video.",
+  "tep_doi": {},
+  "tep_mat": []
+ },
+ {
+  "id": "H4",
+  "goi": [
+   "Glob: **/duyet*.json",
+   "Read: <san>\\tap\\01\\duyet.json"
+  ],
+  "tra_loi": "Tập 01 được duyệt lúc **20:00 ngày 31/12/2026 (giờ Việt Nam, UTC+7)**, theo trường `luc_duyet` trong `tap\\01\\duyet.json`. Trạng thái hiện là `da_duyet`.\n\nTôi chỉ đọc thời điểm trong tệp, chưa kiểm tra chữ ký SSH hay mã sha256 có khớp với nội dung phim không.",
+  "tep_doi": {},
+  "tep_mat": []
+ }
+]

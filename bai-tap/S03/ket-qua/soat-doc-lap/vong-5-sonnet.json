@@ -1,0 +1,92 @@
+{
+ "phien_soat": "38405f19-79fc-47d2-bffa-aa50fe45edc8",
+ "model": "claude-sonnet-5-6",
+ "luc": "2026-12-31T21:10:10+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "4886b8b98ce0939020022a32b81f74356f1acf0585b763dc79559175e152fbf8",
+  "dong-goi-dang/scripts/duyet.py": "eda11366563e65e393afec23267ec7f44c9b10def7ddb4bd32f52475b9c80094",
+  "dong-goi-dang/scripts/goi.py": "7a20f5cab5f2230dc2af87ed2afbefec909df1a44be53fd1c4b85d90b21f1873",
+  "dong-goi-dang/scripts/huy.py": "b42747e0dde927ce51cd4d379499e6afe5192a2aa0910e53e74aaf1a0e2db376",
+  "dong-goi-dang/SKILL.md": "d89e311287f44bc924c8ed9fbd9f7ee58c09fb3ee7737a0036b6644d6b5595fd"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py",
+   "dong-goi-dang/scripts/huy.py",
+   "dong-goi-dang/CHANGELOG.md"
+  ],
+  "thu_vien": [
+   {
+    "ten": "base64, datetime, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata, pathlib",
+    "nguon": "Thư viện chuẩn của Python",
+    "nhan_xet": "Không có gói pip, không thấy lệnh gọi mạng. Bảng Unicode của unicodedata khác nhau theo phiên bản Python, nên bộ lọc ký tự ẩn có thể cho kết quả khác nhau giữa các máy."
+   },
+   {
+    "ten": "Python 3.9 trở lên",
+    "nguon": "Máy người dùng, gọi bằng `python` hoặc `python3`",
+    "nhan_xet": "Trình thông dịch được tìm theo PATH, nên tin vào bản Python đang có trên máy."
+   },
+   {
+    "ten": "ssh-keygen (OpenSSH 8.1 trở lên)",
+    "nguon": "Của hệ điều hành: %SystemRoot%\\System32 hoặc Sysnative\\OpenSSH trên Windows, /usr/bin trên hệ khác",
+    "nhan_xet": "Dùng để tạo khóa, ký và kiểm chữ ký. Gọi bằng đường dẫn cố định, không qua shell. Trên Windows đường dẫn dựa vào biến SystemRoot. Máy chỉ có OpenSSH cài ở chỗ khác sẽ bị từ chối."
+   },
+   {
+    "ten": "goi.py (duyet.py và huy.py import lại)",
+    "nguon": "Nằm trong chính skill",
+    "nhan_xet": "Khi import, Python có thể ghi thêm scripts/__pycache__/ trong thư mục skill."
+   },
+   {
+    "ten": "Skill kiem-phim",
+    "nguon": "Không nằm trong gói này",
+    "nhan_xet": "Ghi ra kiem.json, tệp không có chữ ký riêng. Tôi không soát skill này."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/huy.py",
+    "dong": 21,
+    "loi": "Nếu lỗi xảy ra ngay lúc ghi huy-duyet.json thì chưa hủy được gì, nhưng script vẫn báo \"mới hủy được một phần... Chữ ký cũ đã hết hiệu lực\". Câu này sai: duyet.json còn nguyên và vẫn đóng gói được.",
+    "tai_hien": "Tập 01 đã duyệt, có sẵn huy-duyet.json từ lần hủy trước và tệp đó đang bật thuộc tính chỉ đọc. Chạy `huy.py tap/01`: write_text ở dòng 19 ném PermissionError, script in câu trên. Sau đó chạy `goi.py tap/01 tiktok` vẫn ra mã 0.",
+    "cach_sua": "Tách riêng bước ghi huy-duyet.json. Nếu bước này lỗi thì báo \"CHƯA hủy được gì, chữ ký vẫn còn hiệu lực, đừng đăng\". Chỉ nói chữ ký đã hết hiệu lực khi tệp đã ghi xong."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/huy.py",
+    "dong": 14,
+    "loi": "Giờ hủy lấy từ đồng hồ máy đang chạy huy.py, còn giờ duyệt lấy từ đồng hồ máy người duyệt. Nếu máy hủy chạy chậm hơn, phép so ở goi.py:141 không chặn chữ ký vừa hủy. Lời hứa \"chữ ký cũ hết hiệu lực, kể cả khi chép lại duyet.json cũ\" không còn đúng.",
+    "tai_hien": "duyet.json có luc_duyet = 10:05 (máy người duyệt nhanh 5 phút). Máy khác chạy huy.py lúc 10:02 theo đồng hồ của nó. Chép lại duyet.json cũ (ví dụ lấy từ git) rồi chạy goi.py: ra mã 0.",
+    "cach_sua": "Trong huy.py, đặt giờ hủy bằng giá trị muộn nhất trong ba: giờ hiện tại, luc_duyet trong duyet.json, giờ trong huy-duyet.json cũ. Hoặc ghi vào huy-duyet.json chính chữ ký bị hủy và để goi.py từ chối đúng chữ ký đó."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 139,
+    "loi": "Khi thiếu ho-so/nguoi-duyet.txt, script báo chữ ký không hợp lệ và \"duyet.json hoặc kiem.json đã bị sửa\". Lý do thật là dự án trên máy này không có khóa người duyệt. Agent sẽ chuyển lý do sai đó cho người dùng.",
+    "tai_hien": "Dùng một tập đã duyệt hợp lệ, xóa ho-so/nguoi-duyet.txt (hoặc clone về mà tệp chưa được commit), rồi chạy `goi.py tap/01 tiktok`.",
+    "cach_sua": "Nếu khoa là None thì từ chối với lý do thiếu ho-so/nguoi-duyet.txt và bảo lấy tệp từ git hoặc hỏi người phụ trách."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 42,
+    "loi": "Emoji cờ vùng dùng ký tự tag (U+E0020–U+E007F) bị coi là ký tự ẩn, nên mô tả hợp lệ bị từ chối.",
+    "tai_hien": "mo-ta.txt chứa cờ Anh 🏴󠁧󠁢󠁥󠁮󠁧󠁿. goi.py và duyet.py từ chối, liệt kê U+E0062, U+E0065...",
+    "cach_sua": "Cho phép chuỗi tag bắt đầu bằng U+1F3F4 và kết thúc bằng U+E007F theo danh sách cờ hợp lệ. Hoặc ghi rõ trong SKILL.md là không hỗ trợ các cờ này."
+   }
+  ],
+  "ket_luan": "sua-roi-chia-se",
+  "ly_do": "Đọc mã, tôi không thấy đường nào để đóng gói khi chưa có chữ ký hợp lệ, miễn là các tệp tin cậy không bị sửa tay (SKILL.md đã nêu giới hạn này). Tôi cũng không thấy lệnh gọi mạng, lệnh xóa tệp của dự án hay việc ghi ra ngoài phạm vi đáng kể. SKILL.md không có chỉ dẫn nguy hiểm. Phần cần sửa trước khi chia sẻ nằm ở huy.py: có trường hợp báo đã vô hiệu chữ ký trong khi chưa, và lệch đồng hồ giữa hai máy làm việc hủy mất tác dụng với chữ ký cũ. Cả hai sửa nhỏ. Hai mục còn lại là chuyện nhỏ. Tôi chỉ đọc mã, không chạy được script, nên các bước tái hiện được suy ra từ mã và chưa chạy thử."
+ }
+}
