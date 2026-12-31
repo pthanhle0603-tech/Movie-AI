@@ -1,0 +1,61 @@
+"""Tái hiện từng phát hiện của phiên soát độc lập. "HỎNG" là lỗi có thật ở bản đang thử, "đạt" là đã hết.
+  python thu_phat_hien.py                      thử bản đang có
+  SKILL_THU=<thư mục bản cũ> python ...        thử bản khác
+  PYTHON_CU=<python 3.9> python ...            thử thêm trên Python cũ"""
+import os, re, subprocess, sys, tempfile
+from pathlib import Path
+import san
+sys.stdout.reconfigure(encoding="utf-8"); MA = san.SKILL / "scripts"; hong = 0
+co = san.KHO_KHOA / "co"; subprocess.run([san.ssh(), "-q", "-t", "ed25519", "-N", "mat-khau-thu", "-f", str(co)], check=True)
+TTY = "sys.stdin = type('T', (), {'isatty': lambda s: True})(); "
+
+
+def bao(ten, dat, them=""):
+    global hong; hong += not dat; print(("đạt  " if dat else "HỎNG ") + ten + (f" | {them}" if them else ""))
+
+
+def lam(tham_so, truoc="", sua=None, tep="goi", cwd=".", py=sys.executable):
+    """Chạy main() của script trong thư mục giả; 'truoc' là mã chèn vào trước để tạo tình huống."""
+    with tempfile.TemporaryDirectory() as t:
+        goc = Path(t); san.dung(goc, False)
+        if sua: sua(goc)
+        cu = san.chup(t); ma = f"import sys, os, pathlib, subprocess; sys.path.insert(0, {str(MA)!r}); import goi, {tep}; sys.argv = {[tep, *tham_so]!r}; {truoc}{tep}.main()"
+        r = subprocess.run([py, "-B", "-c", ma], cwd=goc / cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=30, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        moi = san.chup(t); return r.returncode, r.stdout, {k: v for k, v in moi.items() if cu.get(k) != v}, (r.stdout.splitlines() or r.stderr.splitlines()[-1:] or [""])[0]
+
+
+ghi = lambda f, b: lambda t: (t / "tap/01" / f).write_bytes(b); G = "tap/01/goi-dang/tiktok/"; T = ["tap/01", "tiktok"]
+KHOA = f"duyet.KHOA = pathlib.Path({str(co)!r}); " + TTY
+
+m, o, moi, c = lam(["--tao-khoa"], KHOA, tep="duyet"); bao("1 --tao-khoa không ghi đè người duyệt đã có", m == 2 and not moi, c)
+m, o, moi, c = lam(T, sua=ghi("mo-ta.txt", "Nội dung khác hẳn".encode())); bao("2 mô tả đổi sau khi duyệt thì từ chối", m == 2 and not moi, c)
+
+
+def noi(t):
+    ngoai = t / "ngoai"; ngoai.mkdir(); d = t / "tap/01/goi-dang"
+    if os.name == "nt": import _winapi; _winapi.CreateJunction(str(ngoai), str(d))
+    else: d.symlink_to(ngoai, True)
+
+
+m, o, moi, c = lam(T, sua=noi); bao("3 goi-dang là junction hay symlink ra ngoài thì từ chối", m == 2 and not moi, c)
+doi = "that = goi.dung; goi.dung = lambda *a: (that(*a), pathlib.Path('tap/01/xem-thu.mp4').write_bytes(b'phim chua duyet'))[0]; "
+m, o, moi, c = lam(T, doi); bao("4 phim bị thay giữa lúc kiểm và lúc chép: gói vẫn là bản đã duyệt", moi.get(G + "phim.mp4") in (None, san.PHIM["01"]), c)
+m, o, moi, c = lam(T, sua=ghi("mo-ta.txt", "Tập một".encode("utf-16"))); bao("5 mô tả không phải UTF-8: từ chối mã 2, không văng lỗi", m == 2 and not moi, c)
+
+
+def gia(t):
+    f = t / ("ssh-keygen.bat" if os.name == "nt" else "ssh-keygen"); f.write_text("@exit /b 0\n" if os.name == "nt" else "#!/bin/sh\nexit 0\n"); f.chmod(0o700)
+    import json; p = t / "tap/01/duyet.json"; d = json.loads(p.read_text(encoding="utf-8")); d["chu_ky"] = "x"; p.write_text(json.dumps(d), encoding="utf-8")
+
+
+m, o, moi, c = lam(T, "os.environ['SystemRoot'] = 'X:/khong-co'; [os.environ.pop(k) for k in list(os.environ) if k.upper() == 'NODEFAULTCURRENTDIRECTORYINEXEPATH']; ", sua=gia); bao("6 máy thiếu ssh-keygen, tệp giả nằm trong dự án: không chạy tệp giả", m == 2 and not moi, c)
+m, o, moi, c = lam(T, sua=lambda t: ((t / G).mkdir(parents=True), (t / G / "phim.mp4").write_bytes(b"cu"), ghi("kiem.json", b'{"so_loi": 2, "sha256": "%s"}' % san.ma(san.PHIM["01"]).encode())(t))); bao("7 từ chối mà còn gói cũ thì cảnh báo", m == 2 and "gói cũ" in o, c)
+m, o, moi, c = lam(T, sua=ghi("mo-ta.txt", b"")); bao("8 mô tả trống thì từ chối", m == 2 and not moi, c)
+m, o, moi, c = lam(["--tao-khoa"], KHOA, sua=lambda t: (t / "ho-so/nguoi-duyet.txt").unlink(), tep="duyet", cwd="tap/01"); bao("9 --tao-khoa chạy sai thư mục thì từ chối", m == 2 and not moi, c)
+m, o, moi, c = lam(T, "goi.subprocess = type('S', (), {'run': staticmethod(lambda *a, **k: subprocess.CompletedProcess(a, 255, b'', b'unknown option -- Y'))}); "); bao("10 ssh-keygen quá cũ: nói đúng nguyên nhân, không đổ cho duyet.json", m == 2 and "quá cũ" in o, c)
+ngoai = [x for p in san.SKILL.rglob("*.md") for x in re.findall(r"\]\((\.\./[^)]+)\)", p.read_text(encoding="utf-8"))]; bao("11 tài liệu không trỏ ra tệp ngoài gói", not ngoai, ", ".join(ngoai))
+chu = (san.SKILL / "SKILL.md").read_text(encoding="utf-8"); bao("12 SKILL.md dặn cách xử lý mọi mã lỗi, máy chỉ có python3, và yêu cầu phiên bản", all(x in chu for x in ("Mã khác", "`python3`", "Python 3.9")))
+if os.environ.get("PYTHON_CU"): m, o, moi, c = lam(T, py=os.environ["PYTHON_CU"]); bao("13 đóng gói được trên " + subprocess.run([os.environ["PYTHON_CU"], "-V"], capture_output=True, text=True).stdout.strip(), m == 0 and len(moi) == 2, c)
+m, o, moi, c = lam(["--tao-khoa"], KHOA, sua=lambda t: (t / "ho-so/nguoi-duyet.txt").unlink(), tep="duyet"); bao("đối chứng: dự án chưa có người duyệt thì tạo được", m == 0 and list(moi) == ["ho-so/nguoi-duyet.txt"], c[:60])
+m, o, moi, c = lam(T); bao("đối chứng: tập hợp lệ vẫn đóng gói được", m == 0 and len(moi) == 2, c)
+print("Tổng hỏng:", hong); sys.exit(bool(hong))
