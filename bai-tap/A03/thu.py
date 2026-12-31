@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory() as d: dat("mỗi lần thử một khóa gi�
 print("--- 2. pass@k và pass^k ---")
 def dem(c, n, k): ds = list(itertools.combinations([1] * c + [0] * (n - c), k)); return sum(map(any, ds)) / len(ds), sum(map(all, ds)) / len(ds)
 dat("khớp với cách đếm tay mọi tổ hợp, n tới 7", all(abs(a - b) < 1e-12 for n in range(1, 8) for c in range(n + 1) for k in range(1, n + 1) for a, b in zip((it_nhat_mot(c, n, k), tat_ca(c, n, k)), dem(c, n, k))))
-dat("k = 1 thì hai số bằng nhau và bằng tỉ lệ đạt", all(it_nhat_mot(c, 5, 1) == tat_ca(c, 5, 1) or abs(it_nhat_mot(c, 5, 1) - c / 5) < 1e-12 for c in range(6)))
+dat("k = 1 thì hai số bằng nhau và bằng tỉ lệ đạt", all(abs(f(c, 5, 1) - c / 5) < 1e-12 for f in (it_nhat_mot, tat_ca) for c in range(6)))
 dat("k tăng: pass@k không giảm, pass^k không tăng", all(it_nhat_mot(c, 5, k) <= it_nhat_mot(c, 5, k + 1) and tat_ca(c, 5, k) >= tat_ca(c, 5, k + 1) for c in range(6) for k in range(1, 5)))
 random.seed(1); ds = [sum(random.random() < .8 for _ in range(5)) for _ in range(40000)]; a, b = (sum(f(c, 5, 3) for c in ds) / len(ds) for f in (it_nhat_mot, tat_ca)); dat("agent đạt 80%: k = 3 ra gần 99,2% và 51,2%", abs(a - .992) < .01 and abs(b - .512) < .01, f"{a:.1%}, {b:.1%}")
 print(f"\n{sum(diem)}/{len(diem)} đạt"); sys.exit(not all(diem))

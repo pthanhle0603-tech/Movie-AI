@@ -4,22 +4,24 @@ from pathlib import Path
 from types import ModuleType
 from jsonschema import Draft202012Validator
 from tien_trinh import chay_han_gio
-CAM_GOI = {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint", "getattr", "globals", "vars", "setattr", "delattr", "locals", "help", "exit", "quit", "license", "credits", "copyright"}
+CAM_GOI = {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint", "getattr", "globals", "vars", "setattr", "delattr", "locals", "help", "exit", "quit", "license", "credits", "copyright"}; CHUOI = {"format", "format_map"}
 CAM_THUOC = {t for m in (re, math) for t, v in vars(m).items() if isinstance(v, ModuleType)} | {"gi_frame", "cr_frame", "ag_frame", "f_back", "f_globals", "f_builtins", "f_locals", "tb_frame"}      # re.enum.sys.modules cũng dẫn tới os
 LAM_TIEP = "Chưa đổi gì. Sửa các trường nêu trong loi rồi gọi lại."
 def _k(**p): return {"type": "object", "additionalProperties": False, "required": list(p), "properties": {a: {"type": "string", "description": b} for a, b in p.items()}}
 
 
 def soat_ma(ma, duoc_import):
-    """Mã mô hình viết sẽ được chạy thật, nên chỉ cho dùng thư viện đã liệt kê và không cho chạm tệp hay hệ thống."""
-    try: cay = ast.parse(ma)
-    except (SyntaxError, ValueError) as e: return f"mã sai cú pháp: {e}"
+    """Mã mô hình viết sẽ được chạy thật, nên chỉ cho dùng thư viện đã liệt kê và không cho chạm tệp hay hệ thống. Đây là danh sách đường vòng đã biết, không phải hộp cát."""
+    try: cay = ast.parse(ma.encode() if isinstance(ma, str) else ma)      # soát đúng dãy byte mà Python sẽ chạy: dòng "# coding: ..." có thể biến chú thích thành mã
+    except (SyntaxError, ValueError, LookupError) as e: return f"mã sai cú pháp: {e}"
     for n in ast.walk(cay):
         ten = [a.name for a in n.names] if isinstance(n, ast.Import) else (["ma"] if n.level == 1 else [n.module or "."] if not n.level else [".."]) if isinstance(n, ast.ImportFrom) else []
         if xau := [t for t in ten if t.split(".")[0] not in duoc_import]: return f"không import được {', '.join(xau)}. Tệp trong dự án thì viết: from ma.<tên tệp> import <hàm>. Thư viện ngoài chỉ có: {', '.join(sorted(duoc_import - {'ma'}))}"
         if isinstance(n, ast.Name) and (n.id in CAM_GOI or n.id.startswith("__") and n.id != "__name__"): return f"không được dùng {n.id}"      # __builtins__["open"], __loader__ cũng dẫn tới mọi thứ
-        for t in [n.attr] if isinstance(n, ast.Attribute) else n.kwd_attrs if isinstance(n, ast.MatchClass) else []:      # `match re: case object(enum=e)` cũng là đọc thuộc tính
-            if t.startswith("__") or t in CAM_THUOC: return f"không được dùng {t}"
+        if isinstance(n, ast.MatchClass): return "không được dùng match với tên lớp (case Lớp(...)), hãy dùng if"      # nó đọc thuộc tính theo tên nằm trong chuỗi, soát không thấy
+        if isinstance(n, ast.Attribute):
+            if n.attr.startswith("__") or n.attr in CAM_THUOC: return f"không được dùng {n.attr}"
+            if n.attr in CHUOI: return f"không được dùng .{n.attr}(), hãy dùng f-string"      # "{0.enum.sys}".format(re) cũng đọc thuộc tính
         if isinstance(n, ast.ImportFrom) and (xau := [a.name for a in n.names if a.name in CAM_THUOC or a.name.startswith("__")]): return f"không được import {', '.join(xau)}"
     return None
 
@@ -39,7 +41,7 @@ class XuongCI:
     def ci(s, giay):
         """Soát mã trước rồi mới chạy, và chạy trên một bản chép: bài thử có ghi tệp ra thì dự án cũng không lẫn thêm gì."""
         for p in sorted(s.goc.glob("ma/**/*.py")):
-            if e := soat_ma(p.read_text(encoding="utf-8-sig"), s.duoc_import): return False, f"CI KHÔNG CHẠY: {p.relative_to(s.goc).as_posix()}: {e}"
+            if e := soat_ma(p.read_bytes(), s.duoc_import): return False, f"CI KHÔNG CHẠY: {p.relative_to(s.goc).as_posix()}: {e}"
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: g = Path(d).resolve() / "ban-chep"; shutil.copytree(s.goc, g, ignore=shutil.ignore_patterns("__pycache__", ".git")); return s._chay(g, giay)
 
     def _chay(s, goc, giay):

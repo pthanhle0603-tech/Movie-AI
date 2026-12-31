@@ -95,7 +95,7 @@ def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None
         if sai := sai_khuon(p):
             tong += uoc; chua_ro += 1; ghi({"viec": "goi_hong", "luot": luot, "loi": sai, "tam_thoi": False, "phi": uoc}); return dung("loi", "phan_hoi_sai_khuon", sai)
         sr, khoi = p.get("stop_reason"), p.get("content") or []
-        phi = p["vao"] + p["ra"]; boi = max(boi, phi / (them + ra)); them = phi; tong += phi; hong = 0      # boi: đã có lượt tốn gấp mấy lần ước lượng thì các lượt sau nhân lên chừng đó
+        phi = p["vao"] + p["ra"]; boi = max(boi, phi / (them + ra)); mot = p.get("vao_mot"); them = (mot if type(mot) is int and 0 < mot < p["vao"] else p["vao"]) + p["ra"]; tong += phi; hong = 0      # boi: đã có lượt tốn gấp mấy lần ước lượng thì các lượt sau nhân lên chừng đó. vao_mot: cỡ ngữ cảnh của riêng một lần gọi, để không nhân hai lần
         ghi({"viec": "mo_hinh", "luot": luot, "stop_reason": sr, "noi_dung": khoi, "vao": p["vao"], "ra": p["ra"], "phi": phi, "tong_token": tong, "giay": round(dong_ho() - dau, 1)})
 
         if sr in ("max_tokens", "schema_enforcement_failed"):       # phản hồi không trọn: bỏ, không chạy gì trong đó

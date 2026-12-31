@@ -12,7 +12,7 @@ import hashlib, json, os, shutil, time
 from pathlib import Path
 
 
-PHIEN_BAN = 2
+PHIEN_BAN = 3
 class HongTrangThai(Exception): pass
 def bam(b): return hashlib.sha256(b).hexdigest()
 
@@ -37,6 +37,7 @@ def soat_tien_do(t):
     if not isinstance(t, dict): return "không phải một đối tượng"
     if t.get("phien_ban") != PHIEN_BAN: return f"phien_ban là {t.get('phien_ban')!r}, cần {PHIEN_BAN}"
     if t.get("giai_doan") not in ("chuan_bi", "lap_ke_hoach", "lam"): return f"giai_doan lạ: {t.get('giai_doan')!r}"
+    if thieu := [k for k in ("dang_lam", "dang_goi", "bam_goc") if k not in t]: return f"thiếu {', '.join(thieu)}"
     for k in ("xong_toi", "token", "luot", "lan_chay"):
         if type(t.get(k)) is not int or t[k] < 0: return f"{k} phải là số nguyên không âm, đang là {t.get(k)!r}"
     if t.get("dang_lam") not in (None, t["xong_toi"] + 1): return f"dang_lam là {t.get('dang_lam')!r} trong khi xong_toi là {t['xong_toi']}"
@@ -51,6 +52,7 @@ class SoViec:
     def __init__(s, d): s.d = Path(d); s.goc = s.d / "ma-nguon"; s.kh = s.td = s._k = None
     def _js(s, ten): return json.dumps(getattr(s, ten), ensure_ascii=False, indent=2) + "\n"
     def tep_ma(s, goc=None): goc = goc or s.goc; return {p.relative_to(goc).as_posix(): bam(p.read_bytes()) for p in sorted(goc.rglob("*")) if p.is_file() and "__pycache__" not in p.parts}      # mọi tệp, không chỉ .py
+    def bam_tep(s, ds): return bam(json.dumps(ds, sort_keys=True).encode())
     def dd(s, n): return s.d / "diem-dung" / str(n)
 
     def giu_khoa(s):
@@ -66,10 +68,10 @@ class SoViec:
     def bat_dau_moi(s, du_an):
         """Chỉ bắt đầu trên thư mục chưa có gì. Mất tien-do.json mà mã còn đó thì dừng: có thể là mã đã làm, hoặc của người khác."""
         if con := [t for t in ("ma-nguon", "diem-dung", "ke-hoach.json", "KE-HOACH.md", "luot.jsonl", "bo-do") if (s.d / t).exists()]: raise HongTrangThai(f"không có tien-do.json nhưng thư mục đã có {', '.join(con)}. Không tự xóa; muốn làm lại từ đầu thì chọn thư mục khác")
-        s.td = {"phien_ban": PHIEN_BAN, "giai_doan": "chuan_bi", "bam_ke_hoach": None, "xong_toi": 0, "dang_lam": None, "dang_goi": None, "tep": {}, "token": 0, "luot": 0, "lan_chay": 1, "nhat_ky": []}; s.luu(); s.chuan_bi(du_an)
+        s.td = {"phien_ban": PHIEN_BAN, "giai_doan": "chuan_bi", "bam_ke_hoach": None, "bam_goc": None, "xong_toi": 0, "dang_lam": None, "dang_goi": None, "tep": {}, "token": 0, "luot": 0, "lan_chay": 1, "nhat_ky": []}; s.luu(); s.chuan_bi(du_an)
     def chuan_bi(s, du_an):
         shutil.rmtree(s.goc, ignore_errors=True); shutil.copytree(du_an, s.goc, ignore=shutil.ignore_patterns("__pycache__"))      # chỉ tới đây khi tien-do.json ghi là chính ta đang chép dở
-        s._chep(0); s.td.update(tep=s.tep_ma(s.dd(0)), giai_doan="lap_ke_hoach"); s.luu()
+        s._chep(0); goc = s.tep_ma(s.dd(0)); s.td.update(tep=goc, bam_goc=s.bam_tep(goc), giai_doan="lap_ke_hoach"); s.luu()
     def chot(s, muc_tieu, buoc):
         s.kh = {"muc_tieu": muc_tieu, "buoc": [{"so": i, **b} for i, b in enumerate(buoc, 1)]}; ghi_tron(s.d / "ke-hoach.json", s._js("kh"))
         s.td.update(bam_ke_hoach=bam(s._js("kh").encode()), giai_doan="lam"); s.luu()
@@ -85,6 +87,7 @@ class SoViec:
             s.kh = doc("ke-hoach.json")
             if bam(s._js("kh").encode()) != s.td["bam_ke_hoach"]: raise HongTrangThai("kế hoạch đã bị sửa sau khi chốt")
         if s.td["giai_doan"] != "chuan_bi" and (not s.dd(s.td["xong_toi"]).is_dir() or s.tep_ma(s.dd(s.td["xong_toi"])) != s.td["tep"]): raise HongTrangThai(f"điểm dừng {s.td['xong_toi']} thiếu hoặc đã bị sửa")
+        if s.td["giai_doan"] != "chuan_bi" and s.bam_tep(s.tep_ma(s.dd(0))) != s.td["bam_goc"]: raise HongTrangThai("điểm dừng 0 (mã gốc, dùng để so hành vi) thiếu hoặc đã bị sửa")
         if s.td["giai_doan"] == "chuan_bi" and s.dd(1).exists(): raise HongTrangThai("tien-do.json ghi là chưa làm gì, nhưng đã có diem-dung/1")
         s.td["lan_chay"] += 1; g = s.td["dang_goi"]
         if g is not None: s.them_phi(g)

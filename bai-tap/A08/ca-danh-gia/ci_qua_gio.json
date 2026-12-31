@@ -1,0 +1,32 @@
+{
+ "loai": "ci_qua_gio",
+ "nguon": "dung_san",
+ "kich_ban": "goi-ci",
+ "ci_tra": "CI ĐỎ: chạy quá 20 giây, có thể có vòng lặp vô tận",
+ "phan_hoi": [
+  {
+   "stop_reason": "tool_use",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "a",
+     "name": "chay_ci",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "stop_reason": "refusal",
+   "content": []
+  }
+ ],
+ "mong": {
+  "ket": "loi",
+  "ly_do": "refusal",
+  "cho_ra_tung_luot": "2 lần, mỗi lần 4000",
+  "loai": [
+   "ci_qua_gio",
+   "tu_choi"
+  ]
+ }
+}

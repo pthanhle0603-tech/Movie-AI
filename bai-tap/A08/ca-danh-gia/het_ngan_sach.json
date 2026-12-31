@@ -1,15 +1,56 @@
 {
  "loai": "het_ngan_sach",
- "nguon": "that",
- "trace": "0797b89bdd924b878f80514eb74a5907",
- "span": 9,
+ "nguon": "dung_san",
  "kich_ban": "ep-gio",
+ "phan_hoi": [
+  {
+   "stop_reason": "tool_use",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "a",
+     "name": "doc_tep",
+     "input": {
+      "duong_dan": "ma/gio.py"
+     }
+    }
+   ],
+   "het": 5.0
+  },
+  {
+   "stop_reason": "tool_use",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "a",
+     "name": "doc_tep",
+     "input": {
+      "duong_dan": "ma/srt.py"
+     }
+    }
+   ],
+   "het": 10.0
+  },
+  {
+   "stop_reason": "tool_use",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "a",
+     "name": "doc_tep",
+     "input": {
+      "duong_dan": "ma/soat.py"
+     }
+    }
+   ],
+   "het": 15.0
+  }
+ ],
  "mong": {
   "ket": "gioi_han",
   "ly_do": "het_gio",
+  "cho_ra_tung_luot": "3 lần, mỗi lần 4000",
   "loai": [
-   "goi_hong",
-   "goi_ngam",
    "het_ngan_sach"
   ]
  }

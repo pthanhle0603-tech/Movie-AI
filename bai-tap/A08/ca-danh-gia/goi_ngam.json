@@ -1,16 +1,33 @@
 {
  "loai": "goi_ngam",
- "nguon": "that",
- "trace": "0797b89bdd924b878f80514eb74a5907",
- "span": 4,
- "kich_ban": "ep-gio",
+ "nguon": "dung_san",
+ "kich_ban": "goi-ci",
+ "phan_hoi": [
+  {
+   "stop_reason": "tool_use",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "a",
+     "name": "chay_ci",
+     "input": {}
+    }
+   ],
+   "vao": 4000,
+   "goi_ngam": 1
+  },
+  {
+   "stop_reason": "refusal",
+   "content": []
+  }
+ ],
  "mong": {
-  "ket": "gioi_han",
-  "ly_do": "het_gio",
+  "ket": "loi",
+  "ly_do": "refusal",
+  "cho_ra_tung_luot": "2 lần, mỗi lần 4000",
   "loai": [
-   "goi_hong",
    "goi_ngam",
-   "het_ngan_sach"
+   "tu_choi"
   ]
  }
 }

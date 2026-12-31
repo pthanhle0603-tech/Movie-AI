@@ -3,7 +3,7 @@
 Phiên viết mã không tự chấm mình. [soat.py](soat.py) mở một phiên Claude Code mới cho từng bài:
 
 - Phiên đó dùng mô hình khác (Sonnet 5.6), không thấy hội thoại lúc viết, lịch sử git hay kết quả soát trước.
-- Chỉ có `Read`, `Grep`, `Glob`. Mã băm của mọi tệp được so trước và sau khi soát.
+- Chỉ có `Read`, `Grep`, `Glob`. Mã băm mọi tệp của bài được so trước và sau khi soát.
 - Được giao một việc: tìm chỗ bài **không** làm được điều README nói, kèm cách tái hiện.
 
 ## Vòng 1: A01 đến A04

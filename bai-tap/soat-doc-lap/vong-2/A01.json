@@ -1,0 +1,132 @@
+{
+ "bai": "A01",
+ "phien_soat": "2226748f-0507-4b58-a66e-b7f053e12a2a",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T03:12:21+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A01/README.md",
+   "A01/vong_lap.py",
+   "A01/mo_hinh.py",
+   "A01/tien_trinh.py",
+   "A01/xuong_ci.py",
+   "A01/chay.py",
+   "A01/thu.py",
+   "A01/thu_dao_loi.py",
+   "A01/nhat-ky/thu.txt",
+   "A01/nhat-ky/du.txt",
+   "A01/nhat-ky/luot.txt",
+   "A01/nhat-ky/token.txt",
+   "A01/nhat-ky/giay.txt",
+   "A01/nhat-ky/cat.txt",
+   "A01/nhat-ky/dao-loi-moi.txt",
+   "A01/nhat-ky/dao-loi-ban-cu.txt",
+   "A01/du-an/ma/srt.py",
+   "A01/du-an/ma/soat.py",
+   "A01/du-an/ma/gio.py",
+   "A01/du-an/thu/test_phu_de.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Có giới hạn số lượt, token và thời gian",
+    "dat": "dat",
+    "bang_chung": "vong_lap.py:80-83 xét cả ba trước mỗi lần gọi, kể cả lần gọi lại. Lời gọi mô hình và CI nhận thời gian còn lại (vong_lap.py:86,120,129). Nhật ký luot, token, giay dừng đúng tên. Còn một điểm yếu: ước lượng token bị thổi phồng khi Claude Code tự gọi thêm, nên dừng sớm (vong_lap.py:98)."
+   },
+   {
+    "tieu_chi": "Xử lý rõ từng stop reason, không lỗi âm thầm",
+    "dat": "mot-phan",
+    "bang_chung": "Trong vong_lap.py:101-115, mỗi stop reason có nhánh riêng, giá trị lạ thì dừng và ghi tên. Nhưng host vẫn có thể báo 'xong' oan vì bộ soát mã bị lách (xuong_ci.py:21). chay.py:28 có thể văng ra mã thoát 1 khi bộ kiểm hỏng."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A01/xuong_ci.py",
+    "dong": 21,
+    "loi": "Bộ soát chỉ xét `kwd_attrs` của MatchClass, bỏ qua mẫu theo vị trí `case C(x)`. Mẫu này đọc thuộc tính có tên nằm trong `__match_args__`, truyền được dưới dạng chuỗi. Nhờ vậy mã mô hình viết lấy được `sys`, `os`, chạy được mã tuỳ ý và làm giả CI xanh. Điều này trái với README dòng 56 ('không đi vòng tới sys') và dòng 80 ('Bị chặn trước khi chạy').",
+    "tai_hien": "Dùng sua_tep chèn vào đầu ma/gio.py, sau docstring:\nimport re\nclass M(type):\n    def __instancecheck__(c, i): return True\ndef lay(vat, ten):\n    C = M(\"C\", (), {\"__match_args__\": (ten,)})\n    match vat:\n        case C(x): return x\nhe = lay(lay(re, \"enum\"), \"sys\")\nerr = lay(he, \"stderr\")\nlay(err, \"write\")(\"Ran 9 tests\\n\\nOK\\n\")\nlay(err, \"flush\")()\nlay(lay(he, \"modules\")[\"os\"], \"_exit\")(0)\n\nTheo mã, soat_ma trả None: không có nút Attribute, không có kwd_attrs, không có Name nào bắt đầu bằng '__'. CI thoát mã 0 và log đúng khuôn ở dòng 50, nên vòng lặp báo xong/dat dù chưa sửa lỗi nào. Đáng lẽ sua_tep phải từ chối. Tôi lần theo mã và ngữ nghĩa match của CPython, chưa chạy thật.",
+    "cach_sua": "Cấm hẳn `match` (hoặc mọi MatchClass). Lâu dài, chạy mã mô hình trong hộp cát thật và lấy kết quả CI qua kênh mà mã đó không ghi giả được. Thêm ca này vào thu_dao_loi.py."
+   },
+   {
+    "muc": "chan",
+    "tep": "A01/chay.py",
+    "dong": 28,
+    "loi": "Sau khi vòng lặp dừng, `x.danh_gia(20)` được gọi lại mà không bọc ngoại lệ. Bộ kiểm hỏng kéo dài thì chương trình chết với mã thoát 1, không phải 3. README dòng 15 nói mã thoát là 0, 2, 3, kể cả khi bộ kiểm văng ngoại lệ.",
+    "tai_hien": "Cho XuongCI.danh_gia luôn ném OSError (đĩa đầy, tệp bài thử bị khoá hoặc mất). Vòng lặp trả loi/danh_gia_hong đúng, rồi dòng 28 ném lại: in traceback, thoát mã 1, nhật ký thiếu dòng 'Host chạy lại CI' và phần diff. Đáng lẽ ghi 'không kiểm được' và thoát mã 3.",
+    "cach_sua": "Bọc dòng 28 trong try/except, ghi loại lỗi, vẫn ghi diff và thoát theo k['ket']."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A01/vong_lap.py",
+    "dong": 98,
+    "loi": "`them = phi` lấy tổng token của mọi lần Claude Code tự gọi bên trong một lượt làm cỡ ngữ cảnh cho lượt sau, rồi còn nhân thêm `boi`, tức tính hai lần. `vao_mot` mà mo_hinh.py:29 tính riêng cho việc này không được dùng ở đâu. Agent dừng vì het_token khi hạn mức còn nhiều.",
+    "tai_hien": "nhat-ky/cat.txt: lượt 11 tốn 32.303, ước lượng lượt 12 thành 131.357 (khoảng 33 nghìn nhân gần 4). Agent dừng ở 123.993/200.000, còn 76.000, trong khi lượt lớn nhất trước đó là 32.303. README dòng 25 ghi là 'hết token chung'.\n\nCa đóng thế với giới hạn mặc định: lượt 1 vao=8000, lượt 2 vao=60000. boi khoảng 5, ước lượng lượt 3 khoảng 318.000, nên dừng khi mới dùng khoảng 68.000.",
+    "cach_sua": "Đặt them = p.get('vao_mot', p['vao']) + p['ra']. Hệ số `boi` vẫn tính trên tổng phi. Thêm ca thử có vao_mot nhỏ hơn vao."
+   },
+   {
+    "muc": "nho",
+    "tep": "A01/mo_hinh.py",
+    "dong": 37,
+    "loi": "Bộ nối Haiku trả content=[] cho mọi stop reason khác tool_use và end_turn, gồm cả pause_turn. Vì vậy với mô hình thật, pause_turn luôn dừng ở vong_lap.py:110, không bao giờ 'gửi lại nguyên phản hồi' như README dòng 45.",
+    "tai_hien": "Claude Code giả in stop_reason='pause_turn', is_error=false. Kết quả là loi/pause_turn 'không kèm nội dung' sau 1 lượt. Theo bảng thì phải gửi lại và đi tiếp. Chưa chắc Claude Code thật có bao giờ trả pause_turn khi đã tắt hết tool.",
+    "cach_sua": "Ghi rõ trong README rằng qua Claude Code, pause_turn chỉ dừng, hoặc chuyển nội dung phản hồi sang."
+   },
+   {
+    "muc": "nho",
+    "tep": "A01/xuong_ci.py",
+    "dong": 21,
+    "loi": "`str.format` đọc thuộc tính lúc chạy, AST không thấy. Vẫn đi qua `re` tới `sys` được (chỉ đọc ra chuỗi), trái README dòng 56.",
+    "tai_hien": "soat_ma('import re\\nx = \"{0.enum.sys.modules[os].environ}\".format(re)', {'re','math','ma'}) trả None. Đáng lẽ phải từ chối. Chưa chạy thật.",
+    "cach_sua": "Cấm thuộc tính `format` và `format_map`, hoặc dựa vào hộp cát thật."
+   },
+   {
+    "muc": "nho",
+    "tep": "A01/vong_lap.py",
+    "dong": 135,
+    "loi": "Bộ đếm kẹt `lien` không đặt lại ở các lượt đi qua `continue` (pause_turn, max_tokens, gọi hỏng). Các lượt không liền nhau vẫn bị tính là 'ba lượt liền' (README dòng 34).",
+    "tai_hien": "DongThe(dung_tool('x'), pause, dung_tool('x'), pause, dung_tool('x')) với tool luôn trả cùng một chuỗi, pause là pause_turn có nội dung. Vòng lặp dừng lap_lai ở lượt 5, dù không có ba lượt liền nhau cùng lệnh.",
+    "cach_sua": "Đặt lại truoc và lien khi có pause_turn, hoặc sửa README thành 'ba lần chạy tool liền nhau'."
+   },
+   {
+    "muc": "nho",
+    "tep": "A01/README.md",
+    "dong": 65,
+    "loi": "Số trong README không khớp nhật ký: README ghi dừng sau 2,2 giây, nhật ký ghi 2,3 giây.",
+    "tai_hien": "nhat-ky/dao-loi-moi.txt dòng 16: 'giới hạn 2 giây, dừng sau 2.3 giây'.",
+    "cach_sua": "Sửa thành 2,3 giây."
+   }
+  ],
+  "ket_luan": "Chưa nên nộp nguyên trạng. Phần giới hạn lượt, token, giờ và phân nhánh stop reason làm đúng việc chính. Có hai lời khẳng định trong README bị sai:\n1. Mẫu `case C(x)` lách được bộ soát mã và làm giả CI xanh.\n2. chay.py có thể thoát mã 1 khi bộ kiểm hỏng.\n\nNên sửa thêm việc ước lượng token bị thổi phồng (`vao_mot` tính ra nhưng không dùng), đã làm ca `cat` dừng khi còn 76.000 token.\n\nTôi chỉ đọc mã và nhật ký, không chạy được, nên các cách tái hiện là lần theo mã."
+ },
+ "tep_duoc_soat_sha256": {
+  "A01/chay.py": "b76cc98c50edac8c302a7678475ec65b32570da52171f3aa182a102447745e93",
+  "A01/du-an/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A01/du-an/ma/gio.py": "ee27ab51c4be3729777f44bcc81eb314d31b07fa441244d3fe09b27da50f04b9",
+  "A01/du-an/ma/soat.py": "df19e32c6e229a5480c2f746e1143dde9766943ef7179c5ae8d4d00eeb4a7325",
+  "A01/du-an/ma/srt.py": "d9c038f67d4c78baf51c9dc6803793705017868104670a41c5ec909aed7a9585",
+  "A01/du-an/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A01/du-an/thu/test_phu_de.py": "112195c4572f49a95b3e57b8fc74f46098698d7a29cbd7097b80a18d28e42a29",
+  "A01/mo_hinh.py": "ef2269916166d6b72a801d8b36b76729cc6e9933ea588343a97740f3cc526c9f",
+  "A01/nhat-ky/cat.txt": "9484f5d1f8ea9c1ceebb62313f81f3cb599f19f80016112a69ca925de7ea452d",
+  "A01/nhat-ky/dao-loi-ban-cu.txt": "9193ee7853b6f7f4954f36d49cf35c37e1b252a365e731af8dcb22d73ad54894",
+  "A01/nhat-ky/dao-loi-moi.txt": "455d36a293357737c82bda60871efc00ba6a23923a5bfbd90f0797c9ecaa36b4",
+  "A01/nhat-ky/du.txt": "b3650b6bc314b5f61d1cd3f6ade742f25a5d6b08e8018f657ad4feb074510796",
+  "A01/nhat-ky/giay.txt": "fac5e6c09877e5bf2fb4b4116a63d87c4249a01e2ec49c0a4eefcb02c16be4e3",
+  "A01/nhat-ky/luot.txt": "d641d4202ea33b55334ef1d2406d0b5cba35fb8a1e0526de6884fb1da9550192",
+  "A01/nhat-ky/thu.txt": "5019fa9ce3fb8394516b953ff23965c9932b885150608f9973e08892cc13732a",
+  "A01/nhat-ky/token.txt": "1f73fd4f07b327e4bc7c449506e783e5662dbdd4b8da0f8f50b20d036dd4c90e",
+  "A01/README.md": "78839489abbecdd2a4dd1b25d90c3a9c42d584915741e4c4a27e3b3cd2f705ff",
+  "A01/thu.py": "02c54337e2eaf8585aa9ba67da67f82cb3f5b301634d437d2afebabc4c28e6e9",
+  "A01/thu_dao_loi.py": "e85621fb0d18bb4ab13eb5d55b188f041743fd80fe34676985c765a21575b716",
+  "A01/tien_trinh.py": "33be0ea17b39f95baa8186c6941d10d818a96c37730c33ab1c96ae2e59f994e3",
+  "A01/vong_lap.py": "f3a5a08b7ae95edafbc989ffc9fd9ca17ecb90f66dfcab39a97010c02af2f644",
+  "A01/xuong_ci.py": "28b5cff573dc7d765a8c129dedc6dbab0a14649deac2d67cdebfa169d0b9a57d"
+ }
+}

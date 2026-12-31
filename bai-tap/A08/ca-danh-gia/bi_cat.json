@@ -1,16 +1,31 @@
 {
  "loai": "bi_cat",
- "nguon": "that",
- "trace": "30b82af21cd54f57997c8fefa9134213",
- "span": 2,
- "kich_ban": "ep-cat",
+ "nguon": "dung_san",
+ "kich_ban": "goi-ci",
+ "phan_hoi": [
+  {
+   "stop_reason": "max_tokens",
+   "content": []
+  },
+  {
+   "stop_reason": "max_tokens",
+   "content": []
+  },
+  {
+   "stop_reason": "max_tokens",
+   "content": []
+  }
+ ],
  "mong": {
-  "ket": "gioi_han",
-  "ly_do": "het_token",
+  "ket": "loi",
+  "ly_do": "max_tokens",
+  "cho_ra_tung_luot": [
+   4000,
+   8000,
+   16000
+  ],
   "loai": [
-   "bi_cat",
-   "goi_ngam",
-   "het_ngan_sach"
+   "bi_cat"
   ]
  }
 }

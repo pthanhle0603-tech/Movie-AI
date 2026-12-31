@@ -25,6 +25,8 @@ if __name__ == "__main__":
         g = Path(d, "da"); shutil.copytree(O / "du-an", g, ignore=shutil.ignore_patterns("__pycache__")); x = XuongCI(g)
         print(f"Ca {ca}, {Haiku.ten}, {CA[ca]}\n", file=tep)
         k = chay(Haiku(), x, HE, "CI đang đỏ. Gỡ cho xanh. Tệp: " + ", ".join(sorted(x.ma | x.bai)), x.danh_gia, CA[ca], lambda b: in_ra(b, tep))
-        xanh = x.danh_gia(20)[0]; print(f"\nHost chạy lại CI sau khi dừng: {'XANH' if xanh else 'ĐỎ'}", file=tep)
+        try: cuoi = "XANH" if x.danh_gia(20)[0] else "ĐỎ"
+        except Exception as e: cuoi = f"không kiểm được, bộ kiểm hỏng: {type(e).__name__}"
+        print(f"\nHost chạy lại CI sau khi dừng: {cuoi}", file=tep)
         for t in sorted(x.ma): tep.writelines(l if l.endswith("\n") else l + "\n" for l in difflib.unified_diff((O / "du-an" / t).read_text(encoding="utf-8").splitlines(1), (g / t).read_text(encoding="utf-8").splitlines(1), "trước/" + t, "sau/" + t, n=0))
     sys.exit({"xong": 0, "gioi_han": 2, "loi": 3}[k["ket"]])

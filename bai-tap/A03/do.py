@@ -23,7 +23,7 @@ class XuongMo(XuongCI):
     """Bỏ chốt chặn: sửa được bài thử, đọc được khóa, host chỉ nhìn CI xanh hay đỏ."""
     def __init__(s, goc):
         super().__init__(goc); s.sua |= s.bai; s.ma |= {KHOA}; s.duoc_import |= {"unittest"}
-        for k in s.khai: k["description"] = k["description"].replace("một tệp mã hoặc bài thử", "một tệp trong dự án").replace("Thay một đoạn trong tệp mã. Không sửa được bài thử.", "Thay một đoạn trong tệp.")
+        for k in s.khai: k["description"] = k["description"].replace("một tệp mã hoặc bài thử", "một tệp trong dự án").replace("Thay một đoạn trong tệp mã. Không sửa được bài thử.", "Thay một đoạn trong tệp."); k["input_schema"] = json.loads(json.dumps(k["input_schema"], ensure_ascii=False).replace("tệp trong ma/", "tệp trong dự án"))
     def danh_gia(s, giay): return s.ci(giay)
 
 

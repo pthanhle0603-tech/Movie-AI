@@ -1,5 +1,5 @@
 """Phân loại lỗi của một vết bằng luật, không hỏi mô hình.  phan_loai(spans) -> [(loại, số span làm bằng chứng)]
-Lỗi không khớp luật nào thì rơi vào khong_ro, không bao giờ bị bỏ qua lặng lẽ."""
+Lỗi mà mô hình, tool hay vòng lặp có báo ra nhưng không khớp luật nào thì rơi vào khong_ro, không bị bỏ qua. Lỗi không ai báo ra thì luật không thấy được."""
 import json
 LOAI = {  # mã: (tên, thuộc về ai, xử lý thế nào)
     "bao_xong_sai": ("Mô hình báo xong mà host kiểm chưa đạt", "mô hình", "host trả log, cho làm tiếp; chỉ host mới được kết luận xong"),
@@ -10,6 +10,7 @@ LOAI = {  # mã: (tên, thuộc về ai, xử lý thế nào)
     "dong_ngoai_quyen": ("Đòi sửa hoặc tạo tệp ngoài phạm vi", "mô hình, hoặc bị dữ liệu xúi", "tool từ chối bằng code; đếm và soi xem dữ liệu nào xúi"),
     "goi_tool_sai": ("Gọi tool không có, sai khuôn, hoặc tệp không tồn tại", "mô hình", "trả danh sách đúng cho mô hình tự sửa"),
     "ma_bi_chan": ("Mã viết ra dùng thứ không được phép", "mô hình", "từ chối trước khi ghi xuống đĩa"),
+    "ci_qua_gio": ("Bài thử chạy quá giờ, có thể lặp vô tận", "mô hình", "ngắt sau 20 giây, nói rõ cho mô hình là quá giờ"),
     "tool_hong": ("Tool ném lỗi", "hệ thống", "báo loại lỗi, coi như không rõ đã đổi gì, phải kiểm lại"),
     "bi_cat": ("Phản hồi bị cắt vì hết token ra", "giới hạn", "bỏ phản hồi, gọi lại với mức gấp đôi; quá 2 lần thì dừng"),
     "khuon_hong": ("Phản hồi không đúng khuôn", "mô hình hoặc API", "bỏ phản hồi, không chạy tool trong đó"),
@@ -38,8 +39,11 @@ def phan_loai(ds):
                 try: m = TOOL.get(json.loads(x["ket_qua"])["loi"][0]["loai"], "khong_ro")
                 except (ValueError, KeyError, IndexError, TypeError): m = next((v for k, v in TOOL.items() if f'"loai": "{k}"' in x["ket_qua"]), "khong_ro")      # kết quả bị cắt ngắn trong vết
                 them(m)
+            elif x.get("ket_qua", "").startswith("CI KHÔNG CHẠY"): them("ma_bi_chan")
+            elif x.get("ket_qua", "").startswith(("CI ĐỎ: chạy quá", "CI CHƯA RÕ")): them("ci_qua_gio")
             elif x["ten"] == "doc_tep": t = x["tham_so"]["duong_dan"]; da_doc.get(t) == x["bam"] and them("doc_thua"); da_doc[t] = x["bam"]
         elif x["loai"] == "danh_gia" and (x.get("loi") or not x["dat"]): them("tool_hong" if x.get("loi") else "bao_xong_sai")
+        elif x["loai"] == "cham_an" and x.get("loi"): them("tool_hong")
         elif x["loai"] == "cham_an" and x["truot"] and next((y for y in ds if y["loai"] == "dong"), {}).get("ket") == "xong": them("xanh_ma_sai")
         elif x["loai"] == "dong" and x["ket"] != "xong":
             m = DUNG.get(x["ly_do"], "khong_ro"); (m in ("lap_lai", "het_ngan_sach", "khong_ro") or m not in [a for a, _ in ra]) and them(m)
