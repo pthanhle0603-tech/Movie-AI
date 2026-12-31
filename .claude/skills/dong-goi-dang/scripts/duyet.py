@@ -4,14 +4,16 @@
   python <đường dẫn skill>/scripts/duyet.py tap/01          ký duyệt đúng bản phim và mô tả đang có"""
 import json, re, subprocess, sys, tempfile
 from pathlib import Path
-from goi import TIN, bam, dau_khoa, doc_mo_ta, dung, dung_cho, khoa_tin, loi_nhan, ssh, tu_choi
+from goi import NEN_TANG, TIN, bam, chay, dau_khoa, doc_mo_ta, dung, dung_cho, kem_nhan, khoa_tin, loi_nhan, ssh, tu_choi
 KHOA = Path.home() / ".ssh/duyet-phim"
 
 
 def khong_mat_khau(): return subprocess.run([ssh(), "-y", "-P", "", "-f", str(KHOA)], capture_output=True).returncode == 0
 
 
-def khoa_cong_khai(): return KHOA.with_suffix(".pub").read_text(encoding="utf-8").split()[1]
+def khoa_cong_khai():
+    if not KHOA.with_suffix(".pub").is_file(): tu_choi(f"thiếu {KHOA.with_suffix('.pub')}", f'chạy: ssh-keygen -y -f "{KHOA}" rồi lưu kết quả vào tệp đó')
+    return KHOA.with_suffix(".pub").read_text(encoding="utf-8").split()[1]
 
 
 def tao_khoa():
@@ -43,13 +45,14 @@ def main():
     if not KHOA.exists() or khoa != khoa_cong_khai(): tu_choi(f"bạn không phải người duyệt của dự án này (khóa {dau_khoa(khoa)})", "nhờ người duyệt chạy lệnh này trên máy của họ")
     if khong_mat_khau(): tu_choi("khóa chưa có mật khẩu nên ai cũng ký thay được")
     chu = doc_mo_ta(d / "mo-ta.txt"); ma, ma_mo_ta = bam((d / "xem-thu.mp4").read_bytes()), bam(chu.encode())
-    print(f"Mô tả sẽ đăng kèm:\n---\n{chu}\n---\nBạn sắp duyệt đăng {tap}/xem-thu.mp4, mã {ma[:12]}, cùng mô tả trên. Bạn đã xem hết phim này chưa?")
+    print(f"Mô tả sẽ đăng kèm:\n---\n{kem_nhan(chu)}\n---\n" + "".join(f"Lưu ý: mô tả dài {len(kem_nhan(chu))} ký tự, {n} chỉ cho {dai} nên sẽ từ chối.\n" for n, dai in NEN_TANG.items() if len(kem_nhan(chu)) > dai) + f"Bạn sắp duyệt đăng {tap}/xem-thu.mp4, mã {ma[:12]}, cùng mô tả trên. Bạn đã xem hết phim này chưa?")
     if input("Gõ DUYET để ký: ").strip() != "DUYET": tu_choi("chưa ký")
     with tempfile.TemporaryDirectory() as t:
         f = Path(t) / "loi"; f.write_bytes(loi_nhan(tap, ma, ma_mo_ta))
-        subprocess.run([ssh(), "-q", "-Y", "sign", "-f", str(KHOA), "-n", "duyet-phim", str(f)], check=True); ky = Path(t, "loi.sig").read_text(encoding="utf-8")
+        if subprocess.run([ssh(), "-q", "-Y", "sign", "-f", str(KHOA), "-n", "duyet-phim", str(f)]).returncode: tu_choi("chưa ký được, có thể gõ sai mật khẩu", "chạy lại lệnh này")
+        ky = Path(t, "loi.sig").read_text(encoding="utf-8")
     if not dung(tap, ma, ma_mo_ta, ky, khoa): tu_choi("chữ ký không khớp ho-so/nguoi-duyet.txt")
     (d / "duyet.json").write_text(json.dumps({"trang_thai": "da_duyet", "sha256": ma, "sha256_mo_ta": ma_mo_ta, "chu_ky": ky}, indent=1), encoding="utf-8"); print(f"ĐÃ DUYỆT {tap}")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": chay(main)

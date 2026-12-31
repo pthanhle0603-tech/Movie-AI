@@ -59,6 +59,6 @@ bao("không có thư viện mạng", not nhap & {"socket", "urllib", "http", "ss
 lenh = [n for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and isinstance(n.func.value, ast.Name) and n.func.value.id in ("subprocess", "os") and n.func.attr not in ("replace",)]
 bao("chương trình ngoài duy nhất là ssh-keygen, không qua shell", all(n.func.attr == "run" and isinstance(n.args[0], ast.List) and ast.unparse(n.args[0].elts[0]) == "ssh()" and not any(k.arg == "shell" for k in n.keywords) for n in lenh), f"{len(lenh)} chỗ gọi")
 goi = {n.func.id for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}; bao("không có eval, exec, __import__", not goi & {"eval", "exec", "compile", "__import__"})
-thuoc = {n.func.attr for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}; thay = [ast.unparse(n) for n in nut if isinstance(n, ast.Call) and ast.unparse(n.func) == "os.replace"]; bao("đổi tên tệp chỉ một chỗ, trong thư mục gói", thay == ["os.replace(tam, that)"])
+thuoc = {n.func.attr for n in nut if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}; thay = [ast.unparse(n) for n in nut if isinstance(n, ast.Call) and ast.unparse(n.func) == "os.replace"]; bao("đổi tên tệp chỉ một chỗ, trong thư mục gói", thay == ["os.replace(Path(t) / f.name, f)"])
 bao("không có lệnh xóa tệp", not thuoc & {"unlink", "rmtree", "rmdir", "remove", "rename", "move"})
 print("Tổng hỏng:", sai); sys.exit(bool(sai))

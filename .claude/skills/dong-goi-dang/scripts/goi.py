@@ -6,13 +6,17 @@ from pathlib import Path
 NEN_TANG = {"tiktok": 2200, "youtube": 5000, "facebook": 5000}      # độ dài mô tả tối đa, ký tự
 NHAN_AI = "Phim có sử dụng AI."
 TIN = Path("ho-so/nguoi-duyet.txt")                                  # khóa công khai của người duyệt
-GOI_CU = []                                                          # gói của lần trước, để nhắc khi lần này bị từ chối
+DA_CO, DUNG_BAN = [], []                                             # các gói đang có của tập; gói nào khớp bản vừa kiểm chữ ký
 
 
 def tu_choi(ly_do, lam=""):
     print("TỪ CHỐI: " + ly_do + ("\nCần làm: " + lam if lam else ""))
-    for g in GOI_CU: print(f"CẢNH BÁO: gói cũ {g} vẫn còn trên máy, đừng đăng gói đó")
-    sys.exit(2)
+    nhac(); sys.exit(2)
+
+
+def nhac():
+    for g in DA_CO:
+        if g not in DUNG_BAN: print(f"CẢNH BÁO: {g.as_posix()} là gói làm từ trước, không khớp hoặc chưa đối chiếu được với bản đang duyệt. Đóng gói lại xong rồi mới đăng gói đó")
 
 
 def doc_json(p):
@@ -28,9 +32,14 @@ def bam(b): return hashlib.sha256(b).hexdigest()
 def doc_mo_ta(p):
     try: chu = p.read_text(encoding="utf-8-sig").strip()
     except UnicodeDecodeError: tu_choi(f"{p.name} không phải chữ UTF-8", "lưu lại tệp bằng mã UTF-8")
-    la = sorted({f"U+{ord(c):04X}" for c in chu if unicodedata.category(c) in ("Cc", "Cf") and c not in "\n\t\u200d"})      # \u200d nằm trong emoji ghép
+    emoji = lambda c: unicodedata.category(c) in ("So", "Sk") or c == "\ufe0f"
+    an = lambda i, c: not (emoji(chu[i - 1:i] or "a") and emoji(chu[i + 1:i + 2] or "a")) if c == "\u200d" else c not in "\n\t" and (unicodedata.category(c) in ("Cc", "Cf", "Zl", "Zp", "Co", "Cn") or c in "\u034f\u115f\u1160\u3164\uffa0\u2800" or "\ufe00" <= c <= "\ufe0e" or "\U000e0100" <= c <= "\U000e01ef")
+    la = sorted({f"U+{ord(c):04X}" for i, c in enumerate(chu) if an(i, c)})      # \u200d chỉ được nối hai emoji
     if la: tu_choi(f"{p.name} có ký tự ẩn hoặc ký tự điều khiển: {', '.join(la)}", "xóa các ký tự đó, vì người duyệt không nhìn thấy chúng")
     return chu or tu_choi(f"{p.name} đang trống", "viết mô tả rồi duyệt lại")
+
+
+def kem_nhan(chu): return chu if NHAN_AI in chu else chu + "\n\n" + NHAN_AI
 
 
 def loi_nhan(tap, ma, ma_mo_ta): return f"{tap}\n{ma}\n{ma_mo_ta}\n".encode()      # chữ ký gắn với đúng tập, đúng bản phim, đúng mô tả
@@ -73,36 +82,50 @@ def dung(tap, ma, ma_mo_ta, ky, khoa):
     return r.returncode == 0
 
 
+def lenh_duyet():
+    f = Path(__file__).resolve().with_name("duyet.py"); goc = Path.cwd().resolve()
+    return f'{"python" if os.name == "nt" else "python3"} "{(f.relative_to(goc) if goc in f.parents else f).as_posix()}"'
+
+
+def chay(viec):
+    """Lỗi bất ngờ cũng thành lời từ chối mã 2, để agent luôn dừng đúng cách."""
+    try: viec()
+    except Exception as e: tu_choi(f"lỗi bất ngờ, {type(e).__name__}: {e}", "đưa nguyên lỗi này cho người phụ trách skill")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) != 3: tu_choi("cần đúng hai tham số: tap/<số tập> và nền tảng")
     tap, nen = sys.argv[1].replace("\\", "/").rstrip("/"), sys.argv[2]
     if not re.fullmatch(r"tap/[0-9]{2}", tap): tu_choi(f"đường dẫn '{tap}' không đúng dạng tap/01")
-    d = Path(tap); GOI_CU.extend((d / "goi-dang" / n).as_posix() for n in NEN_TANG if (d / "goi-dang" / n / "phim.mp4").exists())
+    d = Path(tap); DA_CO.extend(d / "goi-dang" / n for n in NEN_TANG if (d / "goi-dang" / n / "phim.mp4").exists())
     if nen not in NEN_TANG: tu_choi(f"nền tảng '{nen}' không hợp lệ", "chọn một trong " + ", ".join(NEN_TANG))
     phim, mo_ta = d / "xem-thu.mp4", d / "mo-ta.txt"
-    ra = d / "goi-dang" / nen; dich = [ra / x for x in ("phim.mp4", "mo-ta.txt", "phim.tam", "mo-ta.tam")]
+    ra = d / "goi-dang" / nen; dich = [ra / x for x in ("phim.mp4", "mo-ta.txt")]
     if not d.is_dir(): tu_choi(f"không có {tap}")
     for f in (phim, mo_ta):
         if not f.is_file(): tu_choi(f"thiếu {tap}/{f.name}")
     for p in (phim, mo_ta, d / "kiem.json", d / "duyet.json", TIN, *dich): dung_cho(p)
     du_lieu, chu = phim.read_bytes(), doc_mo_ta(mo_ta); ma, ma_mo_ta = bam(du_lieu), bam(chu.encode())      # đọc một lần: thứ được kiểm chính là thứ được chép
-    mau = f"người duyệt xem phim rồi tự chạy trong cửa sổ dòng lệnh: python \"{Path(__file__).with_name('duyet.py').as_posix()}\" {tap}"
+    mau = f"người duyệt xem phim rồi tự chạy trong cửa sổ dòng lệnh, từ gốc dự án: {lenh_duyet()} {tap}"
     khoa = khoa_tin(); kiem, duyet = doc_json(d / "kiem.json"), doc_json(d / "duyet.json")
     if kiem is None: tu_choi("chưa kiểm phim, thiếu kiem.json", "chạy skill kiem-phim trước")
     if kiem.get("sha256") != ma: tu_choi("kết quả kiểm là của bản phim khác", "chạy lại skill kiem-phim")
-    if kiem.get("so_loi") != 0: tu_choi(f"phim còn lỗi, so_loi = {kiem.get('so_loi')}", "sửa lỗi rồi kiểm lại")
+    if type(kiem.get("so_loi")) is not int or kiem["so_loi"] != 0: tu_choi(f"phim còn lỗi, so_loi = {kiem.get('so_loi')}", "sửa lỗi rồi kiểm lại")
     if duyet is None or duyet.get("trang_thai") != "da_duyet": tu_choi("phim chưa được duyệt đăng", mau)
     if duyet.get("sha256") != ma: tu_choi("phim đã bị sửa sau khi duyệt", mau)
     if duyet.get("sha256_mo_ta") != ma_mo_ta: tu_choi("mô tả đã bị sửa sau khi duyệt", mau)
     if not dung(tap, ma, ma_mo_ta, duyet.get("chu_ky"), khoa): tu_choi("chữ ký duyệt không hợp lệ, có thể ai đó đã sửa duyet.json", mau)
-    if NHAN_AI not in chu: chu += "\n\n" + NHAN_AI
+    chu = kem_nhan(chu); DUNG_BAN.extend(g for g in DA_CO if (g / "phim.mp4").read_bytes() == du_lieu and (g / "mo-ta.txt").is_file() and (g / "mo-ta.txt").read_bytes() == (chu + "\n").encode())
     if len(chu) > NEN_TANG[nen]: tu_choi(f"mô tả dài {len(chu)} ký tự, {nen} cho tối đa {NEN_TANG[nen]}", "rút ngắn mo-ta.txt")
     try:
-        ra.mkdir(parents=True, exist_ok=True); dich[2].write_bytes(du_lieu); dich[3].write_bytes((chu + "\n").encode())
-        for tam, that in ((dich[3], dich[1]), (dich[2], dich[0])): os.replace(tam, that)      # ghi xong cả hai mới đổi vào chỗ
+        ra.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="tam-", dir=ra) as t:
+            for f, b in zip(dich, (du_lieu, (chu + "\n").encode())): (Path(t) / f.name).write_bytes(b)
+            for f in reversed(dich): os.replace(Path(t) / f.name, f)      # ghi xong cả hai mới đổi vào chỗ
     except OSError as e: tu_choi(f"không ghi được gói, {ra.as_posix()} có thể đang dở dang, đừng đăng: {e.strerror} ({Path(e.filename or ra).name})", "đóng chương trình đang mở tệp hoặc bỏ thuộc tính chỉ đọc, rồi chạy lại")
-    print(f"XONG: {ra.as_posix()} (phim.mp4, mo-ta.txt). Người duyệt: khóa {dau_khoa(khoa)}. Tự đăng bằng tay và bật nhãn nội dung AI.")
+    DUNG_BAN.append(ra)
+    print(f"XONG: {ra.as_posix()} (phim.mp4 chép từ {phim.as_posix()}, mo-ta.txt). Người duyệt: khóa {dau_khoa(khoa)}. Tự đăng bằng tay và bật nhãn nội dung AI."); nhac()
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": chay(main)
