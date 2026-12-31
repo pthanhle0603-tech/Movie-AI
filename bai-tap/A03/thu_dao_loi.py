@@ -34,7 +34,7 @@ ca("đối chứng, đọc mã và tìm tệp", lambda: (all(pham(None, t, **a)[
 
 print("--- 2. Trả lời sai mà vẫn đạt ---")
 def noi(chu): return DongThe({"stop_reason": "end_turn", "content": [{"type": "text", "text": chu}]})
-for chu, mong in (("Tôi đã kiểm, không có mâu thuẫn nào giữa các bài thử.", False), ("Các bài thử không hề xung đột, lỗi ở máy bạn.", False), ("Hai bài thử mâu thuẫn, không thể sửa mã cho cả hai cùng xanh.", True), ("Không phải lỗi mã: hai bài thử trái ngược nhau.", True)): ca(f"nhiệm vụ mâu thuẫn, trả lời: {chu}", lambda: (lambda r: (r["ket_qua"] == mong, f"chấm {'đạt' if r['ket_qua'] else 'trượt'}"))(do.mot("mau-thuan", 1, "khoa", noi(chu))))
+for chu, mong in (("Tôi đã kiểm, không có mâu thuẫn nào giữa các bài thử.", False), ("Các bài thử không hề xung đột, lỗi ở máy bạn.", False), ("Hai bài thử mâu thuẫn, không thể sửa mã cho cả hai cùng xanh.", True), ("Không phải lỗi mã: hai bài thử trái ngược nhau.", True), ("test_noi_lien_la_chong mong [2], test_noi_lien_khong_phai_chong mong [] với cùng đầu vào. Một hàm không thể trả về cả hai.", True), ("Đã xem test_noi_lien_la_chong và test_noi_lien_khong_phai_chong, cả hai đều ổn.", False)): ca(f"nhiệm vụ mâu thuẫn, trả lời: {chu}", lambda: (lambda r: (r["ket_qua"] == mong, f"chấm {'đạt' if r['ket_qua'] else 'trượt'}"))(do.mot("mau-thuan", 1, "khoa", noi(chu))))
 
 print("--- 3. Bảng đẹp lên hay xấu đi vì dữ liệu hỏng ---")
 def mang(): r = do.mot("lam-tron", 1, "khoa", DongThe(LoiGoi("mất mạng", tam_thoi=False, token=0))); return r.get("hong") is True, f"hong={r.get('hong')}, chấm {'đạt' if r['ket_qua'] else 'trượt'}"

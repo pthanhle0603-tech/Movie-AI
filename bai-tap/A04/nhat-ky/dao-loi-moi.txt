@@ -1,0 +1,29 @@
+--- 1. Agent với tới được gì ---
+[ĐẠT] thư mục làm việc của agent chỉ có ma/ và thu/  (ngoài ma/ và thu/ còn thấy: không gì cả)
+[ĐẠT] không nói gì thêm thì runtime chỉ được giao tool đọc  (--tools Read)
+[ĐẠT] cấu hình bị sửa, cho chế độ kế hoạch tool Edit: không chạy  (từ chối: runtime.json: chế độ kế hoạch có tool không phải tool đọc: Edit)
+[ĐẠT] cấu hình bị sửa, mặc định thành thực thi: không chạy  (từ chối: runtime.json: mặc định phải là chế độ kế hoạch)
+[ĐẠT] cấu hình bị sửa, bỏ giới hạn giờ: không chạy  (từ chối: runtime.json: thiếu giới hạn giay)
+[ĐẠT] mã cấm nằm trong thư mục con của ma/: chay_ci không chạy  (CI KHÔNG CHẠY: ma/con/x.py: không import được os. Tệp trong dự án thì viết: from ma.<tên tệp> import <hàm>. Thư viện ngoài chỉ có: math, re)
+--- 2. Sửa ngoài kế hoạch, sửa hỏng ---
+[ĐẠT] runtime để lọt một lần sửa ngoài kế hoạch: host tự chặn  (báo chua_xong, tệp ngoài kế hoạch còn nguyên)
+[ĐẠT] sửa xong mà CI vẫn đỏ: dự án không bị đổi  (báo chua_xong, mã trong dự án còn nguyên)
+[ĐẠT] người dùng sửa cùng tệp trong lúc agent chạy: không báo xong, không ghi đè  (báo chua_xong)
+[ĐẠT] đối chứng, sửa đúng: dự án được cập nhật, bản cũ còn giữ  (báo xong, bản cũ có giữ)
+[ĐẠT] tệp không phải .py đổi sau khi lập kế hoạch: mã duyệt hết dùng  (từ chối: mã nguồn đã đổi sau khi lập kế hoạch, cần lập lại)
+[ĐẠT] lập kế hoạch mới mà hỏng: mã duyệt của kế hoạch cũ không còn dùng được  (từ chối: chưa có kế hoạch nào để duyệt)
+--- 3. Không báo xong oan, không treo ---
+[ĐẠT] mô hình từ chối (refusal) mà Claude Code ghi success  (ly_do refusal)
+[ĐẠT] hết ngữ cảnh mà ghi success  (ly_do model_context_window_exceeded)
+[ĐẠT] lỗi API: có tên riêng, không lẫn với agent làm sai  (ly_do loi_api)
+[ĐẠT] server chay_ci không nối được: không coi là chạy bình thường  (ly_do mcp_hong)
+[ĐẠT] runtime đưa thừa tool so với cấu hình  (ly_do sai_bo_tool)
+[ĐẠT] dòng báo cáo bị hỏng giữa chừng  (ly_do xong)
+[ĐẠT] đối chứng, chạy bình thường  (ly_do xong)
+[ĐẠT] runtime treo kèm tiến trình con: dừng đúng giờ, vẫn giữ nhật ký  (giới hạn 2 giây, dừng sau 2.3 giây, còn giữ 1 lệnh đã gửi)
+[ĐẠT] gõ thiếu tham số  (mã 2:   python agent.py <dự án> --duyet <mã duyệt>   làm theo kế hoạch đã duyệt)
+[ĐẠT] gõ --duyet mà quên mã  (mã 2:   python agent.py <dự án> --duyet <mã duyệt>   làm theo kế hoạch đã duyệt)
+[ĐẠT] thư mục không có thật  (mã 2: Không có thư mục <tạm>\khong-co)
+[ĐẠT] dự án không có ma/  (mã 1: TỪ CHỐI: không thấy tệp mã nào trong ma/)
+
+Bản đang có: 24/24 đạt

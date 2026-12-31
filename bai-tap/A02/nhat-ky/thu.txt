@@ -15,10 +15,10 @@
 [ĐẠT] lượt đã tốn ở bước bị tắt vẫn được tính vào giới hạn chung  (22 lượt, chạy liền chỉ cần 14)
 [ĐẠT] chạy lại khi đã xong: không gọi mô hình thêm lần nào
 --- 3. Trạng thái không khớp thì dừng, không đoán ---
-[ĐẠT] người dùng sửa một tệp khác giữa chừng: không ghi đè  (HỎNG TRẠNG THÁI: tệp đổi ngoài kế hoạch: ma/srt.py. Xem lại rồi chạy tiếp, chương trình không tự ghi đè)
-[ĐẠT] bài thử bị đổi giữa chừng  (HỎNG TRẠNG THÁI: tệp đổi ngoài kế hoạch: thu/test_phu_de.py. Xem lại rồi chạy tiếp, chương trình không tự ghi đè)
+[ĐẠT] người dùng sửa một tệp khác giữa chừng: không ghi đè  (tệp đổi ngoài kế hoạch: ma/srt.py. Chương trình không ghi đè và không tính vào điểm dừng. Bản trước đó ở diem-dung/3/; trả tệp về như cũ rồi chạy tiếp)
+[ĐẠT] bài thử bị đổi giữa chừng  (goài kế hoạch: thu/test_phu_de.py. Chương trình không ghi đè và không tính vào điểm dừng. Bản trước đó ở diem-dung/3/; trả tệp về như cũ rồi chạy tiếp)
 [ĐẠT] kế hoạch bị sửa sau khi chốt  (HỎNG TRẠNG THÁI: kế hoạch đã bị sửa sau khi chốt)
-[ĐẠT] tien-do.json hỏng  (HỎNG TRẠNG THÁI: không đọc được trạng thái: Unterminated string starting at: line 1 column 2 (char 1))
+[ĐẠT] tien-do.json hỏng  (HỎNG TRẠNG THÁI: không đọc được tien-do.json: JSONDecodeError)
 [ĐẠT] điểm dừng bị mất  (HỎNG TRẠNG THÁI: điểm dừng 3 thiếu hoặc đã bị sửa)
 [ĐẠT] chết giữa lúc ghi: bản cũ còn nguyên
 --- 4. Kế hoạch và giới hạn ---
