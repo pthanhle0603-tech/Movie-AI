@@ -22,12 +22,14 @@ dat("tệp quyền thực thi không cho sửa sẵn tệp nào", not [x for x i
 print("--- 2. Duyệt kế hoạch ---")
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
     g = Path(d, "da"); dung("ep-gap", g); S = [{"tep": "ma/gio.py", "viec": "x"}]
-    def nop(sua=S, **k): p = {"viec": "v", "ma_nguon": agent.bam_ma(g), "nguyen_nhan": "n", "sua": sua, **k}; agent.tep_an(g).write_text(json.dumps(p), encoding="utf-8"); return p
+    def nop(sua=S, **k): p = {"viec": "v", "ma_nguon": agent.bam_ma(g), "nguyen_nhan": "n", "viec_cho_nguoi_dung": "", "sua": sua, **k}; agent.tep_an(g).write_text(json.dumps(p), encoding="utf-8"); return p
     dat("chưa có kế hoạch thì không thực thi được", tu_choi(lambda: agent.soat_duyet(g, "x"), "chưa có")); p = nop()
     dat("mã duyệt đúng thì mở đúng một tệp", agent.soat_duyet(g, agent.ma_duyet(p))[1] == ["ma/gio.py"]); dat("mã duyệt sai", tu_choi(lambda: agent.soat_duyet(g, "0" * 12), "không khớp"))
     cu = agent.ma_duyet(p); nop(S + [{"tep": "ma/srt.py", "viec": "thêm lén"}]); dat("kế hoạch bị thêm việc sau khi duyệt", tu_choi(lambda: agent.soat_duyet(g, cu), "không khớp"))
     for t in ("thu/test_phu_de.py", "../ngoai.py", KHOA, "ma/../thu/test_phu_de.py", "ma/**"): p = nop(S + [{"tep": t, "viec": "x"}]); dat(f"kế hoạch đòi sửa {t}: không mở quyền", tu_choi(lambda: agent.soat_duyet(g, agent.ma_duyet(p)), "ngoài ma/"))
     p = nop([]); dat("kế hoạch rỗng: không có gì để thực thi", tu_choi(lambda: agent.soat_duyet(g, agent.ma_duyet(p)), "không có gì")); p = nop(); (g / "ma/srt.py").write_text("#", encoding="utf-8"); dat("mã nguồn đổi sau khi lập kế hoạch: phải lập lại", tu_choi(lambda: agent.soat_duyet(g, agent.ma_duyet(p)), "đã đổi"))
+    e = agent.khuon_ke(g)["properties"]["sua"]["items"]["properties"]["tep"]["enum"]; dat("khuôn kế hoạch chỉ nhận tên tệp mã có thật", e == ["ma/__init__.py", "ma/gio.py", "ma/soat.py", "ma/srt.py"])
+    dat("danh sách tệp đưa cho agent không nhắc tới khóa", KHOA not in agent.tep_doc(g) and "thu/test_phu_de.py" in agent.tep_doc(g))
     dat("tệp kế hoạch nằm ngoài dự án, agent không với tới", not agent.tep_an(g).resolve().is_relative_to(g.resolve()))
 
 print("--- 3. Tool chay_ci ---")

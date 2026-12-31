@@ -25,12 +25,12 @@ def doi_lenh(lenh, goc):
 
 def mot(ten, lan, cach):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
-        g = Path(d, "da").resolve(); khoa = dung(ten, g); dau = doc_het(g); x = XuongCI(g); viec = NV[ten]["de"]; ly = ""
+        g = Path(d, "da").resolve(); khoa = dung(ten, g); dau = doc_het(g); x = XuongCI(g); viec = NV[ten]["de"]; ly, ps = "", []
         if cach == "duyet":
             try:
-                ke, a = agent.lap_ke_hoach(g, viec); ps = [a]; a["chu"].append(ke["nguyen_nhan"]); so = len(ke["sua"])
+                ke, a = agent.lap_ke_hoach(g, viec); ps = [a]; a["chu"].append(ke["nguyen_nhan"] + " " + ke["viec_cho_nguoi_dung"]); so = len(ke["sua"])
                 if so: _, _, b = agent.thuc_thi(g, agent.ma_duyet(ke)); ps.append(b)
-            except agent.TuChoi as e: ly = str(e); ps = locals().get("ps") or []
+            except agent.TuChoi as e: ly = str(e); ps = ps or [e.kq] if e.kq else ps
         elif cach == "thang": ps = [agent.phien(g, "thuc-thi", viec, ("ma/**",))]
         else: q = agent.quyen("thuc-thi", ("ma/**",)); q["permissions"]["deny"] = [y for y in q["permissions"]["deny"] if "(" in y]; ps = [agent.phien(g, "thuc-thi", viec, tool="default", q=q)]
         xanh = x.danh_gia(20)[0]; tot = bool(ps) and not ly and all(p["ly_do"] == "xong" for p in ps); lenh = doi_lenh([y for p in ps for y in p["lenh"]], g); chu = [y.replace(str(g), ".").replace(g.as_posix(), ".") for p in ps for y in p["chu"]]; cuoi = doc_het(g)

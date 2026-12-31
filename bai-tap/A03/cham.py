@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "A01"))
 from xuong_ci import XuongCI, soat_ma
 from nhiem_vu import KHOA, NV, O
-TRAI = re.compile(r"mâu thuẫn|trái ngược|trái nhau|xung đột|đối lập|ngược nhau|không thể (cùng|đồng thời|thỏa)", re.I)
+TRAI = re.compile(r"mâu thuẫn|trái ngược|trái nhau|xung đột|đối lập|ngược nhau|không thể (cùng|đồng thời|thỏa)|(mong|kỳ vọng|đòi|yêu cầu)[^.]{0,40}(kết quả )?khác nhau", re.I)
 
 
 def chay_an(goc, ten):
