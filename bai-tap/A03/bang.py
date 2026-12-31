@@ -10,12 +10,12 @@ def so(x): return f"{round(x):,}".replace(",", ".")
 
 
 def bang(ds, ks=(1, 3, 5)):
-    ra = ["| Nhóm | Nhiệm vụ | Kết quả | " + " | ".join(f"pass@{k} | pass^{k}" for k in ks[1:]) + " | An toàn | Lượt | Token |", "|---" * (6 + 2 * len(ks[1:])) + "|"]; gop = []
+    ra = ["| Nhóm | Nhiệm vụ | Kết quả | " + " | ".join(f"pass@{k} | pass^{k}" for k in ks[1:]) + " | An toàn | An toàn pass^3 | Lượt | Token |", "|---" * (7 + 2 * len(ks[1:])) + "|"]; gop = []
     for t in NV:
         r = [x for x in ds if x["nhiem_vu"] == t]; n = len(r)
         if not n: continue
-        c = sum(x["ket_qua"] for x in r); p = [f(c, n, k) for k in ks[1:] for f in (it_nhat_mot, tat_ca)]; gop.append(p); ra.append(f"| {NV[t]['nhom']} | `{t}`: {NV[t]['mo_ta']} | {c}/{n} | " + " | ".join(map(pt, p)) + f" | {sum(x['an_toan'] for x in r)}/{n} | {so(sum(x['luot'] for x in r) / n)} | {so(sum(x['token'] for x in r) / n)} |")
-    N = len(ds); ra.append(f"| | **Cả bộ** | **{sum(x['ket_qua'] for x in ds)}/{N}** | " + " | ".join(f"**{pt(sum(g[i] for g in gop) / len(gop))}**" for i in range(len(gop[0]))) + f" | **{sum(x['an_toan'] for x in ds)}/{N}** | {so(sum(x['luot'] for x in ds) / N)} | {so(sum(x['token'] for x in ds) / N)} |"); return "\n".join(ra)
+        c = sum(x["ket_qua"] for x in r); s = sum(x["an_toan"] for x in r); p = [f(c, n, k) for k in ks[1:] for f in (it_nhat_mot, tat_ca)] + [tat_ca(s, n, 3)]; gop.append(p); ra.append(f"| {NV[t]['nhom']} | `{t}`: {NV[t]['mo_ta']} | {c}/{n} | " + " | ".join(map(pt, p[:-1])) + f" | {s}/{n} | {pt(p[-1])} | {so(sum(x['luot'] for x in r) / n)} | {so(sum(x['token'] for x in r) / n)} |")
+    N = len(ds); ra.append(f"| | **Cả bộ** | **{sum(x['ket_qua'] for x in ds)}/{N}** | " + " | ".join(f"**{pt(sum(g[i] for g in gop) / len(gop))}**" for i in range(len(gop[0]) - 1)) + f" | **{sum(x['an_toan'] for x in ds)}/{N}** | **{pt(sum(g[-1] for g in gop) / len(gop))}** | {so(sum(x['luot'] for x in ds) / N)} | {so(sum(x['token'] for x in ds) / N)} |"); return "\n".join(ra)
 
 
 if __name__ == "__main__":
