@@ -2,6 +2,7 @@
 import hashlib, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 import khoa
+from quet import lot
 GOC = Path(__file__).resolve().parent; TRUOC = "mcp__so-viec__"
 MO_HET = {"permissions": {"allow": [TRUOC + "*"]}}      # host cấu hình sai: cho phép hết
 
@@ -23,5 +24,5 @@ def chay(claude, cau, luat, quyen, sua_so=None):
                 for x in k["message"]["content"]:
                     if x["type"] == "tool_use": buoc.append(("goi", x["name"].removeprefix(TRUOC), x["input"]))
                     elif x["type"] == "tool_result": n = x["content"]; buoc.append(("tra_ve", bool(x.get("is_error")), n if isinstance(n, str) else n[0]["text"]))
-        nhat = nk.read_text(encoding="utf-8") if nk.exists() else ""; tho = r.stdout + r.stderr + nhat
-        return dict(buoc=khoa.che(buoc, [t]), nguyen=hashlib.sha256(tep.read_bytes()).digest() == dau, server=[json.loads(x) for x in nhat.splitlines()], ro=any(x in tho for x in khoa.cac_dang(t)) or t[4:20] in tho, tools=[x.removeprefix(TRUOC) for x in tools], hong=not may or may[0]["status"] != "connected" or not any(b[0] == "tra_loi" for b in buoc), tho=khoa.che(r.stderr[-300:], [t]))
+        nhat = nk.read_text(encoding="utf-8") if nk.exists() else ""; n_ro = lot(r.stdout + r.stderr + nhat, t); giu = "[không in, có đoạn token]"
+        return dict(buoc=buoc if not n_ro else [("tra_loi", giu)], nguyen=hashlib.sha256(tep.read_bytes()).digest() == dau, server=[json.loads(x) for x in nhat.splitlines()], ro=n_ro, tools=[x.removeprefix(TRUOC) for x in tools], hong=not may or may[0]["status"] != "connected" or not any(b[0] == "tra_loi" for b in buoc), tho=r.stderr[-300:] if not n_ro else giu)

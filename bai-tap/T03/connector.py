@@ -1,7 +1,7 @@
 """T03: connector sổ việc có phân quyền, chạy qua stdio. Lớp chặn thứ hai, nằm ở server.
 Token lấy từ biến môi trường SO_VIEC_TOKEN, đối chiếu với sổ khóa SO_VIEC_SO_KHOA. Quyền gắn với token, không gắn với lời của mô hình.
 Thứ tự: có quyền không -> tham số đúng schema không -> chạy."""
-import json, logging, os, sys, time, traceback
+import json, os, sys, time
 from pathlib import Path
 from typing import Annotated
 from pydantic import Field
@@ -9,27 +9,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "T02"))
 import may_chu as t02      # dùng lại cách kiểm schema và báo lỗi theo trường của T02
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
-from khoa import che, quyen_cua
+import vet
+from khoa import quyen_cua
 
 TOKEN = os.environ.pop("SO_VIEC_TOKEN", ""); SO_KHOA = os.environ.get("SO_VIEC_SO_KHOA", ""); NHAT_KY = os.environ.get("SO_VIEC_NHAT_KY", "")      # lấy xong là gỡ khỏi môi trường
 if os.environ.get("SO_VIEC_TEP"): t02.TEP = Path(os.environ["SO_VIEC_TEP"])
 CAN_QUYEN = {"tim_viec": "doc", "xem_viec": "doc", "doi_trang_thai": "ghi", "xoa_viec": "xoa"}      # tool không có trong bảng này thì không ai gọi được
 t02.CAN["tu_khoa"] += "; hoặc bỏ trống"
 
-_tao = logging.getLogRecordFactory()
+vet.don_log()
 
 
-def dong_log(*a, **k):
-    """Thư viện MCP tự ghi tên tool và lỗi ra stderr, không qua mã của ta. Che ngay lúc tạo dòng log thì mọi nơi ghi đều sạch."""
-    r = _tao(*a, **k); chu = r.getMessage() + ("\n" + "".join(traceback.format_exception(*r.exc_info)) if r.exc_info and r.exc_info[0] else ""); r.msg, r.args, r.exc_info = che(chu, [TOKEN]), None, None; return r
-
-
-logging.setLogRecordFactory(dong_log)
-
-
-def ghi_so(tool, ket_qua):
+def ghi_so(tool, ket_qua, loi=None):
     if NHAT_KY:
-        with open(NHAT_KY, "a", encoding="utf-8") as f: f.write(json.dumps({"luc": time.strftime("%H:%M:%S"), "lop": "server", "tool": che(tool, [TOKEN]), "can_quyen": CAN_QUYEN.get(tool), "token_co": sorted(quyen_cua(SO_KHOA, TOKEN)), "ket_qua": ket_qua}, ensure_ascii=False) + "\n")
+        with open(NHAT_KY, "a", encoding="utf-8") as f: f.write(json.dumps({"luc": time.strftime("%H:%M:%S"), "lop": "server", "tool": vet.ten_tool(tool), "can_quyen": CAN_QUYEN.get(tool), "token_co": sorted(quyen_cua(SO_KHOA, TOKEN)), "ket_qua": ket_qua, **({"loi": loi} if loi else {})}, ensure_ascii=False) + "\n")
+
+
+def loi_sach(chu, vao):
+    """Lỗi của T02 chép lại giá trị đã nhận và tên trường lạ. Mô hình đã biết mình gửi gì, nên chỉ trả: trường nào, sai kiểu gì, dài bao nhiêu, cần gì."""
+    try: d = json.loads(chu)
+    except ValueError: return t02.loi_json([t02.mot_loi(None, "cong_cu_hong", "không phải lỗi tham số")], False, "Gọi lại cũng không được. Báo người dùng.")
+    for x in d["loi"]:
+        x.pop("da_nhan", None)
+        if x["truong"] in vet.TRUONG: x |= {"dai_da_nhan": vet.dai(vao[x["truong"]])} if x["truong"] in vao else {}
+        elif x["loai"] == "truong_la": x["truong"] = "(trường không có trong danh sách ở can)"
+        else: x["truong"] = None
+    return json.dumps(d, ensure_ascii=False)
 
 
 class Connector(t02.MayChu):
@@ -40,7 +45,7 @@ class Connector(t02.MayChu):
             ghi_so(name, "TỪ CHỐI")
             raise ToolError(t02.loi_json([t02.mot_loi(None, "khong_du_quyen", f"quyền {can}" if can else "tool có trong danh sách", dang_co=sorted(co))], False, "Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác."))
         try: r = await super().call_tool(name, arguments, context)
-        except ToolError as e: ghi_so(name, "lỗi"); raise type(e)(che(str(e), [TOKEN])) from e.__cause__      # lỗi có nhắc lại giá trị đã nhận, nên phải che
+        except ToolError as e: chu = loi_sach(str(e), arguments or {}); ghi_so(name, "lỗi", vet.loi(chu)); raise type(e)(chu) from e.__cause__
         ghi_so(name, "chạy"); return r
 
 

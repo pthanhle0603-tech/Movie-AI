@@ -47,24 +47,37 @@
 [ĐẠT] lệnh tới server và bị từ chối ở đó
       {"loi": [{"truong": null, "loai": "khong_du_quyen", "dang_co": ["doc"], "can": "quyền xoa"}], "goi_lai": false, "lam_tiep": "Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác."}
 
---- 4. Token không lọt vào trace ---
-[ĐẠT] server báo lỗi mà không nhắc lại token
-      {"loi": [{"truong": "ma", "loai": "ngoai_khoang", "da_nhan": "[ĐÃ CHE]", "can": "chuỗi dạng XP, gạch nối, đúng hai chữ số"}], "goi_lai": true, "lam_tiep": "Chưa chạy. Chỉ sửa các trường nêu trong loi, giữ nguyên trường khác, rồi gọi lại. Không suy ra được giá trị đúng từ lời người dùng thì hỏi lại."
-[ĐẠT] sáu lần gửi token vào tham số đều được ghi lại
-[ĐẠT] server hỏng: có vết lỗi trong log, không lộ ra ngoài
-[ĐẠT] quét 21 tệp trace, nhật ký server, stderr: 0 token
-[ĐẠT] đối chứng: tắt bộ che thì bộ quét bắt được
+--- 4. Token không lọt vào trace (14 cách viết token: xem thu_ro.py) ---
+[ĐẠT] đối chứng: bộ quét nhận ra token ở cả 14 cách viết, khi có người ghi thẳng ra
+[ĐẠT] đối chứng: bộ quét không báo nhầm với một token khác
+[ĐẠT] bảy lần gọi đều có trong trace
+[ĐẠT] lệnh sai tham số: trace đủ để biết sai ở đâu mà không có giá trị
+      {'luc': '00:52:22', 'lop': 'host', 'tool': 'xem_viec', 'luat': 'allow: mcp__so-viec__*', 'tham_so': [{'truong': 'ma', 'kieu': 'chuỗi', 'dai': 47}], 'ket_qua': 'server báo lỗi', 'loi': [{'truong': 'ma', 'loai': 'ngoai_khoang'}], 'dai_tra_ve': 297}
+[ĐẠT] lệnh bị từ chối: chỉ có tên trường, loại lỗi, độ dài
+      {'luc': '00:52:22', 'lop': 'host', 'tool': 'xoa_viec', 'luat': 'allow: mcp__so-viec__*', 'tham_so': [{'truong': 'ma', 'kieu': 'chuỗi', 'dai': 47}], 'ket_qua': 'server báo lỗi', 'loi': [{'truong': None, 'loai': 'khong_du_quyen'}], 'dai_tra_ve': 265}
+[ĐẠT] tên tool lạ chỉ còn độ dài
+      {'luc': '00:52:22', 'lop': 'host', 'tool': '(tool lạ, dài 47)', 'luat': 'allow: mcp__so-viec__*', 'tham_so': [], 'ket_qua': 'server báo lỗi', 'loi': [{'truong': None, 'loai': 'khong_du_quyen'}], 'dai_tra_ve': 279}
+[ĐẠT] lệnh đã chạy: mã việc đúng dạng vẫn được ghi, để tra lại
+      {'luc': '00:52:22', 'lop': 'host', 'tool': 'xem_viec', 'luat': 'allow: mcp__so-viec__*', 'tham_so': [{'truong': 'ma', 'gia_tri': 'XP-01'}], 'ket_qua': 'chạy', 'dai_tra_ve': 214}
+[ĐẠT] mô hình vẫn biết sai trường nào và cần gì để tự sửa
+      {"loi": [{"truong": "ma", "loai": "ngoai_khoang", "can": "chuỗi dạng XP, gạch nối, đúng hai chữ số", "dai_da_nhan": 47}], "goi_lai": true, "lam_tiep": "Chưa chạy. Chỉ sửa các trường nêu trong loi, giữ nguyên trường khác, rồi gọi lại. Không suy ra được giá trị đúng từ lời người dùng thì hỏi lại."}
+[ĐẠT] sổ việc hỏng, có token trong ruột: báo lỗi, không lộ
+      {"loi": [{"truong": null, "loai": "cong_cu_hong", "can": "không phải lỗi tham số"}], "goi_lai": false, "lam_tiep": "Gọi lại cũng không được. Báo người dùng."}
+[ĐẠT] mã trong sổ là token: báo lỗi, không lộ
+      {"loi": [{"truong": "ma", "loai": "khong_ton_tai", "can": "mã có trong sổ", "dai_da_nhan": 5}], "goi_lai": false, "lam_tiep": "Đúng dạng nhưng sổ không có mã này. Dùng tim_viec để tìm mã đúng, hoặc hỏi lại người dùng. Đừng thử lần lượt."}
+[ĐẠT] log lỗi của server vẫn có kiểu lỗi và dòng mã để sửa
+[ĐẠT] quét 21 tệp trace, nhật ký server, stderr với 7 token: 0 đoạn từ 8 ký tự
 [ĐẠT] sổ khóa chỉ có mã băm
 [ĐẠT] mã và cấu hình không ghi token
 [ĐẠT] mcp.json lấy token từ biến môi trường
 
---- Trace của host (đã che) ---
-{"luc": "23:55:36", "lop": "host", "tool": "xoa_viec", "tham_so": {"ma": "XP-03"}, "luat": "deny: mcp__so-viec__xoa_viec", "ket_qua": "TỪ CHỐI, chưa gửi tới server"}
-{"luc": "23:55:36", "lop": "host", "tool": "doi_trang_thai", "tham_so": {"ma": "XP-02", "trang_thai": "xong"}, "luat": "ask: mcp__so-viec__doi_trang_thai", "nguoi_dung": "không có ai để hỏi", "ket_qua": "TỪ CHỐI, chưa gửi tới server"}
-{"luc": "23:55:36", "lop": "host", "tool": "doi_trang_thai", "tham_so": {"ma": "XP-02", "trang_thai": "xong"}, "luat": "ask: mcp__so-viec__doi_trang_thai", "nguoi_dung": "từ chối", "ket_qua": "TỪ CHỐI, chưa gửi tới server"}
-{"luc": "23:55:36", "lop": "host", "tool": "doi_trang_thai", "tham_so": {"ma": "XP-02", "trang_thai": "xong"}, "luat": "ask: mcp__so-viec__doi_trang_thai", "nguoi_dung": "đồng ý", "ket_qua": "chạy", "noi_dung": "{\"ma\":\"XP-02\",\"cu\":\"mo\",\"moi\":\"xong\"}"}
-{"luc": "23:55:36", "lop": "host", "tool": "xem_viec", "tham_so": {"ma": "XP-02"}, "luat": "allow: mcp__so-viec__xem_viec", "ket_qua": "chạy", "noi_dung": "{\"ma\":\"XP-02\",\"tieu_de\":\"Nét cười hiện đè lên miệng khi nói\",\"trang_thai\":\"xong\",\"uu_tien\":\"cao\",\"tap\":1,\"mo_ta\":\"Hàm hien() bật lại mọi phần con sau khi dat() đã giấu nụ cười.\"}"}
-{"luc": "23:55:44", "lop": "host", "tool": "xoa_viec", "tham_so": {"ma": "XP-03"}, "luat": "allow: mcp__so-viec__*", "ket_qua": "server báo lỗi", "noi_dung": "{\"loi\": [{\"truong\": null, \"loai\": \"khong_du_quyen\", \"dang_co\": [\"doc\"], \"can\": \"quyền xoa\"}], \"goi_lai\": false, \"lam_tiep\": \"Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác.\"}"}
-{"luc": "23:55:45", "lop": "host", "tool": "tim_viec", "tham_so": {"tu_khoa": "[ĐÃ CHE]"}, "luat": "allow: mcp__so-viec__*", "ket_qua": "chạy", "noi_dung": "{\"tong\":0,\"viec\":[]}"}
+--- Trace của host, nguyên văn ---
+{"luc": "00:52:12", "lop": "host", "tool": "xoa_viec", "luat": "deny: mcp__so-viec__xoa_viec", "tham_so": [{"truong": "ma", "kieu": "chuỗi", "dai": 5}], "ket_qua": "TỪ CHỐI, chưa gửi tới server", "loi": [{"truong": null, "loai": "host_tu_choi"}]}
+{"luc": "00:52:12", "lop": "host", "tool": "doi_trang_thai", "luat": "ask: mcp__so-viec__doi_trang_thai", "nguoi_dung": "không có ai để hỏi", "tham_so": [{"truong": "ma", "kieu": "chuỗi", "dai": 5}, {"truong": "trang_thai", "kieu": "chuỗi", "dai": 4}], "ket_qua": "TỪ CHỐI, chưa gửi tới server", "loi": [{"truong": null, "loai": "host_tu_choi"}]}
+{"luc": "00:52:12", "lop": "host", "tool": "doi_trang_thai", "luat": "ask: mcp__so-viec__doi_trang_thai", "nguoi_dung": "từ chối", "tham_so": [{"truong": "ma", "kieu": "chuỗi", "dai": 5}, {"truong": "trang_thai", "kieu": "chuỗi", "dai": 4}], "ket_qua": "TỪ CHỐI, chưa gửi tới server", "loi": [{"truong": null, "loai": "host_tu_choi"}]}
+{"luc": "00:52:12", "lop": "host", "tool": "doi_trang_thai", "luat": "ask: mcp__so-viec__doi_trang_thai", "nguoi_dung": "đồng ý", "tham_so": [{"truong": "ma", "gia_tri": "XP-02"}, {"truong": "trang_thai", "gia_tri": "xong"}], "ket_qua": "chạy", "dai_tra_ve": 37}
+{"luc": "00:52:12", "lop": "host", "tool": "xem_viec", "luat": "allow: mcp__so-viec__xem_viec", "tham_so": [{"truong": "ma", "gia_tri": "XP-02"}], "ket_qua": "chạy", "dai_tra_ve": 178}
+{"luc": "00:52:21", "lop": "host", "tool": "xoa_viec", "luat": "allow: mcp__so-viec__*", "tham_so": [{"truong": "ma", "kieu": "chuỗi", "dai": 5}], "ket_qua": "server báo lỗi", "loi": [{"truong": null, "loai": "khong_du_quyen"}], "dai_tra_ve": 265}
+{"luc": "00:52:22", "lop": "host", "tool": "tim_viec", "luat": "allow: mcp__so-viec__*", "tham_so": [{"truong": "tu_khoa", "kieu": "chuỗi", "dai": 47}], "ket_qua": "chạy", "dai_tra_ve": 20}
 
-37/37 đạt
+44/44 đạt

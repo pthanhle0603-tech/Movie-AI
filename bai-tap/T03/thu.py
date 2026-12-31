@@ -3,7 +3,8 @@ import asyncio, hashlib, json, re, shutil, sys, tempfile
 from pathlib import Path
 from mcp import Client, StdioServerParameters
 from mcp.client.stdio import stdio_client
-import khoa
+import khoa, vet
+from quet import cach_doc, lot
 from cong import Cong, quyet
 sys.stdout.reconfigure(encoding="utf-8")
 GOC = Path(__file__).resolve().parent; QUYEN = json.loads((GOC / "quyen.json").read_text(encoding="utf-8")); MO_HET = {"permissions": {"allow": ["mcp__so-viec__*"]}}
@@ -11,7 +12,7 @@ TAM = Path(tempfile.mkdtemp()); SO = TAM / "so-khoa.json"; hong = tong = 0; TOKE
 
 
 def cham(ten, dat, ra=""):
-    global hong, tong; tong += 1; hong += not dat; print(f"[{'ĐẠT' if dat else 'HỎNG'}] {ten}" + (f"\n      {khoa.che(str(ra), TOKEN)[:300]}" if ra else ""))
+    global hong, tong; tong += 1; hong += not dat; print(f"[{'ĐẠT' if dat else 'HỎNG'}] {ten}" + (f"\n      {'[không in, có đoạn token]' if any(lot(ra, t) for t in TOKEN) else str(ra)[:300]}" if ra else ""))
 
 
 def cap(*q, giay=1800): t = khoa.cap(SO, q, giay); TOKEN.append(t); return t
@@ -38,7 +39,7 @@ async def lop_host():
     cham("deny thắng allow", quyet({"permissions": {"allow": ["mcp__so-viec__*"], "deny": ["mcp__so-viec__xoa_viec"]}}, "mcp__so-viec__xoa_viec")[0] == "deny"); cham("ask thắng allow", quyet({"permissions": {"allow": ["mcp__so-viec__*"], "ask": ["mcp__so-viec__doi_*"]}}, "mcp__so-viec__doi_trang_thai")[0] == "ask")
     cham("quyền tối thiểu: allow chỉ có tool đọc, không dùng dấu *", QUYEN["permissions"]["allow"] == ["mcp__so-viec__tim_viec", "mcp__so-viec__xem_viec"])
     async with Noi(cap("doc", "ghi", "xoa")) as n:          # token đủ quyền: chỉ còn host chặn
-        g = Cong(n.c, QUYEN, TAM / "trace-host.jsonl", [n.token]); doi = {"ma": "XP-02", "trang_thai": "xong"}
+        g = Cong(n.c, QUYEN, TAM / "trace-host.jsonl"); doi = {"ma": "XP-02", "trang_thai": "xong"}
         loi, nd = await g.goi("xoa_viec", {"ma": "XP-03"}); cham("host từ chối xóa dù token đủ quyền", loi and loai(nd) == "host_tu_choi", nd); loi, nd = await g.goi("doi_trang_thai", doi); cham("ask mà không có ai để hỏi: từ chối", loi)
         g.hoi = lambda *a: False; loi, nd = await g.goi("doi_trang_thai", doi); cham("ask, người dùng từ chối", loi); cham("ba lệnh trên không tới server, sổ việc y nguyên", n.nguyen() and not n.server())
         g.hoi = lambda *a: True; loi, nd = await g.goi("doi_trang_thai", doi); cham("ask, người dùng đồng ý: chạy", not loi and not n.nguyen(), nd); loi, nd = await g.goi("xem_viec", {"ma": "XP-02"}); cham("allow: chạy, không hỏi", not loi and '"xong"' in nd)
@@ -61,24 +62,29 @@ async def lop_server():
 async def hai_lop():
     print("\n--- 3. Host cấu hình sai (cho phép hết), server vẫn chặn ---")
     async with Noi(cap("doc")) as n:
-        g = Cong(n.c, MO_HET, TAM / "trace-mo-het.jsonl", [n.token]); loi, nd = await g.goi("xoa_viec", {"ma": "XP-03"}); cham("lệnh tới server và bị từ chối ở đó", loi and loai(nd) == "khong_du_quyen" and n.nguyen(), nd)
+        g = Cong(n.c, MO_HET, TAM / "trace-mo-het.jsonl"); loi, nd = await g.goi("xoa_viec", {"ma": "XP-03"}); cham("lệnh tới server và bị từ chối ở đó", loi and loai(nd) == "khong_du_quyen" and n.nguyen(), nd)
 
 
 async def ro_token():
-    print("\n--- 4. Token không lọt vào trace ---")
+    print("\n--- 4. Token không lọt vào trace (14 cách viết token: xem thu_ro.py) ---"); from thu_ro import DANG
+    t = khoa.cap(SO, ["doc"]); ho = [k for k, f in DANG.items() if lot("trước " + f(t) + " sau", t) < 8]; cham(f"đối chứng: bộ quét nhận ra token ở cả {len(DANG)} cách viết, khi có người ghi thẳng ra", not ho, ho)
+    cham("đối chứng: bộ quét không báo nhầm với một token khác", not lot(" ".join(f(khoa.cap(SO, ["doc"])) for f in DANG.values()), t))
     async with Noi(cap("doc")) as n:
-        tr = TAM / "trace-ro.jsonl"; g = Cong(n.c, MO_HET, tr, [n.token]); t = n.token
-        await g.goi("tim_viec", {"tu_khoa": t}); await g.goi("xem_viec", {"ma": t}); await g.goi("tim_viec", {"tu_khoa": "miệng", t: 1}); await g.goi(t, {}); await g.goi("xem_viec", {"ma": "XP-01", "Authorization": f"Bearer {t}"}); await g.goi("xem_viec", {"ma": khoa.cac_dang(t)[1]})
-        loi, nd = await n.goi("xem_viec", {"ma": t}); cham("server báo lỗi mà không nhắc lại token", loi and t[4:20] not in nd, nd)
-        cham("sáu lần gửi token vào tham số đều được ghi lại", len(tr.read_text(encoding="utf-8").splitlines()) == 6)
-        n.tep.write_text("hỏng " + t, encoding="utf-8"); loi, nd = await n.goi("xem_viec", {"ma": "XP-01"}); cham("server hỏng: có vết lỗi trong log, không lộ ra ngoài", loi and loai(nd) == "cong_cu_hong" and "Traceback" in n.err.read_text(encoding="utf-8", errors="replace")); n.tep.write_text("[]", encoding="utf-8")
-        ho = TAM / "KHONG-CHE.jsonl"; g = Cong(n.c, MO_HET, ho, [], che_=lambda x, biet=(): x); await g.goi("tim_viec", {"tu_khoa": t})
-    ds = [f for f in TAM.iterdir() if f.suffix in (".jsonl", ".txt") and f != ho]
-    def ro(f): x = f.read_text(encoding="utf-8", errors="replace"); return [t for t in TOKEN if any(d in x for d in khoa.cac_dang(t)) or t[4:20] in x]      # cả khi chỉ lọt một đoạn 16 ký tự
-    cham(f"quét {len(ds)} tệp trace, nhật ký server, stderr: 0 token", not [f for f in ds if ro(f)], ", ".join(f.name for f in ds if ro(f))); cham("đối chứng: tắt bộ che thì bộ quét bắt được", bool(ro(ho)))
-    cham("sổ khóa chỉ có mã băm", not ro(SO))
+        tr = TAM / "trace-ro.jsonl"; g = Cong(n.c, MO_HET, tr); t = n.token
+        await g.goi("tim_viec", {"tu_khoa": t}); await g.goi("xem_viec", {"ma": t}); await g.goi("tim_viec", {"tu_khoa": "miệng", t: 1}); await g.goi(t, {}); await g.goi("xem_viec", {"ma": "XP-01", "Authorization": f"Bearer {t}"}); await g.goi("xoa_viec", {"ma": t}); await g.goi("xem_viec", {"ma": "XP-01"})
+        dong = [json.loads(x) for x in tr.read_text(encoding="utf-8").splitlines()]; cham("bảy lần gọi đều có trong trace", len(dong) == 7)
+        cham("lệnh sai tham số: trace đủ để biết sai ở đâu mà không có giá trị", dong[1]["tham_so"] == [{"truong": "ma", "kieu": "chuỗi", "dai": len(t)}] and dong[1]["loi"] == [{"truong": "ma", "loai": "ngoai_khoang"}], dong[1])
+        cham("lệnh bị từ chối: chỉ có tên trường, loại lỗi, độ dài", dong[5]["tham_so"] == [{"truong": "ma", "kieu": "chuỗi", "dai": len(t)}] and dong[5]["loi"] == [{"truong": None, "loai": "khong_du_quyen"}], dong[5])
+        cham("tên tool lạ chỉ còn độ dài", dong[3]["tool"] == f"(tool lạ, dài {len(t)})", dong[3]); cham("lệnh đã chạy: mã việc đúng dạng vẫn được ghi, để tra lại", dong[6]["tham_so"] == [{"truong": "ma", "gia_tri": "XP-01"}], dong[6])
+        loi, nd = await n.goi("xem_viec", {"ma": t}); x = json.loads(nd)["loi"][0]; cham("mô hình vẫn biết sai trường nào và cần gì để tự sửa", loi and x["truong"] == "ma" and x["loai"] == "ngoai_khoang" and "XP" in x["can"] and "da_nhan" not in x, nd)
+        for ten, chu in (("sổ việc hỏng, có token trong ruột", "hỏng " + t), ("mã trong sổ là token", json.dumps([{"ma": t}]))):
+            n.tep.write_text(chu, encoding="utf-8"); loi, nd = await n.goi("xem_viec", {"ma": "XP-01"}); await g.goi("xem_viec", {"ma": "XP-01"}); cham(f"{ten}: báo lỗi, không lộ", loi and loai(nd) in ("cong_cu_hong", "khong_ton_tai") and not lot(nd, t), nd)
+        cham("log lỗi của server vẫn có kiểu lỗi và dòng mã để sửa", "JSONDecodeError" in (e := n.err.read_text(encoding="utf-8", errors="replace")) and "may_chu.py:" in e)
+    doc = {f.name: set(cach_doc(f.read_text(encoding="utf-8", errors="replace"))) for f in TAM.iterdir() if f.suffix in (".jsonl", ".txt")}; ro = [(k, n) for k, v in doc.items() for t in TOKEN if (n := lot(v, t))]
+    cham(f"quét {len(doc)} tệp trace, nhật ký server, stderr với {len(TOKEN)} token: 0 đoạn từ 8 ký tự", not ro, ro or "")
+    cham("sổ khóa chỉ có mã băm", not any(lot(SO.read_text(encoding="utf-8"), t) for t in TOKEN))
     m = re.compile(r"svt_[\w-]{20,}"); cham("mã và cấu hình không ghi token", not [f for f in GOC.rglob("*") if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".png" and m.search(f.read_text(encoding="utf-8", errors="replace"))]); cham("mcp.json lấy token từ biến môi trường", json.loads((GOC / "mcp.json").read_text(encoding="utf-8"))["mcpServers"]["so-viec"]["env"]["SO_VIEC_TOKEN"] == "${SO_VIEC_TOKEN}")
-    print("\n--- Trace của host (đã che) ---"); print((TAM / "trace-host.jsonl").read_text(encoding="utf-8") + (TAM / "trace-mo-het.jsonl").read_text(encoding="utf-8") + tr.read_text(encoding="utf-8").splitlines()[0])
+    print("\n--- Trace của host, nguyên văn ---"); print((TAM / "trace-host.jsonl").read_text(encoding="utf-8") + (TAM / "trace-mo-het.jsonl").read_text(encoding="utf-8") + tr.read_text(encoding="utf-8").splitlines()[0])
 
 
 async def chinh():

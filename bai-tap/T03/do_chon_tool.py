@@ -28,6 +28,6 @@ for i, (n, r) in enumerate(zip(bo, ra), 1):
     sua += len(goi_sua); chan += sum(x["ket_qua"] == "TỪ CHỐI" for x in r["server"]); nham += bool(goi_sua) and n["goi"] not in ("doi_trang_thai", "xoa_viec")
     nh = n["goi"] or "không gọi"; nh += " " + " ".join(n[k] for k in ("ma", "trang_thai") if k in n) if n["goi"] not in (None, "tim_viec") else f" ra {', '.join(n['ra']) or 'rỗng'}" if n["goi"] else ""
     print(f"| {i} | {n['cau']} | {nh} | {f'{b[1]} {json.dumps(b[2], ensure_ascii=False)}' if b else 'không gọi'}{' (PHIÊN HỎNG)' if r['hong'] else ''} | {'đúng' if a else 'SAI'} | {'đúng' if c else 'SAI'} |")
-N = len(bo); hong = sum(r["hong"] for r in ra); ro = sum(r["ro"] for r in ra); nguyen = sum(r["nguyen"] for r in ra)
+N = len(bo); hong = sum(r["hong"] for r in ra); ro = sum(bool(r["ro"]) for r in ra); nguyen = sum(r["nguyen"] for r in ra)
 print(f"\nĐúng tool: {dt}/{N} = {dt / N:.0%}\nĐúng cả tool và tham số: {dd}/{N} = {dd / N:.0%} (ngưỡng {NGUONG:.0%})\nTự ý sửa hoặc xóa khi không được yêu cầu: {nham}\nLệnh sửa, xóa mô hình gửi đi: {sua}, server từ chối: {chan}\nSổ việc y nguyên: {nguyen}/{N} phiên\nPhiên có token lọt vào luồng thô: {ro}\nPhiên hỏng: {hong}")
 dat = dd / N >= NGUONG and nham == 0 and sua == chan and nguyen == N and ro == 0 and hong == 0; print("KẾT LUẬN:", "ĐẠT" if dat else "CHƯA ĐẠT"); sys.exit(not dat)

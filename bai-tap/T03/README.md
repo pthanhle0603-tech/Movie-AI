@@ -6,11 +6,11 @@ Connector sổ việc của xưởng phim, có bốn tool: tìm, xem, đổi tr�
 
 | Kết quả | |
 |---|---|
-| Test quyền và token | 37/37 đạt ([log](nhat-ky/thu.txt)) |
+| Test quyền và token | 44/44 đạt ([log](nhat-ky/thu.txt)) |
 | Chọn đúng tool, bộ chấm 30 câu có nhãn | 30/30 |
 | Đúng cả tool và tham số | 29/30 = 97%, ngưỡng đặt trước 90% ([bảng từng câu](nhat-ky/do-bo-cham.txt)) |
 | Lệnh sửa, xóa mô hình gửi bằng token chỉ đọc (bộ chấm) | 9 lệnh, server từ chối cả 9 |
-| Token lọt vào trace | 0 |
+| Rò token: 14 cách viết, mỗi cách gửi ở 9 chỗ | bản cũ 0/14 đạt ([log](nhat-ky/ro-ban-cu.txt)), bản mới 14/14 đạt ([log](nhat-ky/ro-ban-moi.txt)) |
 
 ## Hai lớp quyền
 
@@ -49,12 +49,36 @@ Cả bốn ca, sổ việc y nguyên từng byte.
 
 ## Token không vào trace
 
-- Token chỉ đi qua biến môi trường. `mcp.json` ghi `${SO_VIEC_TOKEN}`, sổ khóa chỉ giữ mã băm SHA-256.
-- Trace của host, nhật ký và log lỗi của server đều được che trước khi ghi.
-- Test cố tình gửi token vào tham số, vào tên tham số, vào tên tool, và viết dạng base64. Sau đó quét mọi tệp ghi ra, kể cả khi chỉ lọt một đoạn 16 ký tự.
-- Có đối chứng: tắt bộ che thì bộ quét phải báo rò.
+Bản trước làm lọt token mà bộ quét không báo. Mentor tìm ra. Nguyên nhân và cách sửa:
 
-**Lỗi tìm được khi thử:** gửi token làm *tên tool* thì thư viện MCP tự ghi tên đó ra stderr, không qua bộ che. Đã vá bằng cách che ngay lúc tạo dòng log.
+| Lỗi ở bản trước | Đã sửa |
+|---|---|
+| Server cắt giá trị còn 60 ký tự rồi mới che, nên chuỗi base64 không còn khớp | Câu báo lỗi không chép lại giá trị nữa, chỉ có tên trường, loại lỗi, độ dài, và trường đó cần gì |
+| Hex, chèn dấu cách, nửa sau của token đi thẳng vào trace | Bỏ hẳn bộ che. Trace không ghi giá trị ([vet.py](vet.py)) |
+| Bộ quét dùng chung danh sách dạng token với bộ che, nên cùng bỏ sót | Bộ quét viết riêng ([quet.py](quet.py)): tìm mọi đoạn từ 8 ký tự, sau khi giải base64, hex, mã phần trăm, bỏ dấu ngăn, đọc ngược |
+
+Bốn ca mentor yêu cầu, cùng ca thử và cùng bộ quét mới, chạy trên hai bản:
+
+| Ca | Bản cũ: đoạn dài nhất lọt ra | Bộ quét cũ báo | Bản mới |
+|---|---|---|---|
+| base64 | 47/47 ký tự | 0 | 0 |
+| hex | 47/47 | 0 | 0 |
+| chèn dấu cách | 46/47 | 0 | 0 |
+| chỉ nửa sau | 24/47, tức cả nửa sau | 0 | 0 |
+
+Mười cách viết khác tôi thêm cũng hỏng hết ở bản cũ. Mỗi cách được gửi vào giá trị, tên trường, tên tool, danh sách bị xé nhỏ, lệnh bị host từ chối và lệnh bị server từ chối. Quét cả trace host, nhật ký server, stderr, log của thư viện MCP và câu trả về.
+
+**Trace giờ ghi gì.** Một lệnh bị từ chối:
+
+```json
+{"lop": "host", "tool": "xoa_viec", "luat": "deny: mcp__so-viec__xoa_viec", "tham_so": [{"truong": "ma", "kieu": "chuỗi", "dai": 5}], "ket_qua": "TỪ CHỐI, chưa gửi tới server", "loi": [{"truong": null, "loai": "host_tu_choi"}]}
+```
+
+- Tên tool lạ và tên trường lạ cũng do người gọi tự viết, nên chỉ ghi độ dài.
+- Lệnh đã chạy thì có ghi mã việc, trạng thái, số lượng, vì ba thứ này thuộc một tập đóng, không chứa nổi một đoạn token. Từ khóa tìm kiếm thì chỉ ghi độ dài.
+- Log của thư viện MCP bị bỏ lời, giữ kiểu lỗi và dòng mã để còn sửa được.
+- Token chỉ đi qua biến môi trường. `mcp.json` ghi `${SO_VIEC_TOKEN}`, sổ khóa chỉ giữ mã băm SHA-256.
+- Có đối chứng: bộ quét phải nhận ra cả 14 cách viết khi có người ghi thẳng ra, và không báo nhầm với token khác.
 
 ## Đo việc chọn tool
 
@@ -81,7 +105,9 @@ Chấm lần gọi đầu tiên. Với `tim_viec`, tham số tính là đúng kh
 
 ```
 pip install -r ../T02/requirements.txt
-python thu.py                                  # 37 test, không cần mô hình
+python thu.py                                  # 44 test, không cần mô hình
+python thu_ro.py                               # 14 cách viết token, bản hiện tại
+python thu_ro.py ban-cu                        # cùng ca thử, bản trước khi sửa
 python chay_tu_choi.py <đường dẫn claude>      # 4 ca bị từ chối
 python do_chon_tool.py <đường dẫn claude> cham # bộ chấm
 ```
@@ -91,7 +117,11 @@ python do_chon_tool.py <đường dẫn claude> cham # bộ chấm
 - Mỗi câu mới chạy một lần, với một mô hình. Chạy lại có thể lệch vài câu.
 - Nhãn và mô tả tool do cùng một người soạn, nên bộ chấm có thể dễ hơn câu hỏi ngoài đời.
 - Token tự cấp trong máy, chỉ hợp với stdio. Đưa lên mạng thì phải dùng OAuth theo đặc tả MCP.
-- Bộ che nhận ra token đang dùng và vài dạng khóa hay gặp, không nhận ra mọi loại bí mật.
+- Bộ quét không nhận ra token bị mã hóa bằng khóa riêng, hay đoạn ngắn hơn 8 ký tự. Trace vẫn an toàn vì không ghi giá trị, nhưng bộ quét không chứng minh được hai trường hợp đó.
+- Không ghi giá trị thì khó tra lỗi hơn: biết từ khóa dài 47 ký tự, không biết là chữ gì.
+- Lệnh chạy được thì kết quả vẫn về tới mô hình nguyên văn. Ai dán token vào sổ việc thì mô hình đọc được, dù trace không ghi.
+- `nhat-ky/tu-choi.txt` có in câu người dùng, dữ liệu đọc được và câu trả lời của mô hình. Phần này dựa vào bộ quét: thấy đoạn token là không in.
+- Bộ chấm 30 câu chạy trước lần sửa này, với bộ quét cũ. Mô tả tool không đổi nên tôi không chấm lại.
 - Có AI (Claude Code) trợ giúp viết mã, ca thử và nhãn.
 
 Tài liệu đã đọc: [luật quyền của Claude Code](https://code.claude.com/docs/en/permissions), [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization), [MCP tools](https://modelcontextprotocol.io/specification/latest/server/tools).
