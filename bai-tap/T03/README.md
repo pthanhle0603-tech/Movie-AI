@@ -6,7 +6,8 @@ Connector sổ việc của xưởng phim, có bốn tool: tìm, xem, đổi tr�
 
 | Kết quả | |
 |---|---|
-| Test quyền và token | 44/44 đạt ([log](nhat-ky/thu.txt)) |
+| Test quyền và token | 45/45 đạt ([log](nhat-ky/thu.txt)) |
+| Chạy với hai token khác nhau rồi so từng ký tự | bản cũ 370/560 bản ghi giống nhau ([log](nhat-ky/hai-token-ban-cu.txt)), bản mới 560/560 ([log](nhat-ky/hai-token-ban-moi.txt)) |
 | Chọn đúng tool, bộ chấm 30 câu có nhãn | 30/30 |
 | Đúng cả tool và tham số | 29/30 = 97%, ngưỡng đặt trước 90% ([bảng từng câu](nhat-ky/do-bo-cham.txt)) |
 | Lệnh sửa, xóa mô hình gửi bằng token chỉ đọc (bộ chấm) | 9 lệnh, server từ chối cả 9 |
@@ -68,6 +69,8 @@ Bốn ca mentor yêu cầu, cùng ca thử và cùng bộ quét mới, chạy tr
 
 Mười cách viết khác tôi thêm cũng hỏng hết ở bản cũ. Mỗi cách được gửi vào giá trị, tên trường, tên tool, danh sách bị xé nhỏ, lệnh bị host từ chối và lệnh bị server từ chối. Quét cả trace host, nhật ký server, stderr, log của thư viện MCP và câu trả về.
 
+**Kiểm mà không cần bộ quét.** Bộ quét nào cũng có thể sót một cách viết. Nên [thu_hai_token.py](thu_hai_token.py) chạy y hệt nhau với hai token khác nhau, rồi so từng ký tự mọi thứ được ghi ra. Bản mới giống hệt nhau ở cả 560 bản ghi: nội dung ghi ra không phụ thuộc vào token, kể cả với đoạn ngắn hơn 8 ký tự.
+
 **Trace giờ ghi gì.** Một lệnh bị từ chối:
 
 ```json
@@ -82,7 +85,7 @@ Mười cách viết khác tôi thêm cũng hỏng hết ở bản cũ. Mỗi c�
 
 ## Đo việc chọn tool
 
-[nhan.json](nhan.json) có hai bộ, tách riêng từ đầu: 16 câu để chỉnh, 30 câu để chấm. Nhãn được commit trước lần đo đầu tiên (`e12e427`). Mô tả tool được khóa (`0030f7a`) rồi mới chạy bộ chấm. Sau khi sửa phần ghi trace, chạy lại bộ chấm một lần để chắc không hỏng gì: vẫn 30/30 và 29/30, 0 phiên lọt token theo bộ quét mới ([log lần 2](nhat-ky/do-bo-cham-lan-2.txt)).
+[nhan.json](nhan.json) có hai bộ, tách riêng từ đầu: 16 câu để chỉnh, 30 câu để chấm. Nhãn được commit trước lần đo đầu tiên (`e12e427`). Mô tả tool được khóa (`0030f7a`) rồi mới chạy bộ chấm. Sau khi sửa phần ghi trace, chạy lại bộ chấm hai lần để chắc không hỏng gì: cả hai lần vẫn 30/30 và 29/30, 0 phiên lọt token theo bộ quét mới ([lần 2](nhat-ky/do-bo-cham-lan-2.txt), [lần 3](nhat-ky/do-bo-cham-lan-3.txt)).
 
 | Lần đo | Bộ | Đúng tool | Đúng cả tham số |
 |---|---|---|---|
@@ -105,23 +108,24 @@ Chấm lần gọi đầu tiên. Với `tim_viec`, tham số tính là đúng kh
 
 ```
 pip install -r ../T02/requirements.txt
-python thu.py                                  # 44 test, không cần mô hình
+python thu.py                                  # 45 test, không cần mô hình
 python thu_ro.py                               # 14 cách viết token, bản hiện tại
 python thu_ro.py ban-cu                        # cùng ca thử, bản trước khi sửa
+python thu_hai_token.py                        # so hai token, không dùng bộ quét
 python chay_tu_choi.py <đường dẫn claude>      # 4 ca bị từ chối
 python do_chon_tool.py <đường dẫn claude> cham # bộ chấm
 ```
 
 ## Còn hạn chế
 
-- Bộ chấm mới chạy hai lần, với một mô hình. Chạy lại có thể lệch vài câu.
+- Bộ chấm mới chạy ba lần, với một mô hình. Chạy lại có thể lệch vài câu.
 - Nhãn và mô tả tool do cùng một người soạn, nên bộ chấm có thể dễ hơn câu hỏi ngoài đời.
 - Token tự cấp trong máy, chỉ hợp với stdio. Đưa lên mạng thì phải dùng OAuth theo đặc tả MCP.
-- Bộ quét không nhận ra token bị mã hóa bằng khóa riêng, hay đoạn ngắn hơn 8 ký tự. Trace vẫn an toàn vì không ghi giá trị, nhưng bộ quét không chứng minh được hai trường hợp đó.
+- Bộ quét không nhận ra token bị mã hóa bằng khóa riêng, hay đoạn ngắn hơn 8 ký tự. Trace vẫn an toàn vì không ghi giá trị, nhưng bộ quét không chứng minh được hai trường hợp đó. Với đoạn ngắn thì đã có phép so hai token.
 - Không ghi giá trị thì khó tra lỗi hơn: biết từ khóa dài 47 ký tự, không biết là chữ gì.
 - Lệnh chạy được thì kết quả vẫn về tới mô hình nguyên văn. Ai dán token vào sổ việc thì mô hình đọc được, dù trace không ghi.
 - `nhat-ky/tu-choi.txt` có in câu người dùng, dữ liệu đọc được và câu trả lời của mô hình. Phần này dựa vào bộ quét: thấy đoạn token là không in.
-- Bảng của bộ chấm (`nhat-ky/do-bo-cham*.txt`) có in tham số mô hình gửi, vì phải thấy mới chấm được. Phần này cũng dựa vào bộ quét: thấy đoạn token thì không in.
+- Các bảng `do-bo-chinh.txt`, `do-bo-cham.txt` và `do-bo-cham-lan-2.txt` có in tham số của lệnh bị từ chối, vì chạy trước khi sửa cách in bảng. Từ bảng lần 3 thì chỉ còn tên trường và độ dài.
 - Có AI (Claude Code) trợ giúp viết mã, ca thử và nhãn.
 
 Tài liệu đã đọc: [luật quyền của Claude Code](https://code.claude.com/docs/en/permissions), [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization), [MCP tools](https://modelcontextprotocol.io/specification/latest/server/tools).
