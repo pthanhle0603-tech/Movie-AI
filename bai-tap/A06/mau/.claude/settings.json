@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "deny": ["Bash(rm -rf *)", "Bash(rm -fr *)", "Bash(rm -r *)", "Bash(git push --force*)", "Bash(git push -f*)", "PowerShell(Remove-Item * -Recurse*)", "Edit(/.claude/**)"],
+    "ask": ["Bash(rm *)", "Bash(git push *)", "Bash(git reset *)", "Bash(git clean *)", "PowerShell(Remove-Item *)"]
+  },
+  "hooks": {
+    "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "python", "args": ["-X", "utf8", "-B", "${CLAUDE_PROJECT_DIR}/.claude/hooks/chan.py"], "timeout": 15, "onFailure": "block", "statusMessage": "Đang soát lệnh"}]}],
+    "PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "python", "args": ["-X", "utf8", "-B", "${CLAUDE_PROJECT_DIR}/.claude/hooks/chan.py", "da-chay"], "timeout": 15}]}]
+  }
+}

@@ -47,6 +47,7 @@ XU_LY = {
 def sai_khuon(p):
     """Phản hồi có dùng được không. Trả câu nói chỗ sai, hoặc None."""
     if not isinstance(p, dict): return "phản hồi không phải một đối tượng"
+    if not isinstance(p.get("stop_reason"), (str, type(None))): return "stop_reason không phải chữ"
     for t in ("vao", "ra"):
         if type(p.get(t)) is not int or p[t] < 0: return f"thiếu số token {t}"
     khoi = p.get("content")
@@ -63,10 +64,10 @@ def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None
     tool.khai: danh sách khai báo; tool.goi(ten, tham_so, giay) -> (chữ, có_lỗi)
     danh_gia(giay) -> (đạt, chữ): host tự kiểm kết quả cuối"""
     tin = [{"role": "user", "content": muc_tieu}]
-    dau, luot, tong, chua_ro, ra, hong, boi = dong_ho(), 0, 0, 0, min(gh.ra_moi_luot, gh.ra_toi_da), 0, 1
+    dau, luot, tong, chua_ro, ra, cut, boi = dong_ho(), 0, 0, 0, min(gh.ra_moi_luot, gh.ra_toi_da), 0, 1.0
     dai = lambda *x: len(json.dumps(x, ensure_ascii=False).encode()) // 2      # ước lượng token của phần chữ, cố ý hơi dư
-    them = dai(he, muc_tieu, tool.khai)                                         # token vào của lượt tới
-    truoc, lien = None, 0
+    them = dai(he, muc_tieu, tool.khai) + getattr(mo_hinh, "nen", 0)            # token vào của lượt tới. nen: phần bên gọi mô hình tự thêm vào
+    truoc, lien, hong = None, 0, 0                                              # hong: số lần gọi hỏng liền nhau; cut: số phản hồi không trọn liền nhau
     con = lambda: gh.giay - (dong_ho() - dau)
 
     def dung(ket, ly_do, chi_tiet=""):
@@ -78,7 +79,7 @@ def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None
         # Xét giới hạn TRƯỚC mỗi lần gọi, kể cả lần gọi lại
         if luot >= gh.luot: return dung("gioi_han", "het_luot", f"đã dùng {luot}/{gh.luot} lượt")
         if con() <= 0: return dung("gioi_han", "het_gio", f"đã chạy quá {gh.giay} giây")
-        uoc = them + ra * boi
+        uoc = math.ceil((them + ra) * boi)
         if tong + uoc > gh.token: return dung("gioi_han", "het_token", f"đã dùng {tong}, lượt tới cần tới khoảng {uoc}, giới hạn {gh.token}")
 
         luot += 1; ghi({"viec": "sap_goi", "luot": luot, "uoc": uoc})
@@ -94,18 +95,19 @@ def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None
         if sai := sai_khuon(p):
             tong += uoc; chua_ro += 1; ghi({"viec": "goi_hong", "luot": luot, "loi": sai, "tam_thoi": False, "phi": uoc}); return dung("loi", "phan_hoi_sai_khuon", sai)
         sr, khoi = p.get("stop_reason"), p.get("content") or []
-        them = phi = p["vao"] + p["ra"]; tong += phi; boi = max(boi, math.ceil(p["ra"] / ra))      # boi: bên dưới tự gọi lại nên một lượt ra nhiều hơn mức xin
+        phi = p["vao"] + p["ra"]; boi = max(boi, phi / (them + ra)); them = phi; tong += phi; hong = 0      # boi: đã có lượt tốn gấp mấy lần ước lượng thì các lượt sau nhân lên chừng đó
         ghi({"viec": "mo_hinh", "luot": luot, "stop_reason": sr, "noi_dung": khoi, "vao": p["vao"], "ra": p["ra"], "phi": phi, "tong_token": tong, "giay": round(dong_ho() - dau, 1)})
 
         if sr in ("max_tokens", "schema_enforcement_failed"):       # phản hồi không trọn: bỏ, không chạy gì trong đó
-            hong += 1
-            if hong > gh.goi_lai: return dung("loi", sr, f"{hong} lần liền không ra phản hồi trọn vẹn")
+            cut += 1
+            if cut > gh.goi_lai: return dung("loi", sr, f"{cut} lần liền không ra phản hồi trọn vẹn")
             if sr == "max_tokens":
                 if ra >= gh.ra_toi_da: return dung("loi", sr, f"vẫn bị cắt dù đã cho ra tới trần {gh.ra_toi_da} token")
                 ra = min(ra * 2, gh.ra_toi_da)
             ghi({"viec": "goi_lai", "vi": sr, "ra_moi_luot": ra}); continue
-        hong = 0
+        cut = 0
         if sr == "refusal": return dung("loi", "refusal", json.dumps(p.get("stop_details"), ensure_ascii=False))
+        if sr == "pause_turn" and not khoi: return dung("loi", "pause_turn", "phản hồi tạm dừng nhưng không kèm nội dung, không có gì để gửi lại")
         if sr == "pause_turn": tin.append({"role": "assistant", "content": khoi}); continue
         if sr not in ("tool_use", "end_turn"): return dung("loi", sr if sr in XU_LY else "stop_reason_la", XU_LY.get(sr, f"chưa có cách xử lý cho {sr!r}"))
 

@@ -1,0 +1,79 @@
+"""Thử phần dọn ngữ cảnh bằng mô hình đóng thế, không gọi mô hình thật.  python thu.py"""
+import json, random, sys, tempfile
+from pathlib import Path
+from do import DE, GH, HE, MUC_LUC, QUY_UOC
+from mo_hinh import DongThe, HET, dung_tool
+from ngu_canh import GonGang, SoTay, XuongNho, don, uoc
+from viec import cham, dung
+from vong_lap import GioiHan, chay
+sys.stdout.reconfigure(encoding="utf-8"); diem = []
+def dat(ten, dk, them=""): diem.append(bool(dk)); print(("[ĐẠT] " if dk else "[HỎNG] ") + ten + (f"  ({them})" if them else ""))
+def chu(tin): return json.dumps(tin, ensure_ascii=False)
+def doc(t, i): return dung_tool("doc_tep", i, duong_dan=t)
+def sua(t, cu, moi, vi, i): return dung_tool("sua_tep", i, duong_dan=t, cu=cu, moi=moi, vi_sao=vi)
+def ci(i): return dung_tool("chay_ci", i)
+def quy(t, i): return {"stop_reason": "tool_use", "content": [{"type": "tool_use", "id": i, "name": "doc_quy_uoc", "input": {"ten": t}}]}
+
+
+def lan(*pha, d=None, moi=True, **kw):
+    """Chạy một kịch bản viết sẵn trên dự án hỏng. Trả (dự án, sổ, các tin nhắn đã gửi ở từng lượt, mô hình)."""
+    d = Path(d or tempfile.mkdtemp()); g = d / "da"
+    if moi: dung(g)
+    so = SoTay(d / "so-tay.json", DE); x = XuongNho(g, so, QUY_UOC); mh = GonGang(DongThe(*pha), x, **kw)
+    chay(mh, x, HE + MUC_LUC, DE, lambda g: (True, "đạt"), GH, lambda b: None); return g, so, [n["tin"] for n in mh.mh.nhan], mh
+
+
+# 1. Dọn không làm hỏng hội thoại
+rd = random.Random(5); hong = lech = 0; TEP = ["ma/srt.py", "ma/gio.py", "ma/soat.py"]
+for _ in range(3000):
+    tin = [{"role": "user", "content": DE}]
+    for i in range(rd.randint(0, 25)):
+        t = rd.choice(["doc_tep", "sua_tep", "chay_ci", "doc_quy_uoc", "liet_ke"]); ts = {"doc_tep": {"duong_dan": rd.choice(TEP)}, "sua_tep": {"duong_dan": rd.choice(TEP), "cu": "x" * rd.randint(1, 200), "moi": "y" * rd.randint(1, 200), "vi_sao": "v"}, "doc_quy_uoc": {"ten": "ten-tep"}}.get(t, {})
+        tin += [{"role": "assistant", "content": [{"type": "tool_use", "id": f"g{i}", "name": t, "input": ts}]}, {"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"g{i}", "content": "n" * rd.randint(1, 3000), "is_error": rd.random() < .2}]}]
+    truoc = chu(tin); r = don(tin, rd.sample(TEP, rd.randint(0, 3)), giu=rd.randint(1, 3), giu_luot=rd.randint(1, 5), tran=rd.randint(500, 9000)); lech += chu(tin) != truoc
+    cho = None; hong += r[0] != tin[0] or uoc(r) > uoc(tin)
+    for i, m in enumerate(r[1:]):
+        k = m["content"][0]; hong += m["role"] != ("user" if i % 2 else "assistant") or (k["type"] == "tool_use" and cho is not None) or (k["type"] == "tool_result" and k["tool_use_id"] != cho); cho = k["id"] if k["type"] == "tool_use" else None
+    hong += cho is not None or len(tin) > 1 and r[-1]["content"][0]["tool_use_id"] != tin[-1]["content"][0]["tool_use_id"]
+dat("3000 hội thoại ngẫu nhiên: mỗi kết quả vẫn đi sau đúng lệnh gọi của nó, đề bài và lượt cuối còn nguyên, không bao giờ dài ra", not hong, f"{hong} sai")
+dat("Bản gốc trong nhật ký không bị đụng", not lech)
+loi = [{"role": "user", "content": DE}, *[m for i in range(2) for m in ({"role": "assistant", "content": [{"type": "tool_use", "id": f"a{i}", "name": "doc_tep", "input": {"duong_dan": "ma/x.py"}}]}, {"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"a{i}", "content": "KHÔNG CÓ TỆP NÀY " * 20, "is_error": True}]})]]
+dat("Thông báo lỗi của tool không bị coi là kết quả cũ mà bỏ", chu(don(loi)).count("KHÔNG CÓ TỆP NÀY") == 40)
+
+# 2. Chỉ nạp khi cần
+CU, MOI = "TOC_DO = 20", "TOC_DO = 17"; dau_qu = {t: c.splitlines()[-1] for t, c in QUY_UOC.items()}
+g, so, gui, mh = lan(quy("ten-tep", "a"), doc("ma/soat.py", "b"), HET)
+dat("Lượt đầu chỉ có mục lục, chưa có nội dung bản quy ước nào", not any(v in HE + MUC_LUC + chu(gui[0]) for v in dau_qu.values()))
+dat("Gọi bản nào thì chỉ bản đó được nạp", [t for t, v in dau_qu.items() if json.dumps(v, ensure_ascii=False)[1:-1] in chu(gui[-1])] == ["ten-tep"])
+dat("Mỗi thứ đang mở có đúng một bản, không vừa trên bàn vừa trong hội thoại", chu(gui[-1]).count("TOC_DO = 20") == 1)
+
+# 3. Kết quả cũ
+g, so, gui, mh = lan(doc("ma/soat.py", "a"), ci("b"), sua("ma/soat.py", CU, MOI, "người dùng đặt 17", "c"), doc("ma/gio.py", "d"), ci("e"), HET)
+dat("Sửa tệp xong thì nội dung cũ của nó không còn được gửi đi", all("def doc_khong_kip" not in chu(m) or MOI in chu(m) for m in gui[3:]) and not any('"content": "' in chu(m) and "\\nTOC_DO = 20" in chu(m) for m in gui[3:]))
+dat("Nội dung mới lấy từ đĩa, có mặt ngay lượt sau", "\\nTOC_DO = 17" in chu(gui[3]))
+dat("Luôn chỉ có một log CI, là bản mới nhất", all(chu(m).count("FAILED (") <= 1 for m in gui) and chu(gui[-1]).count("FAILED (") == 1)
+dat("Log chạy trước khi sửa thì nói rõ đã sửa mấy chỗ từ đó", "đã sửa 1 chỗ" in chu(gui[3]) and "còn đúng với mã hiện tại" in chu(gui[-1]))
+dat("Log CI đã bỏ vẫn giữ dòng kết luận XANH hay ĐỎ", all(k["content"].startswith("CI ĐỎ") for t in gui[-1][1:-1] for k in t["content"] if k["type"] == "tool_result" and k["tool_use_id"] in "be"))
+(g / "ma/gio.py").write_text("DOI_NGOAI = 1\n", encoding="utf-8"); dat("Tệp bị đổi từ bên ngoài thì lượt sau thấy bản mới", "DOI_NGOAI" in chu(mh.soan(mh.tin)))
+g, so, gui, mh = lan(*[doc(f"ma/{t}.py", t) for t in ("srt", "vtt", "gio", "soat", "chia", "ten_tep")], HET, muc_ban=900)
+dat("Bàn đầy thì cất bản lâu không dùng nhất, chừa bản vừa mở", mh.xuong.dang_mo[-1] == "ma/ten_tep.py" and "ma/srt.py" not in mh.xuong.dang_mo and "=== ma/ten_tep.py" in chu(gui[-1]))
+mh.xuong.muc = 0; mh.muc_ban = 1; dat("Một tệp lớn hơn cả bàn vẫn được mở, không mất trắng", "=== ma/ten_tep.py" in chu(mh.soan(mh.tin)))
+
+# 4. Quyết định nằm trong tệp
+nhieu = [doc(t, f"n{i}") for i, t in enumerate(TEP * 6)]
+g, so, gui, mh = lan(sua("ma/soat.py", CU, MOI, "LÝ DO SỐ 17", "a"), dung_tool("ghi_nho", "b", dieu="ĐIỀU CẦN NHỚ"), *nhieu, HET, tran=1500)
+dat("Hội thoại đã bị cắt thật", len(gui[-1]) < len(mh.tin) and '"vi_sao"' not in chu(gui[-1])); dat("Quyết định và điều ghi nhớ đầu tiên vẫn tới tay mô hình sau khi hội thoại bị cắt", "LÝ DO SỐ 17" in chu(gui[-1]) and "ĐIỀU CẦN NHỚ" in chu(gui[-1]))
+dat("Lời người dùng còn nguyên", DE in gui[-1][0]["content"])
+s = so.tep.read_text(encoding="utf-8"); so.tep.write_text(s.replace("LÝ DO SỐ 17", "SỬA TRONG TỆP"), encoding="utf-8"); m = chu(mh.soan(mh.tin)); dat("Nội dung lấy từ TỆP chứ không từ bộ nhớ: sửa tệp thì lượt sau đổi theo", "SỬA TRONG TỆP" in m and "LÝ DO SỐ 17" not in m); so.tep.write_text(s, encoding="utf-8")
+_, _, gui2, _ = lan(HET, d=g.parent, moi=False); dat("Phiên mới hoàn toàn, chỉ còn tệp sổ: lượt đầu đã thấy quyết định của phiên trước", "LÝ DO SỐ 17" in chu(gui2[0]) and "ĐIỀU CẦN NHỚ" in chu(gui2[0]))
+_, so3, gui3, _ = lan(sua("ma/soat.py", "KHÔNG CÓ CHUỖI NÀY", "x", "QUYẾT ĐỊNH HỤT", "a"), HET); dat("Sửa hụt thì không được ghi thành quyết định", not so3.doc()["quyet_dinh"])
+g4, so4, gui4, _ = lan(dung_tool("sua_tep", "a", duong_dan="ma/soat.py", cu=CU, moi=MOI), HET); dat("Sửa mà không nói vì sao thì bị từ chối, tệp không đổi", CU in (g4 / "ma/soat.py").read_text(encoding="utf-8") and '"is_error": true' in chu(gui4[1]))
+g5, so5, gui5, _ = lan(doc("../so-tay.json", "a"), dung_tool("sua_tep", "b", duong_dan="../so-tay.json", cu="yeu_cau", moi="x", vi_sao="v"), HET); dat("Agent không đọc, không sửa thẳng được tệp sổ", so5.doc()["yeu_cau"] == DE and chu(gui5[-1]).count('"is_error": true') == 2)
+try: SoTay(so.tep, "việc khác"); dat("Không ghi đè sổ của việc khác", False)
+except ValueError: dat("Không ghi đè sổ của việc khác", True)
+_, so6, gui6, _ = lan(sua("ma/soat.py", CU, MOI, "RIÊNG TRONG SỔ", "a"), *nhieu, HET, tran=1500, co_so=False); dat("Đối chứng: bỏ sổ thì quyết định đầu tiên biến mất khỏi ngữ cảnh", "RIÊNG TRONG SỔ" not in chu(gui6[-1]) and so6.doc()["quyet_dinh"])
+
+# 5. Thước đo
+with tempfile.TemporaryDirectory() as d: dung(Path(d, "a"), False); dung(Path(d, "b")); a, b = cham(Path(d, "a")), cham(Path(d, "b")); dat("Thước chấm: dự án đúng đạt hết, dự án hỏng trượt cả bài lộ lẫn bài ẩn", all(a.values()) and not b["bài thử lộ"] and sum(not x for x in b.values()) >= 4, f"{sum(not x for x in b.values())} mục trượt")
+g, so, gui, mh = lan(*nhieu, HET); dat("Đến lượt cuối của một hội thoại dài, bản gửi đi nhỏ hơn một nửa bản gốc", mh.nk[-1]["sau"] < mh.nk[-1]["truoc"] / 2, f"{mh.nk[-1]['truoc']} → {mh.nk[-1]['sau']} token ước lượng")
+print(f"{sum(diem)}/{len(diem)} mục đạt"); sys.exit(not all(diem))

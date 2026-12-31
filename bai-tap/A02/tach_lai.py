@@ -9,6 +9,7 @@ from mo_hinh import CLI, Haiku
 from vong_lap import GioiHan, chay
 from xuong_ci import XuongCI
 from so_viec import HongTrangThai, SoViec
+import hanh_vi
 CHUNG = "ma/thoi_gian.py"; SO_GIO = {60, 3600, 60000, 3600000}
 MUC_TIEU = f"Năm tệp trong ma/ đang tự đổi giờ, mã chép đi chép lại. Gom phần đổi giờ về {CHUNG}, hành vi giữ nguyên, CI luôn xanh."
 TONG = {"token": 600_000, "luot": 80}      # cho cả việc, cộng dồn qua mọi lần chạy
@@ -33,14 +34,18 @@ class LapKeHoach(XuongCI):
 
 
 class LamBuoc(XuongCI):
-    """Chỉ sửa được tệp của bước này. Đạt khi CI xanh và tệp không còn tự đổi giờ."""
-    def __init__(s, goc, tep): s.tep = tep; super().__init__(goc, sua=() if tep == CHUNG else (tep,), them=(CHUNG,) if tep == CHUNG else ())
+    """Chỉ sửa được tệp của bước này. Đạt khi CI xanh, tệp không còn tự đổi giờ, và hành vi y như bản gốc."""
+    def __init__(s, goc, tep, chuan=None): s.tep, s.chuan = tep, chuan; super().__init__(goc, sua=() if tep == CHUNG else (tep,), them=(CHUNG,) if tep == CHUNG else ())
     def danh_gia(s, giay):
         p = s.goc / s.tep
         if not p.exists(): return False, f"Chưa có {s.tep}."
         if s.tep == CHUNG and not con_doi_gio(p): return False, f"{s.tep} chưa có phần đổi giờ."
         if s.tep != CHUNG and con_doi_gio(p): return False, f"{s.tep} vẫn tự đổi giờ (còn số 60, 3600, 60000 hoặc 3600000). Dùng hàm trong {CHUNG}."
-        return super().danh_gia(giay)
+        dat, chu = super().danh_gia(giay)
+        if not dat or not s.chuan: return dat, chu
+        nay = hanh_vi.do(s.goc)
+        if s.tep == CHUNG and (thieu := [k for k, co in nay["chung"].items() if not co]): return False, f"{CHUNG} chưa có hàm đổi {' và '.join(thieu)} chạy đúng, ví dụ '01:02:03,500' và 3723.5."
+        return (False, sai) if (sai := hanh_vi.khac(s.chuan, nay, s.tep)) else (dat, chu)
 
 
 def lam(d, mo_hinh, noi=lambda c: print(c, flush=True), moc=lambda ten: None, du_an=O / "du-an", gh=MOI_BUOC, tong=TONG):
@@ -63,7 +68,7 @@ def _lam(s, d, mo_hinh, noi, moc, du_an, gh, tong):
     else:
         mat = s.mo(); lam_do = s.td["dang_lam"]
         if s.td["giai_doan"] == "chuan_bi": s.chuan_bi(du_an)
-        bo = s.khoi_phuc(); den = f"xong tới bước {s.td['xong_toi']}/{len(s.kh['buoc'])}, " + (f"bước {lam_do} đang dở" + (f", đưa {', '.join(bo)} về điểm dừng {s.td['xong_toi']}" if bo else ", chưa ghi gì") if lam_do else "không có bước dở") if s.kh else "chưa chốt kế hoạch"
+        bo = s.khoi_phuc(); den = f"xong tới bước {s.td['xong_toi']}/{len(s.kh['buoc'])}, " + (f"bước {lam_do} đang dở" + (f", đưa {', '.join(bo)} về điểm dừng {s.td['xong_toi']}, bản dở cất ở bo-do/lan-{s.td['lan_chay']}/" if bo else ", chưa ghi gì") if lam_do else "không có bước dở") if s.kh else "chưa chốt kế hoạch"
         noi(f"CHẠY TIẾP, lần chạy {s.td['lan_chay']}. Theo tien-do.json: {den}. Đã dùng {s.td['luot']} lượt, {s.td['token']} token" + (f", gồm một lượt bị tắt lúc đang chờ, tính {mat} token." if mat is not None else "."))
     if s.td["giai_doan"] == "lap_ke_hoach":
         if het(): return "gioi_han"
@@ -71,16 +76,17 @@ def _lam(s, d, mo_hinh, noi, moc, du_an, gh, tong):
         k = vong(x, f"{MUC_TIEU}\nĐọc các tệp rồi nộp kế hoạch. Bước đầu tạo {CHUNG}; mỗi bước sau sửa đúng một tệp. Chú ý chỗ các bản chép khác nhau.\nTệp: {', '.join(cac_tep(s.goc))}")
         if k["ket"] != "xong": noi(f"DỪNG khi lập kế hoạch: {k['ket']} / {k['ly_do']}. {k['chi_tiet']}"); return k["ket"]
         moc("co_ke_hoach_chua_ghi"); s.chot(MUC_TIEU, x.nop); noi(f"Đã ghi kế hoạch {len(x.nop)} bước, {k['luot']} lượt, {k['token']} token."); moc("da_ghi_ke_hoach")
+    chuan = hanh_vi.do(s.dd(0))
     for b in s.kh["buoc"][s.td["xong_toi"]:]:
         if het(): return "gioi_han"
         n = b["so"]; s.bat_dau(n); noi(f"Bước {n}: {b['tep']} ..."); moc(f"bat_dau_{n}")
-        co = "; ".join(ham(s.goc / CHUNG)); x = LamBuoc(s.goc, b["tep"])
+        co = "; ".join(ham(s.goc / CHUNG)); x = LamBuoc(s.goc, b["tep"], chuan)
         k = vong(x, f"Mục tiêu chung: {s.kh['muc_tieu']}\nKế hoạch:\n" + "\n".join(f"{c['so']}. [{'xong' if c['so'] < n else 'BƯỚC NÀY' if c['so'] == n else 'sau'}] {c['tep']}: {c['viec']}" for c in s.kh["buoc"]) + (f"\nHàm đang có trong {CHUNG}: {co}" if co else "") + f"\n\nLàm bước {n}, chỉ sửa {b['tep']}.")
         if k["ket"] != "xong": noi(f"DỪNG ở bước {n}: {k['ket']} / {k['ly_do']}. {k['chi_tiet'].splitlines()[0] if k['chi_tiet'] else ''} Tiến độ đã lưu, chạy lại lệnh cũ để làm tiếp."); return k["ket"]
         moc(f"lam_xong_{n}"); s.xong(n, k); noi(f"Bước {n}: xong, {k['luot']} lượt, {k['token']} token. Đã lưu điểm dừng {n}."); moc(f"da_luu_{n}")
-    x = XuongCI(s.goc); xanh = x.ci(20)[0]; con = [t for t in cac_tep(s.goc) if con_doi_gio(s.goc / t)]
-    noi(f"KIỂM CUỐI: CI {'XANH' if xanh else 'ĐỎ'}, tệp còn tự đổi giờ: {', '.join(con)}. Tổng {s.td['luot']} lượt, {s.td['token']} token, {s.td['lan_chay']} lần chạy.")
-    return "xong" if xanh and con == [CHUNG] else "loi"
+    x = XuongCI(s.goc); xanh = x.ci(20)[0]; nay = hanh_vi.do(s.goc); doi = [t for t in chuan if hanh_vi.khac(chuan, nay, t)]; con = [t for t in cac_tep(s.goc) if con_doi_gio(s.goc / t)]
+    noi(f"KIỂM CUỐI: CI {'XANH' if xanh else 'ĐỎ'}, tệp còn tự đổi giờ: {', '.join(con)}. {sum(map(len, chuan.values()))} phép so với mã gốc: {'hành vi đổi ở ' + ', '.join(doi) if doi else 'giống hết'}. Tổng {s.td['luot']} lượt, {s.td['token']} token, {s.td['lan_chay']} lần chạy.")
+    return "xong" if xanh and not doi and con == [CHUNG] else "loi"
 
 
 def chay_lenh(d, mo_hinh, **kw):

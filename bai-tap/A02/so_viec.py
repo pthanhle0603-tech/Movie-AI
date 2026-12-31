@@ -41,6 +41,8 @@ def soat_tien_do(t):
         if type(t.get(k)) is not int or t[k] < 0: return f"{k} phải là số nguyên không âm, đang là {t.get(k)!r}"
     if t.get("dang_lam") not in (None, t["xong_toi"] + 1): return f"dang_lam là {t.get('dang_lam')!r} trong khi xong_toi là {t['xong_toi']}"
     if t.get("dang_goi") is not None and (type(t["dang_goi"]) is not int or t["dang_goi"] < 0): return "dang_goi không phải số token"
+    if t["giai_doan"] != "lam" and (t["xong_toi"] or t.get("dang_lam") is not None): return f"giai_doan là {t['giai_doan']} mà lại ghi đã làm tới bước {t['xong_toi']}"
+    if t["giai_doan"] == "lam" and not isinstance(t.get("bam_ke_hoach"), str): return "thiếu bam_ke_hoach"
     if not isinstance(t.get("tep"), dict) or not isinstance(t.get("nhat_ky"), list): return "thiếu tep hoặc nhat_ky"
 
 
@@ -48,7 +50,7 @@ class SoViec:
     """d là thư mục của một lần chạy: d/ma-nguon là dự án đang sửa, các tệp kia là trạng thái."""
     def __init__(s, d): s.d = Path(d); s.goc = s.d / "ma-nguon"; s.kh = s.td = s._k = None
     def _js(s, ten): return json.dumps(getattr(s, ten), ensure_ascii=False, indent=2) + "\n"
-    def tep_ma(s, goc=None): goc = goc or s.goc; return {p.relative_to(goc).as_posix(): bam(p.read_bytes()) for p in sorted(goc.glob("ma/*.py")) + sorted(goc.glob("thu/*.py"))}
+    def tep_ma(s, goc=None): goc = goc or s.goc; return {p.relative_to(goc).as_posix(): bam(p.read_bytes()) for p in sorted(goc.rglob("*")) if p.is_file() and "__pycache__" not in p.parts}      # mọi tệp, không chỉ .py
     def dd(s, n): return s.d / "diem-dung" / str(n)
 
     def giu_khoa(s):
@@ -63,7 +65,7 @@ class SoViec:
 
     def bat_dau_moi(s, du_an):
         """Chỉ bắt đầu trên thư mục chưa có gì. Mất tien-do.json mà mã còn đó thì dừng: có thể là mã đã làm, hoặc của người khác."""
-        if con := [t for t in ("ma-nguon", "diem-dung", "ke-hoach.json") if (s.d / t).exists()]: raise HongTrangThai(f"không có tien-do.json nhưng thư mục đã có {', '.join(con)}. Không tự xóa; muốn làm lại từ đầu thì chọn thư mục khác")
+        if con := [t for t in ("ma-nguon", "diem-dung", "ke-hoach.json", "KE-HOACH.md", "luot.jsonl", "bo-do") if (s.d / t).exists()]: raise HongTrangThai(f"không có tien-do.json nhưng thư mục đã có {', '.join(con)}. Không tự xóa; muốn làm lại từ đầu thì chọn thư mục khác")
         s.td = {"phien_ban": PHIEN_BAN, "giai_doan": "chuan_bi", "bam_ke_hoach": None, "xong_toi": 0, "dang_lam": None, "dang_goi": None, "tep": {}, "token": 0, "luot": 0, "lan_chay": 1, "nhat_ky": []}; s.luu(); s.chuan_bi(du_an)
     def chuan_bi(s, du_an):
         shutil.rmtree(s.goc, ignore_errors=True); shutil.copytree(du_an, s.goc, ignore=shutil.ignore_patterns("__pycache__"))      # chỉ tới đây khi tien-do.json ghi là chính ta đang chép dở
@@ -83,8 +85,10 @@ class SoViec:
             s.kh = doc("ke-hoach.json")
             if bam(s._js("kh").encode()) != s.td["bam_ke_hoach"]: raise HongTrangThai("kế hoạch đã bị sửa sau khi chốt")
         if s.td["giai_doan"] != "chuan_bi" and (not s.dd(s.td["xong_toi"]).is_dir() or s.tep_ma(s.dd(s.td["xong_toi"])) != s.td["tep"]): raise HongTrangThai(f"điểm dừng {s.td['xong_toi']} thiếu hoặc đã bị sửa")
-        s.td["lan_chay"] += 1
-        if (g := s.td["dang_goi"]) is not None: s.td["dang_goi"] = None; s.them_phi(g); return g      # bị tắt lúc đang chờ mô hình: không rõ đã tốn bao nhiêu, tính mức ước lượng cao nhất
+        if s.td["giai_doan"] == "chuan_bi" and s.dd(1).exists(): raise HongTrangThai("tien-do.json ghi là chưa làm gì, nhưng đã có diem-dung/1")
+        s.td["lan_chay"] += 1; g = s.td["dang_goi"]
+        if g is not None: s.them_phi(g)
+        s.luu(); return g      # lưu số lần chạy ngay, để hai lần chạy không bao giờ dùng chung một thư mục bo-do/. dang_goi còn đó nghĩa là bị tắt lúc đang chờ mô hình: không rõ đã tốn bao nhiêu, tính mức ước lượng cao nhất
 
     def _soat_la(s, nay, duoc):
         """Tệp nào khác điểm dừng gần nhất mà không phải tệp của bước đang làm thì là người khác sửa."""
@@ -95,18 +99,23 @@ class SoViec:
 
     def khoi_phuc(s):
         """Đưa mã về điểm dừng gần nhất. Tệp dở của bước đang làm thì cất vào bo-do/ rồi bỏ; tệp khác bị ai đó sửa thì dừng."""
+        for t in s.goc.rglob("*.dang-khoi-phuc"): t.unlink()      # sót lại nếu lần trước tắt đúng lúc đang khôi phục
         lech = s._soat_la(s.tep_ma(), s.tep_buoc(s.td["dang_lam"]))
         for t in lech:
             nguon, nay = s.dd(s.td["xong_toi"]) / t, s.goc / t
             if nay.exists(): giu = s.d / "bo-do" / f"lan-{s.td['lan_chay']}" / t; giu.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(nay, giu)
-            if nguon.exists(): shutil.copyfile(nguon, nay)
+            if nguon.exists(): tam = nay.with_name(nay.name + ".dang-khoi-phuc"); shutil.copyfile(nguon, tam); doi_ten(tam, nay)
             else: nay.unlink()
         s.td["dang_lam"] = None; s.luu(); return sorted(lech)
 
     def _chep(s, n):
         dich, tam = s.dd(n), s.d / "diem-dung" / f"{n}.tam"
         for x in (tam, dich): shutil.rmtree(x, ignore_errors=True)      # sót lại từ lần tắt giữa lúc chép; tien-do.json chưa trỏ tới
-        shutil.copytree(s.goc, tam, ignore=shutil.ignore_patterns("__pycache__")); doi_ten(tam, dich)
+        shutil.copytree(s.goc, tam, ignore=shutil.ignore_patterns("__pycache__"))
+        for p in tam.rglob("*"):
+            if p.is_file():
+                with open(p, "r+b") as f: os.fsync(f.fileno())
+        doi_ten(tam, dich)
 
     def bat_dau(s, n): s._soat_la(s.tep_ma(), set()); s.td["dang_lam"] = n; s.luu()
     def sap_goi(s, uoc): s.td["dang_goi"] = uoc; s.luu()

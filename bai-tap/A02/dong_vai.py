@@ -11,7 +11,7 @@ def pha(tep):
     """Kịch bản đúng cho một bước: sửa đúng tệp đó."""
     if tep == T.CHUNG: return [dung_tool("tao_tep", duong_dan=tep, noi_dung=CHUNG), HET]
     goc = (O / "du-an" / tep).read_text(encoding="utf-8"); i = goc.index("\ndef _"); cu = goc[i:goc.index("\n\n\n", i)]; vtt = "vtt" in tep
-    moi = "\nfrom ma.thoi_gian import ra_moc\n\n\ndef _moc(giay):\n    return ra_moc(giay" + (', "."' if vtt else "") + ")" if "_moc" in cu else "\nfrom ma.thoi_gian import ra_giay as _giay"
+    moi = "\nfrom ma.thoi_gian import ra_moc\n\n\ndef _moc(giay):\n    return ra_moc(giay" + (', "."' if vtt else "") + ")" if "_moc" in cu else "\nfrom ma.thoi_gian import ra_giay" + (" as _giay" if "doi" not in tep else "\n\n\ndef _giay(moc):\n    return ra_giay(\":\".join(moc.split(\":\")[:3]))")      # bản gốc của doi.py bỏ qua phần thừa, phải giữ
     return [dung_tool("sua_tep", duong_dan=tep, cu=cu, moi=moi), HET]
 
 

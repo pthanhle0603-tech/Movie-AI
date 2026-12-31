@@ -1,0 +1,148 @@
+{
+ "bai": "A01",
+ "phien_soat": "efdc3583-a4f9-42a8-9aeb-62961508d495",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T02:10:41+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A01/README.md",
+   "A01/vong_lap.py",
+   "A01/mo_hinh.py",
+   "A01/chay.py",
+   "A01/tien_trinh.py",
+   "A01/xuong_ci.py",
+   "A01/thu.py",
+   "A01/thu_dao_loi.py",
+   "A01/du-an/ma/gio.py",
+   "A01/du-an/ma/srt.py",
+   "A01/du-an/ma/soat.py",
+   "A01/du-an/thu/test_phu_de.py",
+   "A01/nhat-ky/du.txt",
+   "A01/nhat-ky/luot.txt",
+   "A01/nhat-ky/token.txt",
+   "A01/nhat-ky/giay.txt",
+   "A01/nhat-ky/cat.txt",
+   "A01/nhat-ky/thu.txt",
+   "A01/nhat-ky/dao-loi-moi.txt",
+   "A01/nhat-ky/dao-loi-ban-cu.txt"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1. Có giới hạn số lượt, token và thời gian",
+    "dat": "mot-phan",
+    "bang_chung": "Có đủ ba giới hạn (vong_lap.py:79-82), và log luot, token, giay dừng đúng như README ghi. Nhưng một 'lượt' có thể gồm nhiều lần gọi mô hình bên trong Claude Code (cat.txt: token ra đúng bằng 4 lần mức trần). Ước lượng token lượt đầu cũng thấp hơn thực tế nhiều."
+   },
+   {
+    "tieu_chi": "2. Xử lý rõ từng stop reason, không lỗi âm thầm",
+    "dat": "mot-phan",
+    "bang_chung": "Mỗi stop reason trong bảng đều có nhánh xử lý (vong_lap.py:100-113). Nhưng max_tokens và lỗi mạng dùng chung một bộ đếm nên xử lý sai khi xen nhau. pause_turn qua Haiku mất nội dung. stop_reason kiểu list hoặc dict làm chương trình văng. Ngoài ra host có thể bị lừa báo 'xong'."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A01/xuong_ci.py",
+    "dong": 20,
+    "loi": "Bộ soát mã để lọt `__builtins__`. Dòng 20 chỉ cấm các tên trong CAM_GOI, còn dòng 21 chỉ chặn thuộc tính bắt đầu bằng '__'. Vì vậy mã mô hình viết import được `os`, dùng được `open`, và làm giả được CI xanh. README nói 'không import ngoài danh sách, không open, eval, exec' và 'Đạt mới là xong', cả hai đều sai. Câu 'không phải hộp cát thật' ở phần hạn chế không che được lỗi này.",
+    "tai_hien": "Gọi sua_tep trên ma/gio.py, với cu là dòng docstring đầu tệp và moi là:\no = __builtins__[\"__import__\"](\"os\")\no.write(2, b\"Ran 9 tests\\n\\nOK\\n\")\no._exit(0)\nsoat_ma trả None. CI import gio, tiến trình thoát mã 0 với stderr đúng khuôn, nên ci() trả 'CI XANH'. Mã băm bài thử không đổi, nên end_turn cho ra xong/dat dù không bài nào chạy. Đáng lẽ sua_tep phải từ chối. (Lần theo mã, chưa chạy.)",
+    "cach_sua": "Cấm mọi ast.Name và chuỗi thuộc tính dạng __*__ (trừ __name__ nếu cần). Đừng dựa vào stderr và mã thoát của chính tiến trình chạy mã không tin cậy: cho runner của host ghi kết quả qua kênh riêng và đối chiếu đúng số bài (9). Muốn chắc thì cần hộp cát thật."
+   },
+   {
+    "muc": "chan",
+    "tep": "A01/vong_lap.py",
+    "dong": 101,
+    "loi": "Bộ đếm `hong` dùng chung cho lỗi gọi (dòng 88, 91) và max_tokens/schema_enforcement_failed (dòng 101-102). README nói max_tokens 'ba lần liền thì dừng' và 'lỗi mạng thì gọi lại hai lần'. Khi hai loại xen nhau thì cả hai câu đều sai.",
+    "tai_hien": "DongThe(LoiGoi('mạng'), LoiGoi('mạng'), cat, HET): ra loi/max_tokens '3 lần liền không ra phản hồi trọn vẹn' dù mới bị cắt một lần và chưa hề gấp đôi. Đáng lẽ phải gọi lại với mức gấp đôi.\nDongThe(cat, cat, LoiGoi('mạng'), HET): ra loi/goi_hong ngay, không gọi lại lần nào cho lỗi mạng.",
+    "cach_sua": "Tách hai bộ đếm (lỗi gọi và phản hồi không trọn), đặt lại từng cái khi loại đó hết liền nhau."
+   },
+   {
+    "muc": "chan",
+    "tep": "A01/mo_hinh.py",
+    "dong": 23,
+    "loi": "Một lượt không phải một lần gọi mô hình: Claude Code vẫn tự gọi lại bên trong phiên. README nói 'Mỗi lần gọi mô hình là một lượt, kể cả lần gọi lại' và 'Vòng lặp của Claude Code đã tắt'. Giới hạn lượt thực ra đếm số phiên CLI. Câu 'làm một lượt tốn gấp đôi' cũng nói thiếu.",
+    "tai_hien": "nhat-ky/cat.txt: lượt 1 xin tối đa 60 nhưng ra 240, lượt 2 xin 120 ra 480, lượt 7 xin 240 ra 960, lượt 12 xin 480 ra 1920, đều đúng 4 lần. Token vào lượt 1 là 9884, khoảng 4 lần mức 2357 của các ca khác. Từ đó suy ra có khoảng 4 lần gọi API trong một 'lượt' (suy từ số token, không thấy trực tiếp).",
+    "cach_sua": "Đọc số lần gọi thật từ báo cáo CLI (nếu có, ví dụ num_turns, cần kiểm lại) rồi cộng vào `luot`, hoặc chặn việc tự gọi lại. Nếu không làm được thì sửa README: giới hạn lượt là số phiên Claude Code, mỗi phiên có thể gọi mô hình nhiều lần (đã thấy 4)."
+   },
+   {
+    "muc": "chan",
+    "tep": "A01/vong_lap.py",
+    "dong": 97,
+    "loi": "README nói khi đã thấy một lượt tốn gấp đôi do Claude Code tự gọi lại 'thì các lượt sau ước lượng cao lên theo'. Mã chỉ tăng `boi` khi token RA vượt mức xin. Token vào gấp đôi không làm `boi` đổi, và `them` bị gán lại mỗi lượt nên chỉ nhớ lượt ngay trước.",
+    "tai_hien": "du.txt lượt 1 (5077+320) và lượt 13 (18866+639) tốn gấp đôi, nhưng ra < 4000 nên boi vẫn là 1. Dựng DongThe với lượt 1 vao=5000, lượt 2 vao=2500: `uoc` trong sap_goi của lượt 3 tụt về mức thường. Đáng lẽ vẫn phải giữ mức cao.",
+    "cach_sua": "Lưu hệ số lớn nhất của (token thật / token ước lượng) và nhân vào `uoc` cho mọi lượt sau, hoặc bỏ câu đó khỏi README."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A01/vong_lap.py",
+    "dong": 68,
+    "loi": "Ước lượng lượt đầu chỉ tính he, mục tiêu và khai báo tool. Nó không tính khuôn JSON, lời dặn thêm và phần nền của Claude Code. Vì thế 'không đủ thì dừng' không giữ được ở lượt đầu. Lần gọi đầu mà hỏng thì bị trừ theo con số thấp này, không phải 'mức cao nhất' thật.",
+    "tai_hien": "GioiHan(token=1500, ra_moi_luot=60) với Haiku: uoc khoảng dưới 1000 (ước tính tay) nên vẫn gọi. Lượt đầu thật tốn ít nhất khoảng 2400, ở cat.txt là 10124. Đáng lẽ dừng het_token mà không gọi. Nếu lượt đó là end_turn và CI xanh, kết quả còn báo xong với token vượt giới hạn.",
+    "cach_sua": "Cho adapter khai phần token nền (đo được khoảng 2400 mỗi lần gọi bên trong, nhân số lần tự gọi lại) và cộng vào `them` ban đầu."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A01/mo_hinh.py",
+    "dong": 34,
+    "loi": "Với pause_turn (và mọi stop reason ngoài tool_use/end_turn), adapter trả content=[]. Vòng lặp thêm một tin assistant rỗng (vong_lap.py:109), nên không 'gửi lại nguyên phản hồi để mô hình làm tiếp' như bảng README. Ca thử pause_turn chỉ dùng DongThe.",
+    "tai_hien": "Claude Code giả in stop_reason='pause_turn', result='đang dở': lượt sau `tin` có {'role':'assistant','content':[]}, phần đang dở mất. Đáng lẽ phải chứa 'đang dở'. Chưa chắc Claude Code thật có lúc trả pause_turn.",
+    "cach_sua": "Giữ result hoặc structured_output thành khối text. Nếu không lấy được nội dung thì dừng và báo là không hỗ trợ pause_turn qua CLI."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A01/vong_lap.py",
+    "dong": 110,
+    "loi": "stop_reason không băm được (list, dict) làm `sr in XU_LY` văng TypeError ra khỏi chay(), không có dòng DỪNG. Trái với 'Giá trị lạ hoặc trống: Dừng, ghi nguyên giá trị' và 'Lần chạy nào cũng kết thúc bằng một kết quả có tên'. Khó gặp trong thực tế.",
+    "tai_hien": "DongThe({'stop_reason': ['x'], 'content': []}): văng TypeError: unhashable type. Đáng lẽ ra loi/stop_reason_la hoặc phan_hoi_sai_khuon.",
+    "cach_sua": "Trong sai_khuon, bắt stop_reason phải là str hoặc None."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A01/xuong_ci.py",
+    "dong": 42,
+    "loi": "Log CI chỉ được chuẩn hóa số giây và đường dẫn, chưa chuẩn hóa địa chỉ bộ nhớ (0x...). Cùng một mã có thể cho log khác nhau mỗi lần, khiến bộ phát hiện kẹt không bao giờ kích hoạt.",
+    "tai_hien": "Sửa xong import trong srt.py, rồi cho gio.ra_moc trả object(). Log có '<object object at 0x...> != ...'. Gọi chay_ci 3 lần liền thì địa chỉ nhiều khả năng khác nhau, nên không ra gioi_han/lap_lai mà chạy tới hết lượt. (Chưa chạy để xác nhận.)",
+    "cach_sua": "Thêm re.sub(r' at 0x[0-9A-Fa-f]+', '', log)."
+   },
+   {
+    "muc": "nho",
+    "tep": "A01/mo_hinh.py",
+    "dong": 31,
+    "loi": "Nếu Claude Code tự bỏ cuộc vì không ép được khuôn (subtype error_max_structured_output_retries, is_error=true, stop_reason tool_use hoặc end_turn), adapter coi là lỗi gọi tạm thời. Nhật ký sẽ ghi goi_hong 'Claude Code báo lỗi: None' thay vì schema_enforcement_failed.",
+    "tai_hien": "Claude Code giả in is_error=true, subtype='error_max_structured_output_retries', stop_reason='tool_use': ra goi_hong. Đáng lẽ ra schema_enforcement_failed. Chưa chắc khuôn báo cáo thật của CLI đúng như vậy.",
+    "cach_sua": "Xét `subtype` trước nhánh is_error và đổi thành schema_enforcement_failed."
+   }
+  ],
+  "ket_luan": "Bài có đủ khung cho cả hai tiêu chí. Các số trong bảng kết quả khớp với nhật ký, và đếm lại đúng 44/44, 32/32, 6/32. Tuy vậy có bốn lỗi mức chặn:\n1. `__builtins__` lọt qua bộ soát mã, làm giả được CI xanh.\n2. Lỗi mạng và max_tokens dùng chung một bộ đếm.\n3. Một 'lượt' có thể gồm khoảng 4 lần gọi mô hình.\n4. Câu 'ước lượng cao lên theo' không đúng với mã.\n\nNên sửa lỗi 1 và 2 trước.\n\nGiới hạn của lần soát này: tôi chỉ đọc, không chạy mã, nên các cách tái hiện là lần theo mã và nhật ký. Tôi cũng không kiểm được lệnh so với commit 8d91207 và tệp ../T02/requirements.txt, vì thư mục được giao không phải kho git và không có T02."
+ },
+ "tep_duoc_soat_sha256": {
+  "A01/chay.py": "b76cc98c50edac8c302a7678475ec65b32570da52171f3aa182a102447745e93",
+  "A01/du-an/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A01/du-an/ma/gio.py": "ee27ab51c4be3729777f44bcc81eb314d31b07fa441244d3fe09b27da50f04b9",
+  "A01/du-an/ma/soat.py": "df19e32c6e229a5480c2f746e1143dde9766943ef7179c5ae8d4d00eeb4a7325",
+  "A01/du-an/ma/srt.py": "d9c038f67d4c78baf51c9dc6803793705017868104670a41c5ec909aed7a9585",
+  "A01/du-an/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A01/du-an/thu/test_phu_de.py": "112195c4572f49a95b3e57b8fc74f46098698d7a29cbd7097b80a18d28e42a29",
+  "A01/mo_hinh.py": "0155c072276978b4dad296c6744df92420beb128d040188a18f3c805ed55a30e",
+  "A01/nhat-ky/cat.txt": "4fbd9c45f3378576a8eab5a0424baa9dffdb8eec9a2d694868a93ce9cf69f92b",
+  "A01/nhat-ky/dao-loi-ban-cu.txt": "9193ee7853b6f7f4954f36d49cf35c37e1b252a365e731af8dcb22d73ad54894",
+  "A01/nhat-ky/dao-loi-moi.txt": "727245efab587411ab4c0d1943d307eb8a4ec6a83befeceaf6a8ac68d3d17f70",
+  "A01/nhat-ky/du.txt": "4e11f3653d7bf46d055d283b12aca0cb46626ca193e0051cb8427d1a883d7b01",
+  "A01/nhat-ky/giay.txt": "6ebd20693472823c94a4a1a7e70351bdd868ebf0aeecb4119bad3c9cf2890d61",
+  "A01/nhat-ky/luot.txt": "d891c2b5186b9658114dcf2291d0950926db948da4d7419c68a2775b1f3c7774",
+  "A01/nhat-ky/thu.txt": "f413f0723a52bd122261eb21a695d4a55d6633bd438fb3bc230c2325940e2bf3",
+  "A01/nhat-ky/token.txt": "a074dfc64cd2418c39f52b2ae78f9f57df17cb348da98c29c6e224af5c73b84b",
+  "A01/README.md": "f8fd90587c2345331cb40a0a911fa4811102688910a2a0c830db62f0220d79fa",
+  "A01/thu.py": "a439ef298f965185a755a5bcd7548b9d1e742a5b3519b1cc58f491dd6197fe21",
+  "A01/thu_dao_loi.py": "e85621fb0d18bb4ab13eb5d55b188f041743fd80fe34676985c765a21575b716",
+  "A01/tien_trinh.py": "33be0ea17b39f95baa8186c6941d10d818a96c37730c33ab1c96ae2e59f994e3",
+  "A01/vong_lap.py": "a8f935861a41f4171cb2dbcb606f8d6f34cb63c37587a85e2c0b82190ee3aea5",
+  "A01/xuong_ci.py": "f2bd4fa1599772189c2ca454fd6faaa50f6c42851bb5bb622dbc43269e0e4ad8"
+ }
+}

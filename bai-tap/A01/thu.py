@@ -39,7 +39,7 @@ k = lan(DongThe(cat, HET), ra_moi_luot=100); dat("max_tokens: không chạy tool
 k = lan(DongThe(cat)); dat("max_tokens liên tục: dừng và báo", la(k, "loi", "max_tokens") and k["luot"] == 3 and k["tool"].so == 0)
 k = lan(DongThe({**dung_tool("x"), "stop_reason": "schema_enforcement_failed"}, HET)); dat("schema_enforcement_failed: bỏ phản hồi, gọi lại", la(k, "xong", "dat") and k["tool"].so == 0)
 k = lan(DongThe({"stop_reason": "pause_turn", "content": [{"type": "text", "text": "đang dở"}]}, HET)); dat("pause_turn: gửi lại nguyên phản hồi, không chèn tin user", la(k, "xong", "dat") and k["mh"].nhan[1]["tin"][-1] == {"role": "assistant", "content": [{"type": "text", "text": "đang dở"}]})
-k = lan(DongThe({"stop_reason": "pause_turn", "content": []}), luot=4); dat("pause_turn mãi: giới hạn lượt vẫn chặn", la(k, "gioi_han", "het_luot"))
+k = lan(DongThe({"stop_reason": "pause_turn", "content": [{"type": "text", "text": "đang dở"}]}), luot=4); dat("pause_turn mãi: giới hạn lượt vẫn chặn", la(k, "gioi_han", "het_luot"))
 k = lan(DongThe({"stop_reason": "refusal", "content": [], "stop_details": {"category": "thu"}})); dat("refusal: dừng ngay, giữ lý do", la(k, "loi", "refusal") and k["luot"] == 1 and "thu" in k["chi_tiet"])
 for sr in ("model_context_window_exceeded", "stop_sequence"): k = lan(DongThe({"stop_reason": sr, "content": []})); dat(f"{sr}: dừng và báo", la(k, "loi", sr) and k["luot"] == 1)
 for sr in ("ly_do_moi_ra", None): k = lan(DongThe({"stop_reason": sr, "content": []})); dat(f"stop reason lạ ({sr}): dừng và báo, không đoán", la(k, "loi", "stop_reason_la") and str(sr) in k["chi_tiet"])

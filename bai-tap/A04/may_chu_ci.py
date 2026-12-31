@@ -6,15 +6,12 @@ import mcp_types as t
 from mcp.server.lowlevel import Server
 from mcp.server.stdio import stdio_server
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "A01"))
-from xuong_ci import XuongCI, soat_ma
+from xuong_ci import XuongCI
 MO_TA = "Chạy toàn bộ bài thử của dự án, trả về log. Dùng để biết lỗi gì và để kiểm sau khi sửa."
 
 
 def chay_ci(goc):
-    x = XuongCI(goc)
-    for tep in sorted(p.relative_to(x.goc).as_posix() for p in x.goc.glob("ma/**/*.py")):
-        if e := soat_ma((x.goc / tep).read_text(encoding="utf-8"), x.duoc_import): return f"CI KHÔNG CHẠY: {tep}: {e}", True
-    return x.ci(20)[1], False
+    log = XuongCI(goc).ci(20)[1]; return log, log.startswith("CI KHÔNG CHẠY")
 
 
 async def liet_ke(ctx, p): return t.ListToolsResult(tools=[t.Tool(name="chay_ci", description=MO_TA, inputSchema={"type": "object", "additionalProperties": False, "properties": {}}, annotations=t.ToolAnnotations(readOnlyHint=True))], ttlMs=0, cacheScope="private")
