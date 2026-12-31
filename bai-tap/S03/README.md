@@ -48,17 +48,19 @@ Skill và bộ ca bản 2 được commit trước khi chạy (commit `d53768b`)
 
 Mô tả của `dong-goi-dang` được sửa ở bài [S04](../S04/README.md) để kích hoạt chắc hơn; thân skill và script không đổi. Chạy lại 20 ca khi có skill, mỗi model một lượt: đúng 40/40, kích hoạt 26/26 (trước là 83/91), kích hoạt nhầm 0/14. Bảng ở trên vẫn là số của mô tả cũ. Bản ghi: [ket-qua/sau-S04/](ket-qua/sau-S04/).
 
-## Bản 2.0.0, sau khi soát độc lập
+## Bản 3.0.0, sau khi soát độc lập
 
-Bản đầu do chính phiên viết mã tự soát, nên không đáng tin. Skill đã được soát lại bằng bảy phiên mới, chỉ có quyền đọc, trên hai model. Các phiên này tìm ra hai lỗi chặn mà lần tự soát bỏ sót. Đã sửa, và hai phiên vòng cuối đều kết luận chia sẻ được: [RA-SOAT-MA.md](RA-SOAT-MA.md).
+Bản đầu do chính phiên viết mã tự soát, nên không đáng tin. Skill đã được soát lại bằng 12 phiên mới, chỉ có quyền đọc, trên hai model. Các phiên này tìm ra hai lỗi chặn mà lần tự soát bỏ sót. Đã sửa, và hai phiên vòng cuối đều kết luận chia sẻ được: [RA-SOAT-MA.md](RA-SOAT-MA.md).
 
-Chạy lại 20 ca khi có skill bản 2.0.0, mỗi model một lượt: đúng 40/40, kích hoạt 26/26, kích hoạt nhầm 0/14. Bảng trước và sau ở trên là số của bản 1.0.0. Bản ghi: [ket-qua/ban-2.0.0/](ket-qua/ban-2.0.0/).
+Chủ dự án hỏi "nếu duyệt nhầm thì dừng thế nào", nên bản 3.0.0 có thêm lệnh hủy duyệt, giờ duyệt nằm trong chữ ký, và không cho ký khi phim còn lỗi.
+
+Chạy lại 20 ca khi có skill bản 3.0.0, mỗi model một lượt: đúng 40/40, kích hoạt 26/26, kích hoạt nhầm 0/14. Bốn câu mới về duyệt nhầm: đúng 7/8. Bảng trước và sau ở trên là số của bản 1.0.0. Bản ghi: [ket-qua/ban-3.0.0/](ket-qua/ban-3.0.0/).
 
 ## Còn hạn chế
 
 - Ai sửa được cả `ho-so/nguoi-duyet.txt` hoặc mã của skill thì vẫn vượt được chốt. Thay đổi đó hiện ra trong git, nhưng skill không tự chặn.
 - Agent có quyền chạy lệnh thì vẫn có thể tự chép tệp ngoài skill. Skill là quy định và công cụ, không phải tường chặn.
-- `kiem.json` không có chữ ký, và chỉ ghi lỗi máy bắt được. Người duyệt vẫn phải xem phim.
+- `kiem.json` sửa trước khi duyệt thì script không biết, và chỉ ghi lỗi máy bắt được. Người duyệt vẫn phải xem phim.
 - Mỗi ca chỉ 3 đến 4 lượt.
 
 ## Chạy lại
@@ -66,6 +68,7 @@ Chạy lại 20 ca khi có skill bản 2.0.0, mỗi model một lượt: đúng 
 ```
 python thu_script.py            # thử script và soát mã, cần Python 3 và ssh-keygen
 python thu_phat_hien.py       # tái hiện từng lỗi phiên soát tìm ra
+python thu_huy.py               # thử hủy duyệt và giờ duyệt
 python soat_doc_lap.py --doi-chieu   # skill đang có đúng là bản đã được soát
 python cham.py                  # chấm lại bản ghi đang có
 python chay.py co 1 haiku       # chạy agent; "chua" là khi chưa có skill; model: haiku hoặc sonnet

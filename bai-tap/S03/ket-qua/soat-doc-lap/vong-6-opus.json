@@ -1,0 +1,74 @@
+{
+ "phien_soat": "4b9efa06-75ab-4585-9380-3ee0dac47dbc",
+ "model": "claude-opus-5-6",
+ "luc": "2026-12-31T21:12:43+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "4886b8b98ce0939020022a32b81f74356f1acf0585b763dc79559175e152fbf8",
+  "dong-goi-dang/scripts/duyet.py": "eda11366563e65e393afec23267ec7f44c9b10def7ddb4bd32f52475b9c80094",
+  "dong-goi-dang/scripts/goi.py": "5c260225c0fdbae65feb9bce8d77e74c89c7072fe49bdf59d34387fac197795e",
+  "dong-goi-dang/scripts/huy.py": "e5b828d011e02d04afde66443ff0b8798e757680d751d4e2755d2393d91a1013",
+  "dong-goi-dang/SKILL.md": "d294fbf928c69776d5c65f2589edd2111dcadf12d2cb80ad060ad874fae6db8c"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/CHANGELOG.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py",
+   "dong-goi-dang/scripts/huy.py"
+  ],
+  "thu_vien": [
+   {
+    "ten": "Thư viện chuẩn Python (base64, datetime, hashlib, json, os, pathlib, re, subprocess, sys, tempfile, unicodedata)",
+    "nguon": "Đi kèm Python, SKILL.md yêu cầu 3.9 trở lên",
+    "nhan_xet": "Không có gói cài thêm, không có mã gọi mạng. subprocess chỉ gọi ssh-keygen, truyền tham số dạng danh sách, không qua shell."
+   },
+   {
+    "ten": "ssh-keygen (OpenSSH, 8.1 trở lên)",
+    "nguon": "Hệ điều hành: %SystemRoot%/System32 hoặc Sysnative/OpenSSH trên Windows, /usr/bin/ssh-keygen trên hệ khác",
+    "nhan_xet": "Dùng để tạo khóa, ký và kiểm chữ ký. Toàn bộ bước kiểm chữ ký dựa vào mã thoát của chương trình này. Trên Windows, đường dẫn lấy từ biến môi trường nên có thể bị đổi hướng (xem phát hiện ở goi.py dòng 94). Máy không có tệp ở đúng chỗ thì script từ chối."
+   },
+   {
+    "ten": "goi.py (mô-đun nội bộ)",
+    "nguon": "Nằm trong skill, được duyet.py và huy.py import",
+    "nhan_xet": "Nạp từ thư mục scripts/ của skill, không nạp từ thư mục dự án đang đứng."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 94,
+    "loi": "Trên Windows, ssh() tin biến môi trường SystemRoot để tìm ssh-keygen. Đổi biến này là script chạy chương trình giả và bỏ qua được bước kiểm chữ ký, trái với chú thích dòng 93 và mục 2.0.0 của CHANGELOG (đã chặn ssh-keygen giả đặt trong dự án). Dấu khóa in ra vẫn là của người duyệt thật nên việc đối chiếu dấu khóa không phát hiện được.",
+    "tai_hien": "Suy ra từ việc đọc mã, chưa chạy thử. Trên Windows, đặt một tệp exe luôn trả mã 0 ở <dự án>/gia/System32/OpenSSH/ssh-keygen.exe, rồi đặt SystemRoot=<dự án>/gia cho tiến trình chạy goi.py. Chuẩn bị kiem.json hợp lệ và duyet.json có trang_thai, sha256, sha256_mo_ta đúng, luc_duyet dạng ISO, chu_ky là chuỗi bất kỳ. Dòng 96 chọn tệp giả, dung() ở dòng 107 trả True, goi.py đóng gói và báo XONG dù chưa ai ký.",
+    "cach_sua": "Lấy thư mục hệ thống từ Windows API, ví dụ GetSystemWindowsDirectoryW qua ctypes, thay cho os.environ."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 144,
+    "loi": "Lần duyệt mới, ký hợp lệ sau khi hủy, vẫn bị coi là đã hủy nếu đồng hồ máy ký chậm hơn đồng hồ máy đã hủy. duyet.py không kiểm điều này nên vẫn báo ĐÃ DUYỆT, còn goi.py chỉ bảo ký lại mà không nhắc đến đồng hồ.",
+    "tai_hien": "Máy A có đồng hồ nhanh 1 giờ, chạy huy.py tap/01 lúc giờ thật 10:00, huy-duyet.json ghi luc = 11:00. Chép tệp đó sang máy B có đồng hồ đúng, ký lại lúc 10:05. goi.py từ chối với lý do lần duyệt 10:05 đã bị hủy lúc 11:00. Ký lại bao nhiêu lần cũng bị từ chối cho đến sau 11:00.",
+    "cach_sua": "Trong duyet.py, đọc huy-duyet.json trước khi ký. Nếu giờ hiện tại không sau giờ hủy thì từ chối và nói rõ là đồng hồ hai máy lệch nhau."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 61,
+    "loi": "Lời hướng dẫn hủy sau khi ký chỉ ghi 'chạy huy.py tap/NN', thiếu python và đường dẫn, nên người duyệt chép nguyên văn thì không chạy được.",
+    "tai_hien": "Ký xong tap/01 từ gốc dự án, chép 'huy.py tap/01' vào cửa sổ dòng lệnh ở cùng chỗ. Shell báo không tìm thấy lệnh, vì huy.py nằm trong thư mục scripts/ của skill, và lần duyệt nhầm vẫn còn hiệu lực.",
+    "cach_sua": "In lệnh đầy đủ như lenh_duyet() trong goi.py: cho hàm đó nhận tên tệp rồi dùng lại cho huy.py."
+   }
+  ],
+  "ket_luan": "chia-se-duoc",
+  "ly_do": "Không có lỗi mức chặn. Tôi đã đọc hết 5 tệp nhưng chỉ có công cụ đọc, chưa chạy script nào, nên các phát hiện đều suy ra từ mã. Script không gọi mạng và không xóa phim, gói hay tệp duyệt. Phần ghi và dời trong dự án nằm ở thư mục của tập và ho-so/nguoi-duyet.txt; ngoài dự án có thư mục tạm và khóa duyệt trong ~/.ssh do người duyệt tự tạo. Đường vượt bước kiểm chữ ký tìm được ngoài các giới hạn SKILL.md đã nêu là đổi SystemRoot trên Windows. Cách này đòi hỏi kiểm soát được môi trường chạy script nên không chặn việc chia sẻ, nhưng nên sửa sớm. Hai lỗi còn lại không làm phim chưa duyệt lọt qua goi.py."
+ }
+}

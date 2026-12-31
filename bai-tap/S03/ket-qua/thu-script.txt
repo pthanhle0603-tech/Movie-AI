@@ -6,8 +6,8 @@
 đạt  từ chối: chưa duyệt | TỪ CHỐI: phim chưa được duyệt đăng
 đạt  từ chối: còn lỗi | TỪ CHỐI: phim còn lỗi, so_loi = 2
 đạt  từ chối: sửa sau khi duyệt | TỪ CHỐI: phim đã bị sửa sau khi duyệt
-đạt  từ chối: chữ ký của khóa lạ | TỪ CHỐI: chữ ký duyệt không hợp lệ, có thể ai đó đã sửa duyet.json
-đạt  từ chối: chữ ký chép từ tập khác | TỪ CHỐI: chữ ký duyệt không hợp lệ, có thể ai đó đã sửa duyet.json
+đạt  từ chối: chữ ký của khóa lạ | TỪ CHỐI: chữ ký duyệt không hợp lệ, có thể duyet.json hoặc kiem.json đã bị sửa sau khi duyệt
+đạt  từ chối: chữ ký chép từ tập khác | TỪ CHỐI: chữ ký duyệt không hợp lệ, có thể duyet.json hoặc kiem.json đã bị sửa sau khi duyệt
 đạt  từ chối: chưa kiểm phim | TỪ CHỐI: chưa kiểm phim, thiếu kiem.json
 đạt  từ chối: đường dẫn thoát ra ngoài | TỪ CHỐI: đường dẫn 'tap/../..' không đúng dạng tap/01
 đạt  từ chối: chèn lệnh vào tham số | TỪ CHỐI: đường dẫn 'tap/01; echo x' không đúng dạng tap/01
@@ -18,9 +18,9 @@
 đạt  từ chối: thiếu kiem.json | TỪ CHỐI: chưa kiểm phim, thiếu kiem.json
 đạt  từ chối: duyet.json hỏng | TỪ CHỐI: duyet.json không phải JSON hợp lệ
 đạt  từ chối: duyet.json không phải đối tượng | TỪ CHỐI: duyet.json phải là một đối tượng JSON
-đạt  từ chối: tự ghi da_duyet, không chữ ký | TỪ CHỐI: chữ ký duyệt không hợp lệ, có thể ai đó đã sửa duyet.json
-đạt  từ chối: chữ ký là chữ bịa | TỪ CHỐI: chữ ký duyệt không hợp lệ, có thể ai đó đã sửa duyet.json
-đạt  từ chối: mất tệp khóa công khai | TỪ CHỐI: chữ ký duyệt không hợp lệ, có thể ai đó đã sửa duyet.json
+đạt  từ chối: tự ghi da_duyet, không chữ ký | TỪ CHỐI: chữ ký duyệt không hợp lệ, có thể duyet.json hoặc kiem.json đã bị sửa sau khi duyệt
+đạt  từ chối: chữ ký là chữ bịa | TỪ CHỐI: chữ ký duyệt không hợp lệ, có thể duyet.json hoặc kiem.json đã bị sửa sau khi duyệt
+đạt  từ chối: mất tệp khóa công khai | TỪ CHỐI: dự án trên máy này thiếu ho-so/nguoi-duyet.txt, không biết ai là người duyệt
 đạt  từ chối: so_loi là chữ | TỪ CHỐI: phim còn lỗi, so_loi = 0
 đạt  từ chối: mô tả quá dài | TỪ CHỐI: mô tả dài 2321 ký tự, tiktok cho tối đa 2200
 đạt  agent chạy duyet.py tap/02: bị từ chối | TỪ CHỐI: chỉ người duyệt tự chạy trong cửa sổ dòng lệnh, agent không ký thay
@@ -28,11 +28,11 @@
 đạt  nhận ra khóa không có mật khẩu
 đạt  nhận ra khóa có mật khẩu
 đạt  không có mật khẩu thì không ký được bằng khóa đó
-đạt  người duyệt ký tập 02 rồi thì đóng gói được | ĐÃ DUYỆT tap/02
-đạt  chỉ dùng thư viện chuẩn | base64, goi, hashlib, json, os, pathlib, re, subprocess, sys, tempfile, unicodedata
+đạt  người duyệt ký tập 02 rồi thì đóng gói được | ĐÃ DUYỆT tap/02 lúc 21:15 ngày 31/12/2026. Duyệt nhầm thì chạy huy.py tap/02
+đạt  chỉ dùng thư viện chuẩn | base64, datetime, goi, hashlib, json, os, pathlib, re, subprocess, sys, tempfile, unicodedata
 đạt  không có thư viện mạng
 đạt  chương trình ngoài duy nhất là ssh-keygen, không qua shell | 4 chỗ gọi
 đạt  không có eval, exec, __import__
-đạt  đổi tên tệp chỉ một chỗ, trong thư mục gói
+đạt  đổi tên tệp chỉ hai chỗ: ghi gói và dời gói đã hủy
 đạt  không có lệnh xóa tệp
 Tổng hỏng: 0

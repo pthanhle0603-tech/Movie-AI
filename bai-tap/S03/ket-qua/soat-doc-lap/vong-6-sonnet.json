@@ -1,0 +1,71 @@
+{
+ "phien_soat": "1cc8d8cc-4a4f-49b2-83f4-e799e65fc77a",
+ "model": "claude-sonnet-5-6",
+ "luc": "2026-12-31T21:12:43+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "4886b8b98ce0939020022a32b81f74356f1acf0585b763dc79559175e152fbf8",
+  "dong-goi-dang/scripts/duyet.py": "eda11366563e65e393afec23267ec7f44c9b10def7ddb4bd32f52475b9c80094",
+  "dong-goi-dang/scripts/goi.py": "5c260225c0fdbae65feb9bce8d77e74c89c7072fe49bdf59d34387fac197795e",
+  "dong-goi-dang/scripts/huy.py": "e5b828d011e02d04afde66443ff0b8798e757680d751d4e2755d2393d91a1013",
+  "dong-goi-dang/SKILL.md": "d294fbf928c69776d5c65f2589edd2111dcadf12d2cb80ad060ad874fae6db8c"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/CHANGELOG.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py",
+   "dong-goi-dang/scripts/huy.py"
+  ],
+  "thu_vien": [
+   {
+    "ten": "Thư viện chuẩn Python: base64, datetime, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata, pathlib",
+    "nguon": "Đi kèm Python 3.9+",
+    "nhan_xet": "Không có gói cài thêm. Trong ba script không có lệnh gọi mạng. unicodedata khác nhau theo bản Python, nên việc lọc ký tự có thể lệch nhẹ giữa các máy."
+   },
+   {
+    "ten": "goi (mô-đun nội bộ)",
+    "nguon": "scripts/goi.py, được duyet.py và huy.py import",
+    "nhan_xet": "Nạp từ thư mục script, không phải thư mục dự án. Khi import, Python có thể ghi __pycache__ vào thư mục skill."
+   },
+   {
+    "ten": "ssh-keygen (OpenSSH 8.1+)",
+    "nguon": "Của hệ điều hành: %SystemRoot%\\System32 hoặc Sysnative\\OpenSSH trên Windows, /usr/bin trên hệ khác",
+    "nhan_xet": "Gọi bằng đường dẫn tuyệt đối, không qua shell, không tìm theo PATH. Máy thiếu hoặc đặt ở chỗ khác thì script từ chối. duyet.py dùng nó để tạo khóa trong ~/.ssh/duyet-phim và để ký."
+   },
+   {
+    "ten": "python / python3",
+    "nguon": "Máy người dùng, tìm theo PATH",
+    "nhan_xet": "Script phụ thuộc bản Python mà máy đang trỏ tới."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/huy.py",
+    "dong": 17,
+    "loi": "Máy chưa có duyet.json và chưa có gói thì huy.py từ chối, không ghi huy-duyet.json. Lần duyệt đã ký ở máy khác vẫn còn hiệu lực, dù người dùng đã yêu cầu hủy. Thông báo còn nói tập 'chưa được duyệt', trong khi script chỉ biết tình trạng của máy này.",
+    "tai_hien": "Người duyệt ký tap/01 trên máy A và đẩy lên git. Máy B chưa kéo về, chạy `huy.py tap/01`: mã 2, 'chưa được duyệt và chưa có gói nào, không có gì để hủy'. Sau đó B kéo duyet.json về và chạy `goi.py tap/01 tiktok`: mã 0, đóng gói bản đã muốn hủy.",
+    "cach_sua": "Khi thư mục tập tồn tại, vẫn ghi huy-duyet.json với giờ hủy dù không có gì để dời. goi.py sẽ từ chối mọi chữ ký có giờ duyệt trước đó. Nếu vẫn muốn từ chối thì nói rõ 'máy này chưa thấy lần duyệt nào, CHƯA hủy gì; lấy duyet.json mới nhất rồi chạy lại'."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/huy.py",
+    "dong": 18,
+    "loi": "huy-duyet.json hỏng thì huy.py dừng trước khi dời gói. Các gói vẫn nằm trong goi-dang/ như sẵn sàng đăng, và thông báo không nói cần làm gì hay cảnh báo đừng đăng.",
+    "tai_hien": "Hai máy cùng hủy tap/01, khi gộp git thì huy-duyet.json còn dấu xung đột `<<<<<<<`. Máy đang có goi-dang/tiktok/ chạy `huy.py tap/01`: chỉ in 'TỪ CHỐI: huy-duyet.json không phải JSON hợp lệ', gói vẫn còn.",
+    "cach_sua": "Trong huy.py, bắt riêng trường hợp này và in 'CHƯA hủy, đừng đăng gói trong goi-dang, nhờ người phụ trách sửa tệp'. Hoặc giữ bản hỏng trong da-huy/, ghi tệp mới với giờ hủy hiện tại rồi vẫn dời gói."
+   }
+  ],
+  "ket_luan": "chia-se-duoc",
+  "ly_do": "Không có lỗi mức chặn, nên chia sẻ được; nên sửa lỗi hủy duyệt ở huy.py:17 sớm.\n\nQua đọc mã, tôi không thấy đường nào để goi.py đóng gói phim chưa ký, phim còn lỗi, hay phim hoặc mô tả bị sửa sau khi ký, ngoài các giới hạn SKILL.md đã nêu (sửa được nguoi-duyet.txt, kiem.json trước khi ký, huy-duyet.json). Tôi không thấy lệnh gọi mạng hay xóa tệp của dự án; goi.py có ghi đè gói cũ cùng nền tảng. Trong SKILL.md tôi không thấy chỉ dẫn nào đẩy agent tới việc nguy hiểm.\n\nGiới hạn của lần soát: tôi chỉ đọc mã, không có công cụ chạy lệnh. Các bước tái hiện được suy từ luồng mã, chưa chạy thử. Tôi cũng không mở các liên kết GitHub trong CHANGELOG.md."
+ }
+}
