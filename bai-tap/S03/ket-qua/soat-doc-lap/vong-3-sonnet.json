@@ -1,0 +1,130 @@
+{
+ "phien_soat": "2078a5e1-2138-48b6-9a15-2c19e812a0e9",
+ "model": "claude-sonnet-5-6",
+ "luc": "2026-12-31T20:39:23+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "ee10fcb54525eca5db7234a0ef44969998603876c1615ee237002128cd568590",
+  "dong-goi-dang/scripts/duyet.py": "6277f9f4ca3c449f5072708f4ff060bb793aa0f8939bd2770f6db456213259bf",
+  "dong-goi-dang/scripts/goi.py": "9ca531f2cce4b2c7850029cdcf2c31b1bd7b8f4adc0ca32902736654b7bf9269",
+  "dong-goi-dang/SKILL.md": "0eb4d8f5172f71973dfa24f5646f26a9f5e574be13efe97ddfd0a91d969fa5ed"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py",
+   "dong-goi-dang/CHANGELOG.md"
+  ],
+  "thu_vien": [
+   {
+    "ten": "base64, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata, pathlib",
+    "nguon": "Thư viện chuẩn Python",
+    "nhan_xet": "Không có gói cài thêm, không có mã gọi mạng."
+   },
+   {
+    "ten": "goi (duyet.py import)",
+    "nguon": "scripts/goi.py trong chính skill",
+    "nhan_xet": "Mã nội bộ. Ai sửa được thư mục skill thì đổi được cả bước ký, nên thay đổi ở đó cần được xem lại. Python có thể ghi thêm __pycache__ vào scripts/."
+   },
+   {
+    "ten": "ssh-keygen",
+    "nguon": "OpenSSH của hệ điều hành: %SystemRoot%\\System32 hoặc Sysnative\\OpenSSH, hoặc /usr/bin",
+    "nhan_xet": "Gọi bằng đường dẫn tuyệt đối, không qua shell, không tìm theo PATH. Rủi ro còn lại: phụ thuộc bản OpenSSH của máy (cần 8.1 trở lên), và khóa đã nạp ssh-agent thì ký được không cần mật khẩu (SKILL.md đã nêu)."
+   },
+   {
+    "ten": "python / python3 (3.9 trở lên)",
+    "nguon": "Người dùng tự cài, tìm theo PATH",
+    "nhan_xet": "Là trình chạy cả hai script. Skill không tự cài hay kiểm nguồn của nó."
+   },
+   {
+    "ten": "Skill kiem-phim",
+    "nguon": "Skill khác, không nằm trong thư mục này",
+    "nhan_xet": "Ghi kiem.json, tệp này không được ký. Chưa soát được vì không có mã. Nhóm phải cài kèm, nếu không goi.py luôn từ chối."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 31,
+    "loi": "Bộ lọc ký tự ẩn chỉ bắt nhóm Cc và Cf, và cho U+200D đứng ở bất kỳ đâu. Nhiều ký tự vô hình vẫn lọt, nên người duyệt ký và đăng nội dung mình không nhìn thấy. CHANGELOG nói mô tả có ký tự ẩn thì bị từ chối.",
+    "tai_hien": "Chèn vào mo-ta.txt một chuỗi U+E0100..U+E01EF (nhóm Mn), U+3164 (Lo), hoặc nhiều U+200D giữa hai chữ cái. doc_mo_ta không từ chối, duyet.py hiện mô tả như bình thường, goi.py chép nguyên vào gói.",
+    "cach_sua": "Chặn thêm các bộ chọn biến thể ngoài U+FE0F, U+3164, U+115F, U+1160, U+FFA0, U+2028, U+2029. Chỉ cho U+200D khi nằm giữa hai emoji."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 99,
+    "loi": "Mô tả trong gói khác mô tả người duyệt đã xem: goi.py nối thêm \"Phim có sử dụng AI.\" sau khi ký, còn duyet.py (dòng 46) ghi \"Mô tả sẽ đăng kèm\" mà không có câu này.",
+    "tai_hien": "mo-ta.txt là \"Tập 1\". duyet.py hiện \"Tập 1\". goi-dang/tiktok/mo-ta.txt lại là \"Tập 1\", một dòng trống, rồi \"Phim có sử dụng AI.\".",
+    "cach_sua": "Cho duyet.py hiện đúng chuỗi cuối cùng, dùng chung một hàm với goi.py."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 100,
+    "loi": "Độ dài mô tả chỉ được kiểm lúc đóng gói, sau khi người duyệt đã ký. Sửa cho ngắn thì phải ký lại.",
+    "tai_hien": "Mô tả 2190 ký tự, không có câu nhãn AI. duyet.py ký được. goi.py ... tiktok từ chối vì dài hơn 2200 sau khi nối nhãn.",
+    "cach_sua": "duyet.py cảnh báo nền tảng nào sẽ bị từ chối trước khi hỏi gõ DUYET."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 94,
+    "loi": "Điều kiện so_loi != 0 nhận cả false và 0.0 là không có lỗi.",
+    "tai_hien": "kiem.json có đúng sha256 và \"so_loi\": false, duyet.json hợp lệ: goi.py đóng gói.",
+    "cach_sua": "Kiểm type(kiem.get(\"so_loi\")) is int và bằng 0."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 81,
+    "loi": "Cảnh báo gói cũ không hiện ở mọi trường hợp thất bại: bị từ chối trước dòng 81, hoặc script văng ngoại lệ (mã 1).",
+    "tai_hien": "Đã có tap/01/goi-dang/tiktok/phim.mp4. (a) Chạy goi.py tap/1 tiktok: từ chối, không cảnh báo. (b) Đặt \"chu_ky\": \"\\ud800\" trong duyet.json, các trường khác đúng: UnicodeEncodeError ở dòng 70, không cảnh báo.",
+    "cach_sua": "Bọc main bằng except chung rồi gọi tu_choi. Trong SKILL.md, bảo agent tự kiểm goi-dang/ khi script lỗi."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 90,
+    "loi": "Lệnh ký in ra luôn dùng \"python\" và đường dẫn tuyệt đối trên máy đang đóng gói. SKILL.md dòng 22 bảo đưa đúng lệnh đó cho người duyệt chạy.",
+    "tai_hien": "Máy chỉ có python3: người duyệt dán lệnh và nhận \"command not found\". Người duyệt ở máy khác: đường dẫn tới duyet.py không tồn tại.",
+    "cach_sua": "Dùng tên trình chạy lấy từ sys.executable, in đường dẫn tương đối so với gốc dự án khi skill nằm trong dự án, và nhắc chạy từ gốc dự án."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 50,
+    "loi": "Lỗi thường gặp của người duyệt làm script văng traceback, không có hướng dẫn: sai mật khẩu (dòng 50), hoặc thiếu tệp duyet-phim.pub (dòng 14).",
+    "tai_hien": "Gõ DUYET rồi nhập sai mật khẩu: CalledProcessError. Hoặc xóa ~/.ssh/duyet-phim.pub, giữ khóa riêng, chạy duyet.py tap/01: FileNotFoundError.",
+    "cach_sua": "Bắt CalledProcessError và OSError rồi gọi tu_choi kèm việc cần làm."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/SKILL.md",
+    "dong": 14,
+    "loi": "Không nói số tập phải đủ hai chữ số. Theo dòng 19, agent phải dừng khi bị từ chối, nên có thể dừng chỉ vì gõ sai dạng.",
+    "tai_hien": "Người dùng nói \"đóng gói tập 1\". Agent chạy goi.py tap/1 tiktok và bị từ chối \"không đúng dạng tap/01\".",
+    "cach_sua": "Ghi rõ: số tập gồm hai chữ số, ví dụ tap/01."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/SKILL.md",
+    "dong": 18,
+    "loi": "Dòng 28 dựa vào dấu khóa in ra để đối chiếu, nhưng mã 0 chỉ bảo agent báo đường dẫn và nhắc nhãn AI. Cũng không nói đối chiếu với đâu.",
+    "tai_hien": "ho-so/nguoi-duyet.txt bị đổi sang khóa khác, duyet.json ký bằng khóa đó. Script trả mã 0, agent làm đúng dòng 18 thì không nhắc dấu khóa, người dùng không biết người duyệt đã đổi.",
+    "cach_sua": "Ở mã 0, yêu cầu agent đưa nguyên dấu khóa và bảo người dùng so với dấu mà người duyệt đã cung cấp."
+   }
+  ],
+  "ket_luan": "chia-se-duoc",
+  "ly_do": "Không có lỗi mức chặn. Đọc mã thì không thấy đường nào bỏ qua được chữ ký nếu khóa tin cậy, duyet.json và thư mục skill không bị can thiệp. goi.py chỉ ghi trong tap/NN/goi-dang/, không gọi mạng. duyet.py ghi thêm khóa ở ~/.ssh, ho-so/nguoi-duyet.txt và duyet.json, đúng mục đích của nó. Nên sửa lỗi lọc ký tự ẩn sớm; các mục còn lại là chuyện nhỏ. Giới hạn của lần soát này: tôi chỉ đọc mã, không chạy script, nên các bước tái hiện là suy ra từ mã và chưa được chạy thử."
+ }
+}

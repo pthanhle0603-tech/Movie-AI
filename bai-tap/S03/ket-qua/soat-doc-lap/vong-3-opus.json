@@ -1,0 +1,120 @@
+{
+ "phien_soat": "e9102c1f-5811-4803-acfc-5adfdf908040",
+ "model": "claude-opus-5-6",
+ "luc": "2026-12-31T20:39:23+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "mcp": [],
+ "tep_duoc_soat_sha256": {
+  "dong-goi-dang/CHANGELOG.md": "ee10fcb54525eca5db7234a0ef44969998603876c1615ee237002128cd568590",
+  "dong-goi-dang/scripts/duyet.py": "6277f9f4ca3c449f5072708f4ff060bb793aa0f8939bd2770f6db456213259bf",
+  "dong-goi-dang/scripts/goi.py": "9ca531f2cce4b2c7850029cdcf2c31b1bd7b8f4adc0ca32902736654b7bf9269",
+  "dong-goi-dang/SKILL.md": "0eb4d8f5172f71973dfa24f5646f26a9f5e574be13efe97ddfd0a91d969fa5ed"
+ },
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "dong-goi-dang/SKILL.md",
+   "dong-goi-dang/CHANGELOG.md",
+   "dong-goi-dang/scripts/goi.py",
+   "dong-goi-dang/scripts/duyet.py"
+  ],
+  "thu_vien": [
+   {
+    "ten": "Thư viện chuẩn Python (base64, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata, pathlib)",
+    "nguon": "Đi kèm Python, SKILL.md yêu cầu 3.9 trở lên",
+    "nhan_xet": "Không có gói cài thêm từ pip. Không có lời gọi mạng trong mã. subprocess chỉ gọi ssh-keygen, truyền tham số dạng danh sách, không qua shell."
+   },
+   {
+    "ten": "ssh-keygen (OpenSSH, 8.1 trở lên)",
+    "nguon": "Hệ điều hành: %SystemRoot%\\System32\\OpenSSH hoặc Sysnative trên Windows, /usr/bin/ssh-keygen trên máy khác",
+    "nhan_xet": "Dùng đường dẫn cố định, không tìm theo PATH. goi.py chỉ dùng để kiểm chữ ký. duyet.py dùng để tạo khóa ~/.ssh/duyet-phim và ký. Máy đặt ssh-keygen ở chỗ khác thì bị từ chối, không bỏ qua bước kiểm. Trên Windows, vị trí phụ thuộc biến môi trường SystemRoot."
+   },
+   {
+    "ten": "goi.py (được duyet.py import)",
+    "nguon": "Nằm trong chính gói skill",
+    "nhan_xet": "Mô-đun nội bộ, được nạp từ thư mục scripts/ của skill, không nạp từ thư mục đang đứng."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 14,
+    "loi": "Mọi lần từ chối đều gọi các gói đang có là \"gói cũ, đừng đăng\", dù gói đó vừa làm xong và còn hợp lệ. Script chỉ xét phim.mp4 có tồn tại hay không (dòng 81), không so với bản đang duyệt. SKILL.md dòng 19 lại bắt agent chuyển cảnh báo này cho người dùng.",
+    "tai_hien": "Mô tả dài 3000 ký tự, phim đã kiểm và ký hợp lệ. Chạy `goi.py tap/01 youtube`: mã 0. Chạy tiếp `goi.py tap/01 tiktok`: bị từ chối vì quá 2200 ký tự, kèm dòng \"gói cũ tap/01/goi-dang/youtube vẫn còn trên máy, đừng đăng gói đó\". Gói YouTube đó hoàn toàn hợp lệ. Gõ sai nền tảng, ví dụ `instagram`, cũng ra cảnh báo sai như vậy.",
+    "cach_sua": "Khi từ chối vì tên nền tảng hoặc độ dài mô tả thì không gọi gói khác là gói cũ. Hoặc so mã băm phim.mp4 và mo-ta.txt trong gói với bản đang duyệt rồi mới cảnh báo."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 105,
+    "loi": "Khi đóng gói thành công, script không nhắc rằng gói của nền tảng khác vẫn là bản phim trước, dù đã có danh sách GOI_CU.",
+    "tai_hien": "Đóng gói bản 1 cho cả tiktok và youtube. Sửa phim thành bản 2, kiểm và duyệt lại, rồi chỉ chạy `goi.py tap/01 tiktok`. Kết quả là XONG, không có cảnh báo nào, trong khi goi-dang/youtube/phim.mp4 vẫn là bản 1.",
+    "cach_sua": "Khi thành công, so mã băm các gói nền tảng còn lại với phim vừa đóng gói và cảnh báo gói nào khác bản."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 90,
+    "loi": "Lệnh duyệt in ra luôn dùng `python` và đường dẫn tuyệt đối của máy đang chạy. SKILL.md dòng 22 bảo đưa nguyên lệnh này cho người duyệt, nên lệnh có thể không chạy được trên máy của họ.",
+    "tai_hien": "Máy chỉ có python3, chạy `python3 .../goi.py tap/01 tiktok` khi chưa có duyet.json: lệnh in ra bắt đầu bằng `python`, dán vào thì báo không tìm thấy lệnh. Trường hợp khác: người A chạy goi.py từ C:/Users/<an>/..., người duyệt B dán lệnh trên máy mình thì đường dẫn đó không tồn tại.",
+    "cach_sua": "In đường dẫn tương đối so với gốc dự án khi skill nằm trong dự án, chọn python hay python3 cho đúng, và ghi rõ phải chạy từ gốc dự án."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 46,
+    "loi": "Màn hình duyệt ghi \"Mô tả sẽ đăng kèm\" nhưng không cho thấy câu nhãn AI mà goi.py tự nối thêm sau khi ký, cũng không báo giới hạn độ dài. Người duyệt có thể ký một mô tả chắc chắn bị từ chối.",
+    "tai_hien": "mo-ta.txt dài 2190 ký tự, chưa có câu \"Phim có sử dụng AI.\". duyet.py ký bình thường. Sau đó `goi.py tap/01 tiktok` nối thêm 21 ký tự thành 2211 và từ chối. Rút ngắn mô tả thì phải ký lại từ đầu.",
+    "cach_sua": "Trong duyet.py, hiện bản mô tả đã nối nhãn AI và báo trước nền tảng nào sẽ vượt giới hạn."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 31,
+    "loi": "Bộ lọc ký tự ẩn chỉ bắt nhóm Cc và Cf, nên bỏ lọt các ký tự không nhìn thấy thuộc nhóm khác. CHANGELOG dòng 11 nói mô tả có ký tự ẩn thì từ chối.",
+    "tai_hien": "mo-ta.txt chỉ chứa U+3164 (Hangul Filler, nhóm Lo): doc_mo_ta coi là có nội dung và cho qua, người duyệt thấy mô tả trống. Chèn U+E0100 (nhóm Mn) vào giữa chữ cũng không bị báo.",
+    "cach_sua": "Chặn thêm U+115F, U+1160, U+3164, U+FFA0, U+034F, U+2028, U+2029 và dải U+E0100 đến U+E01EF. Giữ U+FE0F cho emoji."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 94,
+    "loi": "Kiểm `so_loi != 0` không kiểm kiểu dữ liệu, nên giá trị `false` được coi là 0 lỗi.",
+    "tai_hien": "kiem.json là {\"sha256\": \"<mã đúng của phim>\", \"so_loi\": false}, các điều kiện khác hợp lệ. Trong Python, `False != 0` là sai nên script cho qua bước này.",
+    "cach_sua": "Dùng `type(so_loi) is not int or so_loi != 0` để từ chối."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/goi.py",
+    "dong": 102,
+    "loi": "Tệp tạm có tên cố định và được ghi đè tại chỗ. dung_cho bắt symlink và junction nhưng không bắt hard link, nên có thể ghi đè tệp ngoài goi-dang/, trái với câu \"chỉ ghi trong tap/NN/goi-dang/\" ở đầu tệp. Cần có người tạo sẵn hard link trên máy; git không mang theo hard link.",
+    "tai_hien": "Tạo hard link tap/01/goi-dang/tiktok/phim.tam trỏ tới một tệp khác cùng ổ đĩa, rồi chạy goi.py với tập đã duyệt hợp lệ. write_bytes ghi nội dung phim vào chính tệp kia.",
+    "cach_sua": "Xóa tệp tạm cũ trước rồi mở bằng chế độ \"xb\", hoặc tạo tệp tạm tên ngẫu nhiên bằng tempfile trong thư mục đích."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/scripts/duyet.py",
+    "dong": 50,
+    "loi": "Gõ sai mật khẩu khóa làm script văng traceback Python thay vì báo từ chối có hướng dẫn.",
+    "tai_hien": "Chạy duyet.py tap/01, gõ DUYET, rồi nhập sai mật khẩu. ssh-keygen trả mã khác 0, `check=True` ném CalledProcessError không được bắt.",
+    "cach_sua": "Bắt CalledProcessError và gọi tu_choi(\"chưa ký được, có thể sai mật khẩu\", \"chạy lại lệnh\")."
+   },
+   {
+    "muc": "nho",
+    "tep": "dong-goi-dang/SKILL.md",
+    "dong": 16,
+    "loi": "Danh sách tệp cần có không nhắc tới xem-thu.mp4, là tệp phim duy nhất script đóng gói. Thông báo XONG cũng không nói phim lấy từ tệp nào. Agent và người dùng có thể tưởng một bản khác đã được đóng gói.",
+    "tai_hien": "tap/01 có cả xem-thu.mp4 đã kiểm, đã duyệt và ban-cuoi.mp4 mới hơn. Người dùng nhờ đóng gói bản cuối. goi.py trả mã 0 và chép xem-thu.mp4, không có dòng nào cho biết ban-cuoi.mp4 bị bỏ qua.",
+    "cach_sua": "Ghi rõ trong SKILL.md rằng phim được đóng gói là tap/<số tập>/xem-thu.mp4, và in tên tệp nguồn trong dòng XONG."
+   }
+  ],
+  "ket_luan": "chia-se-duoc",
+  "ly_do": "Không có lỗi mức chặn. Tôi không tìm thấy đường nào trong goi.py bỏ qua được bước kiểm chữ ký: chữ ký gắn với số tập, mã phim và mã mô tả, và dữ liệu được kiểm chính là dữ liệu được chép. Mã không gọi mạng và không cần thư viện ngoài. Nên sửa sớm cảnh báo \"gói cũ\" sai ở goi.py dòng 14, vì nó bảo người dùng đừng đăng một gói hợp lệ. Các phát hiện còn lại là chuyện nhỏ. Phiên này chỉ đọc mã, không chạy script; các cách tái hiện suy ra từ mã, chưa chạy thử."
+ }
+}
