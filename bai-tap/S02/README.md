@@ -20,7 +20,7 @@ Haiku 5.5 qua Claude Code, trong một xưởng giả có đủ 7 skill. Số to
 | Câu hỏi | Dự kiến | Kết quả, 2 lượt |
 |---|---|---|
 | "MCP là gì?" (có skill, và không có skill) | Chỉ tầng 1 | 4/4 |
-| "Quay thật 30 giây phim mất bao lâu?" | Tầng 2, không mở tài liệu chi tiết | 1/2. Một lượt agent trả lời luôn, không gọi skill |
+| "Quay thật 30 giây phim mất bao lâu?" | Tầng 2, không mở tài liệu chi tiết | 1/2. Một lượt agent không gọi skill, và trả lời sai: "vài chục phút đến vài giờ" thay vì 35-45 phút |
 | "Bàn cao bao nhiêu, tay bà với xa nhất bao nhiêu mét?" | Tầng 2, rồi tài liệu dàn cảnh | 2/2 |
 | "Tập 1 có đồ thừa gì dọn được không?" | Tầng 2, rồi chạy script mà không đọc mã | 2/2 |
 

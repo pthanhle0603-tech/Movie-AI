@@ -10,7 +10,7 @@ XOA = {"unlink", "rmtree", "remove", "rename", "rmdir", "move"}; GHI = {"write_t
 def lam_gi(ma):
     ra = set()
     for n in ast.walk(ast.parse(ma)):
-        if isinstance(n, (ast.Import, ast.ImportFrom)): ra |= {"mạng"} if {a.name.split(".")[0] for a in n.names} & MANG or isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[0] in MANG else set()
+        if isinstance(n, (ast.Import, ast.ImportFrom)): ra |= {"mạng"} if {x.split(".")[0] for x in ([n.module or ""] if isinstance(n, ast.ImportFrom) else [a.name for a in n.names]) if x != "urllib.parse"} & MANG else set()
         if isinstance(n, ast.Constant) and isinstance(n.value, str) and re.fullmatch(r"pip|HF_HOME", n.value): ra.add("mạng")
         if not isinstance(n, ast.Call): continue
         f = n.func; ten = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", ""); chu = getattr(getattr(f, "value", None), "id", "")
