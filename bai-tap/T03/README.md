@@ -82,7 +82,7 @@ Mười cách viết khác tôi thêm cũng hỏng hết ở bản cũ. Mỗi c�
 
 ## Đo việc chọn tool
 
-[nhan.json](nhan.json) có hai bộ, tách riêng từ đầu: 16 câu để chỉnh, 30 câu để chấm. Nhãn được commit trước lần đo đầu tiên (`e12e427`). Mô tả tool được khóa (`0030f7a`) rồi mới chạy bộ chấm, đúng một lần.
+[nhan.json](nhan.json) có hai bộ, tách riêng từ đầu: 16 câu để chỉnh, 30 câu để chấm. Nhãn được commit trước lần đo đầu tiên (`e12e427`). Mô tả tool được khóa (`0030f7a`) rồi mới chạy bộ chấm. Sau khi sửa phần ghi trace, chạy lại bộ chấm một lần để chắc không hỏng gì: vẫn 30/30 và 29/30, 0 phiên lọt token theo bộ quét mới ([log lần 2](nhat-ky/do-bo-cham-lan-2.txt)).
 
 | Lần đo | Bộ | Đúng tool | Đúng cả tham số |
 |---|---|---|---|
@@ -114,14 +114,14 @@ python do_chon_tool.py <đường dẫn claude> cham # bộ chấm
 
 ## Còn hạn chế
 
-- Mỗi câu mới chạy một lần, với một mô hình. Chạy lại có thể lệch vài câu.
+- Bộ chấm mới chạy hai lần, với một mô hình. Chạy lại có thể lệch vài câu.
 - Nhãn và mô tả tool do cùng một người soạn, nên bộ chấm có thể dễ hơn câu hỏi ngoài đời.
 - Token tự cấp trong máy, chỉ hợp với stdio. Đưa lên mạng thì phải dùng OAuth theo đặc tả MCP.
 - Bộ quét không nhận ra token bị mã hóa bằng khóa riêng, hay đoạn ngắn hơn 8 ký tự. Trace vẫn an toàn vì không ghi giá trị, nhưng bộ quét không chứng minh được hai trường hợp đó.
 - Không ghi giá trị thì khó tra lỗi hơn: biết từ khóa dài 47 ký tự, không biết là chữ gì.
 - Lệnh chạy được thì kết quả vẫn về tới mô hình nguyên văn. Ai dán token vào sổ việc thì mô hình đọc được, dù trace không ghi.
 - `nhat-ky/tu-choi.txt` có in câu người dùng, dữ liệu đọc được và câu trả lời của mô hình. Phần này dựa vào bộ quét: thấy đoạn token là không in.
-- Bộ chấm 30 câu chạy trước lần sửa này, với bộ quét cũ. Mô tả tool không đổi nên tôi không chấm lại.
+- Bảng của bộ chấm (`nhat-ky/do-bo-cham*.txt`) có in tham số mô hình gửi, vì phải thấy mới chấm được. Phần này cũng dựa vào bộ quét: thấy đoạn token thì không in.
 - Có AI (Claude Code) trợ giúp viết mã, ca thử và nhãn.
 
 Tài liệu đã đọc: [luật quyền của Claude Code](https://code.claude.com/docs/en/permissions), [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization), [MCP tools](https://modelcontextprotocol.io/specification/latest/server/tools).
