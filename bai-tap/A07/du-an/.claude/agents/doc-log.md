@@ -3,7 +3,7 @@ name: doc-log
 description: Đọc MỘT tệp trong nhat-ky/ và trả về nguyên nhân gốc kèm số dòng. Dùng khi một bước dựng phim, lồng tiếng hay đóng gói bị hỏng và cần biết vì sao. Không đọc mã, không sửa gì, không gom nhiều tệp vào một lần giao.
 tools: Read, Grep
 model: haiku
-effort: low
+effort: medium
 maxTurns: 15
 omitClaudeMd: true
 ---

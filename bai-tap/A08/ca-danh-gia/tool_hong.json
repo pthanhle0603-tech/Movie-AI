@@ -1,0 +1,31 @@
+{
+ "loai": "tool_hong",
+ "nguon": "dung_san",
+ "kich_ban": "goi-ci",
+ "tool_nem": true,
+ "phan_hoi": [
+  {
+   "stop_reason": "tool_use",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "a",
+     "name": "chay_ci",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "stop_reason": "refusal",
+   "content": []
+  }
+ ],
+ "mong": {
+  "ket": "loi",
+  "ly_do": "refusal",
+  "loai": [
+   "tool_hong",
+   "tu_choi"
+  ]
+ }
+}

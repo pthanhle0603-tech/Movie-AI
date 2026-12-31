@@ -34,7 +34,7 @@ def xet_giao(v, so):
         if not any(so[c]["bao"]["NGUYEN_NHAN"] in v["prompt"] or so[c]["bao"]["DONG_GOC"] in v["prompt"] for c in nguon): return f"prompt phải chép nguyên câu NGUYEN_NHAN hoặc DONG_GOC của {nguon[0]}, vì agent con không thấy hội thoại này", d
     dang = [x for x in so.values() if x["tt"] == "dang_chay"]
     if len(dang) >= TOI_DA: return f"đã có {len(dang)} agent con đang chạy, chờ bớt", d
-    if any(x["loai"] == loai == "doc-log" and x["tep"] == d["tep"] for x in so.values() if x["tt"] != "hong"): return f"đã có việc đọc {d['tep']} rồi, dùng kết quả đó", d
+    if any(x["loai"] == loai == "doc-log" and x["tep"] == d["tep"] for x in so.values() if x["tt"] != "hong" and x["bao"].get("KET_LUAN") != "khong_ro"): return f"đã có việc đọc {d['tep']} rồi, dùng kết quả đó", d
     return None, d
 
 
