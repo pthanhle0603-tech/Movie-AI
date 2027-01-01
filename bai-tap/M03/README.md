@@ -43,7 +43,7 @@ Vì vậy lời của bên nào cũng không được dùng làm căn cứ. Ch�
 
 ## Một người chịu trách nhiệm tích hợp
 
-Là **pthanhle0603-tech**. Đã chốt cả ba quyết định lúc 2027-01-02 00:26, sau khi đọc bảng so sánh các phương án. Lời xác nhận gửi trong phiên chat, Claude chép nguyên văn vào sổ. Ba phiên kia không được sửa gì ở bước này. Sổ chỉ nhận đúng một tên tài khoản, và tên đó không được là một trong ba phiên hay một mã phiên. Claude soạn phương án, chạy bằng chứng và viết bản gộp; người tích hợp đọc rồi quyết.
+Là **pthanhle0603-tech**. Đã chốt cả ba quyết định lúc 2027-01-02 00:26, trên bảng so sánh Claude gửi. Lời xác nhận gửi trong phiên chat, Claude chép nguyên văn vào sổ. Ba phiên kia không được sửa gì ở bước này. Sổ chỉ nhận đúng một tên tài khoản, và tên đó không được là một trong ba phiên hay một mã phiên. Claude soạn phương án, chạy bằng chứng và viết bản gộp; người tích hợp quyết.
 
 ## Lỗi do phiên khác tìm ra
 
