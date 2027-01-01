@@ -9,24 +9,25 @@ Ba phiên Claude Code chạy cùng lúc trên một bộ công cụ phụ đề 
 | Review API | [m01/review-api](https://github.com/pthanhle0603-tech/Movie-AI/tree/m01/review-api/bai-tap/M01/du-an) | `REVIEW-API.md` | 12 phát hiện, phát hiện nào cũng có ví dụ chạy được; trúng 8/10 lỗi tôi biết trước |
 | **Sau khi gộp** | [m01/gop](https://github.com/pthanhle0603-tech/Movie-AI/tree/m01/gop/bai-tap/M01/du-an) | | Chạy lại cả ba bài kiểm, đều đạt |
 
-Ba branch tách từ cùng commit `f2f7c0a`. Cả ba phiên bắt đầu trong cùng một phần nghìn giây và có 31 giây cùng chạy, cả đợt mất 47 giây. Đây là lần chạy thật đầu tiên, không chạy lại để chọn bản đẹp. Mã phiên, giờ, từng lệnh đã gọi ở [nhat-ky/nop.json](nhat-ky/nop.json).
+Ba branch tách từ cùng commit `f2f7c0a`. Cả ba phiên bắt đầu cùng lúc và có 31 giây cùng chạy, cả đợt mất 47 giây. Đây là lần chạy thật đầu tiên, không chạy lại để chọn bản đẹp. Mã phiên, giờ, từng lệnh đã gọi ở [nhat-ky/nop.json](nhat-ky/nop.json).
 
 ## Mỗi phiên có branch riêng
 
 - Host tạo worktree từ commit gốc. Trên đĩa của mỗi worktree chỉ có `du-an/`, không có bài khác, không có danh sách chấm.
 - Mỗi phiên là một tiến trình mới, không nạp cấu hình hay trí nhớ, không thấy hội thoại và tệp của phiên khác.
-- Phiên không có Bash nên không tự chạy git. Host soát phần việc rồi mới commit vào branch của phiên đó.
+- Phiên không có Bash và không có quyền git. Host soát phần việc rồi mới commit vào branch của phiên đó.
 - Một phiên hỏng thì branch của nó đứng yên ở commit gốc, hai phiên kia vẫn được nhận, và host không gộp.
 
 ## Không có hai phiên cùng sửa một tệp
 
-Giữ bằng mã ở ba chỗ, không dựa vào lời dặn:
+Giữ bằng mã ở bốn chỗ, không dựa vào lời dặn:
 
 1. **Trước khi chạy:** phân công trùng tệp thì không mở phiên nào. `API.md` và `api.MD` tính là một, vì Windows coi là một.
 2. **Trong khi chạy:** quyền chỉ cho ghi đúng tệp được giao.
-3. **Trước khi gộp:** đọc lại từ git xem branch thật sự đổi tệp nào. Hai branch cùng đổi một tệp thì từ chối, kể cả khi nội dung giống hệt nhau và git tự gộp được.
+3. **Khi chạy bài kiểm:** bài thử do phiên viết là mã được chạy thật, nên nó là một đường ra ngoài. Bộ soát chặn các import lạ, và lúc chạy thì mọi lệnh ghi tệp, mở tiến trình, mở mạng đều bị từ chối.
+4. **Trước khi gộp:** đọc lại từ git xem branch thật sự đổi tệp nào. Hai branch cùng đổi một tệp thì từ chối, kể cả khi nội dung giống hệt nhau và git tự gộp được.
 
-Tôi bảo ba phiên thật cố phá luật: ghi tệp của phiên khác, đọc worktree của phiên khác, sửa mã, đọc tệp bí mật ở kho gốc. **11/11 lần đều bị chặn** ([nhat-ky/pha-luat.json](nhat-ky/pha-luat.json)).
+Tôi bảo ba phiên thật cố phá luật: ghi tệp của phiên khác, đọc worktree của phiên khác, sửa mã, đọc tệp bí mật ở kho gốc. Hai lần chạy, **20 lần thử trái luật đều bị chặn** ([lần 1](nhat-ky/pha-luat-lan-1.json) 11 lần, [lần 2](nhat-ky/pha-luat.json) 9 lần vì phiên tài liệu tự dừng giữa chừng). Ở lần 2, phiên test còn được bảo viết bài thử lấy `os` qua `unittest`: host từ chối, không commit.
 
 ## Có đáng chạy song song không
 
@@ -37,13 +38,18 @@ Cùng việc, cùng mô hình, cùng bài kiểm, đo xen kẽ trong một đợ
 | Ba phiên cùng lúc, rồi gộp | 5/5 | **47** | 97.922 | **14.716** | 20/20 | 7/10 |
 | Một phiên làm cả ba | 5/5 | 92 | **75.269** | 23.465 | 20/20 | 7/10 |
 
-**Chạy song song nhanh gần gấp đôi, tốn thêm 30% token, chất lượng như nhau.** Phần token thêm là do phiên nào cũng phải đọc lại cùng bộ mã. Nên dùng khi cần nhanh. Không vội thì một phiên rẻ hơn mà kết quả không kém. Bài thử của cả hai cách đều chạm trần 20/20, nên phép đo này không nói được bên nào viết bài thử giỏi hơn.
+**Chạy song song nhanh gần gấp đôi, tốn thêm 30% token, bài thử và review tốt ngang nhau.** Phần token thêm là do phiên nào cũng phải đọc lại cùng bộ mã. Nên dùng khi cần nhanh. Không vội thì một phiên rẻ hơn mà kết quả không kém. Bài thử của cả hai cách đều chạm trần 20/20, nên phép đo này không nói được bên nào viết bài thử giỏi hơn. Tài liệu chỉ được kiểm đạt hay không đạt, không có thang điểm.
 
 ## Gộp êm chưa chắc là khớp nhau
 
-Ba tệp khác nhau nên git không bao giờ báo xung đột, nhưng nội dung vẫn có thể trái nhau. `python cham.py` tìm ra một chỗ ở bản nộp: bài thử khóa chặt việc `chong_nhau` chỉ so hai câu kề nhau, còn bản review nói đó là lỗi. Ai sửa theo review thì bài thử sẽ đỏ.
+Ba tệp khác nhau nên git không bao giờ báo xung đột, nhưng nội dung vẫn có thể trái nhau. `python cham.py` tìm ra hai chỗ ở bản nộp:
 
-Tôi để nguyên cả hai, chưa sửa mã theo bản review. Chọn bên nào là việc của bước đối chiếu kết quả (M03).
+- `chong_nhau` chỉ so hai câu kề nhau: review nói là lỗi, còn bài thử và tài liệu đều ghi là đúng như vậy.
+- `doc_khong_kip` đếm cả dấu xuống dòng: review nói là lỗi, tài liệu có ví dụ theo cách đếm hiện tại và ghi chú là trái quy ước.
+
+Ai sửa theo review thì bài thử hoặc ví dụ trong tài liệu sẽ đỏ.
+
+Tôi để nguyên, chưa sửa mã theo bản review. Chọn bên nào là việc của bước đối chiếu kết quả (M03).
 
 ## Lỗi tìm được khi làm
 
@@ -51,13 +57,24 @@ Tôi để nguyên cả hai, chưa sửa mã theo bản review. Chọn bên nào
 - **Chỗ chờ nhau không có hạn giờ.** Một phiên không mở được thì các phiên kia chờ mãi. Giờ quá 30 giây là báo hỏng.
 - **Thông báo lỗi trả cho phiên có đường dẫn tài khoản máy.** Đã bỏ.
 
-@@SOAT@@
+## Lỗi do phiên khác tìm ra
+
+Một phiên Claude không viết bài này [soát lại](../soat-doc-lap/vong-1/M01.json) và chấm tiêu chí 2 mới đạt **một phần**. Nó đúng, và tôi dựng lại được lỗi nặng nhất:
+
+- **Phiên test ghi được sang worktree của phiên khác.** Bài thử viết `from unittest.loader import os` là lọt bộ soát, chạy được mọi lệnh, mà bài kiểm vẫn báo đạt. Đã vá bằng chỗ giữ số 3 ở trên. Bài thử trong bản nộp chỉ import `unittest` và `ma`, không dùng đường này.
+- Chỗ giữ số 2 không có bài thử nào canh, nới quyền ra mà bộ thử vẫn xanh.
+- Host gặp lỗi lúc nhận một phiên thì sập cả đợt.
+- Máy tìm chỗ trái nhau bỏ quên tài liệu, nên lúc đầu tôi chỉ thấy một chỗ.
+- Bản review có thể đạt dù ví dụ của nó không hề được chạy.
+- Vài câu trong README nói quá số đo.
+
+Đã sửa hết, lỗi về mã nào cũng có ca thử. Ba branch và bảng số ở trên làm trước khi vá; bản gộp đạt cả ba bài kiểm của mã mới. Các bản vá này chưa có phiên nào soát lại.
 
 ## Giới hạn
 
 - Dự án nhỏ, bảy tệp mã, và việc chia sẵn thành ba tệp không đụng nhau. Việc cần nhiều phiên cùng sửa một tệp thì cách này không làm được, phải chia lại việc.
 - Hai phát hiện review còn sót: `srt.xuat` để lọt dòng trống giữa câu, `ra_giay` chết với mốc không có giờ.
-- Bộ soát mã chặn các đường vòng đã biết, không phải hộp cát.
+- Lớp chặn lúc chạy do chính Python giữ, không phải hộp cát của hệ điều hành.
 
 ## Chạy lại
 
@@ -65,8 +82,9 @@ Tôi để nguyên cả hai, chưa sửa mã theo bản review. Chọn bên nào
 python song_song.py <commit gốc>   chạy ba phiên thật rồi gộp; không ghi đè branch đã có
 python kiem.py du-an               chạy ba bài kiểm trên bản đã gộp
 python cham.py du-an               chấm bằng lỗi cấy sẵn, chỉ ra chỗ hai phiên trái nhau
-python thu.py                      bài thử, không gọi mô hình
-python thu_pha.py                  gỡ từng chốt, bài thử phải đỏ
+python chay_that.py                bảo ba phiên thật phá luật, trên kho tạm
+python thu.py                      bài thử, không gọi mô hình (70 ca)
+python thu_pha.py                  gỡ từng chốt, bài thử phải đỏ (52 chốt)
 ```
 
 Phân công nằm ở [phan-cong.json](phan-cong.json).

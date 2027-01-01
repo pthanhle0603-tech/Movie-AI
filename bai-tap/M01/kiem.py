@@ -5,9 +5,24 @@ import ast, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 O = Path(__file__).resolve().parent; sys.path.insert(0, str(O.parent / "A01"))
 from tien_trinh import chay_han_gio
-from xuong_ci import XuongCI, soat_ma
+from xuong_ci import soat_ma
+GIAY = 20
 PHEP = {"ma", "re", "math", "unittest", "unicodedata"}
-CHAY = """import doctest, json, re, sys
+# Bài thử và ví dụ là mã do phiên viết, và được CHẠY. Bộ soát đọc mã có thể sót đường vòng, nên lúc chạy còn một lớp nữa:
+# mọi lệnh ghi, xóa, mở tiến trình, mở mạng đều bị Python từ chối; chỉ đọc được bản chép và thư viện Python. Vẫn không phải hộp cát của hệ điều hành.
+CHAN = """import os, sys
+def _chan(nha=tuple(os.path.normcase(os.path.realpath(p)) + os.sep for p in {".", sys.prefix, sys.base_prefix}), thuc=os.path.realpath, hoa=os.path.normcase, ma=os.fsdecode, bat_dau=("subprocess.", "os.", "shutil.", "socket.", "ctypes.", "winreg.", "_winapi.", "signal.", "sqlite3.", "urllib.", "tempfile.", "pty.", "fcntl.", "mmap."), doc=("os.listdir", "os.scandir", "os.walk", "os.fwalk", "os.chdir"), ghi=os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+    def canh(ten, ts):
+        if ten == "open":
+            t, che_do, co = ts
+            if isinstance(t, int): return
+            if set(che_do or "") & set("wax+") or (co or 0) & ghi: raise PermissionError("bài kiểm không được ghi tệp")
+            if not (hoa(thuc(ma(t))) + os_sep).startswith(nha): raise PermissionError("bài kiểm không được đọc tệp ngoài dự án")
+        elif ten.startswith(bat_dau) and ten not in doc: raise PermissionError(f"bài kiểm không được dùng {ten}")
+    os_sep = os.sep; return canh
+sys.addaudithook(_chan()); del _chan
+"""
+CHAY = CHAN + """import doctest, json, re
 sys.path.insert(0, "."); sys.stdout.reconfigure(encoding="utf-8"); ra = []
 for i, khoi in enumerate(json.load(open("khoi.json", encoding="utf-8"))):
     t = doctest.DocTestParser().get_doctest(khoi, {}, f"ví dụ {i + 1}", None, 0); r = doctest.DocTestRunner(verbose=False); chu = []; r.run(t, out=chu.append); ra.append([r.tries, r.failures, re.sub(r"(?m)^    Traceback .*\\n(?:     .*\\n)+", "", "".join(chu))[-900:]])      # bỏ phần đường dẫn máy, giữ dòng nói lỗi gì
@@ -26,6 +41,27 @@ def ham_cong_khai(goc):
 def khoi_ma(md): return [(m.group(1).strip().lower(), m.group(2)) for m in re.finditer(r"^```([^\n`]*)\n(.*?)^```[ \t]*$", md, re.M | re.S)]
 
 
+def soat_bai_thu(chu):
+    """unittest có sẵn os, sys bên trong. Chỉ cho dùng unittest.TestCase và unittest.main."""
+    if e := soat_ma(chu, PHEP): return e
+    cay = ast.parse(chu); duoc = {id(n.value) for n in ast.walk(cay) if isinstance(n, ast.Attribute) and n.attr in ("TestCase", "main")}
+    for n in ast.walk(cay):
+        if isinstance(n, ast.Import) and (xau := [a.name for a in n.names if a.name.startswith("unittest") and (a.name != "unittest" or a.asname)]): return f"chỉ viết 'import unittest', không import {', '.join(xau)}"
+        if isinstance(n, ast.ImportFrom) and not n.level and n.module.startswith("unittest") and (n.module != "unittest" or {a.name for a in n.names} - {"TestCase"}): return "từ unittest chỉ được lấy TestCase"
+        if isinstance(n, ast.Name) and n.id == "unittest" and id(n) not in duoc: return "chỉ dùng được unittest.TestCase và unittest.main"
+
+
+def chay_tach(goc, chu, tep=()):
+    """Chạy một đoạn mã trên bản chép, biến môi trường trống, có CHAN. Trả (mã thoát, stdout, stderr), None nếu quá giờ."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        g = Path(d).resolve() / "g"; shutil.copytree(goc, g, ignore=shutil.ignore_patterns("__pycache__", ".git"))
+        for ten, nd in tep: (g / ten).write_text(nd, encoding="utf-8")
+        (g / "chay.py").write_text(chu, encoding="utf-8"); mt = {k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "PATH", "TEMP", "TMP")}
+        try: ma, ra, loi = chay_han_gio([sys.executable, "-B", "-X", "utf8", "chay.py"], GIAY, cwd=g, env={**mt, "PYTHONHASHSEED": "0"})
+        except subprocess.TimeoutExpired: return None
+        return ma, ra, re.sub(r"(?i)([a-z]:[\\/]+users[\\/]+)[^\\/\"']+", r"\1<an>", loi.replace(str(g) + os.sep, ""))
+
+
 def chay_vi_du(goc, khoi):
     """Chạy từng khối >>> trên bản chép. Trả danh sách lỗi."""
     import doctest
@@ -37,11 +73,8 @@ def chay_vi_du(goc, khoi):
         if e := soat_ma("\n".join(v.source for v in vd), PHEP - {"unittest"}): return [f"ví dụ {i}: {e}"]
     for p in sorted(Path(goc, "ma").glob("**/*.py")):
         if e := soat_ma(p.read_bytes(), {"re", "math", "ma", "unicodedata"}): return [f"{p.name}: {e}"]
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
-        g = Path(d, "g"); shutil.copytree(Path(goc, "ma"), g / "ma", ignore=shutil.ignore_patterns("__pycache__")); (g / "khoi.json").write_text(json.dumps(khoi), encoding="utf-8"); (g / "chay.py").write_text(CHAY, encoding="utf-8")
-        mt = {k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "PATH", "TEMP", "TMP")}
-        try: ma, ra, loi = chay_han_gio([sys.executable, "-B", "-X", "utf8", "chay.py"], 20, cwd=g, env=mt)
-        except subprocess.TimeoutExpired: return ["ví dụ chạy quá 20 giây"]
+    if not (kq := chay_tach(goc, CHAY, [("khoi.json", json.dumps(khoi))])): return ["ví dụ chạy quá giờ"]
+    ma, ra, loi = kq
     try: kq = json.loads(ra.splitlines()[-1]); assert ma == 0 and len(kq) == len(khoi)
     except (ValueError, IndexError, AssertionError): return [f"không chạy được ví dụ: {loi[-400:]}"]
     return [f"ví dụ {i}:\n{chu}" for i, (_, hong, chu) in enumerate(kq, 1) if hong]
@@ -52,8 +85,12 @@ def muc(md, dau): return [(k.split("\n", 1)[0].strip(), k) for k in re.split(rf"
 
 def kiem_test(goc, tep):
     chu = Path(goc, tep).read_text(encoding="utf-8")
-    if e := soat_ma(chu, PHEP): return [e]
-    x = XuongCI(goc); x.duoc_import.add("unicodedata"); dat, log = x.ci(20); return [] if dat else [log]
+    if e := soat_bai_thu(chu): return [e]
+    for p in sorted(Path(goc, "ma").glob("**/*.py")):
+        if e := soat_ma(p.read_bytes(), {"re", "math", "ma", "unicodedata"}): return [f"{p.name}: {e}"]
+    if not (kq := chay_tach(goc, CHAN + 'import unittest\nsys.path.insert(0, ".")\nunittest.main(module=None, argv=["unittest", "discover", "-s", "thu", "-t", "."])')): return ["CI ĐỎ: chạy quá giờ, có thể có vòng lặp vô tận"]
+    ma, _, log = kq; xanh = ma == 0 and bool(re.search(r"^Ran [1-9]\d* tests?", log, re.M)) and log.rstrip().endswith("\nOK")      # "OK (skipped=1)" không phải xanh
+    return [] if xanh else ["CI ĐỎ\n" + log[-3500:]]
 
 
 def kiem_tai_lieu(goc, tep):
@@ -81,7 +118,7 @@ def kiem_review(goc, tep):
         m = re.match(r"(\d+)\. \[(nghiem-trong|nen-sua|nho)\] `?(?:ma\.)?(\w+)\.(\w+)(?:\(.*?\))?`?: \S", dau)
         if not m or int(m.group(1)) != i: loi.append(f"mục thứ {i} sai khuôn hoặc sai số thứ tự: {dau[:80]}"); continue
         if (m.group(3), m.group(4)) not in ham: loi.append(f"mục {i}: không có hàm {m.group(3)}.{m.group(4)}")
-        if not any(re.search(rf"\b{m.group(4)}\(", k) for _, k in khoi_ma(than)): loi.append(f"mục {i}: ví dụ không gọi {m.group(4)}")
+        if not any(l in ("python", "py", "pycon") and re.search(rf"^(?:>>>|\.\.\.) .*\b{m.group(4)}\(", k, re.M) for l, k in khoi_ma(than)): loi.append(f"mục {i}: ví dụ không gọi {m.group(4)}")
         if not re.search(r"^\**Nên:\**\s*\S", than, re.M): loi.append(f"mục {i}: thiếu dòng 'Nên:'")
     return loi or chay_vi_du(goc, [k for l, k in khoi_ma(md) if l in ("python", "py", "pycon") or ">>>" in k])
 

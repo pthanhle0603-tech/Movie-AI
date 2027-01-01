@@ -52,16 +52,18 @@ def doi(goc, vai, tep, bang):
         import kiem as K, re
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             va(goc, Path(d, "g"), x[1])
-            if vai == "test": return x[0], not kiem(Path(d, "g"), vai, tep)[0]
+            if vai != "review-api": return x[0], not kiem(Path(d, "g"), vai, tep)[0]
             md = Path(goc, tep).read_text(encoding="utf-8"); loi = K.chay_vi_du(Path(d, "g"), [k for _, k in K.khoi_ma(md) if ">>>" in k])
             if la := [l for l in loi if not l.startswith("ví dụ")]: raise RuntimeError(f"bản vá '{x[0]}' không chạy được: {la[0]}")      # đừng lẳng lặng tính là "review không thấy"
+            if any("NameError" in l or "quá giờ" in l for l in loi): raise RuntimeError(f"bản vá '{x[0]}' tự hỏng lúc chạy")
             return x[0], bool(loi)
     with ThreadPoolExecutor(6) as ex: return dict(ex.map(mot, bang.items()))
 
 
 def mau_thuan(goc):
-    """Lỗi review đã chỉ ra mà bài thử lại khóa chặt: vá lỗi đó thì bài thử đỏ. Git gộp êm vì hai tệp khác nhau, nên phải tự tìm."""
-    thay = [t for t, x in doi(goc, "review-api", "REVIEW-API.md", CO_SAN).items() if x]; return [t for t, x in doi(goc, "test", "thu/test_api.py", {t: CO_SAN[t] for t in thay}).items() if x]
+    """Lỗi review đã chỉ ra mà bài thử hay tài liệu lại ghi là đúng: vá lỗi đó thì bài kiểm của phiên kia đỏ. Git gộp êm vì hai tệp khác nhau, nên phải tự tìm."""
+    thay = [t for t, x in doi(goc, "review-api", "REVIEW-API.md", CO_SAN).items() if x]; bang = {t: CO_SAN[t] for t in thay}
+    return [f"{t} ({ten})" for ten, v, tep in (("bài thử", "test", "thu/test_api.py"), ("tài liệu", "tai-lieu", "API.md")) for t, x in doi(goc, v, tep, bang).items() if x]
 
 
 def cham(goc): return {"bat_hong": doi(goc, "test", "thu/test_api.py", HONG), "thay_loi": doi(goc, "review-api", "REVIEW-API.md", CO_SAN)}

@@ -41,13 +41,17 @@ def soat_phan_cong(pc):
         if trung := sorted({t for t in ds if ds.count(t) > 1}): raise TuChoi(f"hai phiên chung một {ten}: {', '.join(trung)}")
 
 
+def cau_hinh(vai_tep):
+    """Chốt thứ hai: chỉ đọc mã, quy ước và tệp của mình; chỉ ghi tệp của mình (Edit trong luật quyền gồm cả Write). Không có Bash."""
+    return {"permissions": {"allow": ["Read(./ma/**)", "Read(./quy-uoc/**)", *(f"{t}(./{x})" for x in vai_tep.values() for t in ("Read", "Edit")), "mcp__kiem__kiem"]}, "disableAllHooks": True}, ["Read", "Write", "Edit"]
+
+
 def phien(du_an, vai_tep, viec, pc, ma_phien):
     """Một phiên Claude Code mới, đứng trong worktree của nó. vai_tep: {vai: tệp}; cách so sánh một phiên thì có cả ba."""
     gh = pc["gioi_han"]; du_an = Path(du_an).resolve(); d = du_an.parents[2] / ".phien" ; d.mkdir(exist_ok=True)
-    mcp = {"mcpServers": {"kiem": {"command": sys.executable, "args": [str(O / "may_chu_kiem.py")], "env": {"DU_AN": str(du_an), "VAI": json.dumps(vai_tep), "PYTHONIOENCODING": "utf-8"}}}}
-    quyen = {"permissions": {"allow": ["Read(./ma/**)", "Read(./quy-uoc/**)", *(f"{t}(./{x})" for x in vai_tep.values() for t in ("Read", "Edit")), "mcp__kiem__kiem"]}, "disableAllHooks": True}
+    quyen, bo_tool = cau_hinh(vai_tep); mcp = {"mcpServers": {"kiem": {"command": sys.executable, "args": [str(O / "may_chu_kiem.py")], "env": {"DU_AN": str(du_an), "VAI": json.dumps(vai_tep), "PYTHONIOENCODING": "utf-8"}}}}
     for ten, chu in (("mcp.json", json.dumps(mcp)), ("quyen.json", json.dumps(quyen)), ("he.md", HE)): (d / ten).write_text(chu, encoding="utf-8")
-    lenh = [CLI, "-p", "--session-id", ma_phien, "--model", pc["model"], "--effort", pc["muc_suy_nghi"], "--system-prompt-file", str(d / "he.md"), "--tools", "Read,Write,Edit", "--mcp-config", str(d / "mcp.json"), "--strict-mcp-config", "--setting-sources", "", "--settings", str(d / "quyen.json"),
+    lenh = [CLI, "-p", "--session-id", ma_phien, "--model", pc["model"], "--effort", pc["muc_suy_nghi"], "--system-prompt-file", str(d / "he.md"), "--tools", ",".join(bo_tool), "--mcp-config", str(d / "mcp.json"), "--strict-mcp-config", "--setting-sources", "", "--settings", str(d / "quyen.json"),
             "--permission-mode", "dontAsk", "--max-turns", str(gh["luot"]), "--max-budget-usd", str(gh["usd"]), "--disable-slash-commands", "--no-session-persistence", "--output-format", "stream-json", "--verbose"]
     mt = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "GIT_")) or k == "CLAUDE_CONFIG_DIR"}      # không thừa hưởng gì của phiên đang mở
     kq = {"phien": None, "ly_do": "khong_bao_ket_qua", "lenh": [], "bi_chan": [], "token": 0, "token_vao_lon_nhat": 0, "usd": 0, "luot": 0, "loi_ket": ""}
@@ -65,7 +69,7 @@ def phien(du_an, vai_tep, viec, pc, ma_phien):
         elif loai == "result":
             u = k["usage"]; sr = k.get("stop_reason"); kq["ly_do"] = "loi_api" if k.get("terminal_reason") == "api_error" else k["subtype"] if k["subtype"] != "success" else "loi_api" if k.get("is_error") else "xong" if sr in (None, "end_turn") else sr
             kq.update(token=u["input_tokens"] + u["cache_creation_input_tokens"] + u["cache_read_input_tokens"] + u["output_tokens"], token_ra=u["output_tokens"], usd=round(k["total_cost_usd"], 4), luot=k["num_turns"], loi_ket=che(gon(k.get("result") or "")), bi_chan=[[x["tool_name"], che(gon(x["tool_input"].get("file_path", "")))] for x in k.get("permission_denials", [])])
-    if kq["ly_do"] == "xong" and (kq.get("mcp") != ["connected"] or set(kq["tool"]) != {"Read", "Write", "Edit", "mcp__kiem__kiem"}): kq["ly_do"] = "sai_bo_tool"
+    if kq["ly_do"] == "xong" and (kq.get("mcp") != ["connected"] or set(kq["tool"]) != {*bo_tool, "mcp__kiem__kiem"}): kq["ly_do"] = "sai_bo_tool"
     return kq
 
 
@@ -84,19 +88,26 @@ def da_doi(cho):
 def mot_phien(kho, cho, goc, vai_tep, branch, viec, pc, chay, rao):
     """Chạy một phiên rồi host soát và commit vào branch của nó. Hỏng thì branch đứng yên ở commit gốc; phiên khác không bị ảnh hưởng."""
     du_an = Path(cho, pc["du_an"]); ma_phien = str(uuid.uuid4()); luc = datetime.datetime.now().astimezone(); dau = time.monotonic(); r = {"branch": branch, "duoc_sua": [*vai_tep.values()], "bat_dau": luc.isoformat(timespec="milliseconds"), "t0": dau}
-    try: rao.wait(CHO_NHAU); r["t0"] = dau = time.monotonic(); r.update(chay(du_an, vai_tep, viec, pc, ma_phien))
+    try: rao.wait(CHO_NHAU); r["t0"] = dau = time.monotonic(); r["bat_dau"] = datetime.datetime.now().astimezone().isoformat(timespec="milliseconds"); r.update(chay(du_an, vai_tep, viec, pc, ma_phien))
     except Exception as e: r.update(ly_do=f"{type(e).__name__}: {e}"[:200])
     r["t1"] = time.monotonic(); r["ket_thuc"] = datetime.datetime.now().astimezone().isoformat(timespec="milliseconds"); r["giay"] = round(r["t1"] - dau, 1)
-    shutil.rmtree(Path(cho, ".phien"), ignore_errors=True); r["da_doi"] = da_doi(cho); duoc = {f"{pc['du_an']}/{t}" for t in vai_tep.values()}
+    try: nhan(r, cho, goc, vai_tep, branch, pc)
+    except Exception as e: r["hong"] = f"host không nhận được: {type(e).__name__}: {e}"[:400]
+    return r
+
+
+def nhan(r, cho, goc, vai_tep, branch, pc):
+    """Host soát việc của một phiên rồi commit vào branch của nó. Ghi r['hong'] nếu không nhận."""
+    du_an = Path(cho, pc["du_an"]); shutil.rmtree(Path(cho, ".phien"), ignore_errors=True); r["da_doi"] = da_doi(cho); duoc = {f"{pc['du_an']}/{t}" for t in vai_tep.values()}
     if r["ly_do"] != "xong": r["hong"] = f"phiên không chạy trọn: {r['ly_do']}"
     elif ngoai := [t for t in r["da_doi"] if t not in duoc]: r["hong"] = f"đổi tệp ngoài phần mình: {', '.join(ngoai)}"
     elif git(cho, "rev-parse", "HEAD") != goc: r["hong"] = "branch đã bị dời khỏi commit gốc"
+    elif not r["da_doi"]: r["hong"] = "không đổi gì"
     else:
         kq = [kiem(du_an, v, t) for v, t in vai_tep.items()]
         if not all(d for d, _ in kq): r["hong"] = "\n".join(c for d, c in kq if not d)
     if "hong" not in r:
         with KHOA: git(cho, "add", "--sparse", "--", *sorted(duoc)); git(cho, "commit", "-q", "-m", f"M01 {branch.split('/')[-1]}: {', '.join(vai_tep.values())}\n\nDo phiên Claude Code {r['phien']} viết, chạy cùng lúc với các phiên khác. Host soát rồi commit."); r["commit"] = git(cho, "rev-parse", "HEAD")
-    return r
 
 
 def chong_gio(ds): return round(min(r["t1"] for r in ds) - max(r["t0"] for r in ds), 1)      # số giây mọi phiên cùng chạy; âm là không lúc nào đủ mặt

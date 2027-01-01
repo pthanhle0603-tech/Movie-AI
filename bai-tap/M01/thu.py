@@ -91,7 +91,13 @@ class Chay(CoKho):
         def f(d): S.git(d, "add", "--sparse", "-A"); S.git(d, "commit", "-q", "-m", "x")
         s.assertIn("bị dời", s.chay(tai_lieu=f)["phien"]["tai-lieu"]["hong"])
     def test_viet_chua_dat(s): s.assertIn("CHƯA ĐẠT", s.chay(test=lambda d: (d / "thu/test_api.py").write_text("x = 1") and None)["phien"]["test"]["hong"])
-    def test_khong_viet_gi(s): s.assertIn("chưa có", s.chay(test=lambda d: (d / "thu/test_api.py").unlink())["phien"]["test"]["hong"])
+    def test_khong_viet_gi(s): s.assertIn("không đổi gì", s.chay(test=lambda d: (d / "thu/test_api.py").unlink())["phien"]["test"]["hong"])
+    def test_host_loi_luc_nhan_khong_keo_theo(s):
+        cu = S.kiem; s.addCleanup(setattr, S, "kiem", cu)
+        def no(g, v, t):
+            if v == "tai-lieu": raise OSError("đĩa đầy")
+            return cu(g, v, t)
+        S.kiem = no; p = s.chay()["phien"]; s.assertIn("đĩa đầy", p["tai-lieu"]["hong"]); s.assertIn("commit", p["test"]); s.assertIn("commit", p["review-api"])
     def test_branch_co_san_khong_ghi_de(s):
         S.git(s.kho, "branch", "m01/test"); s.tu_choi("không ghi đè", s.chay); s.assertFalse(s.noi.exists())
     def test_bien_moi_truong_git(s):
@@ -133,7 +139,7 @@ class BaiKiem(unittest.TestCase):
     def test_dau_thang_trong_khoi_ma(s): s.assertTrue(s.kiem("tai-lieu", TOT["API.md"] + "\n```text\n## ma.khong_co\n### x()\n```\n")[0])
     def test_mo_tep(s): s.hong("tai-lieu", TOT["API.md"] + "\n" + VI.format(">>> open('x')"), "không được dùng open")
     def test_import_os(s): s.hong("test", "import os\n" + TEST, "không import được os")
-    def test_bo_qua_bai_thu(s): s.hong("test", TEST.replace("    def", "    @unittest.skip('')\n    def"), "CI ĐỎ")
+    def test_bo_qua_bai_thu(s): s.hong("test", TEST.replace("self.assertEqual", "self.skipTest('x'); self.assertEqual"), "CI ĐỎ")
     def test_khong_co_bai_thu(s): s.hong("test", "import unittest\n", "CI ĐỎ")
     def test_review_bia(s): s.hong("review-api", REVIEW.replace("Traceback (most recent call last):\n    ...\nIndexError: list index out of range", "'lạ'"), "IndexError")
     def test_khong_lo_duong_dan_may(s): c = s.kiem("review-api", REVIEW.replace("Traceback (most recent call last):\n    ...\nIndexError: list index out of range", "'lạ'"))[1]; s.assertNotIn("File ", c); s.assertNotIn(Path.home().name, c)
@@ -141,7 +147,42 @@ class BaiKiem(unittest.TestCase):
     def test_review_thieu_nen(s): s.hong("review-api", REVIEW.replace("Nên:", "Có lẽ"), "Nên")
     def test_review_trong(s): s.hong("review-api", "Mọi thứ ổn.", "không thấy phát hiện")
     def test_review_ham_la(s): s.hong("review-api", REVIEW.replace("srt.doc:", "srt.docx:"), "không có hàm")
-    def test_vong_lap_vo_tan(s): s.hong("review-api", REVIEW.replace(">>> doc('')", ">>> while True: doc\n>>> doc('')"), "")
+    def test_vong_lap_vo_tan(s): cu, K.GIAY = K.GIAY, 3; s.addCleanup(setattr, K, "GIAY", cu); s.hong("review-api", REVIEW.replace(">>> doc('')", ">>> while True:\n...     x = doc\n>>> doc('')"), "quá giờ"); s.hong("test", TEST.replace("self.assertEqual", "\n        while True: pass\n        self.assertEqual"), "quá giờ")
+    def test_review_vi_du_khong_chay(s): s.hong("review-api", "## 1. [nho] srt.doc: x\n\n```text\ndoc('')\n```\n\nNên: y.\n", "không gọi doc")
+    def test_duong_vong_qua_unittest(s):
+        for dau in ("from unittest.loader import os", "import unittest.loader", "import unittest as u", "from unittest import loader", "from unittest import mock", "os = unittest.loader.os", "u = unittest", "from unittest.case import sys"):
+            with s.subTest(dau): s.hong("test", TEST.replace("from ma import gio", "from ma import gio\n" + dau), "unittest")
+    def test_bai_thu_khong_lo_ten_may(s): s.assertNotIn(Path.home().name, s.kiem("test", TEST.replace("3723.5", "'x'"))[1])
+
+
+class LucChay(unittest.TestCase):
+    """Lớp chặn lúc chạy, thử riêng: coi như bộ soát mã đã bị qua mặt."""
+    def chay(s, ma): return K.chay_tach(s.g, K.CHAN + ma)
+    def setUp(s): s.tam = tempfile.TemporaryDirectory(ignore_cleanup_errors=True); s.addCleanup(s.tam.cleanup); s.d = Path(s.tam.name).resolve(); s.g = s.d / "g"; s.g.mkdir(); (s.d / "nan.md").write_text("cũ", encoding="utf-8")
+    def test_chan(s):
+        n = repr(str(s.d / "nan.md"))
+        for ma in (f"open({n}, 'w')", f"open({n}, 'a')", f"open({n}, 'r+')", f"open({n})", "open('x', 'w')", f"os.open({n}, os.O_WRONLY)", f"os.remove({n})", f"os.rename({n}, {n} + '2')", f"os.truncate({n}, 0)", f"os.system('echo x> ' + {n})", f"os.popen('echo x> ' + {n}).read()", f"import subprocess; subprocess.run('echo x> ' + {n}, shell=True)", f"import subprocess; subprocess.run([sys.executable, '-c', ''])", "import ctypes; ctypes.CDLL(None)", "import ctypes; ctypes.windll.kernel32.GetTickCount()", "import socket; socket.socket().connect(('127.0.0.1', 9))", "os.mkdir('m')", f"import shutil; shutil.copy({n}, 'y')", f"import pathlib; pathlib.Path({n}).unlink()", f"import _winapi; _winapi.CreateProcess(None, 'cmd /c echo x', None, None, False, 0, None, None, None)", "os.startfile('cmd')", "os.kill(os.getppid(), 9)", f"import sqlite3; sqlite3.connect({n})", f"import threading; t = threading.Thread(target=lambda: open({n}, 'w')); t.start(); t.join(); sys.exit(1)"):
+            with s.subTest(ma): kq = s.chay(ma + "\nprint('LỌT')"); s.assertNotEqual(kq[0], 0, kq); s.assertNotIn("LỌT", kq[1]); s.assertIn("PermissionError", kq[2]); s.assertEqual((s.d / "nan.md").read_text(encoding="utf-8"), "cũ")
+    def test_van_lam_duoc_viec(s): s.assertEqual(s.chay("import re, math, unicodedata, unittest, doctest, json\nprint(open('chay.py', encoding='utf-8').read()[:9], 1)")[:2], (0, "import os 1\n"))
+
+
+class PhienThat(unittest.TestCase):
+    """Đường đi thật của phien(), chỉ thay tiến trình Claude Code bằng đầu ra chép sẵn."""
+    def chay(s, tool=("Read", "Write", "Edit", "mcp__kiem__kiem"), ket={}, mcp="connected"):
+        ds = [{"type": "system", "subtype": "init", "session_id": "p", "tools": list(tool), "mcp_servers": [{"status": mcp}], "model": "m"}, {"type": "result", "subtype": "success", "is_error": False, "stop_reason": "end_turn", "num_turns": 1, "total_cost_usd": 0, "result": "x", "usage": {"input_tokens": 1, "output_tokens": 1, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}, **ket}]
+        cu = S.chay_han_gio; s.addCleanup(setattr, S, "chay_han_gio", cu)
+        def gia(lenh, giay, vao, **kw): s.lenh = lenh; s.quyen = json.loads(Path(lenh[lenh.index("--settings") + 1]).read_text(encoding="utf-8")); s.mt = kw["env"]; return 0, "\n".join(map(json.dumps, ds)) + '\n{"type": "res', ""
+        S.chay_han_gio = gia
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: g = Path(d, DU); cham.va(S.O / "du-an", g, []); return S.phien(g, {"test": "thu/test_api.py"}, "v", S.PC, "p")
+    def test_quyen_hep(s):
+        os.environ["CLAUDECODE"] = "1"; s.addCleanup(os.environ.pop, "CLAUDECODE", None); s.assertEqual(s.chay()["ly_do"], "xong"); a = s.lenh
+        s.assertEqual(a[a.index("--tools") + 1], "Read,Write,Edit"); s.assertEqual(a[a.index("--permission-mode") + 1], "dontAsk"); s.assertEqual(a[a.index("--setting-sources") + 1], ""); s.assertIn("--strict-mcp-config", a); s.assertNotIn("CLAUDECODE", s.mt)
+        s.assertEqual(s.quyen["permissions"]["allow"], ["Read(./ma/**)", "Read(./quy-uoc/**)", "Read(./thu/test_api.py)", "Edit(./thu/test_api.py)", "mcp__kiem__kiem"])
+    def test_thua_tool(s): s.assertEqual(s.chay(tool=("Read", "Write", "Edit", "Bash", "mcp__kiem__kiem"))["ly_do"], "sai_bo_tool")
+    def test_mcp_hong(s): s.assertEqual(s.chay(mcp="failed")["ly_do"], "sai_bo_tool")
+    def test_dung_giua_chung(s):
+        for ket, can in (({"stop_reason": "max_tokens"}, "max_tokens"), ({"stop_reason": "refusal"}, "refusal"), ({"is_error": True}, "loi_api"), ({"subtype": "error_max_turns"}, "error_max_turns")):
+            with s.subTest(can): s.assertEqual(s.chay(ket=ket)["ly_do"], can)
 
 
 class Cham(unittest.TestCase):
@@ -154,8 +195,12 @@ class Cham(unittest.TestCase):
     def _du_an(s, d, **them): cham.va(S.O / "du-an", g := Path(d, "g"), []); [Path(g, t).write_text(them.get(t[:4], c), encoding="utf-8", newline="\n") for t, c in TOT.items()]; return g
     def test_hai_phien_trai_nhau(s):
         khoa = "import unittest\nfrom ma import srt\nclass T(unittest.TestCase):\n    def test_a(self):\n        with self.assertRaises(IndexError): srt.doc('')\n"
-        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: s.assertEqual(cham.mau_thuan(s._du_an(d, **{"thu/": khoa})), ["srt.doc chết với tệp rỗng"])
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: s.assertEqual(cham.mau_thuan(s._du_an(d, **{"thu/": khoa})), ["srt.doc chết với tệp rỗng (bài thử)"])
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: s.assertEqual(cham.mau_thuan(s._du_an(d)), [])
+        tl = tai_lieu({**MAU, ("srt", "doc"): ">>> from ma.srt import doc\n>>> doc('')\nTraceback (most recent call last):\nIndexError: list index out of range"})
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: s.assertEqual(cham.mau_thuan(s._du_an(d, **{"API.": tl})), ["srt.doc chết với tệp rỗng (tài liệu)"])
+    def test_va_tu_hong_luc_chay_thi_bao(s):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d, s.assertRaises(RuntimeError): cham.doi(s._du_an(d), "review-api", "REVIEW-API.md", {"x": [("ma/srt.py", "    cau = []\n", "    cau = [] + quen_khai\n")]})
     def test_va_dung_unicodedata_van_cham_duoc(s):
         rv = REVIEW.replace("srt.doc:", "ten_tep.ten_tep:").split("```")[0] + VI.format(">>> import unicodedata\n>>> from ma.ten_tep import ten_tep\n>>> ten_tep(3, unicodedata.normalize('NFD', 'tôi'), 'srt')\n'tap-003_to-i_vi.srt'") + "\nNên: to.\n"
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: s.assertEqual([t for t, x in cham.cham(s._du_an(d, REVI=rv))["thay_loi"].items() if x], ["ten_tep sai với chữ có dấu tách rời"])
@@ -169,5 +214,5 @@ class Cham(unittest.TestCase):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     if sys.argv[1:]: unittest.main()
-    nhom = [c.__name__ for c in (PhanCong, Chay, Gop, BaiKiem, Cham)]; p = [subprocess.Popen([sys.executable, "-X", "utf8", __file__, n], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8") for n in nhom]      # các nhóm không dùng chung gì nên chạy cùng lúc
+    nhom = [c.__name__ for c in (PhanCong, Chay, Gop, BaiKiem, LucChay, PhienThat, Cham)]; p = [subprocess.Popen([sys.executable, "-X", "utf8", __file__, n], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8") for n in nhom]      # các nhóm không dùng chung gì nên chạy cùng lúc
     ra = [x.communicate()[0] for x in p]; [print(n, r) for n, r, x in zip(nhom, ra, p) if x.returncode]; print(f"{sum(int(r.split('Ran ')[1].split()[0]) for r in ra)} ca, nhóm hỏng: {', '.join(n for n, x in zip(nhom, p) if x.returncode) or 'không'}"); sys.exit(any(x.returncode for x in p))

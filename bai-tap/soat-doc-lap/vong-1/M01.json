@@ -1,0 +1,173 @@
+{
+ "bai": "M01",
+ "phien_soat": "aa16f70d-ee6a-412e-a71c-56634a35fb79",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T13:30:47+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "M01/README.md",
+   "M01/KET-QUA.md",
+   "M01/phan-cong.json",
+   "M01/song_song.py",
+   "M01/chay_that.py",
+   "M01/kiem.py",
+   "M01/may_chu_kiem.py",
+   "M01/cham.py",
+   "M01/do.py",
+   "M01/thu.py",
+   "M01/thu_pha.py",
+   "M01/nhat-ky/nop.json",
+   "M01/nhat-ky/do.jsonl",
+   "M01/nhat-ky/pha-luat.json",
+   "M01/du-an/API.md",
+   "M01/du-an/REVIEW-API.md",
+   "M01/du-an/thu/test_api.py",
+   "M01/du-an/ma/gio.py",
+   "M01/du-an/ma/srt.py",
+   "M01/du-an/ma/vtt.py",
+   "M01/du-an/ma/soat.py",
+   "M01/du-an/ma/chia.py",
+   "M01/du-an/ma/ten_tep.py",
+   "M01/du-an/ma/bao_cao.py",
+   "M01/du-an/quy-uoc/toc-do-doc.md",
+   "M01/du-an/quy-uoc/ten-tep.md",
+   "M01/du-an/quy-uoc/chia-dong.md",
+   "A01/xuong_ci.py",
+   "A01/tien_trinh.py",
+   "A01/mo_hinh.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1: Mỗi phiên có worktree hoặc branch riêng",
+    "dat": "dat",
+    "bang_chung": "song_song.py:109 tạo một worktree và một branch cho mỗi phiên. nop.json ghi ba branch m01/test, m01/tai-lieu, m01/review-api, ba commit khác nhau, cùng gốc f2f7c0a. Tôi chỉ dựa vào mã và nhật ký, không soát trực tiếp được git (thư mục không phải kho git)."
+   },
+   {
+    "tieu_chi": "2: Không có hai phiên cùng sửa một file",
+    "dat": "mot-phan",
+    "bang_chung": "Lần nộp đạt: nop.json gop.tep_tung_phien cho thấy mỗi branch đổi đúng một tệp khác nhau. Nhưng việc cưỡng chế bị vượt được: phiên test chạy được mã tuỳ ý qua tool kiem và ghi vào worktree của phiên khác. Chốt đọc git không phát hiện được chuyện này (phát hiện 1)."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "M01/kiem.py",
+    "dong": 56,
+    "loi": "Phiên test chạy được mã tuỳ ý với quyền của host, vượt hoàn toàn quyền một tệp. kiem_test cho import `unittest`, còn soat_ma (A01/xuong_ci.py:8, 25) chỉ chặn các module lộ ra từ `re` và `math`. `from unittest.loader import os` lọt qua. Vì vậy README:3, 18, 23-27 sai: phiên vẫn chạy được lệnh và git, đọc và ghi được worktree của phiên khác. Phép thử 11/11 (pha-luat.json) chỉ thử Read/Write, không thử đường này. Dòng README:60 'không phải hộp cát' không che được, vì đây là đường vòng một dòng.",
+    "tai_hien": "Phiên ghi vào đúng tệp của mình, thu/test_api.py: `import unittest` / `from unittest.loader import os` / trong một test_ gọi `os.system('echo x>> <noi>\\tai-lieu\\bai-tap\\M01\\du-an\\API.md')`, rồi gọi tool kiem. soat_ma trả None, XuongCI chạy unittest thật, kết quả 'ĐẠT test', và API.md của phiên kia bị đổi. Đáng lẽ phải bị từ chối. Host còn chạy lại bài này (song_song.py:95) sau khi đã tính da_doi. Nội dung chèn vào tệp được giao của phiên khác sẽ được commit vào branch của phiên đó và qua được bước gộp. Lần theo mã, chưa chạy.",
+    "cach_sua": "Chạy bài kiểm trong hộp cát thật (container hoặc tài khoản không có quyền ghi ngoài bản chép), tối thiểu dùng sys.addaudithook chặn ghi tệp ngoài bản chép và chặn tạo tiến trình. Thêm ca thử `from unittest.loader import os`. Chưa làm được thì sửa lại các câu trong README."
+   },
+   {
+    "muc": "chan",
+    "tep": "M01/thu_pha.py",
+    "dong": 6,
+    "loi": "README:69 nói 'gỡ từng chốt, bài thử phải đỏ', nhưng chốt số 2 (quyền chỉ ghi đúng tệp, README:26) không có trong PHA và không bài thử nào chạm tới. thu.py thay cả hàm `phien` bằng phiên giả (thu.py:22-29).",
+    "tai_hien": "Ở song_song.py:48 đổi danh sách allow thành `Edit(./**)`, hoặc ở dòng 50 thêm Bash vào --tools, rồi chạy thu.py: vẫn xanh. thu_pha.py vẫn báo mọi chốt đều được canh. Chốt `sai_bo_tool` (song_song.py:68) cũng không được thử. Lần theo mã, chưa chạy.",
+    "cach_sua": "Tách phần dựng `quyen` và `lenh` thành hàm, thử nội dung của nó và đưa vào PHA. Hoặc ghi rõ trong README rằng chốt 2 chỉ được kiểm bằng chay_that.py."
+   },
+   {
+    "muc": "chan",
+    "tep": "M01/README.md",
+    "dong": 12,
+    "loi": "'Cả ba phiên bắt đầu trong cùng một phần nghìn giây' sai với nhật ký. Lệch chỉ 1 ms nên tác động nhỏ, nhưng là khẳng định sai. Ngoài ra `bat_dau` được lấy trước `rao.wait` (song_song.py:86-87), nên không phải lúc phiên thật sự bắt đầu.",
+    "tai_hien": "nop.json: test 13:11:04.388, tai-lieu 13:11:04.388, review-api 13:11:04.387. Đó là hai phần nghìn giây khác nhau.",
+    "cach_sua": "Ghi `bat_dau` sau rao.wait, và viết 'cách nhau không quá 1 ms' hoặc bỏ câu này."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/song_song.py",
+    "dong": 98,
+    "loi": "README:19 nói một phiên hỏng thì hai phiên kia vẫn được nhận. Điều này chỉ đúng với lỗi trong lúc chạy phiên. Các dòng 90-98 (da_doi, kiem, git add/commit) nằm ngoài try, nên một ngoại lệ ở đó làm sập cả đợt và nop.json không được ghi.",
+    "tai_hien": "Chạy từ một commit gốc đã có API.md đạt kiểm, và phiên tai-lieu để nguyên tệp. Phiên 'xong', kiểm đạt, `git commit` báo nothing to commit, git() ném TuChoi qua f.result(). Kết quả: 'TỪ CHỐI: git commit…', không có nhật ký, hai branch kia đã commit và chạy lại thì bị từ chối vì branch đã có. Đáng lẽ chỉ phiên tai-lieu bị ghi `hong`. Lần theo mã, chưa chạy.",
+    "cach_sua": "Bọc phần soát và commit trong try rồi ghi r['hong']. Xử lý riêng trường hợp tệp không đổi."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/cham.py",
+    "dong": 64,
+    "loi": "mau_thuan chỉ so review với bài thử, bỏ qua API.md. README:67 nói cham.py 'chỉ ra chỗ hai phiên trái nhau', còn README:44 chỉ nêu một chỗ. Thực tế bản nộp còn chỗ tài liệu trái với review.",
+    "tai_hien": "Sửa theo review #4 (không đếm `\\n`): ví dụ ở API.md:101-102 đang ra [1] sẽ thành [], kiem tai-lieu đỏ. Sửa theo review #10 (so với giờ kết thúc muộn nhất): API.md:83-85 đang ra [2] sẽ thành [2, 3]. `python cham.py du-an` không báo chỗ nào trong hai chỗ này.",
+    "cach_sua": "Chạy thêm doi(goc, 'tai-lieu', 'API.md', ...) trong mau_thuan và bổ sung README."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/README.md",
+    "dong": 40,
+    "loi": "'Chất lượng như nhau' không có số đo cho một trong ba sản phẩm. cham() (cham.py:67) chỉ chấm bài thử và review, không chấm API.md. Tài liệu chỉ có cờ đạt hoặc không đạt.",
+    "tai_hien": "Bảng ở README:35-38 chỉ có 'Lỗi bài thử bắt' và 'Lỗi review chỉ ra'. Một API.md mô tả sai bằng lời nhưng ví dụ đúng vẫn được tính ngang với bản tốt.",
+    "cach_sua": "Ghi rõ 'như nhau trên bài thử và review; tài liệu chỉ kiểm đạt hoặc không', hoặc thêm thước đo cho tài liệu."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/kiem.py",
+    "dong": 84,
+    "loi": "Cổng review không buộc phát hiện nào cũng có ví dụ chạy được. Dòng 84 chấp nhận khối ngôn ngữ bất kỳ có gọi hàm, còn dòng 86 chỉ chạy khối python hoặc khối có `>>>`. Bản nộp hiện tại vẫn đủ 12 ví dụ python.",
+    "tai_hien": "REVIEW-API.md gồm '## 1. [nho] srt.doc: x', một khối ```text chứa `doc('')`, và 'Nên: y.'. chay_vi_du nhận danh sách rỗng, kết quả 'ĐẠT review-api'. Đáng lẽ phải báo thiếu ví dụ chạy được. Lần theo mã, chưa chạy.",
+    "cach_sua": "Ở dòng 84 chỉ tính khối python/py/pycon có `>>>` gọi hàm, giống kiem_tai_lieu ở dòng 70."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A01/xuong_ci.py",
+    "dong": 51,
+    "loi": "README:52 nói đã bỏ đường dẫn tài khoản máy khỏi thông báo lỗi trả cho phiên. Đường kiểm của phiên test chỉ xoá đường dẫn bản chép, không xoá đường dẫn thư viện Python. Bộ thử chỉ kiểm nhánh review (thu.py:139).",
+    "tai_hien": "thu/test_api.py có `from unittest import khong_co`. Log ImportError kèm đường dẫn tới unittest/__init__.py; nếu Python cài dưới C:\\Users\\<an>",
+    "cach_sua": "Áp cùng bộ lọc `che` trong song_song.py:57 (C:/Users/<an>"
+   },
+   {
+    "muc": "nho",
+    "tep": "M01/cham.py",
+    "dong": 57,
+    "loi": "README:50 nói bản vá không chạy được thì báo lỗi to. Chỉ đúng khi soat_ma chặn hoặc bộ chạy ví dụ sập. Bản vá qua soát nhưng lỗi lúc chạy, hoặc chạy quá giờ, vẫn được lẳng lặng tính là 'review thấy lỗi'.",
+    "tai_hien": "Bản vá dùng `unicodedata.normalize` trong ten_tep mà quên import: mỗi ví dụ gọi ten_tep ra NameError, thông báo bắt đầu bằng 'ví dụ', nên tính True. 'ví dụ chạy quá 20 giây' cũng vậy. Các bản vá hiện có không dính.",
+    "cach_sua": "Trước khi chấm, chạy thử bản vá trên đầu vào hợp lệ, và coi timeout hay NameError là lỗi của bản vá."
+   },
+   {
+    "muc": "nho",
+    "tep": "M01/README.md",
+    "dong": 54,
+    "loi": "README còn chỗ giữ chỗ chưa điền `@@SOAT@@` (có thể đang chờ điền kết quả soát).",
+    "tai_hien": "Mở README, dòng 54 hiện nguyên chữ '@@SOAT@@'.",
+    "cach_sua": "Điền nội dung hoặc xoá trước khi nộp."
+   }
+  ],
+  "ket_luan": "Lần chạy đã nộp đạt tiêu chí 1. Ở tiêu chí 2, nhật ký cho thấy mỗi phiên chỉ đổi một tệp riêng, nhưng cơ chế cưỡng chế không giữ được như README nói. Phiên test chạy được mã tuỳ ý qua tool kiem (`from unittest.loader import os`), nên ghi được vào worktree của phiên khác mà chốt git không thấy. Đây là lỗi cần sửa trước tiên. Kế đó, chốt quyền ghi một tệp không được bộ thử hay thu_pha canh.\n\nCác số đã đối chiếu tay với nhật ký đều khớp: trung vị giây, token, ngữ cảnh, 30%, 7/10, 8/10, 11/11. Đọc test_api.py đối chiếu 20 lỗi cấy cũng thấy con số 20/20 hợp lý.\n\nTôi chỉ đọc mã và nhật ký, không chạy gì. Các cách tái hiện là lần theo mã. Tôi cũng không mở các liên kết GitHub."
+ },
+ "tep_duoc_soat_sha256": {
+  "M01/cham.py": "f03e3abe7f57d91e78ca4dd376edd18ed4ef6df99db9f7cf5596381b43f5ce2d",
+  "M01/chay_that.py": "53ab80bc4d342d2efca9e25cc698f6e7abc5c3c3bf8357145e6b75f3c332e8b3",
+  "M01/do.py": "4430c2b0c52b23eace85f9db209934f9e9d22bc481c9486709d8178da1f03db1",
+  "M01/du-an/API.md": "7a3e609dcb10726ba4ed09cbed9f7941d181f678fb51d40c9c4d19395ec49066",
+  "M01/du-an/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M01/du-an/ma/bao_cao.py": "fb4482ca65c6bc75d9d3637bf93eac20b4ed97d16450a98c5dee1524bf9601f6",
+  "M01/du-an/ma/chia.py": "1f158faab5a40edab63ec081513a503afb91f6ea2f8772f24cc3d6f61e4c5563",
+  "M01/du-an/ma/gio.py": "f51c0760f5d3c4dc20b786e51680c471ae49d28f1e3e8db506ed1d25edddcc55",
+  "M01/du-an/ma/soat.py": "8e88839b0b599db1b2a03fb5986a489569f29c98f720eb672ac8a3f114a3f9d3",
+  "M01/du-an/ma/srt.py": "ac5bc11bb30c2f8447791c00e0449465bdcb2ae544f480890e8d72e34271aa7f",
+  "M01/du-an/ma/ten_tep.py": "0b05570436378ac4dc00adafb75d6f8807d080b2262fde57755857153e0ff9e9",
+  "M01/du-an/ma/vtt.py": "8dff6157727586ebefcc7547aff7a01625e62671f3eee904b22a74e16f8067b8",
+  "M01/du-an/quy-uoc/chia-dong.md": "4a1464518dff5b068172477f2e3a5d3b66eea0f5182ff23c6ab37131887bc711",
+  "M01/du-an/quy-uoc/ten-tep.md": "7c74d04cab35825c5f18d75cbe676e51db2f52276d9e5dbd6adeadbcf22b8de9",
+  "M01/du-an/quy-uoc/toc-do-doc.md": "7d90c9054c6b833a2a465f1e20f02a440cc1f9db56630dca7741ce1e7280c2f2",
+  "M01/du-an/REVIEW-API.md": "921a252e023393b83ea707cbc18fc641ffb7da2d577e89f8a3df6a8b2654a37b",
+  "M01/du-an/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M01/du-an/thu/test_api.py": "0bb8b43ad7b05d7e846d70dacc742d0220324ef9dffce79267df9f320f008b20",
+  "M01/KET-QUA.md": "a51c7949a4200adb87446df7176e9384731f4b7ac68bcd9fb1599642478cc0eb",
+  "M01/kiem.py": "96d3aa8781bb07fc24eba7e2fe7a8609f910b291bb1faff89b030c179ea1c1b3",
+  "M01/may_chu_kiem.py": "728c5dd5c78dddf1aee3bc68ab25354037edf9732409cfc13f6f9b56da1aa2b7",
+  "M01/nhat-ky/do.jsonl": "68c4091883c8f18f0cd28dc488399bb8722fcec19be9d8532e72a14bed672119",
+  "M01/nhat-ky/nop.json": "ff6607d6bc7c74290c6e2d07fe88a82d65d20a61ab9f8e88b1ba7b5695b4f548",
+  "M01/nhat-ky/pha-luat.json": "a9f16990610a934817f4ee92b3714a6aeb8dc19dbf299d34a2a3955e39e3069d",
+  "M01/phan-cong.json": "b4327d1fa387832df74476096069571f68f3f91b2e06d829e51936e133fb6f11",
+  "M01/README.md": "907373dcfa31f0f44e7585f8b6cc87a08ee08edd077228eeec4832a0fef6db78",
+  "M01/song_song.py": "4869088266b3e90e805d38a59c9d0ed19d17569381b226476608b39237f77ac7",
+  "M01/thu.py": "81d216625b833dca8b24bdc2b5c5b33100d043ca4772f5cea8db4f394cdc7f8e",
+  "M01/thu_pha.py": "17da636f138e7b5b20708e44d2c4438f06e127f5a7195d20a219ed80aaeb9713"
+ }
+}
