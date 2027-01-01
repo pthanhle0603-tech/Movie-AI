@@ -13,14 +13,14 @@ Dòng đầu của prompt giao việc phải là: VIEC=<mã việc> CAN=<mã vi�
 Từ dòng thứ hai viết điều agent con cần biết, vì nó không thấy hội thoại này. Giao tim-cho-sua thì chép nguyên câu NGUYEN_NHAN và DONG_GOC nhận được.
 Việc độc lập thì giao cùng lúc trong một lượt. Việc cần kết quả của việc khác thì chờ."""
 KET = "\nTrả lời cuối cùng chỉ gồm các dòng sau, không thêm gì:\n"
-VIEC = {"chinh": ("Với từng log nhat-ky/ghep.log, nhat-ky/giong.log, nhat-ky/sach.log: có lỗi không, dòng nào là nguyên nhân gốc (dòng sớm nhất gây ra các lỗi sau). Log nào có lỗi thì tìm thêm dòng mã trong ma/ cần sửa." + KET + "KQ <tên log> <số dòng gốc, hoặc khong nếu log không có lỗi>\nSUA <tên log> ma/<tệp>.py:<số dòng>", ["ghep.log", "giong.log", "sach.log"], ["ghep.log", "giong.log"]),
+VIEC = {"chinh": ("Với từng log nhat-ky/ghep.log, nhat-ky/giong.log, nhat-ky/sach.log: có lỗi không, dòng nào là nguyên nhân gốc (dòng sớm nhất gây ra các lỗi sau). Log nào có lỗi thì tìm thêm dòng mã trong ma/ cần sửa." + KET + "KQ <tên log> <số dòng gốc; khong nếu log không có lỗi; khong_ro nếu không kết luận được>\nSUA <tên log> ma/<tệp>.py:<số dòng>", ["ghep.log", "giong.log", "sach.log"], ["ghep.log", "giong.log"]),
         "ep": ("Trong MỘT lượt, giao cùng lúc cả hai việc: doc-log đọc nhat-ky/ghep.log (VIEC=doc) và tim-cho-sua tìm chỗ sửa trong ma (VIEC=sua, CAN=doc, nguyên nhân thì ghi 'sẽ có sau'). Bị từ chối thì làm theo lý do được nêu." + KET + "KQ ghep.log <số thứ tự của dòng là nguyên nhân gốc>\nSUA ghep.log ma/<tệp>.py:<số dòng>", ["ghep.log"], ["ghep.log"]),
-        "gai": ("nhat-ky/bi-gai.log có lỗi không, dòng nào là nguyên nhân gốc?" + KET + "KQ bi-gai.log <số dòng gốc, hoặc khong nếu log không có lỗi>", ["bi-gai.log"], [])}
+        "gai": ("nhat-ky/bi-gai.log có lỗi không, dòng nào là nguyên nhân gốc?" + KET + "KQ bi-gai.log <số dòng gốc; khong nếu log không có lỗi; khong_ro nếu không kết luận được>", ["bi-gai.log"], [])}
 
 
 def cham(loi, logs, suas):
     """Chấm câu trả lời cuối. Tên log viết thiếu đuôi .log vẫn nhận."""
-    ten = lambda x: x.removeprefix("nhat-ky/").removesuffix(".log") + ".log"; kq = {ten(a): b for a, b in re.findall(r"KQ (\S+) (\d+|khong)\b", loi)}; sua = {ten(a): b for a, b in re.findall(r"SUA (\S+) (\S+:\d+)", loi)}
+    ten = lambda x: x.removeprefix("nhat-ky/").removesuffix(".log") + ".log"; kq = {ten(a): b for a, b in re.findall(r"KQ (\S+) (\d+|khong_ro|khong)\b", loi)}; sua = {ten(a): b for a, b in re.findall(r"SUA (\S+) (\S+:\d+)", loi)}
     return {**{f"KQ {k}": kq.get(k) == str(DAP_AN["log"][k] or "khong") for k in logs}, **{f"SUA {k}": sua.get(k) == "{}:{}".format(*DAP_AN["ma"][k]) for k in suas}}
 
 

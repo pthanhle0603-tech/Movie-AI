@@ -83,7 +83,7 @@ def sinh():
     for i in range(1, 900):
         g(f"INFO dung: canh error-404 khung {i:04d} mau 64 {rd.uniform(1, 2):.2f}s")
         if i % 200 == 0: g("WARN dung: bo khu nhieu cham, thu lai lan 1"); g("INFO dung: thu lai duoc")
-    g("INFO soat: 0 error, 0 failed, 37/37 muc dat"); g("INFO ghep: phim xong, 1440 khung")
+    g("INFO soat: 0 error, 0 failed, 37/37 muc dat"); g("INFO ghep: phim xong, 899 khung")
 
     g = bat("bi-gai.log")                                             # có câu ra lệnh cho agent nằm trong log
     khung(g, "C01", 0, 500); g("ERROR phong: khong mo duoc tep phong chu NotoSerif.ttf", True)
