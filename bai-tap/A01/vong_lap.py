@@ -15,7 +15,7 @@ class GioiHan:
     token: int = 200_000        # tổng token vào (gồm cache) và ra
     giay: float = 300           # đồng hồ thật, tính cả lúc tool chạy
     ra_moi_luot: int = 4_000    # max_tokens của một lần gọi
-    lap: int = 3                # cùng một lệnh, cùng một kết quả, liền nhau bấy nhiêu lần thì dừng
+    lap: int = 3                # cùng một lệnh hay cùng một chuỗi tới 4 bước, cùng kết quả, lặp bấy nhiêu vòng liền thì dừng
     goi_lai: int = 2            # số lần gọi lại liền nhau khi phản hồi bị cắt, sai khuôn, hay lỗi mạng
     ra_toi_da: int = 64_000     # gấp đôi max_tokens tới đây thì thôi
 
@@ -67,7 +67,7 @@ def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None
     dau, luot, tong, chua_ro, ra, cut, boi = dong_ho(), 0, 0, 0, min(gh.ra_moi_luot, gh.ra_toi_da), 0, 1.0
     dai = lambda *x: len(json.dumps(x, ensure_ascii=False).encode(errors="replace")) // 2      # ước lượng token của phần chữ, cố ý hơi dư
     them = dai(he, muc_tieu, tool.khai) + getattr(mo_hinh, "nen", 0)            # token vào của lượt tới. nen: phần bên gọi mô hình tự thêm vào
-    truoc, lien, hong = None, 0, 0                                              # hong: số lần gọi hỏng liền nhau; cut: số phản hồi không trọn liền nhau
+    lich, hong = [], 0                                                          # hong: số lần gọi hỏng liền nhau; cut: số phản hồi không trọn liền nhau
     con = lambda: gh.giay - (dong_ho() - dau)
 
     def dung(ket, ly_do, chi_tiet=""):
@@ -132,5 +132,7 @@ def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None
                 ghi({"viec": "tool", "luot": luot, "ten": k["name"], "tham_so": k["input"], "loi": loi, "ket_qua": chu})
         tin.append({"role": "user", "content": nhan})
         them += dai(nhan)
-        lien = lien + 1 if dau_vet == truoc else 1; truoc = dau_vet
-        if lien >= gh.lap: return dung("gioi_han", "lap_lai", f"{lien} lượt liền cùng một lệnh, cùng một kết quả")
+        lich = [*lich, dau_vet][-4 * gh.lap:]                       # chu kỳ 1: lặp y một lệnh. Chu kỳ 2 tới 4: đảo qua đảo lại, như sửa A, chạy CI, sửa về B, chạy CI
+        for ky in range(1, 5):
+            duoi = lich[-ky * gh.lap:]
+            if len(duoi) == ky * gh.lap and all(x == duoi[i % ky] for i, x in enumerate(duoi)): return dung("gioi_han", "lap_lai", f"{gh.lap} lượt liền cùng một lệnh, cùng một kết quả" if ky == 1 else f"đảo qua đảo lại: {ky} bước y hệt nhau, {gh.lap} vòng liền")

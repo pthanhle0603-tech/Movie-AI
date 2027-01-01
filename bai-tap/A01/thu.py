@@ -60,6 +60,10 @@ class Y(Dem):
     def goi(s, *a): s.so += 1; return "y như cũ", False
 k = lan(DongThe(dung_tool("x", q=1)), Y()); dat("lặp: ba lượt liền cùng lệnh cùng kết quả thì dừng", la(k, "gioi_han", "lap_lai") and k["tool"].so == 3)
 k = lan(DongThe(dung_tool("x"), dung_tool("y"), dung_tool("x"), dung_tool("y"), HET), Y()); dat("lặp: xen kẽ hai lệnh thì chưa tính là kẹt", la(k, "xong", "dat"))
+k = lan(DongThe(*[dung_tool(t) for t in "xyxyxy"], HET), Y()); dat("đảo qua đảo lại hai lệnh, ba vòng thì dừng", la(k, "gioi_han", "lap_lai") and k["tool"].so == 6, k["chi_tiet"])
+k = lan(DongThe(*[dung_tool(t, q=q) for t, q in (("sua", 1), ("ci", 0), ("sua", 2), ("ci", 0)) * 3], HET), Y()); dat("sửa qua, chạy CI, sửa lại, chạy CI: ba vòng thì dừng", la(k, "gioi_han", "lap_lai") and k["tool"].so == 12, k["chi_tiet"])
+k = lan(DongThe(*[dung_tool(t) for t in "xyxyxz"], HET), Y()); dat("gần giống đảo qua đảo lại nhưng có bước mới: không dừng oan", la(k, "xong", "dat"))
+k = lan(DongThe(*[dung_tool(t) for t in "xyxyxy"], HET), Dem()); dat("cùng lệnh mà kết quả đổi: không phải kẹt", la(k, "xong", "dat") or k["ly_do"] != "lap_lai", k["ly_do"])
 k = lan(DongThe(HET), dg=lambda g: (False, "đỏ")); dat("lặp: nói xong mãi mà vẫn đỏ thì dừng, không báo xong", la(k, "gioi_han", "lap_lai"))
 k = lan(DongThe(LoiGoi("mạng"), HET)); dat("lỗi mạng một lần: gọi lại được", la(k, "xong", "dat") and k["luot"] == 2)
 k = lan(DongThe(LoiGoi("mạng"))); dat("lỗi mạng mãi: dừng và báo", la(k, "loi", "goi_hong") and k["luot"] == 3)
