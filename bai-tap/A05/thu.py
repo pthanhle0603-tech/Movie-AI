@@ -65,7 +65,7 @@ dat("Bàn đầy thì cất bản lâu không dùng nhất, chừa bản vừa m
 mh.xuong.muc = 0; mh.muc_ban = 1; dat("Một tệp lớn hơn cả bàn vẫn được mở, không mất trắng", "=== ma/ten_tep.py" in chu(mh.soan(mh.tin)))
 
 # 4. Quyết định nằm trong tệp
-nhieu = [doc(t, f"n{i}") for i, t in enumerate(TEP * 6)]
+nhieu = [doc(t, f"n{i}") for i, t in enumerate([TEP[int(c)] for c in "012021102210120201"])]      # không theo chu kỳ, nếu không vòng lặp A01 coi là kẹt và dừng
 g, so, gui, mh = lan(sua("ma/soat.py", CU, MOI, "LÝ DO SỐ 17", "a"), dung_tool("ghi_nho", "b", dieu="ĐIỀU CẦN NHỚ"), *nhieu, HET, tran=1500)
 dat("Hội thoại đã bị cắt thật", len(gui[-1]) < len(mh.tin) and '"vi_sao"' not in chu(gui[-1])); dat("Quyết định và điều ghi nhớ đầu tiên vẫn tới tay mô hình sau khi hội thoại bị cắt", "LÝ DO SỐ 17" in chu(gui[-1]) and "ĐIỀU CẦN NHỚ" in chu(gui[-1]))
 dat("Lời người dùng còn nguyên", DE in gui[-1][0]["content"])
