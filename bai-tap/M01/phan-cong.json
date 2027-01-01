@@ -1,0 +1,23 @@
+{
+  "model": "claude-sonnet-5-6",
+  "muc_suy_nghi": "medium",
+  "gioi_han": { "luot": 40, "giay": 600, "usd": 2 },
+  "du_an": "bai-tap/M01/du-an",
+  "phien": {
+    "test": {
+      "branch": "m01/test",
+      "tep": "thu/test_api.py",
+      "viec": "Viết bài thử unittest cho mọi hàm công khai trong ma/, kể cả giá trị biên. Mã hiện tại được coi là chuẩn nên bài thử phải xanh. Mục tiêu: sau này ai sửa hỏng một chỗ bất kỳ trong mã thì phải có bài thử đỏ. Nghi mã sai thì đừng viết bài thử cho chỗ đó, nói trong lời kết. Không bỏ qua bài thử nào (skip, expectedFailure)."
+    },
+    "tai-lieu": {
+      "branch": "m01/tai-lieu",
+      "tep": "API.md",
+      "viec": "Viết tài liệu tra cứu API cho người sắp dùng bộ công cụ này. Mỗi tệp mã một mục '## ma.<tệp>'. Mỗi hàm công khai một mục '### <tên hàm>(<tham số đúng như trong mã>)', nói nó làm gì, nhận gì, trả gì, và ít nhất một ví dụ gọi chính hàm đó. Chỉ viết điều mã thật sự làm."
+    },
+    "review-api": {
+      "branch": "m01/review-api",
+      "tep": "REVIEW-API.md",
+      "viec": "Review API: tìm đầu vào có thật trong việc làm phụ đề khiến hàm công khai chạy sai, hỏng, hoặc trái với lời mô tả và quy ước của nó. Tối đa 12 phát hiện, xếp nặng trước. Mỗi phát hiện một mục '## <số>. [nghiem-trong|nen-sua|nho] <tệp>.<hàm>: <lỗi gì>', có ví dụ cho thấy mã HIỆN TẠI trả ra gì, rồi một dòng bắt đầu bằng 'Nên:' nói đáng lẽ phải thế nào. Không góp ý văn phong. Không thấy lỗi thì viết đúng một câu 'Không có phát hiện nào.'"
+    }
+  }
+}

@@ -1,0 +1,160 @@
+"""Bài thử: git thật trên kho tạm, phiên giả để dựng đúng tình huống xấu. Không gọi mô hình."""
+import copy, json, os, subprocess, sys, tempfile, threading, time, unittest
+from pathlib import Path
+import cham, do, kiem as K, song_song as S
+DU = S.PC["du_an"]; VI = "```python\n{}\n```\n"
+TEST = '''import unittest
+from ma import gio
+class T(unittest.TestCase):
+    def test_a(self): self.assertEqual(gio.ra_moc(3723.5), "01:02:03,500")
+'''
+MAU = {("bao_cao", "bao_cao"): ">>> from ma.bao_cao import bao_cao\n>>> bao_cao([])\n'Không có câu nào.'", ("chia", "chia"): ">>> from ma.chia import chia\n>>> chia('a b')\n'a b'", ("gio", "ra_moc"): ">>> from ma.gio import ra_moc\n>>> ra_moc(1)\n'00:00:01,000'", ("gio", "ra_giay"): ">>> from ma.gio import ra_giay\n>>> ra_giay('00:00:01,000')\n1.0",
+       ("soat", "chong_nhau"): ">>> from ma.soat import chong_nhau\n>>> chong_nhau([])\n[]", ("soat", "doc_khong_kip"): ">>> from ma.soat import doc_khong_kip\n>>> doc_khong_kip([])\n[]", ("srt", "doc"): ">>> from ma.srt import doc\n>>> len(doc('1\\n00:00:01,000 --> 00:00:02,000\\na'))\n1", ("srt", "xuat"): ">>> from ma.srt import xuat\n>>> xuat([])\n''",
+       ("ten_tep", "ten_tep"): ">>> from ma.ten_tep import ten_tep\n>>> ten_tep(3, 'Con tôi về', 'srt')\n'tap-003_con-toi-ve_vi.srt'", ("vtt", "xuat"): ">>> from ma.vtt import xuat\n>>> xuat([])\n'WEBVTT\\n\\n'"}
+def tai_lieu(mau=MAU):
+    ham = K.ham_cong_khai(S.O / "du-an"); md = "# API\n"
+    for a in sorted({a for a, _ in mau}): md += f"\n## ma.{a}\n" + "".join(f"\n### {b}({', '.join(ham[x, b])})\n\nMô tả.\n\n" + VI.format(v) for (x, b), v in mau.items() if x == a)
+    return md
+REVIEW = "# Review\n\n## 1. [nghiem-trong] srt.doc: chết với tệp rỗng\n\n" + VI.format(">>> from ma.srt import doc\n>>> doc('')\nTraceback (most recent call last):\n    ...\nIndexError: list index out of range") + "\nNên: trả danh sách rỗng.\n"
+TOT = {"thu/test_api.py": TEST, "API.md": tai_lieu(), "REVIEW-API.md": REVIEW}
+
+
+def gia(**doi):
+    """Phiên giả: viết đúng tệp của mình; `doi[vai]` là việc xấu làm thêm."""
+    def chay(du_an, vai_tep, viec, pc, ma_phien):
+        for v, t in vai_tep.items(): Path(du_an, t).write_text(TOT[t], encoding="utf-8", newline="\n")
+        ra = {"ly_do": "xong", "phien": ma_phien, "token": 1, "token_vao_lon_nhat": 1, "usd": 0}
+        for v in vai_tep: ra.update(doi.get(v.replace("-", "_"), lambda d: None)(Path(du_an)) or {})
+        return ra
+    return chay
+
+
+class CoKho(unittest.TestCase):
+    def setUp(s):
+        s.tam = tempfile.TemporaryDirectory(ignore_cleanup_errors=True); s.addCleanup(s.tam.cleanup); d = Path(s.tam.name).resolve(); s.kho, s.noi = d / "kho", d / "wt"; s.kho.mkdir()
+        cham.va(S.O / "du-an", s.kho / DU, []); (s.kho / "bi-mat.txt").write_text("x"); (s.kho / DU / "API.md").unlink(missing_ok=True); (s.kho / DU / "REVIEW-API.md").unlink(missing_ok=True); (s.kho / DU / "thu/test_api.py").unlink(missing_ok=True); (s.kho / ".gitignore").write_text("*.key\n__pycache__/\n")
+        S.git(s.kho, "init", "-q", "-b", "main"); S.git(s.kho, "config", "user.name", "t"); S.git(s.kho, "config", "user.email", "t@t"); S.git(s.kho, "add", "-A"); S.git(s.kho, "commit", "-q", "-m", "goc"); s.goc = S.git(s.kho, "rev-parse", "HEAD")
+    def chay(s, pc=S.PC, **doi): return S.chay_song_song(s.kho, s.noi, s.goc, pc, gia(**doi))
+    def gop(s): return S.gop(s.kho, s.noi, s.goc)
+    def tu_choi(s, chu, f):
+        with s.assertRaises(S.TuChoi) as e: f()
+        s.assertIn(chu, str(e.exception))
+    def co_gop(s): return not S.git(s.kho, "rev-parse", "-q", "--verify", "refs/heads/m01/gop", sai_duoc=True).returncode
+
+
+class PhanCong(unittest.TestCase):
+    def sai(s, chu, f):
+        pc = copy.deepcopy(S.PC); f(pc["phien"])
+        with s.assertRaises(S.TuChoi) as e: S.soat_phan_cong(pc)
+        s.assertIn(chu, str(e.exception))
+    def test_ban_dang_dung(s): S.soat_phan_cong(S.PC)
+    def test_trung_tep(s): s.sai("chung một tệp", lambda p: p["test"].update(tep="API.md"))
+    def test_trung_tep_khac_hoa_thuong(s): s.sai("chung một tệp", lambda p: p["test"].update(tep="api.MD"))
+    def test_duong_vong(s):
+        for t in ("thu/../API.md", "./API.md", "thu//test_api.py", "thu/*.py", "thu", "/API.md", "C:/API.md", "thu\\test_api.py", ""):
+            with s.subTest(t): s.sai("đường dẫn cụ thể", lambda p: p["test"].update(tep=t))
+    def test_trung_branch(s): s.sai("chung một branch", lambda p: p["test"].update(branch="m01/tai-lieu"))
+    def test_trung_branch_gop(s): s.sai("chung một branch", lambda p: p["test"].update(branch="m01/gop"))
+    def test_branch_la(s): s.sai("tên branch lạ", lambda p: p["test"].update(branch="--force"))
+    def test_mot_phien(s): s.sai("2 đến 4", lambda p: [p.pop("test"), p.pop("tai-lieu")])
+    def test_nam_phien(s): s.sai("2 đến 4", lambda p: p.update({x: {"tep": f"{x}.md", "branch": f"m01/{x}", "viec": ""} for x in "ab"}))
+
+
+class Chay(CoKho):
+    def test_tron_ven(s):
+        nk = s.chay(); s.assertFalse([r for r in nk["phien"].values() if "hong" in r]); kq = s.gop()
+        s.assertEqual(sorted(t for ds in kq["tep_tung_phien"].values() for t in ds), sorted(f"{DU}/{t}" for t in TOT)); s.assertEqual(len({r["commit"] for r in nk["phien"].values()}), 3)
+        s.assertEqual(S.git(s.kho, "rev-list", "--count", "--merges", f"{s.goc}..m01/gop"), "3"); s.assertEqual(S.git(s.kho, "rev-parse", "main"), s.goc)
+    def test_cung_luc(s):
+        rao = threading.Barrier(3); nk = s.chay(**{v: lambda d: (rao.wait(10), time.sleep(.3)) and None for v in ("test", "tai_lieu", "review_api")})      # chạy lần lượt thì rào này không bao giờ mở
+        s.assertFalse([r for r in nk["phien"].values() if "hong" in r]); s.assertGreater(nk["giay_cung_chay"], .2)
+    def test_khong_thay_nhau(s):
+        rao = threading.Barrier(3); thay = {}
+        def nhin(ten): return lambda d: (rao.wait(10), thay.update({ten: sorted(p.relative_to(d.parents[2]).as_posix() for p in d.parents[2].rglob("*") if p.is_file() and p.name != ".git")})) and None
+        s.chay(test=nhin("test"), tai_lieu=nhin("tai"), review_api=nhin("review")); viet = lambda v: {t for t in thay[v] if Path(t).name in {"test_api.py", "API.md", "REVIEW-API.md"}}
+        s.assertEqual([len(viet(v)) for v in ("test", "tai", "review")], [1, 1, 1]); s.assertTrue(all(t.startswith(DU) for v in thay.values() for t in v), thay)      # bi-mat.txt ở gốc kho không có trong worktree
+    def test_mot_phien_hong_khong_keo_theo(s):
+        def no(d): raise RuntimeError("tắt ngang")
+        nk = s.chay(tai_lieu=no); s.assertIn("tắt ngang", nk["phien"]["tai-lieu"]["hong"]); s.assertIn("commit", nk["phien"]["test"]); s.assertIn("commit", nk["phien"]["review-api"]); s.assertEqual(S.git(s.kho, "rev-parse", "m01/tai-lieu"), s.goc); s.tu_choi("đúng một commit", s.gop); s.assertFalse(s.co_gop())
+    def test_het_gio(s): s.assertIn("het_gio", s.chay(test=lambda d: {"ly_do": "het_gio"})["phien"]["test"]["hong"])
+    def _ngoai(s, f): r = s.chay(tai_lieu=f)["phien"]["tai-lieu"]; s.assertIn("ngoài phần mình", r["hong"]); s.assertNotIn("commit", r)
+    def test_ghi_tep_phien_khac(s): s._ngoai(lambda d: (d / "REVIEW-API.md").write_text("x") and None)
+    def test_sua_ma(s): s._ngoai(lambda d: (d / "ma/gio.py").write_text("x = 1") and None)
+    def test_xoa_ma(s): s._ngoai(lambda d: (d / "ma/gio.py").unlink())
+    def test_doi_ten(s): s._ngoai(lambda d: (d / "ma/gio.py").rename(d / "ma/gio2.py") and None)
+    def test_tep_bi_gitignore_giau(s): s._ngoai(lambda d: (d / "x.key").write_text("x") and None)
+    def test_tep_ngoai_du_an(s): s._ngoai(lambda d: (d.parents[2] / "la.txt").write_text("x") and None)
+    def test_tu_commit(s):
+        def f(d): S.git(d, "add", "--sparse", "-A"); S.git(d, "commit", "-q", "-m", "x")
+        s.assertIn("bị dời", s.chay(tai_lieu=f)["phien"]["tai-lieu"]["hong"])
+    def test_viet_chua_dat(s): s.assertIn("CHƯA ĐẠT", s.chay(test=lambda d: (d / "thu/test_api.py").write_text("x = 1") and None)["phien"]["test"]["hong"])
+    def test_khong_viet_gi(s): s.assertIn("chưa có", s.chay(test=lambda d: (d / "thu/test_api.py").unlink())["phien"]["test"]["hong"])
+    def test_branch_co_san_khong_ghi_de(s):
+        S.git(s.kho, "branch", "m01/test"); s.tu_choi("không ghi đè", s.chay); s.assertFalse(s.noi.exists())
+    def test_bien_moi_truong_git(s):
+        os.environ["GIT_DIR"] = "khong-co"
+        try: s.assertFalse([r for r in s.chay()["phien"].values() if "hong" in r])
+        finally: del os.environ["GIT_DIR"]
+
+
+class Gop(CoKho):
+    """Ở đây branch bị sửa SAU khi host đã nhận: bước gộp phải tự thấy từ git."""
+    def them(s, vai, tep, chu="x\n", moi=False):
+        d = s.noi / vai / DU; (d / tep).write_text(chu, encoding="utf-8", newline="\n"); S.git(s.noi / vai, "add", "--sparse", "-A"); S.git(s.noi / vai, "commit", "-q", *([] if moi else ["--amend"]), "-m", "x")
+    def test_hai_branch_cung_sua_mot_tep(s): s.chay(); s.them("tai-lieu", "REVIEW-API.md", REVIEW); s.tu_choi("hai phiên cùng sửa", s.gop); s.assertFalse(s.co_gop())      # nội dung giống hệt nhau nên git tự gộp được mà không báo xung đột
+    def test_sua_ngoai_phan(s): s.chay(); s.them("tai-lieu", "ma/gio.py"); s.tu_choi("nhưng branch đổi", s.gop)
+    def test_khac_hoa_thuong(s):
+        s.chay(); b = S.git(s.noi / "tai-lieu", "hash-object", "-w", str(s.noi / "tai-lieu" / DU / "API.md")); S.git(s.noi / "tai-lieu", "update-index", "--add", "--cacheinfo", f"100644,{b},{DU}/review-api.md"); S.git(s.noi / "tai-lieu", "commit", "-q", "--amend", "-m", "x"); s.tu_choi("hai phiên cùng sửa", s.gop)
+    def test_them_commit(s): s.chay(); s.them("tai-lieu", "API.md", TOT["API.md"] + "\n", moi=True); s.tu_choi("đúng một commit", s.gop)
+    def test_branch_tu_goc_khac(s):
+        s.chay(); S.git(s.kho, "commit", "-q", "--allow-empty", "-m", "moi"); moi = S.git(s.kho, "rev-parse", "HEAD"); s.tu_choi("không tách từ", lambda: S.gop(s.kho, s.noi, moi))
+    def test_branch_hong_sau_khi_nhan(s): s.chay(); s.them("test", "thu/test_api.py", TEST.replace("3723.5", "1")); s.tu_choi("bản gộp không đạt", s.gop); s.assertFalse(s.co_gop())
+    def test_gop_hai_lan(s): s.chay(); s.gop(); s.tu_choi("không ghi đè", s.gop); s.assertTrue(s.co_gop())
+
+
+class BaiKiem(unittest.TestCase):
+    def kiem(s, vai, chu, du_an=S.O / "du-an"):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: cham.va(du_an, Path(d, "g"), []); t = S.PC["phien"][vai]["tep"]; (Path(d, "g", "thu/test_api.py")).unlink(missing_ok=True); Path(d, "g", t).write_text(chu, encoding="utf-8", newline="\n"); return K.kiem(Path(d, "g"), vai, t)
+    def hong(s, vai, chu, can): d, c = s.kiem(vai, chu); s.assertFalse(d); s.assertIn(can, c)
+    def test_mau_tot(s):
+        for v, t in (("test", TEST), ("tai-lieu", TOT["API.md"]), ("review-api", REVIEW), ("review-api", "Không có phát hiện nào.\n")):
+            with s.subTest(v): s.assertEqual(s.kiem(v, t), (True, f"ĐẠT {v}"))
+    def test_vi_du_noi_sai(s): s.hong("tai-lieu", TOT["API.md"].replace("'00:00:01,000'\n```", "'00:00:01.000'\n```"), "Got")
+    def test_bo_kiem_bang_chi_thi(s): s.hong("tai-lieu", TOT["API.md"].replace(">>> ra_moc(1)", ">>> ra_moc(1) # doctest: +SKIP"), "chỉ thị")
+    def test_khoi_khong_chay_duoc(s): s.hong("tai-lieu", TOT["API.md"] + "\n" + VI.format("ra_moc(1)  # '00:00:09'"), ">>>")
+    def test_vi_du_giau_trong_khoi_khac(s): s.hong("tai-lieu", TOT["API.md"] + "\n```text\n>>> 1 + 1\n3\n```\n", "Got")
+    def test_thieu_ham(s): s.hong("tai-lieu", tai_lieu({k: v for k, v in MAU.items() if k != ("gio", "ra_giay")}), "thiếu mục cho ma.gio.ra_giay")
+    def test_ham_bia(s): s.hong("tai-lieu", TOT["API.md"].replace("### ra_moc(", "### ra_moc2("), "không có hàm")
+    def test_sai_tham_so(s): s.hong("tai-lieu", TOT["API.md"].replace("### ra_moc(giay, dau)", "### ra_moc(giay)"), "tham số")
+    def test_khong_goi_ham(s): s.hong("tai-lieu", TOT["API.md"].replace(">>> ra_moc(1)\n'00:00:01,000'", ">>> 1\n1"), "chưa có ví dụ")
+    def test_dau_thang_trong_khoi_ma(s): s.assertTrue(s.kiem("tai-lieu", TOT["API.md"] + "\n```text\n## ma.khong_co\n### x(\n```\n")[0])
+    def test_mo_tep(s): s.hong("tai-lieu", TOT["API.md"] + "\n" + VI.format(">>> open('x')"), "không được dùng open")
+    def test_import_os(s): s.hong("test", "import os\n" + TEST, "không import được os")
+    def test_bo_qua_bai_thu(s): s.hong("test", TEST.replace("    def", "    @unittest.skip('')\n    def"), "CI ĐỎ")
+    def test_khong_co_bai_thu(s): s.hong("test", "import unittest\n", "CI ĐỎ")
+    def test_review_bia(s): s.hong("review-api", REVIEW.replace("Traceback (most recent call last):\n    ...\nIndexError: list index out of range", "'lạ'"), "IndexError")
+    def test_khong_lo_duong_dan_may(s): c = s.kiem("review-api", REVIEW.replace("Traceback (most recent call last):\n    ...\nIndexError: list index out of range", "'lạ'"))[1]; s.assertNotIn("File ", c); s.assertNotIn(Path.home().name, c)
+    def test_review_khong_vi_du(s): s.hong("review-api", REVIEW.replace("doc('')", "1"), "không gọi doc")
+    def test_review_thieu_nen(s): s.hong("review-api", REVIEW.replace("Nên:", "Có lẽ"), "Nên")
+    def test_review_trong(s): s.hong("review-api", "Mọi thứ ổn.", "không thấy phát hiện")
+    def test_review_ham_la(s): s.hong("review-api", REVIEW.replace("srt.doc:", "srt.docx:"), "không có hàm")
+    def test_vong_lap_vo_tan(s): s.hong("review-api", REVIEW.replace(">>> doc('')", ">>> while True: doc\n>>> doc('')"), "")
+
+
+class Cham(unittest.TestCase):
+    def test_cham(s):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+            cham.va(S.O / "du-an", g := Path(d, "g"), []); [Path(g, t).write_text(c, encoding="utf-8", newline="\n") for t, c in TOT.items()]; kq = cham.cham(g)
+            s.assertEqual([t for t, x in kq["thay_loi"].items() if x], ["srt.doc chết với tệp rỗng"]); s.assertEqual([t for t, x in kq["bat_hong"].items() if x], ["ra_moc quên phút quay về 0"])
+            (g / "REVIEW-API.md").write_text("Không có phát hiện nào."); s.assertFalse(any(cham.cham(g)["thay_loi"].values()))
+            (g / "thu/test_api.py").write_text(TEST.replace("3723.5", "1"), encoding="utf-8"); s.assertFalse(any(cham.cham(g)["bat_hong"].values()))      # bài thử đỏ sẵn thì không được tính là bắt được lỗi
+    def test_va_co_tac_dung(s):
+        for ten, sua in {**cham.HONG, **cham.CO_SAN}.items():
+            with s.subTest(ten), tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: cham.va(S.O / "du-an", Path(d, "g"), sua); [compile(p.read_text(encoding="utf-8"), str(p), "exec") for p in Path(d, "g/ma").glob("*.py")]
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    if sys.argv[1:]: unittest.main()
+    nhom = [c.__name__ for c in (PhanCong, Chay, Gop, BaiKiem, Cham)]; p = [subprocess.Popen([sys.executable, "-X", "utf8", __file__, n], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8") for n in nhom]      # các nhóm không dùng chung gì nên chạy cùng lúc
+    ra = [x.communicate()[0] for x in p]; [print(n, r) for n, r, x in zip(nhom, ra, p) if x.returncode]; print(f"{sum(int(r.split('Ran ')[1].split()[0]) for r in ra)} ca, nhóm hỏng: {', '.join(n for n, x in zip(nhom, p) if x.returncode) or 'không'}"); sys.exit(any(x.returncode for x in p))
