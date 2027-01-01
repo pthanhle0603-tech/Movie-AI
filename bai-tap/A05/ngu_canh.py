@@ -17,7 +17,7 @@ def uoc(*x): return len(json.dumps(x, ensure_ascii=False).encode()) // 2      # 
 class SoTay:
     """Nằm ngoài dự án, agent không sửa trực tiếp được. Host ghi, không phải chờ mô hình nhớ ra mà ghi."""
     def __init__(s, tep, yeu_cau=None):
-        s.tep = Path(tep)
+        s.tep = Path(tep); s.co_san = s.tep.exists()      # sổ có từ trước phiên này
         if not s.tep.exists(): s._ghi({"yeu_cau": yeu_cau, "quyet_dinh": [], "ghi_nho": [], "ci": "chưa chạy"})
         elif yeu_cau is not None and s.doc()["yeu_cau"] != yeu_cau: raise ValueError(f"{s.tep.name} là sổ của một việc khác, không ghi đè")
     def doc(s): return json.loads(s.tep.read_text(encoding="utf-8"))
@@ -31,24 +31,27 @@ class SoTay:
 class XuongNho(XuongCI):
     """Xưởng của A01, thêm: sửa tệp phải nói vì sao, và host ghi lý do đó vào sổ ngay khi sửa được. Có quy_uoc thì thêm tool đọc quy ước."""
     def __init__(s, goc, so, quy_uoc=None):
-        super().__init__(goc); s.so, s.quy_uoc, s.dang_mo, s.log, s.sua_sau = so, quy_uoc or {}, [], "", 0; sua = next(k for k in s.khai if k["name"] == "sua_tep"); sua["input_schema"] = copy.deepcopy(sua["input_schema"])
-        sua["input_schema"]["properties"]["vi_sao"] = {"type": "string", "description": "một câu: sai gì, sửa theo quy tắc nào. Được ghi vào sổ"}; sua["input_schema"]["required"].append("vi_sao")
+        super().__init__(goc); s.so, s.quy_uoc, s.dang_mo, s.log, s.sua_sau, s.bam_luc_ci = so, quy_uoc or {}, [], "", 0, None; sua = next(k for k in s.khai if k["name"] == "sua_tep"); sua["input_schema"] = copy.deepcopy(sua["input_schema"])
+        sua["input_schema"]["properties"]["vi_sao"] = {"type": "string", "minLength": 5, "maxLength": 300, "pattern": r"\S", "description": "một câu: sai gì, sửa theo quy tắc nào. Được ghi vào sổ"}; sua["input_schema"]["required"].append("vi_sao")
         if s.quy_uoc: s.khai.append({"name": "doc_quy_uoc", "description": "Đọc cả một bản quy ước trong mục lục.", "input_schema": {**_k(ten=""), "properties": {"ten": {"enum": sorted(s.quy_uoc)}}}})
         s.khai.append({"name": "ghi_nho", "description": "Ghi vào sổ một quy tắc hay con số sẽ cần lại, trước khi nó trôi khỏi hội thoại.", "input_schema": _k(dieu="một câu, đủ để dùng mà không cần đọc lại nguồn")})
+    def bam_ma(s): return hash(tuple((t, (s.goc / t).read_bytes()) for t in sorted(s.ma | s.bai)))
     def mo(s, ten): s.dang_mo = [x for x in s.dang_mo if x != ten] + [ten]
     def ban(s, muc):
         """Nội dung đang mở, bản mới nhất trên đĩa, trong mức token cho phép. Vượt mức thì cất bản lâu không dùng nhất, nhưng luôn chừa bản vừa mở."""
         doc = lambda x: s.quy_uoc[x] if x in s.quy_uoc else (s.goc / x).read_text(encoding="utf-8")
         while len(s.dang_mo) > 1 and sum(uoc(doc(x)) for x in s.dang_mo) > muc: s.dang_mo.pop(0)
-        return "\n\n".join(x for x in ("ĐANG MỞ, nội dung hiện tại, không cần đọc lại:" + "".join(f"\n=== {x}\n{doc(x)}" for x in s.dang_mo) if s.dang_mo else "", ("LOG CI GẦN NHẤT, chạy SAU lần sửa cuối, còn đúng với mã hiện tại:\n" if not s.sua_sau else f"LOG CI GẦN NHẤT, đã cũ, sau log này đã sửa {s.sua_sau} chỗ:\n") + s.log if s.log else "") if x)
+        return "\n\n".join(x for x in ("ĐANG MỞ, nội dung hiện tại, không cần đọc lại:" + "".join(f"\n=== {x}\n{doc(x)}" for x in s.dang_mo) if s.dang_mo else "", (f"LOG CI GẦN NHẤT, đã cũ, sau log này đã sửa {s.sua_sau} chỗ:\n" if s.sua_sau else "LOG CI GẦN NHẤT, đã cũ, sau log này có người khác đổi tệp:\n" if s.log and s.bam_ma() != s.bam_luc_ci else "LOG CI GẦN NHẤT, chạy SAU lần sửa cuối, còn đúng với mã hiện tại:\n") + s.log if s.log else "") if x)
     def goi(s, ten, ts, giay):
-        if ten == "ghi_nho" and isinstance(ts.get("dieu"), str) and set(ts) == {"dieu"}: s.so.them("ghi_nho", ts["dieu"][:400]); return "Đã ghi.", False
+        if ten == "ghi_nho" and isinstance(ts.get("dieu"), str) and set(ts) == {"dieu"}: 
+            if not 5 <= len(ts["dieu"].strip()) <= 400: return json.dumps({"loi": [{"truong": "dieu", "loai": "do_dai", "can": f"từ 5 đến 400 ký tự, đang {len(ts['dieu'].strip())}"}], "goi_lai": True, "lam_tiep": "Chưa ghi gì. Viết lại cho vừa rồi gọi lại."}, ensure_ascii=False), True
+            s.so.them("ghi_nho", ts["dieu"].strip()); return "Đã ghi.", False
         if ten == "doc_quy_uoc" and ts.get("ten") in s.quy_uoc and set(ts) == {"ten"}: s.mo(ts["ten"]); return s.quy_uoc[ts["ten"]], False
         chu, loi = super().goi(ten, ts, giay)
         if ten in ("doc_tep", "sua_tep") and not loi: s.mo(ts["duong_dan"])
-        if ten == "chay_ci" and not loi: s.log, s.sua_sau = chu, 0
+        if ten == "chay_ci" and not loi: s.log, s.sua_sau, s.bam_luc_ci = chu, 0, s.bam_ma()
         if ten == "sua_tep" and not loi: s.sua_sau += 1
-        if ten == "sua_tep" and not loi: s.so.them("quyet_dinh", {"tep": ts["duong_dan"], "vi_sao": ts["vi_sao"][:300]}); s.so.them("ci", "chưa chạy lại từ lần sửa cuối")
+        if ten == "sua_tep" and not loi: s.so.them("quyet_dinh", {"tep": ts["duong_dan"], "vi_sao": ts["vi_sao"]}); s.so.them("ci", "chưa chạy lại từ lần sửa cuối")
         if ten == "chay_ci" and not loi: s.so.them("ci", tom_ci(chu))
         return chu, loi
 
@@ -72,10 +75,14 @@ def don(tin, dang_mo=(), giu=1, giu_luot=3, tran=2_500, cat=True):
         if ten == "chay_ci": vi = "đã có log mới hơn" if "chay_ci" in sau else "xem phần LOG CI GẦN NHẤT"
         moi = (k["content"].split("\n")[0][:60] + "\n" if ten == "chay_ci" else "") + f"[đã bỏ {len(k['content'])} ký tự: {vi}]"      # log CI giữ dòng kết luận XANH hay ĐỎ
         if vi and uoc(moi) < uoc(k["content"]): k["content"] = moi
+    hong = {k["tool_use_id"] for k, _, _ in ds if k.get("is_error")}
     for t in tin[1:-2 * giu]:                                        # đoạn cũ và mới trong lệnh sửa đã xong: nội dung thật nằm trong tệp
         for k in t["content"] if isinstance(t["content"], list) else []:
-            if k["type"] == "tool_use" and k["name"] == "sua_tep": k["input"] = {a: b if a not in ("cu", "moi") or len(b) < 60 else f"[{len(b)} ký tự, xem trong tệp]" for a, b in k["input"].items()}
-    if cat and uoc(tin) > tran and len(tin) > 1 + 2 * giu_luot: tin[1:-2 * giu_luot] = []      # luôn bỏ theo cặp gọi và trả lời, không để kết quả mồ côi
+            if k["type"] == "tool_use" and k["name"] == "sua_tep" and k["id"] not in hong: k["input"] = {a: b if a not in ("cu", "moi") or len(b) < 60 else f"[{len(b)} ký tự, đã áp dụng]" for a, b in k["input"].items()}
+    if cat and uoc(tin) > tran and len(tin) > 1 + 2 * giu_luot:
+        tu = len(tin) - 2 * giu_luot
+        while tu > 1 and tin[tu]["role"] != "assistant": tu -= 1      # phần giữ lại phải bắt đầu bằng lời mô hình, nếu không thì kết quả tool đứng đầu bị mồ côi (tin của host có thể xen vào làm lệch cặp)
+        tin[1:tu] = []
     return tin
 
 
@@ -83,7 +90,7 @@ class GonGang:
     """Bọc một mô hình: dọn hội thoại, chèn bàn làm việc và sổ tay trước mỗi lần gọi. xuong=None thì để nguyên, chỉ đo. co_so=False thì không chèn sổ."""
     def __init__(s, mo_hinh, xuong=None, co_so=True, muc_ban=5_000, **kw): s.mh, s.xuong, s.co_so, s.muc_ban, s.kw, s.nk = mo_hinh, xuong, co_so, muc_ban, kw, []; s.nen = getattr(mo_hinh, "nen", 0); s.ten = mo_hinh.ten
     def soan(s, tin):
-        if not s.xuong or len(tin) == 1 and not s.xuong.so.doc()["quyet_dinh"]: return tin      # lượt đầu của việc mới thì đề bài đã đủ; phiên mở lại thì phải có sổ
+        if not s.xuong or len(tin) == 1 and not s.xuong.so.co_san: return tin      # lượt đầu của việc mới thì đề bài đã đủ; phiên mở lại thì phải có sổ
         ban = s.xuong.ban(s.muc_ban); them = [x for x in (ban, s.co_so and s.xuong.so.chu()) if x]
         return [*don(tin, s.xuong.dang_mo, **s.kw), {"role": "user", "content": "\n\n".join(them)}] if them else don(tin, **s.kw)
     def goi(s, he, tin, khai, ra, giay):

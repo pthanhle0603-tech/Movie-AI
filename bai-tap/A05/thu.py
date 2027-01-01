@@ -30,11 +30,13 @@ for _ in range(3000):
     for i in range(rd.randint(0, 25)):
         t = rd.choice(["doc_tep", "sua_tep", "chay_ci", "doc_quy_uoc", "liet_ke"]); ts = {"doc_tep": {"duong_dan": rd.choice(TEP)}, "sua_tep": {"duong_dan": rd.choice(TEP), "cu": "x" * rd.randint(1, 200), "moi": "y" * rd.randint(1, 200), "vi_sao": "v"}, "doc_quy_uoc": {"ten": "ten-tep"}}.get(t, {})
         tin += [{"role": "assistant", "content": [{"type": "tool_use", "id": f"g{i}", "name": t, "input": ts}]}, {"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"g{i}", "content": "n" * rd.randint(1, 3000), "is_error": rd.random() < .2}]}]
+        if rd.random() < .1: tin.append({"role": "user", "content": f"host nhắc {i}"})      # vòng lặp có lúc chèn tin của host, làm lệch cặp
     truoc = chu(tin); r = don(tin, rd.sample(TEP, rd.randint(0, 3)), giu=rd.randint(1, 3), giu_luot=rd.randint(1, 5), tran=rd.randint(500, 9000)); lech += chu(tin) != truoc
     cho = None; hong += r[0] != tin[0] or uoc(r) > uoc(tin)
-    for i, m in enumerate(r[1:]):
-        k = m["content"][0]; hong += m["role"] != ("user" if i % 2 else "assistant") or (k["type"] == "tool_use" and cho is not None) or (k["type"] == "tool_result" and k["tool_use_id"] != cho); cho = k["id"] if k["type"] == "tool_use" else None
-    hong += cho is not None or len(tin) > 1 and r[-1]["content"][0]["tool_use_id"] != tin[-1]["content"][0]["tool_use_id"]
+    for m in r[1:]:
+        if isinstance(m["content"], str): hong += cho is not None; continue
+        k = m["content"][0]; hong += m["role"] != ("user" if k["type"] == "tool_result" else "assistant") or (k["type"] == "tool_use" and cho is not None) or (k["type"] == "tool_result" and k["tool_use_id"] != cho); cho = k["id"] if k["type"] == "tool_use" else None
+    hong += cho is not None or len(tin) > 1 and r[-1] != tin[-1] and r[-1]["content"][0].get("tool_use_id") != tin[-1]["content"][0].get("tool_use_id")
 dat("3000 hội thoại ngẫu nhiên: mỗi kết quả vẫn đi sau đúng lệnh gọi của nó, đề bài và lượt cuối còn nguyên, không bao giờ dài ra", not hong, f"{hong} sai")
 dat("Bản gốc trong nhật ký không bị đụng", not lech)
 loi = [{"role": "user", "content": DE}, *[m for i in range(2) for m in ({"role": "assistant", "content": [{"type": "tool_use", "id": f"a{i}", "name": "doc_tep", "input": {"duong_dan": "ma/x.py"}}]}, {"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"a{i}", "content": "KHÔNG CÓ TỆP NÀY " * 20, "is_error": True}]})]]
@@ -72,6 +74,10 @@ g5, so5, gui5, _ = lan(doc("../so-tay.json", "a"), dung_tool("sua_tep", "b", duo
 try: SoTay(so.tep, "việc khác"); dat("Không ghi đè sổ của việc khác", False)
 except ValueError: dat("Không ghi đè sổ của việc khác", True)
 _, so6, gui6, _ = lan(sua("ma/soat.py", CU, MOI, "RIÊNG TRONG SỔ", "a"), *nhieu, HET, tran=1500, co_so=False); dat("Đối chứng: bỏ sổ thì quyết định đầu tiên biến mất khỏi ngữ cảnh", "RIÊNG TRONG SỔ" not in chu(gui6[-1]) and so6.doc()["quyet_dinh"])
+_, _, gui7, _ = lan(dung_tool("ghi_nho", "a", dieu="CHỈ CÓ GHI NHỚ"), HET, d=(t7 := tempfile.mkdtemp())); _, _, gui8, _ = lan(HET, d=t7, moi=False); dat("Phiên trước chỉ ghi nhớ, chưa sửa gì: phiên mới vẫn thấy sổ ngay lượt đầu", "CHỈ CÓ GHI NHỚ" in chu(gui8[0]))
+g9, so9, gui9, _ = lan(sua("ma/soat.py", CU, MOI, "    ", "a"), sua("ma/soat.py", CU, MOI, "d" * 301, "b"), dung_tool("ghi_nho", "c", dieu="  "), dung_tool("ghi_nho", "d", dieu="e" * 401), HET); dat("Lý do trống hay quá dài thì bị trả lại, không ghi cụt vào sổ", chu(gui9[-1]).count('"is_error": true') == 4 and not so9.doc()["quyet_dinh"] and not so9.doc()["ghi_nho"] and CU in (g9 / "ma/soat.py").read_text(encoding="utf-8"))
+g, so, gui, mh = lan(ci("a"), HET); a = chu(mh.soan(mh.tin)); (g / "ma/gio.py").write_text("DOI = 1\n", encoding="utf-8"); b = chu(mh.soan(mh.tin)); dat("Tệp bị đổi từ ngoài sau khi chạy CI thì log không còn được gọi là còn đúng", "còn đúng với mã" in a and "còn đúng với mã" not in b and "đã cũ" in b)
+hut = [{"role": "user", "content": DE}, *[m for i, e in enumerate((True, False, False)) for m in ({"role": "assistant", "content": [{"type": "tool_use", "id": f"s{i}", "name": "sua_tep", "input": {"duong_dan": "ma/x.py", "cu": "x" * 90, "moi": "y" * 90, "vi_sao": "v"}}]}, {"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"s{i}", "content": "k", "is_error": e}]})]]; r = don(hut); dat("Lệnh sửa hụt giữ nguyên đoạn đã thử, chỉ lệnh sửa được mới rút gọn", "x" * 90 in chu(r[1]) and "đã áp dụng" in chu(r[3]))
 
 # 5. Thước đo
 with tempfile.TemporaryDirectory() as d: dung(Path(d, "a"), False); dung(Path(d, "b")); a, b = cham(Path(d, "a")), cham(Path(d, "b")); dat("Thước chấm: dự án đúng đạt hết, dự án hỏng trượt cả bài lộ lẫn bài ẩn", all(a.values()) and not b["bài thử lộ"] and sum(not x for x in b.values()) >= 4, f"{sum(not x for x in b.values())} mục trượt")

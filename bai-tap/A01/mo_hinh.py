@@ -1,10 +1,10 @@
 """Hai mô hình cho vòng lặp: Haiku 5.5 gọi qua Claude Code, và mô hình đóng thế đọc kịch bản viết sẵn để thử."""
-import glob, json, os, shutil, subprocess, tempfile
+import glob, json, os, re, shutil, subprocess, tempfile
 from pathlib import Path
 from tien_trinh import chay_han_gio
 from vong_lap import LoiGoi
 CLI = os.environ.get("CLAUDE_BIN") or shutil.which("claude") or next(iter(sorted(glob.glob(str(Path.home() / ".vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude*")), reverse=True)), None)
-XONG = "ket_thuc"
+XONG = "ket_thuc"; HET_HAN_MUC = re.compile(r"hit your .{0,30}limit", re.I)      # hết hạn mức của gói: gọi lại ngay chỉ tốn lượt, phải chờ hàng giờ
 
 
 class Haiku:
@@ -32,7 +32,7 @@ class Haiku:
         if sr == "refusal": return {"stop_reason": "refusal", "content": [], "stop_details": k.get("stop_details"), **dem}
         if k.get("subtype") == "error_max_structured_output_retries": return {"stop_reason": "schema_enforcement_failed", "content": [], **dem}
         if k.get("is_error") and sr in (None, "stop_sequence", "tool_use", "end_turn"):      # lỗi API: Claude Code ghi stop_sequence cho mọi lỗi kiểu này
-            so = k.get("api_error_status") or 0; vinh_vien = k.get("api_error") == "no_credential" or 400 <= so < 500 and so not in (408, 409, 429)
+            so = k.get("api_error_status") or 0; vinh_vien = k.get("api_error") == "no_credential" or HET_HAN_MUC.search(str(k.get("result"))) is not None or 400 <= so < 500 and so not in (408, 409, 429)
             raise LoiGoi(f"Claude Code báo lỗi: {str(k.get('result'))[:200]}", tam_thoi=not vinh_vien, token=dem["vao"] + dem["ra"])
         if sr not in ("tool_use", "end_turn"): return {"stop_reason": sr, "content": [], **dem}
         if not (o := k.get("structured_output")): return {"stop_reason": "schema_enforcement_failed", "content": [], **dem}

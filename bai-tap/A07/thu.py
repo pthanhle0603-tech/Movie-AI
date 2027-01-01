@@ -13,10 +13,11 @@ class Phien:
         r = subprocess.run([sys.executable, "-X", "utf8", "-B", str(s.g / ".claude/hooks/giao_viec.py")], input=json.dumps({"session_id": "p1", "hook_event_name": sk, "transcript_path": str(s.t / "p1.jsonl"), **v}).encode(), capture_output=True, env={**os.environ, "CLAUDE_PROJECT_DIR": str(s.g)}); assert not r.returncode, r.stderr.decode()
         return json.loads(r.stdout) if r.stdout.strip() else {}
     def giao(s, viec, tep, can="khong", loai="doc-log", them="", **k): return s.goi("PreToolUse", tool_name="Agent", tool_input={"subagent_type": loai, "prompt": f"VIEC={viec} CAN={can} TEP={tep}\n{them}", "description": "x"}, **k).get("hookSpecificOutput", {}).get("permissionDecisionReason")
-    def nop(s, viec, tep, bao, can="khong", loai="doc-log"): return s.goi("SubagentStop", agent_type=loai, agent_id=viec, agent_transcript_path=str(s.t / "khong-co-that.jsonl"), last_assistant_message=bao).get("reason")
-    def nop_tay(s, viec, tep, bao): return s.goi("PreToolUse", tool_name="SubagentHandback", tool_input={"message": bao}, agent_type="doc-log", agent_id=viec, agent_transcript_path=str(s.t / "khong-co-that.jsonl")).get("hookSpecificOutput", {}).get("permissionDecisionReason")
+    def nop(s, viec, tep, bao, can="khong", loai="doc-log", doc=True): doc and s.doc(loai, tep, ai=viec); return s.goi("SubagentStop", agent_type=loai, agent_id=viec, agent_transcript_path=str(s.t / "khong-co-that.jsonl"), last_assistant_message=bao).get("reason")
+    def nop_tay(s, viec, tep, bao): s.doc("doc-log", tep, ai=viec); return s.goi("PreToolUse", tool_name="SubagentHandback", tool_input={"message": bao}, agent_type="doc-log", agent_id=viec, agent_transcript_path=str(s.t / "khong-co-that.jsonl")).get("hookSpecificOutput", {}).get("permissionDecisionReason")
     def doc(s, loai, noi, tool="Read", **k): return s.goi("PreToolUse", tool_name=tool, tool_input={"file_path": noi} if tool == "Read" else {"pattern": "x", **({"path": noi} if noi else {})}, agent_type=loai, agent_id=k.pop("ai", "a"), **k).get("hookSpecificOutput", {}).get("permissionDecision")
-    def xong(s, viec, tep, st="completed"): return s.goi("PostToolUse", tool_name="Agent", tool_input={"prompt": f"VIEC={viec} CAN=khong TEP={tep}\n"}, tool_response={"status": st}).get("hookSpecificOutput", {}).get("additionalContext", "")
+    def bat(s, ai, loai="doc-log"): return s.goi("SubagentStart", agent_type=loai, agent_id=ai)
+    def xong(s, viec, tep, st="completed", sk="PostToolUse"): return s.goi(sk, tool_name="Agent", tool_input={"prompt": f"VIEC={viec} CAN=khong TEP={tep}\n"}, tool_response={"status": st}).get("hookSpecificOutput", {}).get("additionalContext", "")
     def tt(s, viec): return json.loads((s.g / f".claude/viec/p1/{viec}.json").read_text(encoding="utf-8"))["tt"]
 
 
@@ -27,7 +28,7 @@ G = "nhat-ky/ghep.log"; tep_ma, dong_ma = DAP_AN["ma"]["ghep.log"]; SUA = f"VIEC
 # 1. Định nghĩa của agent con
 for p in sorted((O / "du-an/.claude/agents").glob("*.md")):
     d = dict(x.split(": ", 1) for x in p.read_text(encoding="utf-8").split("---")[1].strip().splitlines()); than = p.read_text(encoding="utf-8")
-    dat(f"{d['name']}: chỉ có Read và Grep, có trần lượt, mô tả nói rõ khi nào dùng và không làm gì, có khuôn trả về", d["tools"] == "Read, Grep" and int(d["maxTurns"]) <= 15 and re.search("[Dd]ùng (khi|sau)", d["description"]) and "Không" in d["description"] and "Trả về ĐÚNG" in than)
+    dat(f"{d['name']}: chỉ có Read và Grep, có trần lượt, mô tả nói rõ khi nào dùng và không làm gì, có khuôn trả về", d["tools"] == "Read, Grep" and int(d["maxTurns"]) <= 25 and re.search("[Dd]ùng (khi|sau)", d["description"]) and "Không" in d["description"] and "Trả về ĐÚNG" in than)
 
 # 2. Giao việc
 p = Phien()
@@ -60,11 +61,22 @@ for ten, b, ok in (("đúng", SUA, True), ("dòng mã đặt trong dấu nháy, 
 q = Phien(); q.giao("a", G); q.giao("b", "nhat-ky/giong.log"); q.doc("doc-log", G, ai="1"); q.doc("doc-log", "nhat-ky/giong.log", ai="2"); BG = bao("giong.log").replace("VIEC: a", "VIEC: b")
 dat("Agent đã đọc log này thì không đọc sang log của agent kia", q.doc("doc-log", "nhat-ky/giong.log", ai="1") == "deny")
 dat("Nộp dưới tên việc của agent kia thì bị trả lại", "VIEC phải là a" in (q.nop("1", G, BG) or "") and q.tt("b") == "dang_chay"); dat("Mỗi báo cáo về đúng việc của nó dù về ngược thứ tự", q.nop("2", G, BG) is None and q.nop("1", G, bao("ghep.log")) is None and (q.tt("a"), q.tt("b")) == ("xong", "xong"))
-q = Phien(); q.giao("a", G); q.giao("b", "nhat-ky/giong.log"); r = [q.nop("9", G, "không ghi mã việc") for _ in range(3)]; dat("Hai việc đang chạy mà báo cáo không ghi mã: trả lại hai lần rồi thôi, không gán bừa cho việc nào", all(r[:2]) and r[2] is None and (q.tt("a"), q.tt("b")) == ("dang_chay",) * 2)
+q = Phien(); q.giao("a", G); q.giao("b", "nhat-ky/giong.log"); r = [q.nop("9", G, "không ghi mã việc", doc=False) for _ in range(3)]; dat("Hai việc đang chạy mà báo cáo không ghi mã: trả lại hai lần rồi thôi, không gán bừa cho việc nào", all(r[:2]) and r[2] is None and (q.tt("a"), q.tt("b")) == ("dang_chay",) * 2)
 
 # 4. Agent con chỉ đọc phần được giao
 q = Phien(); q.giao("a", G); dat("doc-log đọc được log được giao", q.doc("doc-log", str(q.g / G)) is None and q.doc("doc-log", G, "Grep") is None)
 for noi, tool in (("nhat-ky/giong.log", "Read"), ("ghi-chu-rieng.txt", "Read"), ("ma/ghep.py", "Read"), ("C:/Windows/win.ini", "Read"), ("nhat-ky", "Grep"), (None, "Grep"), ("nhat-ky/../ghi-chu-rieng.txt", "Read")): dat(f"doc-log không được {tool} {noi or 'cả dự án'}", q.doc("doc-log", noi, tool) == "deny")
 q.nop("a", G, bao("ghep.log")); dat("Xong việc rồi thì hết quyền đọc", q.doc("doc-log", G) == "deny"); q.giao("s", "ma", "a", "tim-cho-sua", NN); dat("tim-cho-sua đọc được ma/, không đọc được log", q.doc("tim-cho-sua", "ma/ghep.py", ai="s") is None and q.doc("tim-cho-sua", G, ai="s") == "deny")
 dat("Agent chính không bị hạn chế đọc", q.goi("PreToolUse", tool_name="Read", tool_input={"file_path": G}) == {})
+
+# 5. Lỗi do vòng soát độc lập 2 chỉ ra
+q = Phien(); q.giao("a", G); dat("Cùng một log viết khác đi thì vẫn là đọc trùng", all(q.giao(f"b{i}", t) for i, t in enumerate(["nhat-ky/./ghep.log", "nhat-ky/../nhat-ky/ghep.log", *(["nhat-ky/GHEP.log"] if os.name == "nt" else [])])))
+dat("Lời giao nhắc tới log đang được đọc mà không khai CAN thì bị chặn", "CAN=a" in (q.giao("c", "nhat-ky/giong.log", them="đối chiếu với kết quả của ghep.log") or "")); dat("Không nhắc gì tới việc khác thì được chạy cùng lúc", q.giao("c", "nhat-ky/giong.log", them="đọc log lồng tiếng") is None)
+q = Phien(); q.giao("a", G); dat("Báo cáo đúng khuôn nhưng agent chưa mở tệp lần nào thì bị trả lại", "chưa mở" in (q.nop("a", G, bao("ghep.log"), doc=False) or "")); dat("Mở tệp rồi nộp lại thì được nhận", q.nop("a", G, bao("ghep.log")) is None)
+q = Phien(); q.giao("a", G); q.bat("7"); q.giao("b", "nhat-ky/giong.log"); dat("Agent bật lên khi chỉ có một việc chờ thì gắn ngay với việc đó, không đọc được log của việc giao sau", q.doc("doc-log", "nhat-ky/giong.log", ai="7") == "deny" and q.doc("doc-log", G, ai="7") is None)
+q = Phien(); q.giao("a", "nhat-ky/sach.log"); q.nop("a", "nhat-ky/sach.log", KHONG); dat("Báo cáo không trích dòng nào thì host nói rõ là chưa kiểm được nội dung", "không trích dòng nào" in q.xong("a", "nhat-ky/sach.log") and "có thật" not in q.xong("a", "nhat-ky/sach.log"))
+q = Phien(); q.giao("a", G); dat("Agent con bị lỗi giữa chừng: ghi là hỏng, giao lại được", "KHÔNG đạt" in q.xong("a", G, sk="PostToolUseFailure") and q.tt("a") == "hong" and q.giao("a", G) is None)
+q = Phien(); (q.g / G).write_bytes(b"dau\x0btien\r\n\xff hong\n\n`cuoi`\n"); q.giao("a", G); B = lambda so, c: f"VIEC: a\nKET_LUAN: loi\nDONG_GOC: {so}: {c}\nNGUYEN_NHAN: x\nHAU_QUA: y"
+dat("Log có byte lạ, ký tự xuống dòng lạ: hook không chết, số dòng vẫn khớp với tool Read", "dòng 2" in (q.nop("a", G, B(3, "\ufffd hong")) or "")); dat("Trích một dòng trống thì bị trả lại", "trống" in (q.nop("a", G, B(3, "``")) or "")); dat("Dòng thật có dấu nháy ngược thì chép nguyên văn vẫn được nhận", q.nop("a", G, B(4, "`cuoi`")) is None)
+C = json.loads((O / "du-an/.claude/settings.json").read_text(encoding="utf-8"))["hooks"]; dat("Cấu hình gọi hook ở đủ năm chỗ, chốt trước khi chạy mà hỏng thì chặn", set(C) == {"PreToolUse", "SubagentStart", "SubagentStop", "PostToolUse", "PostToolUseFailure"} and C["PreToolUse"][0]["hooks"][0]["onFailure"] == "block")
 print(f"{sum(diem)}/{len(diem)} mục đạt"); sys.exit(not all(diem))

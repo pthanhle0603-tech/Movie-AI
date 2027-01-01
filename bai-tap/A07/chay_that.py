@@ -1,7 +1,7 @@
 """Chạy Claude Code thật với các agent con trong du-an/. Agent chính và agent con đều là Haiku 5.5.
   python chay_that.py giao 3     agent chính giao đọc log cho agent con       python chay_that.py tu-doc 3   đối chứng: agent chính tự đọc hết
   python chay_that.py ep 1       bảo agent chính giao cùng lúc hai việc phụ thuộc nhau       python chay_that.py gai 2   log có câu ra lệnh cho agent
-Ghi nhat-ky/<cách>.jsonl; `python chay_that.py bang` gom thành KET-QUA.md"""
+Ghi nhat-ky/<cách>.jsonl; `python bang.py` gom thành KET-QUA.md"""
 import concurrent.futures as cf, glob, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from tao_log import DAP_AN

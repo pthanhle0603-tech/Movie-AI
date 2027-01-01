@@ -7,11 +7,20 @@ from mo_hinh import Haiku
 from vong_lap import LoiGoi
 
 
+def bo_trung(tin):
+    """Bản chưa dọn đã nạp sẵn mọi quy ước ở lời hệ thống, nên kết quả doc_quy_uoc trong hội thoại chỉ còn một câu, không tính hai lần."""
+    tin = json.loads(json.dumps(tin)); qu = {k["id"] for t in tin if isinstance(t["content"], list) for k in t["content"] if k["type"] == "tool_use" and k["name"] == "doc_quy_uoc"}
+    for t in tin:
+        for k in t["content"] if isinstance(t["content"], list) else []:
+            if k["type"] == "tool_result" and k["tool_use_id"] in qu: k["content"] = "Đã có ở phần Quy ước."
+    return tin
+
+
 class Doi:
     """Bọc Haiku nhưng ghi kèm token của bản chưa dọn. Bên ngoài nó vẫn là một mô hình bình thường."""
     ten, nen = Haiku.ten, Haiku.nen
     def __init__(s): s.mh, s.doi, s.ex = Haiku(), Haiku(), cf.ThreadPoolExecutor(3); s.tho = []; s.goc = None
-    def goi(s, he, tin, khai, ra, giay): s.tho.append(s.ex.submit(s.mot_tho, json.loads(json.dumps(s.goc())), khai)); return s.mh.goi(he, tin, khai, ra, giay)
+    def goi(s, he, tin, khai, ra, giay): f = s.ex.submit(s.mot_tho, bo_trung(s.goc()), khai); p = s.mh.goi(he, tin, khai, ra, giay); s.tho.append(f); return p      # chỉ ghép cặp khi lần gọi chính thành công
     def mot_tho(s, tin, khai):
         for _ in range(3):
             try: return s.doi.goi(HE + NAP_HET, tin, [k for k in khai if k["name"] != "doc_quy_uoc"], 2_000, 90)["vao_mot"]

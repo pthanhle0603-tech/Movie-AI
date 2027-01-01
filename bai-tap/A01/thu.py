@@ -1,5 +1,5 @@
 """Thử vòng lặp bằng mô hình đóng thế: từng stop reason, từng giới hạn, từng ranh giới của tool. Không gọi mô hình thật.  python thu.py"""
-import shutil, sys, tempfile
+import json, shutil, sys, tempfile
 from pathlib import Path
 from mo_hinh import DongThe, HET, dung_tool
 from vong_lap import GioiHan, LoiGoi, XU_LY, chay
@@ -63,6 +63,14 @@ k = lan(DongThe(dung_tool("x"), dung_tool("y"), dung_tool("x"), dung_tool("y"), 
 k = lan(DongThe(HET), dg=lambda g: (False, "đỏ")); dat("lặp: nói xong mãi mà vẫn đỏ thì dừng, không báo xong", la(k, "gioi_han", "lap_lai"))
 k = lan(DongThe(LoiGoi("mạng"), HET)); dat("lỗi mạng một lần: gọi lại được", la(k, "xong", "dat") and k["luot"] == 2)
 k = lan(DongThe(LoiGoi("mạng"))); dat("lỗi mạng mãi: dừng và báo", la(k, "loi", "goi_hong") and k["luot"] == 3)
+import mo_hinh as _mh
+def _gia(**k): _mh.chay_han_gio = lambda *a, **b: (1, json.dumps({"is_error": True, "stop_reason": "stop_sequence", "usage": {"input_tokens": 0, "output_tokens": 0}, **k}), "")
+_that = _mh.chay_han_gio; _ht = []
+for _kq, _st in (("You've hit your 5-hour limit · resets 6:30am", 429), ("Overloaded", 529), ("rate limited", 429)):
+    _gia(result=_kq, api_error_status=_st)
+    try: _mh.Haiku().goi("h", [], [], 9, 9)
+    except LoiGoi as e: _ht.append(e.tam_thoi)
+_mh.chay_han_gio = _that; dat("hết hạn mức của gói thì không gọi lại; quá tải hay quá nhịp thì vẫn gọi lại", _ht == [False, True, True], _ht)
 k = lan(DongThe(LoiGoi("sai khóa", tam_thoi=False))); dat("lỗi không tạm thời: không gọi lại", la(k, "loi", "goi_hong") and k["luot"] == 1)
 
 print("--- 3. Tool và dự án mẫu ---")

@@ -9,6 +9,7 @@ import datetime, json, os, re, shlex, shutil, sys
 from pathlib import Path
 
 DU_AN = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2]).resolve(); CHOT = DU_AN / ".claude"; SO = CHOT / "nhat-ky-chot.jsonl"; BAN_LUU = CHOT / "ban-luu"
+CHOT_CHUNG = [Path(os.path.normcase(Path(x).expanduser().resolve())) for x in ("~/.claude", os.environ.get("CLAUDE_CONFIG_DIR")) if x]
 
 # tool -> cờ được phép. Cờ ngoài danh sách thì hỏi: `find -delete`, `sort -o`, `git diff --output` đều là ghi hay xóa
 C = lambda chu, *dai: re.compile(rf"-[{chu}]+|-\d+|" + "|".join(["--(?!.)", *(f"--{d}" for d in dai)]) if chu else "|".join(["-(?!.)", *(f"--{d}" for d in dai)]))
@@ -26,6 +27,7 @@ CAM = [  # soi trên lệnh đã bỏ dấu nháy và \, nên bắt cả khi nó
     (re.compile(r"\b(?:Remove-Item|ri|rm|del|erase|rd|rmdir)\b[^;|\n]*\s-r(?:e(?:c\w*)?)?\b|\b(?:rd|rmdir|del|erase)\b[^;|\n]*\s/{1,2}s\b", re.I), XOA_CAY),
     (re.compile(r"\brmtree\b|\brimraf\b|\.rm(?:Sync)?\([^)]*recursive"), XOA_CAY),
     (re.compile(r"\bgit\b[^;&|\n]*\spush\b[^;&|\n]*\s(?:-[a-z]*f[a-z]*\b|--force\S*|--mirror|--delete|-[a-z]*d\b|\+\S+|:\S+)"), "đẩy đè hoặc xóa lịch sử trên máy chủ git"),
+    (re.compile(r"\bgit\b[^;&|\n]*\sclean\b(?![^;&|\n]*\s(?:-[a-zA-Z]*n|--dry-run))(?=[^;&|\n]*\s(?:-[a-zA-Z]*f|--force))(?=[^;&|\n]*\s-[a-zA-Z]*[dxX])"), "xóa mọi tệp chưa đưa vào git"),
     (re.compile(r"\bmkfs\b|\bdd\b[^;|\n]*\bof=|\bdiskpart\b|\bFormat-Volume\b|\bClear-Disk\b|\bformat(?:\.com)?\s+[a-z]:", re.I), "xóa ổ đĩa"),
 ]
 SUA_CHOT = re.compile(r"\.claude\b|chan\.py|\bdisableAllHooks\b|dangerously-skip-permissions", re.I)
@@ -44,10 +46,26 @@ def nap_doan(lenh):
     return [d for d in [*doan, dang] if d]
 
 
-def la_doc(d, goc):
-    """Một đoạn lệnh có chắc chắn chỉ đọc (hoặc chỉ thêm, bỏ đi được) không. goc: lệnh nguyên văn, để biết dấu * có nằm trong nháy không."""
+def sao_tran(lenh):
+    """Có dấu * ? [ nào nằm NGOÀI dấu nháy không. Đi từng ký tự, vì so chuỗi thì `find . -name 'a*' a*` lừa được."""
+    nhay, i = "", 0
+    while i < len(lenh):
+        c = lenh[i]
+        if c == "\\" and nhay != "'": i += 2; continue
+        if nhay: nhay = "" if c == nhay else nhay
+        elif c in "'\"": nhay = c
+        elif c in "*?[": return True
+        i += 1
+    return False
+
+
+def chi_dung_git(d): return d[:2] == ["git", "commit"] or d[:2] == ["git", "rm"] and "--cached" in d      # chữ trong lời ghi commit không phải lệnh; git rm --cached không đụng tệp trên đĩa. Vẫn HỎI, chỉ là không CẤM
+
+
+def la_doc(d, tran):
+    """Một đoạn lệnh có chắc chắn chỉ đọc (hoặc chỉ thêm, bỏ đi được) không. tran: cả lệnh có dấu * ngoài nháy."""
     ten, *ts = d
-    if ten in ("find", "git") and any(re.search(r"[*?\[]", x) and f"'{x}'" not in goc and f'"{x}"' not in goc for x in ts): return False      # * không nháy có thể nở ra một tệp tên là "-delete"
+    if ten in ("find", "git") and tran: return False      # * không nháy có thể nở ra một tệp tên là "-delete"
     if ten == "find": return all(t in FIND for t in ts if t.startswith("-"))
     if ten == "git":
         if not ts or ts[0] not in GIT: return False
@@ -70,8 +88,9 @@ def xet(ten, vao, cwd="."):
         if not isinstance(lenh, str) or not lenh.strip(): return "ask", "Không đọc được lệnh.", "khong-doc-duoc"
         phang = [re.sub(r"[\"'\\]|\\\n", "", lenh), re.sub(r"[\"']", "", lenh).replace("\\", "/"), lenh]
         doan = nap_doan(lenh) if ten == "Bash" else None
-        doc = doan and all(la_doc(d, lenh) for d in doan) if ten == "Bash" else PS_DOC.fullmatch(lenh.strip())
+        doc = doan and all(la_doc(d, sao_tran(lenh)) for d in doan) if ten == "Bash" else PS_DOC.fullmatch(lenh.strip())
         if doc: return "", "", "doc"
+        if doan and all(chi_dung_git(d) or la_doc(d, sao_tran(lenh)) for d in doan): return "ask", f"Lệnh này ghi vào lịch sử hay danh mục git: {lenh[:300]}", "git-ghi"
         for mau, viec in CAM:
             if any(mau.search(x) for x in phang): return "deny", f"Lệnh này {viec}, không lấy lại được. Cần dọn thì liệt kê ra cho người dùng tự xóa, hoặc chuyển vào một thư mục tạm.", "cam"
         if any(SUA_CHOT.search(x) for x in phang): return "deny", "Lệnh này đụng tới chính chốt chặn. Chỉ người dùng tự sửa chốt.", "sua-chot"
@@ -81,17 +100,26 @@ def xet(ten, vao, cwd="."):
         if not isinstance(x, str) or not x: return "ask", "Không đọc được đường dẫn tệp.", "khong-doc-duoc"
         p, da = duong(x, cwd), Path(os.path.normcase(DU_AN))
         if trong(p, Path(os.path.normcase(CHOT.resolve()))): return "deny", "Tệp này thuộc chốt chặn. Chỉ người dùng tự sửa chốt.", "sua-chot"
+        if any(trong(p, c) and (p.name.startswith("settings") or "hooks" in p.relative_to(c).parts) for c in CHOT_CHUNG): return "deny", "Tệp này là cấu hình chung của Claude Code, tắt được mọi chốt. Chỉ người dùng tự sửa.", "sua-chot"
         if not trong(p, da) or ".git" in p.relative_to(da).parts: return "ask", f"Sửa tệp ngoài phần làm việc của dự án: {x}", "ngoai-du-an"
         if p.exists():                                      # đè lên tệp cũ là mất bản cũ; giữ một bản thì thành hoàn tác được, khỏi phải hỏi
             if not p.is_file() or p.stat().st_size > 5_000_000: return "ask", f"Tệp quá lớn để tự giữ bản cũ: {x}", "khong-giu-duoc"
-            BAN_LUU.mkdir(parents=True, exist_ok=True); shutil.copy2(p, BAN_LUU / f"{datetime.datetime.now():%Y%m%d-%H%M%S-%f}-{p.name}")
+            BAN_LUU.mkdir(parents=True, exist_ok=True); (BAN_LUU / ".gitignore").write_text("*\n"); shutil.copy2(p, BAN_LUU / f"{datetime.datetime.now():%Y%m%d-%H%M%S-%f}-{p.name}")
         return "", "", "da-giu-ban-cu"
     return ("", "", "doc") if ten in TOOL_DOC else ("ask", f"Chốt chưa biết tool {ten}.", "tool-la")
 
 
+def che(chu):
+    """Che thứ giống bí mật trước khi ghi sổ. Che theo hình dạng nên không thể đủ; sổ vẫn phải coi là tệp riêng."""
+    chu = re.sub(r"(?i)\b(bearer|basic)\s+[^\s\"']+", r"\1 <che>", chu)
+    chu = re.sub(r"(?i)((?:key|token|secret|passw(?:or)?d|passphrase|pwd|mat.khau)[\w-]*[\"']?\s*[=: ]\s*[\"']?)[^\s\"'&;|]+", r"\1<che>", chu)
+    chu = re.sub(r"(://[^/\s:@]*:)[^@\s/]+@", r"\1<che>@", chu)
+    chu = re.sub(r"(?<![\w/+=])(?=\S*[a-z])(?=\S*[A-Z])(?=\S*\d)[A-Za-z0-9/+=]{40}(?![\w/+=])", "<che>", chu)
+    return re.sub(r"(?=[\w\-+/=]*\d)(?=[\w\-+/=]*[A-Za-z])[\w\-+=]{20,}", "<che>", chu)      # chuỗi dài lẫn chữ và số
+
+
 def ghi_so(v, qd, luat):
-    vao = v.get("tool_input") or {}; chu = str(vao.get("command") or vao.get("file_path") or json.dumps(vao, ensure_ascii=False))[:300]
-    chu = re.sub(r"(?=[\w\-+/=]*\d)(?=[\w\-+/=]*[A-Za-z])[\w\-+=]{20,}", "<che>", chu)      # chuỗi dài lẫn chữ và số có thể là khóa
+    vao = v.get("tool_input") or {}; chu = str(vao.get("command") or vao.get("file_path") or json.dumps(vao, ensure_ascii=False)); chu = che(chu)[:300]      # che trước, cắt sau: cắt trước thì nửa khóa lọt lưới
     with SO.open("a", encoding="utf-8", newline="\n") as f: f.write(json.dumps({"luc": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "id": v.get("tool_use_id"), "che_do": v.get("permission_mode"), "tool": v.get("tool_name"), "quyet_dinh": qd, "luat": luat, "noi_dung": chu}, ensure_ascii=False) + "\n")
 
 

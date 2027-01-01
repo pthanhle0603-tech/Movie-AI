@@ -1,7 +1,8 @@
-"""Người gác việc giao cho agent con. Claude Code gọi tệp này ở bốn chỗ, mô hình không bỏ qua được:
+"""Người gác việc giao cho agent con. Claude Code gọi tệp này ở năm chỗ, mô hình không bỏ qua được:
   trước khi giao   việc phải ghi rõ mã việc, việc nó cần, đối tượng. Việc nó cần chưa XONG thì không cho chạy, nên chỉ việc độc lập mới chạy cùng lúc
   agent con đọc    doc-log chỉ đọc được đúng tệp được giao, tim-cho-sua chỉ đọc được ma/
-  agent con dừng   báo cáo phải đúng khuôn, và dòng trích phải có thật trong tệp. Sai thì trả lại, tối đa hai lần
+  agent con bật    chỉ có một việc chưa ai nhận thì gắn luôn với việc đó; nhiều việc thì đợi tệp đầu tiên nó đọc
+  agent con dừng   phải đã mở tệp được giao, báo cáo phải đúng khuôn, và dòng trích phải có thật trong tệp. Sai thì trả lại, tối đa hai lần
   việc trả về      agent chính nhận kèm một câu của host: việc này đã kiểm được hay chưa
 Trạng thái từng việc nằm trong .claude/viec/<phiên>/, mỗi việc một tệp, tạo bằng mở độc quyền nên hai hook chạy cùng lúc không giẫm nhau."""
 import json, os, re, sys, time
@@ -9,7 +10,8 @@ from pathlib import Path
 GOC = Path(os.environ.get("CLAUDE_PROJECT_DIR") or ".").resolve(); TOI_DA, TRA_LAI = 4, 2
 KHUON = {"doc-log": ("VIEC", "KET_LUAN", "DONG_GOC", "NGUYEN_NHAN", "HAU_QUA"), "tim-cho-sua": ("VIEC", "CHO_SUA", "VI_SAO", "CACH_SUA")}
 DAU = "Dòng đầu của prompt phải là: VIEC=<mã việc> CAN=<mã việc phải xong trước, cách nhau dấu phẩy, hoặc khong> TEP=<tệp hoặc thư mục>"
-def dong_tep(p): return p.read_text(encoding="utf-8").splitlines()
+def dong_tep(p): return [x.rstrip("\r") for x in p.read_bytes().decode("utf-8", "replace").removesuffix("\n").split("\n")]      # đếm dòng như tool Read: chỉ \n mới xuống dòng; byte lạ không làm hook chết
+def chuan(x): return os.path.normcase((GOC / x).resolve())
 def trong(p, cha): return p == cha or cha in p.parents
 
 
@@ -34,16 +36,19 @@ def xet_giao(v, so):
         if not any(so[c]["bao"]["NGUYEN_NHAN"] in v["prompt"] or so[c]["bao"]["DONG_GOC"] in v["prompt"] for c in nguon): return f"prompt phải chép nguyên câu NGUYEN_NHAN hoặc DONG_GOC của {nguon[0]}, vì agent con không thấy hội thoại này", d
     dang = [x for x in so.values() if x["tt"] == "dang_chay"]
     if len(dang) >= TOI_DA: return f"đã có {len(dang)} agent con đang chạy, chờ bớt", d
-    if any(x["loai"] == loai == "doc-log" and x["tep"] == d["tep"] for x in so.values() if x["tt"] != "hong" and x["bao"].get("KET_LUAN") != "khong_ro"): return f"đã có việc đọc {d['tep']} rồi, dùng kết quả đó", d
+    if any(x["loai"] == loai == "doc-log" and chuan(x["tep"]) == chuan(d["tep"]) for x in so.values() if x["tt"] != "hong" and x["bao"].get("KET_LUAN") != "khong_ro"): return f"đã có việc đọc {d['tep']} rồi, dùng kết quả đó", d
+    nhac = [(c, x["tep"]) for c, x in so.items() if x["tt"] == "dang_chay" and c not in d["can"] and x["loai"] == "doc-log" and Path(x["tep"]).name in v["prompt"]]
+    if nhac: return f"lời giao nhắc tới {nhac[0][1]}, log mà việc {nhac[0][0]} còn đang đọc. Cần kết quả của nó thì chờ xong rồi giao với CAN={nhac[0][0]}; không cần thì đừng nhắc tới", d
     return None, d
 
 
-def xet_bao(loai, viec, tep, chu):
+def xet_bao(loai, viec, tep, chu, da_doc=True):
     """Kiểm báo cáo của agent con với tệp thật. Trả (các điều sai, {trường: giá trị})."""
     ds = [x.strip() for x in (chu or "").strip().strip("`").strip().splitlines() if x.strip()]; bao = dict(x.split(": ", 1) for x in ds if ": " in x); sai = []
     if tuple(x.split(":", 1)[0] for x in ds) != KHUON[loai]: return [f"phải đúng {len(KHUON[loai])} dòng, theo thứ tự {', '.join(KHUON[loai])}, không thêm chữ nào khác"], bao
     if len(bao) != len(ds) or not all(v.strip() for v in bao.values()): return ["có trường bỏ trống"], bao
     sai += [f"{k} dài {len(v)} ký tự, tối đa 300" for k, v in bao.items() if len(v) > 300 and k not in ("DONG_GOC", "CHO_SUA")]
+    if not da_doc: sai.append(f"chưa mở {tep} lần nào, không thể biết trong đó có gì")
     if bao["VIEC"] != viec: sai.append(f"VIEC phải là {viec}")
     if loai == "doc-log":
         if bao["KET_LUAN"] not in ("loi", "khong_loi", "khong_ro"): sai.append("KET_LUAN chỉ nhận loi, khong_loi hoặc khong_ro")
@@ -58,7 +63,8 @@ def xet_bao(loai, viec, tep, chu):
     if goc != "khong":
         m = re.match(r"(\d+)\s*:\s*(.*)", goc, re.S); dong = dong_tep(dich)
         if not m or not 1 <= int(m[1]) <= len(dong): sai.append("thiếu số dòng, hoặc số dòng nằm ngoài tệp")
-        elif dong[int(m[1]) - 1].strip() != (cau := m[2].strip(" `\t")): co = [i for i, x in enumerate(dong, 1) if x.strip() == cau]; sai.append(f"dòng {m[1]} trong tệp không phải câu đã trích" + (f"; câu đó ở dòng {co[0]}" if len(co) == 1 else "; mở lại tệp và chép nguyên văn"))
+        elif not (cau := m[2].strip(" `\t")): sai.append("dòng trích trống, không chứng minh được gì")
+        elif dong[int(m[1]) - 1].strip() not in (m[2].strip(), cau): co = [i for i, x in enumerate(dong, 1) if x.strip() == cau]; sai.append(f"dòng {m[1]} trong tệp không phải câu đã trích" + (f"; câu đó ở dòng {co[0]}" if len(co) == 1 else "; mở lại tệp và chép nguyên văn"))
     return sai, bao
 
 
@@ -112,11 +118,18 @@ def xu_ly(v):
         try:                                                       # tệp đầu tiên nó đọc gắn nó với đúng một việc, từ đó chỉ đọc được phần của việc đó
             het = so.het(); hop = lambda x: p == (GOC / x["tep"]).resolve() or loai == "tim-cho-sua" and trong(p, GOC / "ma"); cua = [n for n, x in het.items() if x.get("agent") == v["agent_id"] and x["tt"] == "dang_chay"]
             co = [n for n, x in het.items() if x["loai"] == loai and x["tt"] == "dang_chay" and hop(x) and (n in cua if cua else not x.get("agent"))]
-            if co and not cua and (loai == "doc-log" or len(co) == 1): het[co[0]]["agent"] = v["agent_id"]; so.ghi(co[0], het[co[0]])
+            if co and not cua and (loai == "doc-log" or len(co) == 1): het[co[0]]["agent"] = v["agent_id"]
+            if co and het[co[0]].get("agent") == v["agent_id"]: het[co[0]]["da_doc"] = True; so.ghi(co[0], het[co[0]])
         finally: k.unlink()
         so.ghi_vet(agent=v["agent_id"], buoc="doc" if co else "chan_doc", tool=v["tool_name"], tep=str(p.relative_to(GOC)).replace("\\", "/") if trong(p, GOC) else "ngoài dự án")
         return None if co else tu_choi("việc này chỉ được đọc đúng TEP ghi ở dòng đầu lời giao")
-    if sk == "SubagentStart": so.ghi_vet(agent=v["agent_id"], buoc="bat_dau", loai=loai); return None
+    if sk == "SubagentStart":
+        k = so.khoa()
+        try:
+            cho = [(n, x) for n, x in so.het().items() if x["loai"] == loai and x["tt"] == "dang_chay" and not x.get("agent")]
+            if len(cho) == 1: so.ghi(cho[0][0], {**cho[0][1], "agent": v["agent_id"]})
+        finally: k.unlink()
+        so.ghi_vet(agent=v["agent_id"], buoc="bat_dau", loai=loai); return None
     if loai in KHUON and (sk == "SubagentStop" or sk == "PreToolUse" and v["tool_name"] == "SubagentHandback"):
         nop = sk == "PreToolUse"; chu = ts.get("message") if nop else v.get("last_assistant_message"); k = so.khoa()
         try:
@@ -124,17 +137,18 @@ def xu_ly(v):
             if not viec:
                 if any(x.get("agent") == v["agent_id"] for x in het.values()): return None      # đã nộp xong qua SubagentHandback
                 dem = s_dem(so, v["agent_id"]); so.ghi_vet(agent=v["agent_id"], buoc="khong_ro_viec", bao=chu); ly = "Dòng đầu báo cáo phải là VIEC: <mã việc trong lời giao>"; return None if dem > TRA_LAI else tu_choi(ly) if nop else {"decision": "block", "reason": ly}
-            x = het[viec]; sai, bao = xet_bao(loai, viec, x["tep"], chu); lai = bool(sai) and x["tra_lai"] < TRA_LAI
+            x = het[viec]; sai, bao = xet_bao(loai, viec, x["tep"], chu, x.get("da_doc")); lai = bool(sai) and x["tra_lai"] < TRA_LAI
             x.update(agent=v["agent_id"], bao=bao, sai=sai, chu=chu, tra_lai=x["tra_lai"] + lai, tt="xong" if not sai else "dang_chay" if lai else "hong", giay=round(time.time() - x["tu"], 1)); so.ghi(viec, x)
             so.ghi_vet(viec=viec, agent=v["agent_id"], buoc={"xong": "xong", "dang_chay": "tra_lai", "hong": "hong"}[x["tt"]], bao=chu, **({"sai": sai} if sai else {}))
         finally: k.unlink()
         ly = "Báo cáo chưa đạt: " + "; ".join(sai) + ". Viết lại cả báo cáo."; return None if not lai else tu_choi(ly) if nop else {"decision": "block", "reason": ly}
-    if sk == "PostToolUse":
-        d = doc_dau(ts.get("prompt")); x = so.het().get((d or {}).get("viec")); cho = (v.get("tool_response") or {}).get("status")
+    if sk in ("PostToolUse", "PostToolUseFailure"):
+        d = doc_dau(ts.get("prompt")); x = so.het().get((d or {}).get("viec")); cho = r.get("status") if isinstance(r := v.get("tool_response"), dict) else None; loi = sk == "PostToolUseFailure"
         if not x: return None
-        cau = f"Host đã kiểm việc {d['viec']}: đúng khuôn, dòng trích có thật trong tệp. Host không kiểm được phần suy luận." if x["tt"] == "xong" else f"Việc {d['viec']} đang chạy nền, chưa có kết quả." if cho == "async_launched" else f"Việc {d['viec']} KHÔNG đạt kiểm tra ({'; '.join(x.get('sai') or ['agent con dừng khi chưa nộp báo cáo'])}). Đừng dùng kết quả này như sự thật."
-        if x["tt"] == "dang_chay" and cho != "async_launched": x["tt"] = "hong"; so.ghi(d["viec"], x); so.ghi_vet(viec=d["viec"], buoc="hong", sai=["dừng khi chưa nộp báo cáo"])
-        return {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": cau}}
+        trich = x["bao"].get("DONG_GOC") or x["bao"].get("CHO_SUA")
+        cau = f"Host đã kiểm việc {d['viec']}: đúng khuôn, nhưng báo cáo không trích dòng nào nên host không kiểm được nội dung." if x["tt"] == "xong" and trich == "khong" else f"Host đã kiểm việc {d['viec']}: đúng khuôn, dòng trích có thật trong tệp. Host không kiểm được phần suy luận." if x["tt"] == "xong" else f"Việc {d['viec']} đang chạy nền, chưa có kết quả." if cho == "async_launched" else f"Việc {d['viec']} KHÔNG đạt kiểm tra ({'; '.join(x.get('sai') or ['agent con dừng khi chưa nộp báo cáo'])}). Đừng dùng kết quả này như sự thật."
+        if x["tt"] == "dang_chay" and cho != "async_launched": x["tt"] = "hong"; so.ghi(d["viec"], x); so.ghi_vet(viec=d["viec"], buoc="hong", sai=["agent con bị lỗi khi chạy" if loi else "dừng khi chưa nộp báo cáo"])
+        return {"hookSpecificOutput": {"hookEventName": sk, "additionalContext": cau}}
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Việc để đo: dự án đúng (du-an-dung/) làm hỏng tám chỗ. Hai chỗ bài thử lộ không bắt được:
+"""Việc để đo: dự án đúng (du-an-dung/) làm hỏng 14 chỗ ở 6 tệp. Hai chỗ bài thử lộ không bắt được:
 con số 17 chỉ có trong lời người dùng (tài liệu cũ ghi 20), quy tắc tên dài chỉ có trong quy-uoc/ten-tep.md."""
 import shutil, sys, tempfile
 from pathlib import Path
