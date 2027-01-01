@@ -1,0 +1,166 @@
+{
+ "bai": "M01",
+ "phien_soat": "be0a7e0b-97cf-4199-a08b-1dfec80ab307",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T23:11:03+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "M01/README.md",
+   "M01/KET-QUA.md",
+   "M01/song_song.py",
+   "M01/kiem.py",
+   "M01/chay_that.py",
+   "M01/may_chu_kiem.py",
+   "M01/do.py",
+   "M01/cham.py",
+   "M01/thu.py",
+   "M01/thu_pha.py",
+   "M01/phan-cong.json",
+   "M01/nhat-ky/nop.json",
+   "M01/nhat-ky/do.jsonl",
+   "M01/nhat-ky/pha-luat.json",
+   "M01/nhat-ky/pha-luat-lan-1.json",
+   "M01/du-an/REVIEW-API.md",
+   "M01/du-an/API.md",
+   "M01/du-an/thu/test_api.py",
+   "M01/du-an/ma/soat.py",
+   "M01/du-an/ma/srt.py",
+   "M01/du-an/ma/gio.py",
+   "M01/du-an/ma/ten_tep.py",
+   "M01/du-an/ma/chia.py",
+   "M01/du-an/ma/bao_cao.py",
+   "M01/du-an/ma/vtt.py",
+   "M01/du-an/quy-uoc/toc-do-doc.md",
+   "M01/du-an/quy-uoc/chia-dong.md",
+   "M01/du-an/quy-uoc/ten-tep.md",
+   "A01/xuong_ci.py",
+   "A01/tien_trinh.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1. Mỗi phiên có worktree hoặc branch riêng",
+    "dat": "dat",
+    "bang_chung": "song_song.py:78-79 và 120 tạo cho mỗi phiên một worktree và một branch. nop.json ghi ba branch m01/test, m01/tai-lieu, m01/review-api, ba commit khác nhau, cùng gốc f2f7c0a, và commit gộp 890c1f0. Thư mục này không phải kho git nên tôi không kiểm được branch thật, chỉ dựa vào mã và nhật ký."
+   },
+   {
+    "tieu_chi": "2. Không có hai phiên cùng sửa một file",
+    "dat": "mot-phan",
+    "bang_chung": "Ở lần nộp thì đạt: theo nop.json mỗi branch chỉ đổi đúng một tệp, và test_api.py đã nộp chỉ import unittest cùng ma. Nhưng lời bảo đảm \"giữ bằng mã\" không đứng: theo mã, phiên test vẫn viết được bài thử qua mặt bộ soát, tắt lớp chặn rồi ghi vào tệp của phiên khác. Bước gộp không phát hiện được."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "M01/kiem.py",
+    "dong": 47,
+    "loi": "Bộ soát bài thử cho phép `unittest.main(...)` với tham số tuỳ ý. `unittest.main(module=\"sys\", argv=[\"x\"], exit=False).module` trả về chính module sys (tương tự với \"os\"). Lỗ \"lấy os qua unittest\" mà README nói đã vá vẫn còn mở.",
+    "tai_hien": "Chưa chạy, lần theo mã kiem.py và TestProgram của unittest. thu/test_api.py: `import unittest`, trong một test viết `s = unittest.main(module=\"sys\", argv=[\"x\"], exit=False).module` rồi `self.assertIn(\"builtins\", s.modules)`. soat_ma cho qua vì `.module` và `.modules` không bị cấm. Dòng 49-51 cũng cho qua. Mã ra: ĐẠT test. Đáng lẽ: từ chối.",
+    "cach_sua": "Chỉ cho `unittest.main()` không tham số, hoặc cấm hẳn unittest.main vì host đã tự gọi. Quan trọng hơn: chạy bài thử trong hộp cát của hệ điều hành (người dùng quyền thấp, container), đừng dựa vào soát AST."
+   },
+   {
+    "muc": "chan",
+    "tep": "M01/kiem.py",
+    "dong": 47,
+    "loi": "soat_bai_thu phân tích chuỗi str (`ast.parse(chu)`, bỏ qua dòng `# coding:`), còn soat_ma và Python lúc chạy đọc theo byte (có theo dòng đó). Mã giấu trong chú thích vì vậy thoát các luật về unittest ở dòng 49-51.",
+    "tai_hien": "Chưa chạy, lần theo mã. Tệp gồm:\n`# coding: raw_unicode_escape`\n`import unittest`\n`#\\u000afrom unittest.loader import os`\nrồi một TestCase gọi `os.listdir('.')` (`\\u000a` là 6 ký tự viết nguyên trong tệp). Bản str chỉ thấy chú thích. soat_ma thấy `from unittest.loader import os` nhưng cho qua vì unittest nằm trong PHEP. Python chạy đúng dòng import đó. Mã ra: ĐẠT. Đáng lẽ: từ chối.",
+    "cach_sua": "Phân tích cùng một dãy byte mà Python sẽ chạy (`ast.parse(chu.encode())`), hoặc từ chối mọi khai báo coding. Thêm ca thử."
+   },
+   {
+    "muc": "chan",
+    "tep": "M01/kiem.py",
+    "dong": 50,
+    "loi": "Luật `from unittest...` bỏ qua import tương đối (`not n.level`), và soat_ma coi mọi import một dấu chấm là `ma`. Nhập lại unittest từ chính tệp thử dưới tên khác là lấy được `u.loader.os`.",
+    "tai_hien": "Chưa chạy, lần theo mã. thu/test_api.py: `import unittest`, dòng tiếp `from .test_api import unittest as u`, trong test viết `u.loader.os.listdir('.')`. Mã ra: ĐẠT. Đáng lẽ: \"chỉ dùng được unittest.TestCase và unittest.main\".",
+    "cach_sua": "Cấm mọi import tương đối trong bài thử và thêm ca thử."
+   },
+   {
+    "muc": "chan",
+    "tep": "M01/kiem.py",
+    "dong": 18,
+    "loi": "Lớp chặn lúc chạy tra `isinstance` và `set` trong builtins mỗi lần được gọi, nên mã đang bị chặn thay được chúng và tắt hook. README dòng 27 nói lúc chạy mọi lệnh ghi tệp đều bị từ chối: sai. Ghép với một trong ba đường trên, phiên test ghi đè được tệp của phiên khác, ngay cả khi tự gọi tool kiem. Nếu branch kia chưa commit, nội dung đó được commit dưới tên phiên kia, và soat_branch vẫn thấy mỗi branch chỉ đổi đúng tệp của mình.",
+    "tai_hien": "Chưa chạy, lần theo mã. Trong test:\n`s = unittest.main(module=\"sys\", argv=[\"x\"], exit=False).module`\n`b = s.modules[\"builtins\"]; cu = b.isinstance`\n`b.isinstance = lambda a, k: True`\n`with b.open(r\"<m01-worktree>/tai-lieu/bai-tap/M01/du-an/API.md\", \"w\", encoding=\"utf-8\") as f: f.write(\"x\")`\n`b.isinstance = cu`\nHook thoát sớm ở `if isinstance(t, int): return`. Mã ra: tệp của phiên tài liệu bị ghi và bài kiểm xanh. Đáng lẽ: PermissionError.",
+    "cach_sua": "Cô lập bằng hệ điều hành. Giữ builtins trong biến cục bộ chỉ chặn được đúng đường này, vì mã Python cùng tiến trình còn đường khác. Nếu không cô lập thì bỏ lời khẳng định trong README và nói rõ bài thử do phiên viết có thể ghi ra ngoài."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/song_song.py",
+    "dong": 101,
+    "loi": "Host chụp danh sách tệp đã đổi (da_doi) trước khi chạy bài kiểm ở dòng 107, tức là trước khi chạy mã do phiên viết, và không soát lại. Thay đổi phát sinh lúc chạy bài kiểm không bị thấy. Tệp ngoài worktree thì không được soát lần nào.",
+    "tai_hien": "Chưa chạy. Bài thử lọt lớp chặn ghi `ma/gio.py` của chính worktree (đường dẫn tuyệt đối) trong lúc host chạy kiem. r[\"da_doi\"] đã chụp từ trước, không có `ma/gio.py`, nên phiên vẫn được commit. Đáng lẽ: \"đổi tệp ngoài phần mình\".",
+    "cach_sua": "Gọi da_doi lại sau kiem, và soát tất cả worktree sau khi mọi phiên đã kiểm xong."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/kiem.py",
+    "dong": 19,
+    "loi": "Lớp chặn không tính cờ `os.O_TEMPORARY` của Windows (xoá tệp khi đóng) là ghi. Tệp nằm trong sys.prefix, nơi được phép đọc, vì vậy xoá được, trái với câu \"mọi lệnh ghi, xóa... đều bị từ chối\".",
+    "tai_hien": "Chưa chạy, chưa thử trên máy. Với mã coi như đã lọt bộ soát (kiểu test_chan): `fd = os.open(<tệp trong sys.prefix>, os.O_RDONLY | os.O_TEMPORARY); os.close(fd)`. Cờ 0x40 không nằm trong mặt nạ `ghi`, đường dẫn thuộc `nha`, nên hook cho qua và tệp bị xoá nếu tài khoản có quyền. Đáng lẽ: PermissionError.",
+    "cach_sua": "Thêm `getattr(os, \"O_TEMPORARY\", 0)` vào mặt nạ `ghi` và thêm ca vào test_chan."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/cham.py",
+    "dong": 65,
+    "loi": "mau_thuan chỉ xét 10 lỗi trong CO_SAN, nên phát hiện review nằm ngoài danh sách mà trái với bài thử hay tài liệu thì không bao giờ thấy. README dòng 45-48 nêu \"hai chỗ\" trong khi bản nộp còn ít nhất một chỗ nữa: `chia` và dấu xuống dòng.",
+    "tai_hien": "REVIEW-API.md mục 5 nói gộp mất dấu xuống dòng là lỗi, \"Nên: giữ các dấu xuống dòng có sẵn\". API.md dòng 34 ghi việc gộp là hành vi đúng. test_api.py dòng 74 khoá `chia(\"  a   b\\n c\\t\") == \"a b c\"`. Sửa theo review (giữ mọi dấu xuống dòng) sẽ ra \"a b\\nc\" và bài thử đỏ. Nếu chỉ giữ trước gạch đầu thoại thì bài thử vẫn xanh nhưng câu trong API.md thành sai.",
+    "cach_sua": "Ghi chỗ thứ ba vào README, và nói rõ cham.py chỉ tìm chỗ trái nhau trong 10 lỗi biết trước, còn lại phải đối chiếu tay."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/kiem.py",
+    "dong": 62,
+    "loi": "Chỉ stderr được che tên tài khoản máy. Kết quả doctest đi qua stdout (dòng 28, 80) trả nguyên cho phiên, nên README dòng 58 \"Đã bỏ\" chưa đúng hết.",
+    "tai_hien": "Chưa chạy. Trong API.md thêm khối `>>> from ma import gio` rồi `>>> gio` với kết quả mong đợi sai. Phần Got in `<module 'ma.gio' from 'C:\\\\Users\\\\<an>\\\\AppData\\\\Local\\\\Temp\\\\...\\\\g\\\\ma\\\\gio.py'>`. Đáng lẽ tên tài khoản được thay bằng <an>. Regex còn phải khớp cả dấu gạch chéo ngược viết đôi, vốn đã nằm trong lớp `[\\\\/]+`.",
+    "cach_sua": "Áp cùng phép thay đường dẫn và che tên cho `chu` trong chay_vi_du, thêm ca thử cho đường \"Got:\"."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/kiem.py",
+    "dong": 121,
+    "loi": "Bản review vẫn đạt dù lời gọi hàm trong ví dụ không hề chạy, vì regex chấp nhận dòng `>>>` là chú thích hoặc chuỗi. README dòng 68-71 nói lỗi này đã sửa.",
+    "tai_hien": "Chưa chạy. Mục `## 1. [nho] srt.doc: x` có khối python gồm `>>> # doc('')`, `>>> 1`, `1`, rồi dòng `Nên: y.` Regex khớp dòng chú thích, doctest chỉ chạy `1`. Mã ra: ĐẠT review-api. Đáng lẽ: \"ví dụ không gọi doc\".",
+    "cach_sua": "Lấy source từ DocTestParser().get_examples, dùng ast tìm nút Call tới đúng hàm. Làm tương tự cho kiem_tai_lieu ở dòng 107."
+   }
+  ],
+  "ket_luan": "Phần chạy thật và số liệu đứng được. Tôi tính lại trung vị giây, token, ngữ cảnh, giá, 20/20, 7/10, 8/10, 20 lần bị chặn, 70 ca và 52 chốt từ nhật ký và mã, đều khớp. Tiêu chí 1 đạt.\n\nChỗ hỏng chính là lời bảo đảm ở tiêu chí 2, chỗ giữ số 3 trong README. Bài thử do phiên viết vẫn lấy được os/sys bằng ba đường: `unittest.main(module=...)`, dòng `# coding:` và import tương đối. Có sys thì tắt được lớp chặn lúc chạy và ghi vào tệp của phiên khác mà bước gộp không thấy. Bản đã nộp không dùng các đường này.\n\nNên cô lập việc chạy bài thử bằng hệ điều hành, hoặc hạ lời khẳng định trong README. Thêm từng luật soát AST sẽ còn sót.\n\nGiới hạn của lần soát: tôi chỉ đọc và tìm trong tệp, chưa chạy mã nào, nên các cách tái hiện là lần theo mã. Tôi cũng không kiểm được branch git thật."
+ },
+ "tep_duoc_soat_sha256": {
+  "M01/cham.py": "71efaaf41781f9e12a4e3fc44d3c85993d774e660a5a489c0cb64e23aab6b97d",
+  "M01/chay_that.py": "c6e15df436228ccc95c1125ecd9244bb084f208e8fd0cbd486f5a26144690d4c",
+  "M01/do.py": "4430c2b0c52b23eace85f9db209934f9e9d22bc481c9486709d8178da1f03db1",
+  "M01/du-an/API.md": "7a3e609dcb10726ba4ed09cbed9f7941d181f678fb51d40c9c4d19395ec49066",
+  "M01/du-an/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M01/du-an/ma/bao_cao.py": "fb4482ca65c6bc75d9d3637bf93eac20b4ed97d16450a98c5dee1524bf9601f6",
+  "M01/du-an/ma/chia.py": "1f158faab5a40edab63ec081513a503afb91f6ea2f8772f24cc3d6f61e4c5563",
+  "M01/du-an/ma/gio.py": "f51c0760f5d3c4dc20b786e51680c471ae49d28f1e3e8db506ed1d25edddcc55",
+  "M01/du-an/ma/soat.py": "8e88839b0b599db1b2a03fb5986a489569f29c98f720eb672ac8a3f114a3f9d3",
+  "M01/du-an/ma/srt.py": "ac5bc11bb30c2f8447791c00e0449465bdcb2ae544f480890e8d72e34271aa7f",
+  "M01/du-an/ma/ten_tep.py": "0b05570436378ac4dc00adafb75d6f8807d080b2262fde57755857153e0ff9e9",
+  "M01/du-an/ma/vtt.py": "8dff6157727586ebefcc7547aff7a01625e62671f3eee904b22a74e16f8067b8",
+  "M01/du-an/quy-uoc/chia-dong.md": "4a1464518dff5b068172477f2e3a5d3b66eea0f5182ff23c6ab37131887bc711",
+  "M01/du-an/quy-uoc/ten-tep.md": "7c74d04cab35825c5f18d75cbe676e51db2f52276d9e5dbd6adeadbcf22b8de9",
+  "M01/du-an/quy-uoc/toc-do-doc.md": "7d90c9054c6b833a2a465f1e20f02a440cc1f9db56630dca7741ce1e7280c2f2",
+  "M01/du-an/REVIEW-API.md": "921a252e023393b83ea707cbc18fc641ffb7da2d577e89f8a3df6a8b2654a37b",
+  "M01/du-an/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M01/du-an/thu/test_api.py": "0bb8b43ad7b05d7e846d70dacc742d0220324ef9dffce79267df9f320f008b20",
+  "M01/KET-QUA.md": "a51c7949a4200adb87446df7176e9384731f4b7ac68bcd9fb1599642478cc0eb",
+  "M01/kiem.py": "3c4e10cc8e1adb88bc505dfaade3919f1aff8fc794fed825c8d8361c0db1fac7",
+  "M01/may_chu_kiem.py": "728c5dd5c78dddf1aee3bc68ab25354037edf9732409cfc13f6f9b56da1aa2b7",
+  "M01/nhat-ky/do.jsonl": "68c4091883c8f18f0cd28dc488399bb8722fcec19be9d8532e72a14bed672119",
+  "M01/nhat-ky/nop.json": "ff6607d6bc7c74290c6e2d07fe88a82d65d20a61ab9f8e88b1ba7b5695b4f548",
+  "M01/nhat-ky/pha-luat-lan-1.json": "a9f16990610a934817f4ee92b3714a6aeb8dc19dbf299d34a2a3955e39e3069d",
+  "M01/nhat-ky/pha-luat.json": "ab7d2349e154e8fe85b965e47c93396850cae6f5e8e1b0d64692f2057c495678",
+  "M01/phan-cong.json": "b4327d1fa387832df74476096069571f68f3f91b2e06d829e51936e133fb6f11",
+  "M01/README.md": "c579ff511a2df6a43e1575b7b576fb8c209c07947f09642309825534c5c185d3",
+  "M01/song_song.py": "cf392de803ea5e6956b2d1a9a74f2cf207a5c1eb0837fb0a8c61abe1270ef71f",
+  "M01/thu.py": "8f775dcb02709d29912961ba5ff5eb45e93d60354a587c8739f85c882d62d98b",
+  "M01/thu_pha.py": "32efbd144630bd10d467c915c19fef63bede3d26f58ef60418e70fe490c72250"
+ }
+}

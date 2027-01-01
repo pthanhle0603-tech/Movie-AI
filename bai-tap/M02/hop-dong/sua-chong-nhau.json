@@ -1,0 +1,86 @@
+{
+  "ma": "sua-chong-nhau",
+  "muc_tieu": {
+    "ket_qua": "chong_nhau báo cả câu chồng lên một câu dài ở phía trước, không chỉ câu liền trước.",
+    "vi_sao": "Câu 3 đè lên câu 1 trên màn hình mà không ai được báo. Nguồn: mục 10 của REVIEW-API.md."
+  },
+  "pham_vi": {
+    "sua": [
+      "ma/soat.py"
+    ],
+    "khong_sua": [
+      "thu/",
+      "API.md"
+    ],
+    "khong_lam": [
+      "không đổi tên hàm, tham số hay kiểu dữ liệu trả về",
+      "không đụng tới doc_khong_kip"
+    ]
+  },
+  "input": [
+    {
+      "tep": "ma/soat.py",
+      "de_lam_gi": "mã cần sửa",
+      "sha256": "8e88839b0b599db1b2a03fb5986a489569f29c98f720eb672ac8a3f114a3f9d3"
+    },
+    {
+      "tep": "REVIEW-API.md",
+      "de_lam_gi": "mô tả lỗi, chỉ cần mục 10",
+      "sha256": "921a252e023393b83ea707cbc18fc641ffb7da2d577e89f8a3df6a8b2654a37b"
+    },
+    {
+      "tep": "thu/test_api.py",
+      "de_lam_gi": "bài thử đang có, phải vẫn xanh",
+      "sha256": "0bb8b43ad7b05d7e846d70dacc742d0220324ef9dffce79267df9f320f008b20"
+    }
+  ],
+  "tool": [
+    {
+      "ten": "Read",
+      "de_lam_gi": "đọc các tệp ở mục input"
+    },
+    {
+      "ten": "Edit",
+      "de_lam_gi": "sửa tệp trong phạm vi"
+    },
+    {
+      "ten": "chay_bai_thu",
+      "de_lam_gi": "chạy toàn bộ bài thử của dự án"
+    },
+    {
+      "ten": "thu_bang_chung",
+      "de_lam_gi": "chạy một đoạn >>> trên mã hiện tại và mã lúc nhận việc, để biết bằng chứng có đứng được không"
+    }
+  ],
+  "output": {
+    "muc": [
+      {
+        "id": "chong-cau-truoc-nua",
+        "kieu": "sua",
+        "ham": "soat.chong_nhau",
+        "can": "Câu bắt đầu khi BẤT KỲ câu nào phía trước chưa hết thì được báo."
+      },
+      {
+        "id": "noi-lien",
+        "kieu": "giu",
+        "ham": "soat.chong_nhau",
+        "can": "Câu bắt đầu đúng lúc câu trước kết thúc thì không báo."
+      }
+    ]
+  },
+  "dieu_kien_dung": {
+    "xong_khi": [
+      "mọi mục ở output có bằng chứng chạy đúng",
+      "toàn bộ bài thử xanh"
+    ],
+    "dung_som_khi": [
+      "muốn đạt một mục thì phải sửa tệp ngoài phạm vi",
+      "hai yêu cầu trái nhau, hoặc bài thử đang có đòi điều ngược lại"
+    ],
+    "gioi_han": {
+      "luot": 30,
+      "giay": 300,
+      "usd": 0.3
+    }
+  }
+}

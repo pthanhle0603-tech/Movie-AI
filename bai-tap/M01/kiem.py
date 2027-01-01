@@ -9,9 +9,19 @@ from xuong_ci import soat_ma
 GIAY = 20
 PHEP = {"ma", "re", "math", "unittest", "unicodedata"}
 # Bài thử và ví dụ là mã do phiên viết, và được CHẠY. Bộ soát đọc mã có thể sót đường vòng, nên lúc chạy còn một lớp nữa:
-# mọi lệnh ghi, xóa, mở tiến trình, mở mạng đều bị Python từ chối; chỉ đọc được bản chép và thư viện Python. Vẫn không phải hộp cát của hệ điều hành.
-CHAN = """import os, sys
-def _chan(nha=tuple(os.path.normcase(os.path.realpath(p)) + os.sep for p in {".", sys.prefix, sys.base_prefix}), thuc=os.path.realpath, hoa=os.path.normcase, ma=os.fsdecode, bat_dau=("subprocess.", "os.", "shutil.", "socket.", "ctypes.", "winreg.", "_winapi.", "signal.", "sqlite3.", "urllib.", "tempfile.", "pty.", "fcntl.", "mmap."), doc=("os.listdir", "os.scandir", "os.walk", "os.fwalk", "os.chdir"), ghi=os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+# HA: trước khi chạy mã của phiên, tiến trình tự hạ xuống mức toàn vẹn Thấp của Windows, không nâng lại được. Từ đó Windows cấm nó và mọi tiến trình con ghi lên tệp của người dùng, dù mã lách Python kiểu gì.
+# canh(): thêm một lớp trong Python, từ chối ghi, xóa, mở tiến trình, mở mạng, đọc ngoài bản chép. Mã cùng tiến trình có thể lách được lớp này; lớp HA thì không. Ngoài Windows chỉ có lớp này.
+HA = """import os, sys
+if os.name == "nt":
+    import ctypes as c; from ctypes import wintypes as w
+    k, a = c.WinDLL("kernel32", use_last_error=True), c.WinDLL("advapi32", use_last_error=True); k.GetCurrentProcess.restype = w.HANDLE; the, sid = w.HANDLE(), c.c_void_p()
+    a.OpenProcessToken.argtypes = [w.HANDLE, w.DWORD, c.POINTER(w.HANDLE)]; a.ConvertStringSidToSidW.argtypes = [w.LPCWSTR, c.POINTER(c.c_void_p)]; a.SetTokenInformation.argtypes = [w.HANDLE, c.c_int, c.c_void_p, w.DWORD]
+    class Nhan(c.Structure): _fields_ = [("sid", c.c_void_p), ("attr", w.DWORD)]
+    if not (a.OpenProcessToken(k.GetCurrentProcess(), 0x88, c.byref(the)) and a.ConvertStringSidToSidW("S-1-16-4096", c.byref(sid)) and a.SetTokenInformation(the, 25, c.byref(Nhan(sid, 0x20)), c.sizeof(Nhan) + 12)): sys.exit("KHÔNG HẠ ĐƯỢC QUYỀN, không chạy")
+    k.CloseHandle.argtypes = [w.HANDLE]; k.CloseHandle(the); del c, w, k, a, the, sid, Nhan
+"""
+CHAN = HA + """
+def _chan(isinstance=isinstance, set=set, int=int, PermissionError=PermissionError, str=str, nha=tuple(os.path.normcase(os.path.realpath(p)) + os.sep for p in {".", sys.prefix, sys.base_prefix}), thuc=os.path.realpath, hoa=os.path.normcase, ma=os.fsdecode, bat_dau=("subprocess.", "os.", "shutil.", "socket.", "ctypes.", "winreg.", "_winapi.", "signal.", "sqlite3.", "urllib.", "tempfile.", "pty.", "fcntl.", "mmap."), doc=("os.listdir", "os.scandir", "os.walk", "os.fwalk", "os.chdir"), ghi=os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND | getattr(os, "O_TEMPORARY", 0)):
     def canh(ten, ts):
         if ten == "open":
             t, che_do, co = ts
@@ -44,10 +54,14 @@ def khoi_ma(md): return [(m.group(1).strip().lower(), m.group(2)) for m in re.fi
 def soat_bai_thu(chu):
     """unittest có sẵn os, sys bên trong. Chỉ cho dùng unittest.TestCase và unittest.main."""
     if e := soat_ma(chu, PHEP): return e
-    cay = ast.parse(chu); duoc = {id(n.value) for n in ast.walk(cay) if isinstance(n, ast.Attribute) and n.attr in ("TestCase", "main")}
+    cay = ast.parse(chu.encode());      # soát đúng dãy byte Python sẽ chạy, kể cả khi có dòng "# coding:"
+    duoc = {id(n.value) for n in ast.walk(cay) if isinstance(n, ast.Attribute) and n.attr in ("TestCase", "main")}
+    tron = {id(n.func) for n in ast.walk(cay) if isinstance(n, ast.Call) and not n.args and not n.keywords}
     for n in ast.walk(cay):
+        if isinstance(n, ast.ImportFrom) and n.level: return "không dùng import tương đối"
+        if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "unittest" and n.attr == "main" and id(n) not in tron: return "chỉ gọi unittest.main() không tham số"
         if isinstance(n, ast.Import) and (xau := [a.name for a in n.names if a.name.startswith("unittest") and (a.name != "unittest" or a.asname)]): return f"chỉ viết 'import unittest', không import {', '.join(xau)}"
-        if isinstance(n, ast.ImportFrom) and not n.level and n.module.startswith("unittest") and (n.module != "unittest" or {a.name for a in n.names} - {"TestCase"}): return "từ unittest chỉ được lấy TestCase"
+        if isinstance(n, ast.ImportFrom) and n.module.startswith("unittest") and (n.module != "unittest" or {a.name for a in n.names} - {"TestCase"}): return "từ unittest chỉ được lấy TestCase"
         if isinstance(n, ast.Name) and n.id == "unittest" and id(n) not in duoc: return "chỉ dùng được unittest.TestCase và unittest.main"
 
 
@@ -59,7 +73,16 @@ def chay_tach(goc, chu, tep=()):
         (g / "chay.py").write_text(chu, encoding="utf-8"); mt = {k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "PATH", "TEMP", "TMP")}
         try: ma, ra, loi = chay_han_gio([sys.executable, "-B", "-X", "utf8", "chay.py"], GIAY, cwd=g, env={**mt, "PYTHONHASHSEED": "0"})
         except subprocess.TimeoutExpired: return None
-        return ma, ra, re.sub(r"(?i)([a-z]:[\\/]+users[\\/]+)[^\\/\"']+", r"\1<an>", loi.replace(str(g) + os.sep, ""))
+        che = lambda s: re.sub(r"(?i)([a-z]:[\\/]+users[\\/]+)[^\\/\"']+", r"\1<an>", s.replace(str(g) + os.sep, ""))
+        return ma, che(ra), che(loi)
+
+
+def goi_ham(khoi, ten):
+    """Ví dụ có thật sự gọi hàm này không: tìm lời gọi trong cây cú pháp, không tính chú thích hay chuỗi."""
+    import doctest
+    try: cay = ast.parse("".join(v.source for v in doctest.DocTestParser().get_examples(khoi)))
+    except (ValueError, SyntaxError): return False
+    return any(isinstance(n, ast.Call) and (getattr(n.func, "id", None) == ten or getattr(n.func, "attr", None) == ten) for n in ast.walk(cay))
 
 
 def chay_vi_du(goc, khoi):
@@ -104,7 +127,7 @@ def kiem_tai_lieu(goc, tep):
             try: x = ast.parse(f"def f({h.group(2)}): pass").body[0].args; ts = [a.arg for a in x.posonlyargs + x.args + x.kwonlyargs]
             except SyntaxError: ts = None
             if ts != ham[khoa]: loi.append(f"{khoa[0]}.{khoa[1]}: tham số trong tài liệu không đúng như mã ({', '.join(ham[khoa])})")
-            if not any(l in ("python", "py", "pycon") and re.search(rf"^>>> .*\b{khoa[1]}\(", k, re.M) for l, k in khoi_ma(t2)): loi.append(f"{khoa[0]}.{khoa[1]}: chưa có ví dụ >>> gọi chính hàm này trong mục của nó")
+            if not any(l in ("python", "py", "pycon") and goi_ham(k, khoa[1]) for l, k in khoi_ma(t2)): loi.append(f"{khoa[0]}.{khoa[1]}: chưa có ví dụ >>> gọi chính hàm này trong mục của nó")
             thay.add(khoa)
     loi += [f"thiếu mục cho ma.{a}.{b}" for a, b in ham if (a, b) not in thay]
     return loi or chay_vi_du(goc, [k for l, k in khoi if l in ("python", "py", "pycon") or ">>>" in k])
@@ -118,7 +141,7 @@ def kiem_review(goc, tep):
         m = re.match(r"(\d+)\. \[(nghiem-trong|nen-sua|nho)\] `?(?:ma\.)?(\w+)\.(\w+)(?:\(.*?\))?`?: \S", dau)
         if not m or int(m.group(1)) != i: loi.append(f"mục thứ {i} sai khuôn hoặc sai số thứ tự: {dau[:80]}"); continue
         if (m.group(3), m.group(4)) not in ham: loi.append(f"mục {i}: không có hàm {m.group(3)}.{m.group(4)}")
-        if not any(l in ("python", "py", "pycon") and re.search(rf"^(?:>>>|\.\.\.) .*\b{m.group(4)}\(", k, re.M) for l, k in khoi_ma(than)): loi.append(f"mục {i}: ví dụ không gọi {m.group(4)}")
+        if not any(l in ("python", "py", "pycon") and goi_ham(k, m.group(4)) for l, k in khoi_ma(than)): loi.append(f"mục {i}: ví dụ không gọi {m.group(4)}")
         if not re.search(r"^\**Nên:\**\s*\S", than, re.M): loi.append(f"mục {i}: thiếu dòng 'Nên:'")
     return loi or chay_vi_du(goc, [k for l, k in khoi_ma(md) if l in ("python", "py", "pycon") or ">>>" in k])
 

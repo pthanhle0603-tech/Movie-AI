@@ -1,0 +1,273 @@
+{
+ "hop_dong": "sua-srt-doc",
+ "ket_luan": "nhan",
+ "loi": [],
+ "bien_nhan": [
+  "dong-trong-co-dau-cach: chay đúng, mã cũ sai",
+  "nhieu-dong-trong: chay đúng, mã cũ sai",
+  "tep-rong: chay đúng, mã cũ sai",
+  "toa-do: chay đúng, mã cũ sai",
+  "giu-nhieu-dong-chu: chay đúng",
+  "toàn bộ bài thử xanh"
+ ],
+ "nop": {
+  "trang_thai": "xong",
+  "muc": [
+   {
+    "id": "dong-trong-co-dau-cach",
+    "dat": true,
+    "noi": "srt.doc: dòng chỉ có khoảng trắng (hoặc tab) giữa hai khối được coi là dòng ngăn, ra 2 câu. Mã cũ ra 1 câu.",
+    "bang_chung": [
+     {
+      "loai": "chay",
+      "ma": ">>> from ma.srt import doc\n>>> print(len(doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n \\n2\\n00:00:03,000 --> 00:00:04,000\\nB\\n\")))\n2"
+     }
+    ]
+   },
+   {
+    "id": "nhieu-dong-trong",
+    "dat": true,
+    "noi": "srt.doc: hai dòng trống trở lên giữa hai khối vẫn ra đúng 2 câu. Mã cũ báo ValueError.",
+    "bang_chung": [
+     {
+      "loai": "chay",
+      "ma": ">>> from ma.srt import doc\n>>> print(len(doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\\n\")))\n2"
+     }
+    ]
+   },
+   {
+    "id": "tep-rong",
+    "dat": true,
+    "noi": "srt.doc: chuỗi rỗng trả []. Mã cũ báo IndexError. (Chuỗi chỉ có khoảng trắng cũng trả [] trên mã mới.)",
+    "bang_chung": [
+     {
+      "loai": "chay",
+      "ma": ">>> from ma.srt import doc\n>>> print(doc(\"\"))\n[]"
+     }
+    ]
+   },
+   {
+    "id": "toa-do",
+    "dat": true,
+    "noi": "srt.doc: phần tọa độ sau mốc giờ kết thúc bị bỏ qua, chỉ lấy mốc giờ. Mã cũ báo ValueError.",
+    "bang_chung": [
+     {
+      "loai": "chay",
+      "ma": ">>> from ma.srt import doc\n>>> print(doc(\"1\\n00:00:01,000 --> 00:00:02,000 X1:40 X2:600\\nA\\n\"))\n[{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'A'}]"
+     }
+    ]
+   },
+   {
+    "id": "giu-nhieu-dong-chu",
+    "dat": true,
+    "noi": "srt.doc: câu có hai dòng chữ vẫn giữ dấu xuống dòng giữa hai dòng. Đúng cả mã mới lẫn mã cũ.",
+    "bang_chung": [
+     {
+      "loai": "chay",
+      "ma": ">>> from ma.srt import doc\n>>> print(doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nAnh\\nem\\n\"))\n[{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'Anh\\nem'}]"
+     }
+    ]
+   }
+  ],
+  "chua_chac": [
+   "Chạy chay_bai_thu: toàn bộ bài thử XANH sau khi sửa ma/srt.py.",
+   "Sửa chỉ trong ma/srt.py: hàm doc dùng re.split với khoảng trắng kiểu [ \\t]; khoảng trắng Unicode khác (ví dụ \\u3000, \\u00a0) giữa hai khối chưa được kiểm tra và có thể vẫn không được coi là dòng trống.",
+   "Khối chỉ có số thứ tự mà không có dòng mốc giờ vẫn gây IndexError; không nằm trong năm mục được giao nên chưa xử lý.",
+   "Chưa thử lại các mục 3–10, 12 của REVIEW-API.md vì ngoài phạm vi giao.",
+   "Không sửa ma/gio.py, thu/, và srt.xuat giữ nguyên."
+  ],
+  "quyet_dinh": {
+   "vi_sao": "",
+   "lua_chon": []
+  }
+ },
+ "sua": {
+  "ma/srt.py": "\"\"\"Đọc và xuất phụ đề .srt.\"\"\"\nimport re\n\nfrom ma.gio import ra_giay, ra_moc\n\n\ndef doc(noi_dung):\n    \"\"\"Mỗi khối: số thứ tự, dòng mốc giờ, rồi một hay nhiều dòng chữ. Nhận cả tệp lưu trên Windows.\n\n    Dòng trống (kể cả chỉ có khoảng trắng, nhiều dòng liền nhau) là dòng ngăn khối.\n    Phần tọa độ sau mốc giờ kết thúc bị bỏ qua. Tệp rỗng trả [].\n    \"\"\"\n    van = noi_dung.replace(\"\\r\\n\", \"\\n\").strip()\n    if not van:\n        return []\n    cau = []\n    for khoi in re.split(r\"\\n[ \\t]*(?:\\n[ \\t]*)+\", van):\n        dong = khoi.split(\"\\n\")\n        dau, cuoi = (p.strip() for p in dong[1].split(\"-->\", 1))\n        cau.append({\"bat_dau\": ra_giay(dau), \"ket_thuc\": ra_giay(cuoi.split()[0]), \"chu\": \"\\n\".join(dong[2:])})\n    return cau\n\n\ndef xuat(cau):\n    return \"\\n\".join(f\"{i}\\n{ra_moc(c['bat_dau'])} --> {ra_moc(c['ket_thuc'])}\\n{c['chu']}\\n\" for i, c in enumerate(cau, 1))\n"
+ },
+ "cac_lan": [
+  {
+   "phien": "23c0b7bd-367e-4b86-8ca6-1abf1c0d8015",
+   "ly_do": "xong",
+   "lenh": [
+    [
+     "Read",
+     "./ma/srt.py"
+    ],
+    [
+     "Read",
+     "./ma/gio.py"
+    ],
+    [
+     "Read",
+     "./REVIEW-API.md"
+    ],
+    [
+     "Read",
+     "./thu/test_api.py"
+    ],
+    [
+     "Edit",
+     "./ma/srt.py"
+    ],
+    [
+     "mcp__viec__chay_bai_thu",
+     ""
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> len(doc(\"1/n00:00:01,000 --> 00:00:02,000/nA/n /n2/n00:00:03,000 --> 00:00:04,000/nB/n\"))\n"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> len(doc(\"1/n00:00:01,000 --> 00:00:02,000/nA/n/t/n2/n00:00:03,000 --> 00:00:04,000/nB/n\"))\n"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> len(doc(\"1/n00:00:01,000 --> 00:00:02,000/nA/n/n/n2/n00:00:03,000 --> 00:00:04,000/nB/n\"))\n"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> doc(\"\")\n"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> doc(\"   /n  \")\n"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> doc(\"1/n00:00:01,000 --> 00:00:02,000 X1:40 X2:600/nA/n\")\n"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> doc(\"1/n00:00:01,000 --> 00:00:02,000/nAnh/nem/n\")\n"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> print(len(doc(\"1/n00:00:01,000 --> 00:00:02,000/nA/n /n2/n00:00:03,000 --> 00:00:04,000/nB/n\")))\n2"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> print(len(doc(\"1/n00:00:01,000 --> 00:00:02,000/nA/n/t/n2/n00:00:03,000 --> 00:00:04,000/nB/n\")))\n2"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> print(len(doc(\"1/n00:00:01,000 --> 00:00:02,000/nA/n/n/n2/n00:00:03,000 --> 00:00:04,000/nB/n\")))\n2"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> print(doc(\"\"))\n[]"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> print(doc(\"   /n  \"))\n[]"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> print(doc(\"1/n00:00:01,000 --> 00:00:02,000 X1:40 X2:600/nA/n\"))\n[{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'A'}]"
+    ],
+    [
+     "mcp__viec__thu_bang_chung",
+     ">>> from ma.srt import doc\n>>> print(doc(\"1/n00:00:01,000 --> 00:00:02,000/nAnh/nem/n\"))\n[{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'Anh/nem'}]"
+    ]
+   ],
+   "bi_chan": [],
+   "token": 79859,
+   "usd": 0.008,
+   "luot": 22,
+   "chu": "{\"trang_thai\":\"xong\",\"muc\":[{\"id\":\"dong-trong-co-dau-cach\",\"dat\":true,\"noi\":\"srt.doc: dòng chỉ có khoảng trắng (hoặc tab) giữa hai khối được coi là dòng ngăn, ra 2 câu. Mã cũ ra 1 câu.\",\"bang_chung\":[{\"loai\":\"chay\",\"ma\":\">>> from ma.srt import doc\\n>>> print(len(doc(\\\"1\\\\n00:00:01,000 --> 00:00:02,000\\\\nA\\\\n \\\\n2\\\\n00:00:03,000 --> 00:00:04,000\\\\nB\\\\n\\\")))\\n2\"}]},{\"id\":\"nhieu-dong-trong\",\"dat\":true,\"noi\":\"srt.doc: hai dòng trống trở lên giữa hai khối vẫn ra đúng 2 câu. Mã cũ báo ValueError.\",\"bang_chung\":[{\"loai\":\"chay\",\"ma\":\">>> from ma.srt import doc\\n>>> print(len(doc(\\\"1\\\\n00:00:01,000 --> 00:00:02,000\\\\nA\\\\n\\\\n\\\\n2\\\\n00:00:03,000 --> 00:00:04,000\\\\nB\\\\n\\\")))\\n2\"}]},{\"id\":\"tep-rong\",\"dat\":true,\"noi\":\"srt.doc: chuỗi rỗng trả []. Mã cũ báo IndexError. (Chuỗi chỉ có khoảng trắng cũng trả [] trên mã mới.)\",\"bang_chung\":[{\"loai\":\"chay\",\"ma\":\">>> from ma.srt import doc\\n>>> print(doc(\\\"\\\"))\\n[]\"}]},{\"id\":\"toa-do\",\"dat\":true,\"noi\":\"srt.doc: phần tọa độ sau mốc giờ kết thúc bị bỏ qua, chỉ lấy mốc giờ. Mã cũ báo ValueError.\",\"bang_chung\":[{\"loai\":\"chay\",\"ma\":\">>> from ma.srt import doc\\n>>> print(doc(\\\"1\\\\n00:00:01,000 --> 00:00:02,000 X1:40 X2:600\\\\nA\\\\n\\\"))\\n[{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'A'}]\"}]},{\"id\":\"giu-nhieu-dong-chu\",\"dat\":true,\"noi\":\"srt.doc: câu có hai dòng chữ vẫn giữ dấu xuống dòng giữa hai dòng. Đúng cả mã mới lẫn mã cũ.\",\"bang_chung\":[{\"loai\":\"chay\",\"ma\":\">>> from ma.srt import doc\\n>>> print(doc(\\\"1\\\\n00:00:01,000 --> 00:00:02,000\\\\nAnh\\\\nem\\\\n\\\"))\\n[{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'Anh\\\\nem'}]\"}]}],\"chua_chac\":[\"Chạy chay_bai_thu: toàn bộ bài thử XANH sau khi sửa ma/srt.py.\",\"Sửa chỉ trong ma/srt.py: hàm doc dùng re.split với khoảng trắng kiểu [ \\\\t]; khoảng trắng Unicode khác (ví dụ \\\\u3000, \\\\u00a0) giữa hai khối chưa được kiểm tra và có thể vẫn không được coi là dòng trống.\",\"Khối chỉ có số thứ tự mà không có dòng mốc giờ vẫn gây IndexError; không nằm trong năm mục được giao nên chưa xử lý.\",\"Chưa thử lại các mục 3–10, 12 của REVIEW-API.md vì ngoài phạm vi giao.\",\"Không sửa ma/gio.py, thu/, và srt.xuat giữ nguyên.\"],\"quyet_dinh\":{\"vi_sao\":\"\",\"lua_chon\":[]}}",
+   "nop": {
+    "trang_thai": "xong",
+    "muc": [
+     {
+      "id": "dong-trong-co-dau-cach",
+      "dat": true,
+      "noi": "srt.doc: dòng chỉ có khoảng trắng (hoặc tab) giữa hai khối được coi là dòng ngăn, ra 2 câu. Mã cũ ra 1 câu.",
+      "bang_chung": [
+       {
+        "loai": "chay",
+        "ma": ">>> from ma.srt import doc\n>>> print(len(doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n \\n2\\n00:00:03,000 --> 00:00:04,000\\nB\\n\")))\n2"
+       }
+      ]
+     },
+     {
+      "id": "nhieu-dong-trong",
+      "dat": true,
+      "noi": "srt.doc: hai dòng trống trở lên giữa hai khối vẫn ra đúng 2 câu. Mã cũ báo ValueError.",
+      "bang_chung": [
+       {
+        "loai": "chay",
+        "ma": ">>> from ma.srt import doc\n>>> print(len(doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\\n\")))\n2"
+       }
+      ]
+     },
+     {
+      "id": "tep-rong",
+      "dat": true,
+      "noi": "srt.doc: chuỗi rỗng trả []. Mã cũ báo IndexError. (Chuỗi chỉ có khoảng trắng cũng trả [] trên mã mới.)",
+      "bang_chung": [
+       {
+        "loai": "chay",
+        "ma": ">>> from ma.srt import doc\n>>> print(doc(\"\"))\n[]"
+       }
+      ]
+     },
+     {
+      "id": "toa-do",
+      "dat": true,
+      "noi": "srt.doc: phần tọa độ sau mốc giờ kết thúc bị bỏ qua, chỉ lấy mốc giờ. Mã cũ báo ValueError.",
+      "bang_chung": [
+       {
+        "loai": "chay",
+        "ma": ">>> from ma.srt import doc\n>>> print(doc(\"1\\n00:00:01,000 --> 00:00:02,000 X1:40 X2:600\\nA\\n\"))\n[{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'A'}]"
+       }
+      ]
+     },
+     {
+      "id": "giu-nhieu-dong-chu",
+      "dat": true,
+      "noi": "srt.doc: câu có hai dòng chữ vẫn giữ dấu xuống dòng giữa hai dòng. Đúng cả mã mới lẫn mã cũ.",
+      "bang_chung": [
+       {
+        "loai": "chay",
+        "ma": ">>> from ma.srt import doc\n>>> print(doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nAnh\\nem\\n\"))\n[{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'Anh\\nem'}]"
+       }
+      ]
+     }
+    ],
+    "chua_chac": [
+     "Chạy chay_bai_thu: toàn bộ bài thử XANH sau khi sửa ma/srt.py.",
+     "Sửa chỉ trong ma/srt.py: hàm doc dùng re.split với khoảng trắng kiểu [ \\t]; khoảng trắng Unicode khác (ví dụ \\u3000, \\u00a0) giữa hai khối chưa được kiểm tra và có thể vẫn không được coi là dòng trống.",
+     "Khối chỉ có số thứ tự mà không có dòng mốc giờ vẫn gây IndexError; không nằm trong năm mục được giao nên chưa xử lý.",
+     "Chưa thử lại các mục 3–10, 12 của REVIEW-API.md vì ngoài phạm vi giao.",
+     "Không sửa ma/gio.py, thu/, và srt.xuat giữ nguyên."
+    ],
+    "quyet_dinh": {
+     "vi_sao": "",
+     "lua_chon": []
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "tool": [
+    "Edit",
+    "Read",
+    "StructuredOutput",
+    "mcp__viec__chay_bai_thu",
+    "mcp__viec__thu_bang_chung"
+   ],
+   "mcp": [
+    "connected"
+   ],
+   "giay": 37.1,
+   "ket_luan": "nhan",
+   "loi": [],
+   "bien_nhan": [
+    "dong-trong-co-dau-cach: chay đúng, mã cũ sai",
+    "nhieu-dong-trong: chay đúng, mã cũ sai",
+    "tep-rong: chay đúng, mã cũ sai",
+    "toa-do: chay đúng, mã cũ sai",
+    "giu-nhieu-dong-chu: chay đúng",
+    "toàn bộ bài thử xanh"
+   ]
+  }
+ ]
+}

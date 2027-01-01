@@ -1,0 +1,110 @@
+{
+  "ma": "sua-srt-doc",
+  "muc_tieu": {
+    "ket_qua": "srt.doc đọc được tệp .srt lộn xộn mà người dựng hay gửi, không dính câu và không chết.",
+    "vi_sao": "Hai câu dính làm một mà không báo lỗi thì phụ đề sai lên tới phim. Nguồn: mục 1, 2 và 11 của REVIEW-API.md."
+  },
+  "pham_vi": {
+    "sua": [
+      "ma/srt.py"
+    ],
+    "khong_sua": [
+      "thu/",
+      "ma/gio.py"
+    ],
+    "khong_lam": [
+      "không đổi tên hàm, tham số hay kiểu dữ liệu trả về",
+      "không đụng tới srt.xuat",
+      "không sửa các mục review khác"
+    ]
+  },
+  "input": [
+    {
+      "tep": "ma/srt.py",
+      "de_lam_gi": "mã cần sửa",
+      "sha256": "ac5bc11bb30c2f8447791c00e0449465bdcb2ae544f480890e8d72e34271aa7f"
+    },
+    {
+      "tep": "ma/gio.py",
+      "de_lam_gi": "hàm đổi mốc giờ mà srt.doc gọi, chỉ đọc",
+      "sha256": "f51c0760f5d3c4dc20b786e51680c471ae49d28f1e3e8db506ed1d25edddcc55"
+    },
+    {
+      "tep": "REVIEW-API.md",
+      "de_lam_gi": "mô tả lỗi, chỉ cần mục 1, 2, 11",
+      "sha256": "921a252e023393b83ea707cbc18fc641ffb7da2d577e89f8a3df6a8b2654a37b"
+    },
+    {
+      "tep": "thu/test_api.py",
+      "de_lam_gi": "bài thử đang có, phải vẫn xanh",
+      "sha256": "0bb8b43ad7b05d7e846d70dacc742d0220324ef9dffce79267df9f320f008b20"
+    }
+  ],
+  "tool": [
+    {
+      "ten": "Read",
+      "de_lam_gi": "đọc các tệp ở mục input"
+    },
+    {
+      "ten": "Edit",
+      "de_lam_gi": "sửa tệp trong phạm vi"
+    },
+    {
+      "ten": "chay_bai_thu",
+      "de_lam_gi": "chạy toàn bộ bài thử của dự án"
+    },
+    {
+      "ten": "thu_bang_chung",
+      "de_lam_gi": "chạy một đoạn >>> trên mã hiện tại và mã lúc nhận việc, để biết bằng chứng có đứng được không"
+    }
+  ],
+  "output": {
+    "muc": [
+      {
+        "id": "dong-trong-co-dau-cach",
+        "kieu": "sua",
+        "ham": "srt.doc",
+        "can": "Dòng chỉ có dấu cách hoặc tab cũng là dòng ngăn hai khối."
+      },
+      {
+        "id": "nhieu-dong-trong",
+        "kieu": "sua",
+        "ham": "srt.doc",
+        "can": "Hai dòng trống trở lên giữa hai khối vẫn ra đúng hai câu."
+      },
+      {
+        "id": "tep-rong",
+        "kieu": "sua",
+        "ham": "srt.doc",
+        "can": "Chuỗi rỗng hoặc chỉ có khoảng trắng thì trả danh sách rỗng."
+      },
+      {
+        "id": "toa-do",
+        "kieu": "sua",
+        "ham": "srt.doc",
+        "can": "Phần tọa độ sau mốc giờ kết thúc (ví dụ ' X1:40 X2:600') bị bỏ qua."
+      },
+      {
+        "id": "giu-nhieu-dong-chu",
+        "kieu": "giu",
+        "ham": "srt.doc",
+        "can": "Câu có hai dòng chữ vẫn giữ nguyên dấu xuống dòng giữa hai dòng."
+      }
+    ]
+  },
+  "dieu_kien_dung": {
+    "xong_khi": [
+      "mọi mục ở output có bằng chứng chạy đúng",
+      "toàn bộ bài thử xanh"
+    ],
+    "dung_som_khi": [
+      "muốn đạt một mục thì phải sửa tệp ngoài phạm vi",
+      "hai yêu cầu trái nhau, hoặc bài thử đang có đòi điều ngược lại"
+    ],
+    "gioi_han": {
+      "luot": 30,
+      "giay": 300,
+      "usd": 0.3
+    }
+  }
+}

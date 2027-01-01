@@ -104,8 +104,9 @@ def nhan(r, cho, goc, vai_tep, branch, pc):
     elif git(cho, "rev-parse", "HEAD") != goc: r["hong"] = "branch đã bị dời khỏi commit gốc"
     elif not r["da_doi"]: r["hong"] = "không đổi gì"
     else:
-        kq = [kiem(du_an, v, t) for v, t in vai_tep.items()]
+        truoc = {t: Path(du_an, t).read_bytes() for t in vai_tep.values() if Path(du_an, t).is_file()}; kq = [kiem(du_an, v, t) for v, t in vai_tep.items()]
         if not all(d for d, _ in kq): r["hong"] = "\n".join(c for d, c in kq if not d)
+        elif da_doi(cho) != r["da_doi"] or any(Path(du_an, t).read_bytes() != b for t, b in truoc.items()): r["hong"] = "tệp bị đổi trong lúc chạy bài kiểm"
     if "hong" not in r:
         with KHOA: git(cho, "add", "--sparse", "--", *sorted(duoc)); git(cho, "commit", "-q", "-m", f"M01 {branch.split('/')[-1]}: {', '.join(vai_tep.values())}\n\nDo phiên Claude Code {r['phien']} viết, chạy cùng lúc với các phiên khác. Host soát rồi commit."); r["commit"] = git(cho, "rev-parse", "HEAD")
 
