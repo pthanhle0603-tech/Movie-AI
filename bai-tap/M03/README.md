@@ -43,7 +43,7 @@ Vì vậy lời của bên nào cũng không được dùng làm căn cứ. Ch�
 
 ## Một người chịu trách nhiệm tích hợp
 
-Là **pthanhle0603-tech**. **Chưa xác nhận, các quyết định trên đang là đề xuất.** Ba phiên kia không được sửa gì ở bước này. Sổ chỉ nhận đúng một tên tài khoản, và tên đó không được là một trong ba phiên hay một mã phiên. Claude soạn phương án, chạy bằng chứng và viết bản gộp; người tích hợp đọc rồi quyết.
+Là **pthanhle0603-tech**. Đã chốt cả ba quyết định lúc 2027-01-02 00:26, sau khi đọc bảng so sánh các phương án. Lời xác nhận gửi trong phiên chat, Claude chép nguyên văn vào sổ. Ba phiên kia không được sửa gì ở bước này. Sổ chỉ nhận đúng một tên tài khoản, và tên đó không được là một trong ba phiên hay một mã phiên. Claude soạn phương án, chạy bằng chứng và viết bản gộp; người tích hợp đọc rồi quyết.
 
 ## Lỗi do phiên khác tìm ra
 
@@ -56,7 +56,7 @@ Một phiên Claude không viết bài này [soát lại](../soat-doc-lap/vong-1
 
 Đã sửa, lỗi về mã nào cũng có ca thử.
 
-[Vòng soát thứ hai](../soat-doc-lap/vong-2/M03.json) chấm tiêu chí "xử lý bằng bằng chứng" **đạt**. Tiêu chí "một người chịu trách nhiệm" còn **một phần**, vì lúc đó người tích hợp chưa xác nhận. Nó cũng chỉ ra tôi gọi nhầm quy ước của dự án là của người đặt hàng, và chưa xét mức tối thiểu mà chính review nêu ở `chia`. Đã sửa; bản vá cuối này chưa có phiên nào soát lại.
+[Vòng soát thứ hai](../soat-doc-lap/vong-2/M03.json) chấm tiêu chí "xử lý bằng bằng chứng" **đạt**. Tiêu chí "một người chịu trách nhiệm" còn **một phần**, vì lúc đó người tích hợp chưa xác nhận; việc này làm sau vòng soát. Nó cũng chỉ ra tôi gọi nhầm quy ước của dự án là của người đặt hàng, và chưa xét mức tối thiểu mà chính review nêu ở `chia`. Đã sửa; bản vá cuối này chưa có phiên nào soát lại.
 
 ## Giới hạn
 

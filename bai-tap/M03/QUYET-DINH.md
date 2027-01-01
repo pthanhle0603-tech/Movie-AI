@@ -2,7 +2,7 @@
 
 Sinh bằng `python doi_chieu.py kiem` từ [doi-chieu.json](doi-chieu.json), không sửa tay.
 
-**Người chịu trách nhiệm tích hợp:** pthanhle0603-tech. **Chưa xác nhận.** Các quyết định dưới đây là đề xuất.
+**Người chịu trách nhiệm tích hợp:** pthanhle0603-tech. Đã xác nhận lúc 2027-01-02 00:26: "đồng ý, chốt cả ba quyết định rồi gửi link nộp M03"
 
 ## doc_khong_kip: có đếm dấu xuống dòng không
 
