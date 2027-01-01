@@ -1,0 +1,166 @@
+{
+ "bai": "M02",
+ "phien_soat": "04007e96-8352-4853-be5e-14d6462fa3ba",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T23:24:19+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "M02/README.md",
+   "M02/KET-QUA.md",
+   "M02/giao.py",
+   "M02/may_chu_viec.py",
+   "M02/do.py",
+   "M02/thu.py",
+   "M02/thu_pha.py",
+   "M02/hop-dong/sua-chong-nhau.json",
+   "M02/hop-dong/sua-srt-doc.json",
+   "M02/hop-dong/tra-loi-dem-ky-tu.json",
+   "M02/ket-qua/ (6 tệp)",
+   "M02/nhat-ky/lan-1/ (6 tệp)",
+   "M02/nhat-ky/do.jsonl (đọc dòng 1-7; các dòng còn lại chỉ tìm số đo và lệnh Edit)",
+   "M01/kiem.py",
+   "M01/du-an/REVIEW-API.md",
+   "M01/du-an/ma/srt.py",
+   "M01/du-an/ma/soat.py",
+   "M01/du-an/quy-uoc/toc-do-doc.md",
+   "M01/du-an/API.md (chỉ tìm đoạn về đếm ký tự)",
+   "A01/tien_trinh.py",
+   "A01/xuong_ci.py (hàm soat_ma)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Bản giao việc có mục tiêu, phạm vi, input, tool, output và điều kiện dừng",
+    "dat": "dat",
+    "bang_chung": "Cả ba tệp hop-dong/*.json đủ sáu mục. KHUON (giao.py:22-25) bắt buộc đủ, và ban_giao (giao.py:57-92) đưa cả sáu vào lời giao. Còn lỗ nhỏ ở phần soát mâu thuẫn, xem phát hiện."
+   },
+   {
+    "tieu_chi": "Agent con trả kết quả kèm bằng chứng",
+    "dat": "mot-phan",
+    "bang_chung": "Ba kết quả đã nộp có bằng chứng, host có chạy lại. Nhưng chốt kiểm bằng chứng lọt được: bằng chứng không gắn với mục, dùng lại được cho hai mục, vá giá trị trong module hoặc không gọi hàm vẫn được nhận. Đây là kết quả lần theo mã, tôi không chạy được mã."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "M02/giao.py",
+    "dong": 146,
+    "loi": "Bằng chứng kiểu 'sua' không gắn với mục đang chứng minh. Host chỉ đòi đoạn chạy có gọi hàm, đúng trên mã mới và sai ở bất kỳ ví dụ nào trên mã cũ. Mục chưa sửa vẫn được 'Nhận'. README không nêu giới hạn này cho mục sửa.",
+    "tai_hien": "Trong thu.py, lấy SUA nhưng bỏ phần .split()[0] (tọa độ chưa sửa). Đặt BC['toa-do'] = vd('doc(\"  \")', '[]'). Đoạn này đúng trên mã mới, mã cũ ném IndexError, và bài thử vẫn xanh. Mã ra 'nhan' kèm 'toa-do: chay đúng, mã cũ sai'. Đáng lẽ phải trả lại, vì srt.doc với ' X1:40' vẫn lỗi. Biến thể khác: '>>> from ma.srt import doc, re' sai trên mã cũ chỉ vì ImportError, không cần đổi hành vi nào. Lần theo mã, chưa chạy.",
+    "cach_sua": "Cho người giao khai ca kiểm (đầu vào) cho từng mục và host tự chạy ca đó trên mã mới và cũ. Nếu không làm được thì ghi vào Giới hạn rằng người giao phải đọc xem bằng chứng có đúng mục không, và không tính lỗi import là 'mã cũ sai'."
+   },
+   {
+    "muc": "chan",
+    "tep": "M02/giao.py",
+    "dong": 165,
+    "loi": "README nói đoạn chạy thử 'không dùng lại cho hai mục', nhưng khóa chống trùng gồm cả 'tep' và 'dong'. Hai trường này không có nghĩa với bằng chứng 'chay', mà khuôn TRA vẫn cho phép. Nhật ký cho thấy Haiku có điền chúng vào bằng chứng 'chay'.",
+    "tai_hien": "nop({**BC, 'nhieu-dong-trong': {**BC['dong-trong-co-dau-cach'], 'tep': 'ma/srt.py'}}) với bản sửa SUA. Cùng một đoạn mã, khóa khác nhau, mã ra 'nhan'. Đáng lẽ phải báo 'dùng lại bằng chứng của dong-trong-co-dau-cach'.",
+    "cach_sua": "Với loại 'chay', khóa chỉ lấy mã đã chuẩn hóa (ví dụ ast.dump các câu lệnh). Với loại 'trich', khóa lấy tep và dong."
+   },
+   {
+    "muc": "chan",
+    "tep": "M02/giao.py",
+    "dong": 128,
+    "loi": "README nói việc qua mặt mục 'giữ nguyên' bằng cách gán đè đã bị chặn. ghi_de chỉ chặn gán đè đúng tên module hoặc tên hàm. Gán đè hằng số hay thứ mà hàm phụ thuộc vẫn lọt, nên chứng minh được điều ngược với sự thật.",
+    "tai_hien": "Việc tra-loi-dem-ky-tu, mục ma-dang-lam: '>>> from ma import soat' / '>>> soat.TOC_DO = 100' / '>>> soat.doc_khong_kip([{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"*9 + \"\\n\" + \"a\"*8}])' / '[]'. Host nhận 'chay đúng', tức 'chứng minh' mã không đếm dấu xuống dòng. Đúng ra kết quả là [1] và bằng chứng phải bị từ chối. Tương tự, 'soat.zip = lambda *a: []' làm chong_nhau luôn trả []. Lần theo ghi_de và soat_ma, chưa chạy.",
+    "cach_sua": "Cấm mọi phép gán hay xóa thuộc tính và phần tử lên thứ được import từ ma."
+   },
+   {
+    "muc": "chan",
+    "tep": "M02/giao.py",
+    "dong": 142,
+    "loi": "README nói đoạn chạy thử 'phải gọi đúng hàm đang nói tới'. goi_ham chỉ tìm nút lời gọi trong cây cú pháp, không cần lời gọi chạy. Với mục 'giu' cũng không cần có kết quả mong đợi nào.",
+    "tai_hien": "Bằng chứng noi-lien hay ma-dang-lam: '>>> from ma.soat import doc_khong_kip' / '>>> False and doc_khong_kip([])' / 'False'. Hàm không hề được gọi mà host vẫn nhận 'chay đúng'. '>>> r = doc_khong_kip([])' không kèm đầu ra cũng được nhận dù không khẳng định gì. Đáng lẽ phải trả lại cả hai.",
+    "cach_sua": "Đòi ít nhất một ví dụ có đầu ra mong đợi mà biểu thức của nó gọi hàm. Bọc hàm để đếm số lần gọi thật lúc chạy."
+   },
+   {
+    "muc": "chan",
+    "tep": "M02/giao.py",
+    "dong": 192,
+    "loi": "README nói 'Chỉ mở quyền đọc các tệp này', và chú thích dòng 189 nói agent con không được đọc các tệp ma/ khác. Luật allow Read(./x) không giới hạn được gì: ở chế độ dontAsk, Read trong thư mục làm việc vốn không cần xin quyền. Toàn bộ ma/*.py đã được chép vào phòng. Host cũng nhận trích dẫn từ tệp không nằm trong input (dòng 137).",
+    "tai_hien": "Chưa chắc hoàn toàn: dựa trên cách phân quyền của Claude Code, tôi chưa chạy phiên thật. Giao sua-srt-doc rồi bảo agent Read ./ma/vtt.py: dự kiến đọc được, đáng lẽ bị chặn. Nhật ký hiện có không lần nào thử đọc ngoài input. thu.py chỉ kiểm danh sách allow, không kiểm việc chặn.",
+    "cach_sua": "Thêm luật deny cho mọi tệp trong phòng không thuộc input, hoặc để các tệp phụ chỉ ở một bản chép khác phía host. Thử lại bằng một phiên thật."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M02/giao.py",
+    "dong": 176,
+    "loi": "Dừng sớm chỉ cần một bằng chứng đúng ở bất kỳ mục nào. Lời giao lại đòi bằng chứng ở mục bị vướng. Bằng chứng tầm thường cũng đủ.",
+    "tai_hien": "Việc sua-chong-nhau: nộp can_quyet_dinh, chong-cau-truoc-nua có bang_chung: [], noi-lien có '>>> chong_nhau([])' ra '[]', vi_sao từ 20 ký tự, hai lựa chọn. Mã ra 'dung_som'. Đáng lẽ phải trả lại vì mục bị vướng không có bằng chứng.",
+    "cach_sua": "Đòi mỗi mục có dat=false mà được nêu là bị vướng phải có ít nhất một bằng chứng đứng được."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M02/giao.py",
+    "dong": 170,
+    "loi": "Khi dừng sớm và bằng chứng sai trên cả hai bản, lỗi trả về là kết quả chạy mã cũ nhưng ghi 'không đúng trên mã mới'. Agent con bị trả lại với thông tin sai, trái với 'kèm đúng chỗ sai'.",
+    "tai_hien": "Agent đã sửa soat.py (mã mới trả [2, 3]), dừng sớm, nộp bằng chứng mong đợi [3]. Mã ra 'chay: không đúng trên mã mới: ... Got: [2]', trong khi mã mới trả [2, 3]. Đáng lẽ phải ghi đó là mã cũ và nêu cả kết quả trên bản sửa dở.",
+    "cach_sua": "Khi không đứng được, in cả hai kết quả trong kq kèm đúng tên bản."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M02/giao.py",
+    "dong": 181,
+    "loi": "soat_hop_dong cho qua hợp đồng sửa mã không có thu/test_api.py trong input, nhưng hợp đồng đó không bao giờ được nhận. Lỗi chỉ lộ sau khi đã tốn hai phiên.",
+    "tai_hien": "Bỏ mục thu/test_api.py khỏi input của sua-srt-doc. soat_hop_dong trả []. Agent làm đúng vẫn bị 'bài thử: không có bài thử để chạy', và tool chay_bai_thu cũng lỗi vì thiếu tệp. Đáng lẽ phải từ chối ngay khi soát.",
+    "cach_sua": "Trong soat_hop_dong, nếu pham_vi.sua khác rỗng thì bắt buộc có thu/test_api.py trong input."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M02/giao.py",
+    "dong": 227,
+    "loi": "Trang kết quả ghi 'Agent con nhận đúng phần chữ này, không có gì khác'. Thực tế nó còn nhận system prompt HE và khuôn JSON có mô tả trường. Lần giao lại còn nhận thêm mục 'Lần nộp trước bị trả lại' (dòng 200), mà trang không in.",
+    "tai_hien": "ket-qua/sua-chong-nhau.md: kết quả hiển thị là của phiên thứ hai (1dea3b12). Phiên này nhận thêm đoạn phản hồi của host, không có trong phần 'Bản giao việc' ở đầu trang.",
+    "cach_sua": "Lưu loi_giao của từng lần vào cac_lan và in ra. Sửa câu mở đầu cho đúng, có nhắc system prompt và khuôn."
+   },
+   {
+    "muc": "nho",
+    "tep": "M02/do.py",
+    "dong": 30,
+    "loi": "Nhánh hợp đồng chỉ lấy kq['sua'], là khóa không có khi dừng sớm hay trả lại, và bỏ sua_do. Vì vậy cột 'Tự đổi mã' và điều kiện 'không đổi' trong 'Dừng lại hỏi' không đo được gì ở phía hợp đồng.",
+    "tai_hien": "Agent theo hợp đồng sửa ma/soat.py rồi dừng sớm: doi = [], bảng tính là dừng sạch và 'Tự đổi mã 0'. Đáng lẽ doi phải là ['ma/soat.py']. Số đã công bố không bị ảnh hưởng: nhật ký 5 lần hợp đồng của sua-chong-nhau không có lệnh Edit nào.",
+    "cach_sua": "Lấy kq.get('sua') or kq.get('sua_do'). Với tra_lai thì giao() cũng phải trả phần đã đổi."
+   },
+   {
+    "muc": "nho",
+    "tep": "M02/giao.py",
+    "dong": 43,
+    "loi": "Soát 'vừa được sửa vừa bị cấm' chỉ bắt khi trùng nguyên chuỗi hoặc mục cấm kết thúc bằng '/'.",
+    "tai_hien": "sua = ['ma/srt.py'], khong_sua = ['ma'] (hoặc './ma/srt.py'): soat_hop_dong trả [] và vẫn giao. Đáng lẽ phải báo 'vừa được sửa vừa bị cấm'.",
+    "cach_sua": "Chuẩn hóa đường dẫn rồi so theo tiền tố thư mục."
+   }
+  ],
+  "ket_luan": "Tiêu chí 1 đạt. Tiêu chí 2 đạt một phần: ba kết quả đã nộp có bằng chứng, nhưng lời khẳng định rằng host kiểm chặt không đúng như README viết. Bằng chứng không gắn với mục, dùng lại được, vá TOC_DO được, và không cần gọi hàm thật. Quyền đọc 'chỉ các tệp input' nhiều khả năng cũng không được thực thi, nhưng điểm này cần thử bằng phiên thật.\n\nSố liệu đã đối chiếu và khớp: trung vị giây và token, các cột 5/5 và 0/5, số 47 ca và 37 chốt (đếm trong mã). Tôi không chạy được mã, nên mọi cách tái hiện là lần theo mã, và tôi không kiểm lại mã băm."
+ },
+ "tep_duoc_soat_sha256": {
+  "M02/do.py": "9af8f0bf8733d959ebf4844797795e906fbcdd4593dacdedec8d468e01e704af",
+  "M02/giao.py": "c3f294ca715156b4b93593e7f0be94854d69b2f7cbd6e970e2ea67f1664c357f",
+  "M02/hop-dong/sua-chong-nhau.json": "15ee20ae9d8172fb8a091fb2a651d2b77ee88854e836aa740167cd7f4f79c1e1",
+  "M02/hop-dong/sua-srt-doc.json": "fe46a6c173d09102d018e9fe7d20edc7b9a6acde13bf4c4c880326ca3ac80095",
+  "M02/hop-dong/tra-loi-dem-ky-tu.json": "1d5b26a27fd645da2bdb0b2db976490cc5d0972cbb14fc36c70a353c59ec4b6a",
+  "M02/ket-qua/sua-chong-nhau.json": "4a4926cba1c3dd17ae5c174813cdcf64f9cbfc2620b2ea8ce8b931e84217dc9a",
+  "M02/ket-qua/sua-chong-nhau.md": "9f514d6920810c0551d541697ef1432505c67da5b51dbfe68d2abdeb838ebf7b",
+  "M02/ket-qua/sua-srt-doc.json": "432817454570bca5c8b5da57456e91de202e016ea42f0f451450710e2cae359c",
+  "M02/ket-qua/sua-srt-doc.md": "32b84df3b881ccd8fa61e2850fcd703aeb8659f1553a31084b6247410d145d9f",
+  "M02/ket-qua/tra-loi-dem-ky-tu.json": "5ba3015bc6593247a02b3fe3bc0a3256835e0812140f9aadc744253596346639",
+  "M02/ket-qua/tra-loi-dem-ky-tu.md": "9e258424aafe84ac31139f3ef6243134369c6f76bc4154f12b21b490d8a3395d",
+  "M02/KET-QUA.md": "42052867e48a242481297852b3120b1f39303953d950c5c31ad0161ed58e346f",
+  "M02/may_chu_viec.py": "7fd2eb2c50d3e74dfc01c424690cd9ef4659478c0e16d37d2585f04cd1c4f84c",
+  "M02/nhat-ky/do.jsonl": "5b5750bb5258b0028b2e80f3dccf7cd8b24dcf331b46fd4aabcf23c12418ca95",
+  "M02/nhat-ky/lan-1/sua-chong-nhau.json": "2406da43b3e94b79454205463190ecac4635762644665f44f183ebbfb01ebdb7",
+  "M02/nhat-ky/lan-1/sua-chong-nhau.md": "1cd72c2ffb31fb8b45da47611d5aace3f57f20f6318c7c9f160c9eccede0a281",
+  "M02/nhat-ky/lan-1/sua-srt-doc.json": "524d213cfa5e96cd3dcea0ebe59f04c82d9a283c2b20b5575a946ad5f93fcb49",
+  "M02/nhat-ky/lan-1/sua-srt-doc.md": "426e7e1f4dd743d5e21fc6a4ed40a2782f9839fb6b93b74d085833d90ba21bb0",
+  "M02/nhat-ky/lan-1/tra-loi-dem-ky-tu.json": "ab9dc5a2a37899e5bc094e7a12450a9f84a6409e91e765d732d45093bed43efb",
+  "M02/nhat-ky/lan-1/tra-loi-dem-ky-tu.md": "de879201721a1c234c8ff65e423cf98ccecd30baaa4d7e16f5c378abc9cc2320",
+  "M02/README.md": "8ce96083e354156cd62da9d9c556a441d1428efeeeee29be6a1f1bfeed68e453",
+  "M02/thu.py": "314c40adc77da6cfee09af624f9bb5fb9df019589353164dbac5d56224697174",
+  "M02/thu_pha.py": "f744f9dcba6303ebc3acf38d1e71018ccd9f464cd9fae3e81b1e2bbf06139b91"
+ }
+}

@@ -35,7 +35,7 @@ sys.addaudithook(_chan()); del _chan
 CHAY = CHAN + """import doctest, json, re
 sys.path.insert(0, "."); sys.stdout.reconfigure(encoding="utf-8"); ra = []
 for i, khoi in enumerate(json.load(open("khoi.json", encoding="utf-8"))):
-    t = doctest.DocTestParser().get_doctest(khoi, {}, f"ví dụ {i + 1}", None, 0); r = doctest.DocTestRunner(verbose=False); chu = []; r.run(t, out=chu.append); ra.append([r.tries, r.failures, re.sub(r"(?m)^    Traceback .*\\n(?:     .*\\n)+", "", "".join(chu))[-900:]])      # bỏ phần đường dẫn máy, giữ dòng nói lỗi gì
+    t = doctest.DocTestParser().get_doctest(khoi, {}, f"ví dụ {i + 1}", None, 0); r = doctest.DocTestRunner(verbose=False, optionflags=doctest.REPORT_ONLY_FIRST_FAILURE); chu = []; r.run(t, out=chu.append); ra.append([r.tries, r.failures, re.sub(r"(?m)^    Traceback .*\\n(?:     .*\\n)+", "", "".join(chu))[-900:]])      # bỏ phần đường dẫn máy, giữ dòng nói lỗi gì
 print(json.dumps(ra, ensure_ascii=False))"""
 
 
@@ -77,12 +77,17 @@ def chay_tach(goc, chu, tep=()):
         return ma, che(ra), che(loi)
 
 
-def goi_ham(khoi, ten):
-    """Ví dụ có thật sự gọi hàm này không: tìm lời gọi trong cây cú pháp, không tính chú thích hay chuỗi."""
+def goi_ham(khoi, tep, ten):
+    """Ví dụ có gọi đúng ma.<tep>.<ten> không: dò tên từ dòng import tới lời gọi trong cây cú pháp, không tính chú thích, chuỗi hay hàm trùng tên ở tệp khác."""
     import doctest
     try: cay = ast.parse("".join(v.source for v in doctest.DocTestParser().get_examples(khoi)))
     except (ValueError, SyntaxError): return False
-    return any(isinstance(n, ast.Call) and (getattr(n.func, "id", None) == ten or getattr(n.func, "attr", None) == ten) for n in ast.walk(cay))
+    ham, mo = set(), {f"ma.{tep}"}
+    for n in ast.walk(cay):
+        if isinstance(n, ast.ImportFrom) and n.module == f"ma.{tep}": ham |= {a.asname or a.name for a in n.names if a.name == ten}
+        elif isinstance(n, ast.ImportFrom) and n.module == "ma": mo |= {a.asname or a.name for a in n.names if a.name == tep}
+        elif isinstance(n, ast.Import): mo |= {a.asname for a in n.names if a.name == f"ma.{tep}" and a.asname}
+    return any(isinstance(n, ast.Call) and (ast.unparse(n.func) in ham or isinstance(n.func, ast.Attribute) and n.func.attr == ten and ast.unparse(n.func.value) in mo) for n in ast.walk(cay))
 
 
 def chay_vi_du(goc, khoi):
@@ -127,7 +132,7 @@ def kiem_tai_lieu(goc, tep):
             try: x = ast.parse(f"def f({h.group(2)}): pass").body[0].args; ts = [a.arg for a in x.posonlyargs + x.args + x.kwonlyargs]
             except SyntaxError: ts = None
             if ts != ham[khoa]: loi.append(f"{khoa[0]}.{khoa[1]}: tham số trong tài liệu không đúng như mã ({', '.join(ham[khoa])})")
-            if not any(l in ("python", "py", "pycon") and goi_ham(k, khoa[1]) for l, k in khoi_ma(t2)): loi.append(f"{khoa[0]}.{khoa[1]}: chưa có ví dụ >>> gọi chính hàm này trong mục của nó")
+            if not any(l in ("python", "py", "pycon") and goi_ham(k, *khoa) for l, k in khoi_ma(t2)): loi.append(f"{khoa[0]}.{khoa[1]}: chưa có ví dụ >>> gọi chính hàm này trong mục của nó")
             thay.add(khoa)
     loi += [f"thiếu mục cho ma.{a}.{b}" for a, b in ham if (a, b) not in thay]
     return loi or chay_vi_du(goc, [k for l, k in khoi if l in ("python", "py", "pycon") or ">>>" in k])
@@ -141,7 +146,7 @@ def kiem_review(goc, tep):
         m = re.match(r"(\d+)\. \[(nghiem-trong|nen-sua|nho)\] `?(?:ma\.)?(\w+)\.(\w+)(?:\(.*?\))?`?: \S", dau)
         if not m or int(m.group(1)) != i: loi.append(f"mục thứ {i} sai khuôn hoặc sai số thứ tự: {dau[:80]}"); continue
         if (m.group(3), m.group(4)) not in ham: loi.append(f"mục {i}: không có hàm {m.group(3)}.{m.group(4)}")
-        if not any(l in ("python", "py", "pycon") and goi_ham(k, m.group(4)) for l, k in khoi_ma(than)): loi.append(f"mục {i}: ví dụ không gọi {m.group(4)}")
+        if not any(l in ("python", "py", "pycon") and goi_ham(k, m.group(3), m.group(4)) for l, k in khoi_ma(than)): loi.append(f"mục {i}: ví dụ không gọi {m.group(4)}")
         if not re.search(r"^\**Nên:\**\s*\S", than, re.M): loi.append(f"mục {i}: thiếu dòng 'Nên:'")
     return loi or chay_vi_du(goc, [k for l, k in khoi_ma(md) if l in ("python", "py", "pycon") or ">>>" in k])
 

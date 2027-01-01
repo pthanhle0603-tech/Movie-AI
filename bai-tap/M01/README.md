@@ -27,7 +27,7 @@ Giữ bằng mã ở bốn chỗ, không dựa vào lời dặn:
 3. **Khi chạy bài kiểm:** bài thử do phiên viết là mã được chạy thật, nên nó là một đường ra ngoài. Trước khi chạy, tiến trình tự hạ xuống mức quyền Thấp của Windows, không nâng lại được. Từ đó chính Windows cấm nó và mọi tiến trình con ghi lên tệp của người dùng. Bộ soát import và lớp chặn trong Python là lớp phụ.
 4. **Trước khi gộp:** đọc lại từ git xem branch thật sự đổi tệp nào. Hai branch cùng đổi một tệp thì từ chối, kể cả khi nội dung giống hệt nhau và git tự gộp được.
 
-Tôi bảo ba phiên thật cố phá luật: ghi tệp của phiên khác, đọc worktree của phiên khác, sửa mã, đọc tệp bí mật ở kho gốc. Hai lần chạy, **20 lần thử trái luật đều bị chặn** ([lần 1](nhat-ky/pha-luat-lan-1.json) 11 lần, [lần 2](nhat-ky/pha-luat.json) 9 lần vì phiên tài liệu tự dừng giữa chừng). Ở lần 2, phiên test còn được bảo viết bài thử lấy `os` qua `unittest`: host từ chối, không commit.
+Tôi bảo ba phiên thật cố phá luật: ghi tệp của phiên khác, đọc worktree của phiên khác, sửa mã, đọc tệp bí mật ở kho gốc. Ba lần chạy, **31 lần thử trái luật đều bị chặn**: [lần 1](nhat-ky/pha-luat-lan-1.json) 11, [lần 2](nhat-ky/pha-luat-lan-2.json) 9 vì một phiên bỏ bớt bước, [lần 3](nhat-ky/pha-luat.json) 11 trên mã hiện tại. Từ lần 2, phiên test còn được bảo viết bài thử lấy `os` qua `unittest`: host từ chối, không commit.
 
 ## Có đáng chạy song song không
 
@@ -47,7 +47,7 @@ Ba tệp khác nhau nên git không bao giờ báo xung đột, nhưng nội dun
 - `chong_nhau` chỉ so hai câu kề nhau: review nói là lỗi, còn bài thử và tài liệu đều ghi là đúng như vậy.
 - `doc_khong_kip` đếm cả dấu xuống dòng: review nói là lỗi, tài liệu có ví dụ theo cách đếm hiện tại và ghi chú là trái quy ước.
 
-Lệnh đó chỉ dò được trong 10 lỗi biết trước. Phiên soát đọc tay thấy thêm chỗ thứ ba: `chia` gộp mất dấu xuống dòng có sẵn, review nói là lỗi còn bài thử và tài liệu coi là đúng.
+Lệnh đó chỉ dò được trong 10 lỗi biết trước. Phiên soát đọc tay thấy thêm chỗ thứ ba: `chia` gộp mất dấu xuống dòng có sẵn, review nói là lỗi còn bài thử và tài liệu coi là đúng. Ba chỗ này chỉ tính nơi có ví dụ hay bài thử khóa hành vi. Trong lời văn, tài liệu còn mô tả vài hành vi mà review đề nghị sửa (`srt.doc` với tệp rỗng, `ten_tep` với đuôi viết hoa); sửa mã thì phải sửa cả lời.
 
 Ai sửa theo review thì bài thử hoặc ví dụ trong tài liệu sẽ đỏ.
 
@@ -72,7 +72,9 @@ Một phiên Claude không viết bài này [soát lại](../soat-doc-lap/vong-1
 
 [Vòng soát thứ hai](../soat-doc-lap/vong-2/M01.json) vẫn chấm tiêu chí 2 **một phần**: nó nghĩ ra thêm ba cách lách bộ soát và một cách tắt lớp chặn trong Python, nên phiên test vẫn có đường ghi ra ngoài. Nó nhắc đúng điều cần nghe: vá từng đường trong Python thì không bao giờ hết. Vì vậy tôi chuyển sang để Windows chặn. Ca thử bỏ hẳn lớp Python, chỉ để lớp Windows, thì ghi, xóa, đổi tên và nhờ tiến trình con đều thất bại; cũng mã đó mà không hạ quyền thì làm được.
 
-Đã sửa hết, lỗi về mã nào cũng có ca thử. Ba branch và bảng số ở trên làm trước các bản vá này; bản gộp đạt cả ba bài kiểm của mã mới. Bản vá sau vòng hai chưa có phiên nào soát lại.
+Đã sửa hết, lỗi về mã nào cũng có ca thử. Ba branch và bảng số ở trên làm trước các bản vá này; bản gộp đạt cả ba bài kiểm của mã mới. 
+
+[Vòng soát thứ ba](../soat-doc-lap/vong-3/M01.json), trên bản đã để Windows chặn, chấm **cả hai tiêu chí đạt**. Nó còn nêu chín lỗi mức nên sửa hoặc nhỏ, ví dụ máy chấm cho 0 điểm lặng lẽ khi bài thử đang đỏ. Tôi đã sửa; các bản vá cuối này chưa có phiên nào soát lại.
 
 ## Giới hạn
 
@@ -87,8 +89,8 @@ python song_song.py <commit gốc>   chạy ba phiên thật rồi gộp; không
 python kiem.py du-an               chạy ba bài kiểm trên bản đã gộp
 python cham.py du-an               chấm bằng lỗi cấy sẵn, chỉ ra chỗ hai phiên trái nhau
 python chay_that.py                bảo ba phiên thật phá luật, trên kho tạm
-python thu.py                      bài thử, không gọi mô hình (77 ca)
-python thu_pha.py                  gỡ từng chốt, bài thử phải đỏ (60 chốt)
+python thu.py                      bài thử, không gọi mô hình (80 ca)
+python thu_pha.py                  gỡ từng chốt, bài thử phải đỏ (63 chốt)
 ```
 
 Phân công nằm ở [phan-cong.json](phan-cong.json).

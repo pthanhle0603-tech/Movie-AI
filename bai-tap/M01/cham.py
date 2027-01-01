@@ -47,7 +47,8 @@ def va(goc, d, sua):
 
 def doi(goc, vai, tep, bang):
     """{tên: bài kiểm của vai có đổi từ đạt sang không đạt khi thay mã}. Bài kiểm phải đạt trên mã gốc thì mới có nghĩa."""
-    if not kiem(goc, vai, tep)[0]: return {t: False for t in bang}
+    dat, chu = kiem(goc, vai, tep)
+    if not dat: raise RuntimeError(f"không chấm được, {vai} không đạt trên chính mã này: {chu[:300]}")
     def mot(x):
         import kiem as K, re
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:

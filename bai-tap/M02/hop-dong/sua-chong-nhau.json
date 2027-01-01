@@ -58,13 +58,19 @@
         "id": "chong-cau-truoc-nua",
         "kieu": "sua",
         "ham": "soat.chong_nhau",
-        "can": "Câu bắt đầu khi BẤT KỲ câu nào phía trước chưa hết thì được báo."
+        "can": "Câu bắt đầu khi BẤT KỲ câu nào phía trước chưa hết thì được báo.",
+        "ca_kiem": [
+          ">>> from ma.soat import chong_nhau\n>>> c = lambda a, b: {\"bat_dau\": a, \"ket_thuc\": b}\n>>> chong_nhau([c(0, 9), c(1, 2), c(3, 4), c(9, 10)])\n[2, 3]"
+        ]
       },
       {
         "id": "noi-lien",
         "kieu": "giu",
         "ham": "soat.chong_nhau",
-        "can": "Câu bắt đầu đúng lúc câu trước kết thúc thì không báo."
+        "can": "Câu bắt đầu đúng lúc câu trước kết thúc thì không báo.",
+        "ca_kiem": [
+          ">>> from ma.soat import chong_nhau\n>>> c = lambda a, b: {\"bat_dau\": a, \"ket_thuc\": b}\n>>> chong_nhau([c(0, 1), c(1, 2)])\n[]"
+        ]
       }
     ]
   },

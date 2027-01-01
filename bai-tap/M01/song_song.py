@@ -11,7 +11,7 @@ import datetime, json, os, re, shutil, subprocess, sys, threading, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 O = Path(__file__).resolve().parent; sys.path.insert(0, str(O.parent / "A01"))
-from kiem import kiem
+from kiem import KIEM, kiem
 from mo_hinh import CLI
 from tien_trinh import chay_han_gio
 KHO = O.parents[1]; PC = json.loads((O / "phan-cong.json").read_text(encoding="utf-8")); KHOA = threading.Lock()
@@ -28,12 +28,14 @@ def git(goc, *a, sai_duoc=False):
     r = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.safecrlf=false", "-c", "core.quotepath=false", "-C", str(goc), *a], capture_output=True, text=True, encoding="utf-8", stdin=subprocess.DEVNULL, env=mt)
     if r.returncode and not sai_duoc: raise TuChoi(f"git {a[0]}: {(r.stderr or r.stdout).strip()[:400]}")
     return r.stdout.strip() if not sai_duoc else r
+def che(s): return re.sub(r"(?i)([a-z]:[\\/]+users[\\/]+)[^\\/\"']+", r"\1<an>", s)      # tên tài khoản máy không được vào nhật ký đem nộp
 def chuan(t): return re.sub(r"/+", "/", t.replace("\\", "/")).casefold()      # Windows coi A.md và a.md là một tệp
 
 
 def soat_phan_cong(pc):
     p = pc["phien"]
     if not 2 <= len(p) <= 4: raise TuChoi(f"cần 2 đến 4 phiên, đang khai {len(p)}")
+    if la := sorted(set(p) - set(KIEM)): raise TuChoi(f"chưa có bài kiểm cho vai: {', '.join(la)}. Thêm vào KIEM trong kiem.py trước, không thì chạy xong mới biết là không nhận được")
     for vai, x in p.items():
         if not re.fullmatch(r"[\w-]+(/[\w-]+)*\.\w+", x["tep"]): raise TuChoi(f"{vai}: tệp phải là một đường dẫn cụ thể trong dự án, không có .., dấu * hay thư mục: {x['tep']}")
         if not re.fullmatch(r"[a-z0-9]+(/[a-z0-9-]+)+", x["branch"]): raise TuChoi(f"{vai}: tên branch lạ: {x['branch']}")
@@ -58,7 +60,7 @@ def phien(du_an, vai_tep, viec, pc, ma_phien):
     tep = sorted(p.relative_to(du_an).as_posix() for m in ("ma", "quy-uoc") for p in (du_an / m).glob("*.*"))
     try: _, ra, _ = chay_han_gio(lenh, gh["giay"], f"{viec}\n\nTệp đọc được: {', '.join(tep)}", cwd=du_an, env=mt)
     except subprocess.TimeoutExpired as e: ra = e.output or ""; kq["ly_do"] = "het_gio"
-    gon = lambda s: str(s).replace(str(du_an), ".").replace(du_an.as_posix(), ".").replace("\\", "/"); che = lambda s: re.sub(r"(?i)([a-z]:/+users/+)[^/\"]+", r"\1<an>", s)
+    gon = lambda s: str(s).replace(str(du_an), ".").replace(du_an.as_posix(), ".").replace("\\", "/")
     for dong in ra.splitlines():
         try: k = json.loads(dong); loai = k["type"]
         except (ValueError, KeyError, TypeError): continue
@@ -89,10 +91,10 @@ def mot_phien(kho, cho, goc, vai_tep, branch, viec, pc, chay, rao):
     """Chạy một phiên rồi host soát và commit vào branch của nó. Hỏng thì branch đứng yên ở commit gốc; phiên khác không bị ảnh hưởng."""
     du_an = Path(cho, pc["du_an"]); ma_phien = str(uuid.uuid4()); luc = datetime.datetime.now().astimezone(); dau = time.monotonic(); r = {"branch": branch, "duoc_sua": [*vai_tep.values()], "bat_dau": luc.isoformat(timespec="milliseconds"), "t0": dau}
     try: rao.wait(CHO_NHAU); r["t0"] = dau = time.monotonic(); r["bat_dau"] = datetime.datetime.now().astimezone().isoformat(timespec="milliseconds"); r.update(chay(du_an, vai_tep, viec, pc, ma_phien))
-    except Exception as e: r.update(ly_do=f"{type(e).__name__}: {e}"[:200])
+    except Exception as e: r.update(ly_do=che(f"{type(e).__name__}: {e}")[:200])
     r["t1"] = time.monotonic(); r["ket_thuc"] = datetime.datetime.now().astimezone().isoformat(timespec="milliseconds"); r["giay"] = round(r["t1"] - dau, 1)
     try: nhan(r, cho, goc, vai_tep, branch, pc)
-    except Exception as e: r["hong"] = f"host không nhận được: {type(e).__name__}: {e}"[:400]
+    except Exception as e: r["hong"] = che(f"host không nhận được: {type(e).__name__}: {e}")[:400]
     return r
 
 
@@ -153,7 +155,7 @@ def gop(kho, noi, goc, pc=PC):
         kq = {v: kiem(cho / pc["du_an"], v, x["tep"]) for v, x in pc["phien"].items()}
         if xau := [c for d, c in kq.values() if not d]: raise TuChoi("bản gộp không đạt:\n" + "\n".join(xau))
         if (dd := sorted(git(cho, "diff", "--no-renames", "--name-only", goc, "HEAD").splitlines())) != sorted(t for ds in thay.values() for t in ds): raise TuChoi(f"bản gộp có tệp lạ: {dd}")
-    except TuChoi: git(kho, "worktree", "remove", "--force", str(cho)); git(kho, "branch", "-D", "m01/gop"); raise
+    except BaseException: git(kho, "worktree", "remove", "--force", str(cho)); git(kho, "branch", "-D", "m01/gop"); raise
     return {"commit": git(cho, "rev-parse", "HEAD"), "tep_tung_phien": thay, "kiem": {v: c for v, (_, c) in kq.items()}, "du_an": str(cho / pc["du_an"])}
 
 

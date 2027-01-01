@@ -64,31 +64,49 @@
         "id": "dong-trong-co-dau-cach",
         "kieu": "sua",
         "ham": "srt.doc",
-        "can": "Dòng chỉ có dấu cách hoặc tab cũng là dòng ngăn hai khối."
+        "can": "Dòng chỉ có dấu cách hoặc tab cũng là dòng ngăn hai khối.",
+        "ca_kiem": [
+          ">>> from ma.srt import doc\n>>> [c[\"chu\"] for c in doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n  \\n2\\n00:00:03,000 --> 00:00:04,000\\nB\")]\n['A', 'B']",
+          ">>> from ma.srt import doc\n>>> [c[\"chu\"] for c in doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\t\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\")]\n['A', 'B']"
+        ]
       },
       {
         "id": "nhieu-dong-trong",
         "kieu": "sua",
         "ham": "srt.doc",
-        "can": "Hai dòng trống trở lên giữa hai khối vẫn ra đúng hai câu."
+        "can": "Hai dòng trống trở lên giữa hai khối vẫn ra đúng hai câu.",
+        "ca_kiem": [
+          ">>> from ma.srt import doc\n>>> [c[\"chu\"] for c in doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\")]\n['A', 'B']",
+          ">>> from ma.srt import doc\n>>> [c[\"chu\"] for c in doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n\\n\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\")]\n['A', 'B']"
+        ]
       },
       {
         "id": "tep-rong",
         "kieu": "sua",
         "ham": "srt.doc",
-        "can": "Chuỗi rỗng hoặc chỉ có khoảng trắng thì trả danh sách rỗng."
+        "can": "Chuỗi rỗng hoặc chỉ có khoảng trắng thì trả danh sách rỗng.",
+        "ca_kiem": [
+          ">>> from ma.srt import doc\n>>> doc(\"\")\n[]",
+          ">>> from ma.srt import doc\n>>> doc(\" \\n\\n \")\n[]"
+        ]
       },
       {
         "id": "toa-do",
         "kieu": "sua",
         "ham": "srt.doc",
-        "can": "Phần tọa độ sau mốc giờ kết thúc (ví dụ ' X1:40 X2:600') bị bỏ qua."
+        "can": "Phần tọa độ sau mốc giờ kết thúc (ví dụ ' X1:40 X2:600') bị bỏ qua.",
+        "ca_kiem": [
+          ">>> from ma.srt import doc\n>>> [c[\"ket_thuc\"] for c in doc(\"1\\n00:00:01,000 --> 00:00:02,000 X1:40 X2:600 Y1:1 Y2:2\\nA\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\")]\n[2.0, 4.0]"
+        ]
       },
       {
         "id": "giu-nhieu-dong-chu",
         "kieu": "giu",
         "ham": "srt.doc",
-        "can": "Câu có hai dòng chữ vẫn giữ nguyên dấu xuống dòng giữa hai dòng."
+        "can": "Câu có hai dòng chữ vẫn giữ nguyên dấu xuống dòng giữa hai dòng.",
+        "ca_kiem": [
+          ">>> from ma.srt import doc\n>>> doc(\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\nB\\n\")[0][\"chu\"]\n'A\\nB'"
+        ]
       }
     ]
   },

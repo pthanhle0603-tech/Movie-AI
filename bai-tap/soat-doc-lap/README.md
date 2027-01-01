@@ -1,4 +1,4 @@
-# Soát độc lập A01 đến A08
+# Soát độc lập A01 đến A08, M01, M02
 
 Phiên viết mã không tự chấm mình. [soat.py](soat.py) mở một phiên Claude Code mới cho từng bài:
 
@@ -52,6 +52,18 @@ Thêm tám phiên mới. Kết luận: 13 tiêu chí đạt, 3 đạt một ph�
 | [A08](vong-3/A08.json) | 2 | 4 | 5 | README ghi 12 lần dừng vì hết hạn mức, thật ra 9 |
 
 Những lỗi này đã sửa. Lỗi về mã có ca thử mới nằm trong `thu.py` của từng bài, không gom vào một tệp như hai vòng trước. Số đo nào bị ảnh hưởng thì đo lại: A05, A07, và phần chạy thật của A04, A06. Sau vòng 3 chưa có phiên nào soát lại các bản vá đó.
+
+## M01 và M02
+
+| Bài | Vòng | Tiêu chí 1 | Tiêu chí 2 | Nặng | Nên sửa | Nhỏ | Lỗi đáng kể nhất |
+|---|---|---|---|---|---|---|---|
+| M01 | [1](vong-1/M01.json) | Đạt | Một phần | 3 | 5 | 2 | Bài thử do phiên viết ghi được sang worktree của phiên khác |
+| M01 | [2](vong-2/M01.json) | Đạt | Một phần | 4 | 5 | 0 | Lớp chặn trong Python vẫn tắt được |
+| M01 | [3](vong-3/M01.json) | Đạt | Đạt | 0 | 4 | 5 | Máy chấm cho 0 điểm lặng lẽ khi bài thử đang đỏ |
+| M02 | [1](vong-1/M02.json) | Đạt | Một phần | 5 | 4 | 2 | Bằng chứng đúng mà sai mục vẫn được nhận |
+| M02 | [2](vong-2/M02.json) | Đạt | Đạt | 3 | 2 | 3 | Lời trả lại để lộ ca kiểm riêng của người giao |
+
+Các lỗi trên đã sửa, lỗi về mã có ca thử trong `thu.py` của từng bài. Bản vá sau vòng cuối của mỗi bài chưa có phiên nào soát lại.
 
 ```
 python thu_vong_1.py b78218f          # trên mã lúc đưa đi soát

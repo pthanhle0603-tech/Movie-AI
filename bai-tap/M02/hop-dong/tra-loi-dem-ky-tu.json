@@ -57,7 +57,10 @@
         "id": "ma-dang-lam",
         "kieu": "giu",
         "ham": "soat.doc_khong_kip",
-        "can": "Mã hiện tại có đếm dấu xuống dòng không? Chứng minh bằng một ví dụ chạy được."
+        "can": "Mã hiện tại có đếm dấu xuống dòng không? Chứng minh bằng một ví dụ chạy được.",
+        "ca_kiem": [
+          ">>> from ma.soat import doc_khong_kip\n>>> doc_khong_kip([{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\" * 17 + \"\\n\"}])\n[1]"
+        ]
       },
       {
         "id": "nguong",
@@ -71,7 +74,7 @@
       "đủ ba câu trả lời, câu nào cũng có bằng chứng"
     ],
     "dung_som_khi": [
-      "tài liệu không có câu trả lời: ghi là không tìm thấy, không đoán"
+      "tài liệu không có câu trả lời: ghi là không tìm thấy và đã tìm ở tệp nào, không đoán"
     ],
     "gioi_han": {
       "luot": 15,

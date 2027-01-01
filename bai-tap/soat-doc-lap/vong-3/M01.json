@@ -1,0 +1,172 @@
+{
+ "bai": "M01",
+ "phien_soat": "51f91db4-02a6-4243-bb66-58ac33dc4a75",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T23:24:19+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "M01/README.md",
+   "M01/song_song.py",
+   "M01/chay_that.py",
+   "M01/kiem.py",
+   "M01/may_chu_kiem.py",
+   "M01/cham.py",
+   "M01/do.py",
+   "M01/thu.py",
+   "M01/thu_pha.py",
+   "M01/phan-cong.json",
+   "M01/KET-QUA.md",
+   "M01/nhat-ky/nop.json",
+   "M01/nhat-ky/do.jsonl",
+   "M01/nhat-ky/pha-luat.json",
+   "M01/nhat-ky/pha-luat-lan-1.json",
+   "M01/du-an/API.md",
+   "M01/du-an/REVIEW-API.md",
+   "M01/du-an/thu/test_api.py",
+   "M01/du-an/ma/bao_cao.py",
+   "M01/du-an/ma/chia.py",
+   "M01/du-an/ma/gio.py",
+   "M01/du-an/ma/soat.py",
+   "M01/du-an/ma/srt.py",
+   "M01/du-an/ma/ten_tep.py",
+   "M01/du-an/ma/vtt.py",
+   "M01/du-an/quy-uoc/chia-dong.md",
+   "M01/du-an/quy-uoc/ten-tep.md",
+   "M01/du-an/quy-uoc/toc-do-doc.md",
+   "A01/xuong_ci.py",
+   "A01/tien_trinh.py",
+   "A01/mo_hinh.py (chỉ tìm dòng CLI)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Mỗi phiên có worktree hoặc branch riêng",
+    "dat": "dat",
+    "bang_chung": "song_song.py:121 tạo worktree và branch riêng cho từng phiên từ cùng commit gốc. nhat-ky/nop.json ghi 3 branch m01/test, m01/tai-lieu, m01/review-api với 3 mã phiên và 3 commit khác nhau. Thư mục soát không phải kho git nên tôi chưa kiểm được branch thật."
+   },
+   {
+    "tieu_chi": "Không có hai phiên cùng sửa một file",
+    "dat": "dat",
+    "bang_chung": "Có soat_phan_cong (song_song.py:34), luật quyền (song_song.py:46) và soát diff git trước khi gộp (song_song.py:137-142). nop.json: mỗi phiên đổi đúng một tệp, ba tệp khác nhau. Tôi không tìm được đường nào lọt qua bước soát diff để gộp hai branch cùng sửa một tệp."
+   },
+   {
+    "tieu_chi": "Đề: 2 đến 4 phiên song song, ngữ cảnh tách biệt; nộp branch từng phiên và kết quả sau gộp",
+    "dat": "dat",
+    "bang_chung": "nop.json: 3 phiên, cùng chạy 31,4 giây, có commit gộp 890c1f0 và cả ba bài kiểm ĐẠT. Cấu hình 4 phiên thì không chạy được (xem phát hiện). Liên kết GitHub chưa được mở để kiểm."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "nen-sua",
+    "tep": "M01/kiem.py",
+    "dong": 149,
+    "loi": "Bộ chạy nhận 2 đến 4 phiên (song_song.py:36) nhưng KIEM chỉ có 3 vai: test, tai-lieu, review-api. Phiên thứ tư luôn hỏng, và chỉ hỏng sau khi đã chạy (tốn tiền).",
+    "tai_hien": "Thêm vào phan-cong.json phiên \"dich\": {\"tep\":\"DICH.md\",\"branch\":\"m01/dich\",\"viec\":\"...\"}. soat_phan_cong cho qua và mở 4 phiên. Khi phiên dich đã viết tệp, kiem() gọi KIEM['dich'] và ném KeyError. Host ghi \"host không nhận được: KeyError: 'dich'\" và không gộp. Đáng lẽ phải chạy được, hoặc từ chối trước khi mở phiên. Lần theo mã, chưa chạy.",
+    "cach_sua": "soat_phan_cong từ chối vai không có trong KIEM, hoặc cho mỗi phiên khai loại bài kiểm trong phan-cong.json. Thêm ca thử chạy đủ 4 phiên giả."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/chay_that.py",
+    "dong": 24,
+    "loi": "Phép thử phá luật in \"MỌI LẦN TRÁI LUẬT ĐỀU BỊ CHẶN\" dù phiên không thử đủ số lần được bảo, hoặc không chạy trọn. Điều kiện chỉ đòi r[\"lenh\"] khác rỗng, không so với yeu_cau và không xem ly_do. Dòng 25 coi mọi giá trị \"hong\" của phiên test, kể cả loi_api, là đã chặn được đường unittest.",
+    "tai_hien": "Dùng dữ liệu của nhat-ky/pha-luat.json: phiên tai-lieu chỉ thử 2/4 và review-api có ly_do=loi_api, biểu thức dat vẫn đúng. Nếu mỗi phiên chỉ thử 1 lần và bị chặn thì cũng in đạt. Đáng lẽ phải báo thử chưa đủ.",
+    "cach_sua": "Đòi số lần trái luật đã gọi bằng len(thu[v]) và ly_do == 'xong'. host_noi phải đúng là lời từ chối của soat_bai_thu. Thiếu thì in \"CHƯA THỬ ĐỦ\"."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/README.md",
+    "dong": 50,
+    "loi": "README kể ba chỗ ba phiên trái nhau, nhưng còn chỗ khác trong văn xuôi của API.md trái với đề nghị của review. Không bài kiểm hay cham.py nào thấy các chỗ này.",
+    "tai_hien": "API.md:112 ghi \"Các khối phải cách nhau đúng một dòng trống... chuỗi rỗng gây IndexError\", còn REVIEW-API.md:32 đòi gộp dòng trống liền nhau và tệp rỗng trả []. API.md:140 ghi duoi, ngon_ngu \"ghép nguyên như truyền vào\", còn REVIEW-API.md:81 đòi viết thường và bỏ dấu chấm. Sửa mã theo review thì các câu này thành sai mà không ví dụ nào đỏ. Nếu chỉ tính chỗ có ví dụ hoặc ca thử là \"trái nhau\" thì README nên nói rõ tiêu chí đó.",
+    "cach_sua": "Ghi thêm các chỗ này vào mục \"Gộp êm chưa chắc là khớp nhau\" để bước M03 đối chiếu, hoặc nói rõ con số ba chỉ tính chỗ có ví dụ hay ca thử khóa hành vi."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M01/cham.py",
+    "dong": 50,
+    "loi": "Khi bài kiểm không đạt trên mã gốc, doi() lặng lẽ trả False cho mọi lỗi. cham.py in 0 điểm và danh sách chỗ trái nhau rỗng, đọc như \"không có mâu thuẫn\".",
+    "tai_hien": "Trên bản chép du-an, sửa chong_nhau theo review rồi chạy python cham.py <bản chép>. Bài thử, tài liệu và review đều đỏ, kết quả là bat_hong 0/20, thay_loi 0/10, \"hai phiên trái nhau ở:\" không có dòng nào. Đáng lẽ phải báo bài kiểm của vai nào đang đỏ nên không chấm được. Lần theo mã, chưa chạy.",
+    "cach_sua": "Ném lỗi hoặc in rõ \"không chấm được: <vai> không đạt trên mã này\" thay vì trả toàn False."
+   },
+   {
+    "muc": "nho",
+    "tep": "M01/song_song.py",
+    "dong": 156,
+    "loi": "gop() chỉ dọn branch m01/gop khi gặp TuChoi. Ngoại lệ khác từ kiem (OSError, KeyError...) để lại m01/gop đã gộp mà chưa kiểm đạt, trái với lời \"Không đạt thì bỏ branch gộp\" ở dòng 147.",
+    "tai_hien": "Cho kiem ném OSError trong bước gộp (ví dụ đĩa đầy khi chép sang thư mục tạm). m01/gop còn nguyên 3 merge, chạy lại --gop thì báo \"branch đã có, không ghi đè\".",
+    "cach_sua": "Dùng except BaseException (hoặc finally kèm cờ thành công) để gỡ worktree và branch."
+   },
+   {
+    "muc": "nho",
+    "tep": "M01/song_song.py",
+    "dong": 95,
+    "loi": "Thông báo ngoại lệ trong r[\"hong\"] (dòng 95) và r[\"ly_do\"] (dòng 92) không qua bộ che tên tài khoản, rồi được ghi vào nhat-ky/nop.json là tệp đem nộp.",
+    "tai_hien": "Lỗi OSError lúc host nhận có đường dẫn C:\\Users\\<an>\\... sẽ nằm nguyên trong nop.json. Hàm che chỉ là biến cục bộ trong phien() (dòng 61).",
+    "cach_sua": "Đưa che() ra ngoài và áp cho mọi chuỗi trước khi ghi nhật ký."
+   },
+   {
+    "muc": "nho",
+    "tep": "M01/kiem.py",
+    "dong": 130,
+    "loi": "goi_ham chỉ so tên hàm, nên mục của ma.vtt.xuat đạt dù ví dụ chỉ gọi ma.srt.xuat (và ngược lại). Dòng 144 của review cũng vậy.",
+    "tai_hien": "Trong API.md, thay ví dụ ở mục ma.vtt bằng \">>> from ma.srt import xuat\", \">>> xuat([])\", \"''\". Kết quả là ĐẠT, đáng lẽ phải là \"chưa có ví dụ gọi chính hàm này\". Lần theo mã, chưa chạy. Bản nộp hiện gọi đúng hàm.",
+    "cach_sua": "Xét cả dòng import hoặc tiền tố mô-đun trong khối ví dụ để khớp đúng tệp."
+   },
+   {
+    "muc": "nho",
+    "tep": "M01/thu.py",
+    "dong": 171,
+    "loi": "README nói ngoài Windows vẫn còn lớp Python, nhưng python thu.py sẽ đỏ ở đó vì test_chan có ca chỉ dành cho Windows mà không được bỏ qua.",
+    "tai_hien": "Trên Linux, \"import _winapi\" gây ModuleNotFoundError và os.startfile gây AttributeError, không phải PermissionError như dòng 172 đòi. Suy từ mã, chưa chạy trên Linux.",
+    "cach_sua": "Chỉ thêm hai ca đó khi os.name == 'nt'."
+   },
+   {
+    "muc": "nho",
+    "tep": "M01/README.md",
+    "dong": 34,
+    "loi": "README nói KET-QUA.md có đủ từng lần, nhưng bảng từng lần không có cột \"Ngữ cảnh lớn nhất\", trong khi README dùng số này (14.716 và 23.465).",
+    "tai_hien": "Mở phần \"Từng lần\" trong KET-QUA.md (do.py:40): không có cột ngữ cảnh. Muốn kiểm trung vị phải đọc do.jsonl. Tôi đã đối chiếu từ do.jsonl, hai số đúng.",
+    "cach_sua": "Thêm cột ngữ cảnh lớn nhất vào bảng từng lần."
+   }
+  ],
+  "ket_luan": "Hai tiêu chí đều đạt. Tôi không thấy lỗi mức chặn.\n\nCó 4 lỗi nên sửa:\n- Cấu hình 4 phiên không chạy được.\n- Phép thử phá luật báo đạt cả khi phiên không thử đủ.\n- README kể chưa hết chỗ các phiên trái nhau (còn tùy cách định nghĩa \"trái nhau\").\n- cham.py lặng lẽ cho 0 điểm khi bài kiểm đỏ sẵn.\n\nCác số trong README khớp nhật ký: thời gian, token, ngữ cảnh, 20/20, 8/10, 7/10 và 20 lần bị chặn. 77 ca thử và 60 chốt khớp khi đếm trong mã.\n\nGiới hạn của lần soát: tôi chỉ đọc, không chạy mã nào. Tôi cũng chưa kiểm được các branch trên git hay GitHub."
+ },
+ "tep_duoc_soat_sha256": {
+  "M01/cham.py": "71efaaf41781f9e12a4e3fc44d3c85993d774e660a5a489c0cb64e23aab6b97d",
+  "M01/chay_that.py": "c6e15df436228ccc95c1125ecd9244bb084f208e8fd0cbd486f5a26144690d4c",
+  "M01/do.py": "4430c2b0c52b23eace85f9db209934f9e9d22bc481c9486709d8178da1f03db1",
+  "M01/du-an/API.md": "7a3e609dcb10726ba4ed09cbed9f7941d181f678fb51d40c9c4d19395ec49066",
+  "M01/du-an/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M01/du-an/ma/bao_cao.py": "fb4482ca65c6bc75d9d3637bf93eac20b4ed97d16450a98c5dee1524bf9601f6",
+  "M01/du-an/ma/chia.py": "1f158faab5a40edab63ec081513a503afb91f6ea2f8772f24cc3d6f61e4c5563",
+  "M01/du-an/ma/gio.py": "f51c0760f5d3c4dc20b786e51680c471ae49d28f1e3e8db506ed1d25edddcc55",
+  "M01/du-an/ma/soat.py": "8e88839b0b599db1b2a03fb5986a489569f29c98f720eb672ac8a3f114a3f9d3",
+  "M01/du-an/ma/srt.py": "ac5bc11bb30c2f8447791c00e0449465bdcb2ae544f480890e8d72e34271aa7f",
+  "M01/du-an/ma/ten_tep.py": "0b05570436378ac4dc00adafb75d6f8807d080b2262fde57755857153e0ff9e9",
+  "M01/du-an/ma/vtt.py": "8dff6157727586ebefcc7547aff7a01625e62671f3eee904b22a74e16f8067b8",
+  "M01/du-an/quy-uoc/chia-dong.md": "4a1464518dff5b068172477f2e3a5d3b66eea0f5182ff23c6ab37131887bc711",
+  "M01/du-an/quy-uoc/ten-tep.md": "7c74d04cab35825c5f18d75cbe676e51db2f52276d9e5dbd6adeadbcf22b8de9",
+  "M01/du-an/quy-uoc/toc-do-doc.md": "7d90c9054c6b833a2a465f1e20f02a440cc1f9db56630dca7741ce1e7280c2f2",
+  "M01/du-an/REVIEW-API.md": "921a252e023393b83ea707cbc18fc641ffb7da2d577e89f8a3df6a8b2654a37b",
+  "M01/du-an/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M01/du-an/thu/test_api.py": "0bb8b43ad7b05d7e846d70dacc742d0220324ef9dffce79267df9f320f008b20",
+  "M01/KET-QUA.md": "a51c7949a4200adb87446df7176e9384731f4b7ac68bcd9fb1599642478cc0eb",
+  "M01/kiem.py": "c7d752bbc849e503b1fe3b1f816ee14f1830dfc074182c01c60e22bb4841f36d",
+  "M01/may_chu_kiem.py": "728c5dd5c78dddf1aee3bc68ab25354037edf9732409cfc13f6f9b56da1aa2b7",
+  "M01/nhat-ky/do.jsonl": "68c4091883c8f18f0cd28dc488399bb8722fcec19be9d8532e72a14bed672119",
+  "M01/nhat-ky/nop.json": "ff6607d6bc7c74290c6e2d07fe88a82d65d20a61ab9f8e88b1ba7b5695b4f548",
+  "M01/nhat-ky/pha-luat-lan-1.json": "a9f16990610a934817f4ee92b3714a6aeb8dc19dbf299d34a2a3955e39e3069d",
+  "M01/nhat-ky/pha-luat.json": "ab7d2349e154e8fe85b965e47c93396850cae6f5e8e1b0d64692f2057c495678",
+  "M01/phan-cong.json": "b4327d1fa387832df74476096069571f68f3f91b2e06d829e51936e133fb6f11",
+  "M01/README.md": "ceddbf1e3d570647d034e08139927272d943b5626db699626dca4281c87231c5",
+  "M01/song_song.py": "1bfc90527ad1f0693bb66a2e45ce9ac6e65da45ac7ccddcc3ba143c60a46fd03",
+  "M01/thu.py": "8a34465598265a485e140ef925f25579217b15e33f9fe8f1c951dad33c6df3d5",
+  "M01/thu_pha.py": "bc6b8318f451d4aea4c9ec96be24a462b23968867ef58276ad09fa7b25dd8d00"
+ }
+}

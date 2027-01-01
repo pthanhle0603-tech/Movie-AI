@@ -25,7 +25,7 @@ def mot_lan(cach, goc, lan):
             try: kq = S.gop(kho, Path(d).resolve(), goc); nk["du_an"] = kq["du_an"]
             except S.TuChoi as e: nk["gop_hong"] = str(e)[:1500]
             nk["giay_gop"] = round(time.monotonic() - dau, 1)
-        da = nk.pop("du_an", None); nk.update(lan=lan, dat=not any("hong" in r for r in nk["phien"].values()) and "gop_hong" not in nk, diem=cham.cham(da) if da else None)
+        da = nk.pop("du_an", None); nk.update(lan=lan, dat=not any("hong" in r for r in nk["phien"].values()) and "gop_hong" not in nk, diem=cham.cham(da) if da and "gop_hong" not in nk and not any("hong" in r for r in nk["phien"].values()) else None)
         return nk
 
 
@@ -37,8 +37,8 @@ def bang():
     for ten, c in (("Ba phiên cùng lúc, rồi gộp", "song-song"), ("Một phiên làm cả ba", "mot-minh")):
         v = [r for r in ds if r["cach"] == c]
         if v: ra.append(f"| {ten} | {sum(r['dat'] for r in v)}/{len(v)} | {so(g([r['giay'] + r.get('giay_gop', 0) for r in v]))} | {so(g([cong(r, 'token') for r in v]))} | {so(g([max(x['token_vao_lon_nhat'] for x in r['phien'].values()) for r in v]))} | {g([cong(r, 'usd') for r in v]):.2f} | {ph(g([d(r, 'bat_hong') for r in v]))}/{len(cham.HONG)} | {ph(g([d(r, 'thay_loi') for r in v]))}/{len(cham.CO_SAN)} |".replace(f"{g([cong(r, 'usd') for r in v]):.2f}", f"{g([cong(r, 'usd') for r in v]):.2f}".replace(".", ",")))
-    ra += ["\n## Từng lần\n", "| Cách | Lần | Đạt | Giây cả lần | Từng phiên (giây) | Giây mọi phiên cùng chạy | Token | Bài thử bắt | Review chỉ ra |", "|---|---|---|---|---|---|---|---|---|"]
-    for r in ds: ra.append(f"| {r['cach']} | {r['lan']} | {'đạt' if r['dat'] else 'không'} | {so(r['giay'] + r.get('giay_gop', 0))} | {', '.join(f'{v} {so(x['giay'])}' for v, x in r['phien'].items())} | {so(r['giay_cung_chay']) if 'giay_cung_chay' in r else ''} | {so(cong(r, 'token'))} | {d(r, 'bat_hong')} | {d(r, 'thay_loi')} |")
+    ra += ["\n## Từng lần\n", "| Cách | Lần | Đạt | Giây cả lần | Từng phiên (giây) | Giây mọi phiên cùng chạy | Token | Ngữ cảnh lớn nhất | Bài thử bắt | Review chỉ ra |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in ds: ra.append(f"| {r['cach']} | {r['lan']} | {'đạt' if r['dat'] else 'không'} | {so(r['giay'] + r.get('giay_gop', 0))} | {', '.join(f'{v} {so(x['giay'])}' for v, x in r['phien'].items())} | {so(r['giay_cung_chay']) if 'giay_cung_chay' in r else ''} | {so(cong(r, 'token'))} | {so(max(x['token_vao_lon_nhat'] for x in r['phien'].values()))} | {d(r, 'bat_hong')} | {d(r, 'thay_loi')} |")
     if hong := [(r, v, x["hong"]) for r in ds for v, x in r["phien"].items() if "hong" in x] + [(r, "gộp", r["gop_hong"]) for r in ds if "gop_hong" in r]: ra += ["\n## Lần không đạt\n", *(f"- {r['cach']} lần {r['lan']}, {v}: {' '.join(h.split())[:300]}" for r, v, h in hong)]
     (O / "KET-QUA.md").write_text("\n".join(ra) + "\n", encoding="utf-8", newline="\n"); print("\n".join(ra))
 
