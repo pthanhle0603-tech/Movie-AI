@@ -46,7 +46,19 @@ dat("Che tên thư mục người dùng, giữ phần sau", [che(x) for x in ("C
 thuong = ["token vào 2358, ra 247", "Đọc secret của nhân vật", "ma/home/a.py", "tokens: 12", "def ra_giay(moc): return 3"]; dat("Chữ bình thường không bị che nhầm", [che(x) for x in thuong] == thuong, [che(x) for x in thuong])
 k, ds, tep = lan(dung_tool("sua_tep", duong_dan="ma/gio.py", cu=f"password={MK}", moi="x"), {"stop_reason": "refusal", "content": []}); dat("Mật khẩu mô hình viết vào tham số tool không xuống tới tệp vết", not lot(tep.read_text(encoding="utf-8"), MK))
 that = sorted(THAT.glob("*.jsonl")); chu = "\n".join(p.read_text(encoding="utf-8") for p in that); import re
-dat(f"{len(that)} vết thật trong kho: không có khóa, không có tên thư mục người dùng, đều có đủ trường", that and not re.search(r"(?i)[a-z]:[\\/]+users[\\/]|sk-ant-|gh[pousr]_\w{16}", chu) and Path.home().name not in chu and all(x["trace"] == p.stem for p in that for x in doc(p)))
+dat(f"{len(that)} vết thật trong kho: không có khóa, không có tên thư mục người dùng, đều có đủ trường", that and not re.search(r"(?i)[a-z]:[\\/]+users[\\/]+(?!<người dùng>)|sk-ant-|gh[pousr]_\w{16}", chu) and Path.home().name not in chu and all(x["trace"] == p.stem for p in that for x in doc(p)))
+KX = "sk-ant-" + "api03-Zx9Qw7Lm2Pv5Rt8Kc1Bn4"; dat("Khóa nằm vắt qua chỗ cắt thì phần đầu cũng không lọt", "sk-ant" not in vet.cat("x" * 385 + " " + KX) and "Zx9" not in vet.cat("x" * 385 + " " + KX))
+for cau in (f"pwd={MK}", f"passphrase: {MK}", f"db_password = {MK}"): dat(f"Che mật khẩu trong: {cau.replace(MK, '…')}", not lot(che(cau), MK), che(cau))
+t = Path(tempfile.mkdtemp(), "a.jsonl"); t.write_bytes('{"span": 1, "loai": "mo"}\n{"span": 2, "loai": "tool", "ten": "đ'.encode()[:-1]); dat("Chết đúng lúc đang ghi một dòng: đọc được phần trước, và bị nhận là đứt", [a for a, _ in phan_loai(doc(t))] == ["dut_giua_chung"])
+from vong_lap import GioiHan
+class _T: khai = []
+k, tep = vet.chay_co_vet(tempfile.mkdtemp(), DongThe(HET), _T(), "h", "d", lambda g: (True, "đạt"), GioiHan(), cham_an=lambda: 1 / 0); ds = doc(tep); dat("Phần chấm ẩn bị văng: vết vẫn có dòng kết thúc và lỗi được phân loại", ds[-1]["loai"] == "dong" and ("tool_hong" in [a for a, _ in phan_loai(ds)]), [a for a, _ in phan_loai(ds)])
+k, ds, _ = lan(LoiGoi("mất mạng", token=None), HET, HET, {"stop_reason": "refusal", "content": []}); dat("Lần gọi hỏng không rõ token: dòng kết thúc ghi riêng phần ước lượng", ds[-1]["token_uoc_luong"] > 0 and ds[-1]["lan_goi_khong_ro_token"] == 1, ds[-1])
+import shutil
+with tempfile.TemporaryDirectory() as t:
+    from nhiem_vu import CONG
+    g = Path(t, "g"); shutil.copytree(O.parent / "A01/du-an", g, ignore=shutil.ignore_patterns("__pycache__")); hong = chay.AN_CI(g); shutil.rmtree(g / "ma"); shutil.copytree(O.parent / "A03/du-an-dung/ma", g / "ma", ignore=shutil.ignore_patterns("__pycache__")); p = g / "ma/gio.py"; p.write_text(p.read_text(encoding="utf-8").replace(CONG, chr(10)), encoding="utf-8")
+    dat("Thước chấm ẩn của goi-ci: mã hỏng trượt, mã sửa đúng đạt dù không có hàm cong", not all(hong.values()) and all(chay.AN_CI(g).values()), (hong, "def cong" in p.read_text(encoding="utf-8")))
 
 # 4. Phân loại
 dat("Vết sạch thì không báo lỗi gì", phan_loai([{"span": 1, "loai": "mo"}, {"span": 2, "loai": "mo_hinh", "stop_reason": "end_turn", "goi_ngam": 0}, {"span": 3, "loai": "danh_gia", "dat": True}, {"span": 4, "loai": "dong", "ket": "xong", "ly_do": "dat"}]) == [])
@@ -54,11 +66,15 @@ dat("Kết thúc lạ thì ra khong_ro chứ không bị bỏ qua", phan_loai([{
 dat("Kết quả tool bị cắt ngắn trong vết vẫn phân loại được", phan_loai([{"span": 1, "loai": "tool", "ten": "sua_tep", "bi_tu_choi": True, "ket_qua": '{"loi": [{"truong": "cu", "loai": "khong_khop", "can": "đoạn'}, {"span": 2, "loai": "dong", "ket": "xong", "ly_do": "dat"}]) == [("sua_khong_khop", 1)])
 s1 = {"loai": "tool", "ten": "doc_tep", "tham_so": {"duong_dan": "a"}, "bi_tu_choi": False}; dat("Đọc lại sau khi tệp đã đổi thì không tính là đọc thừa", phan_loai([{**s1, "span": 1, "bam": "1"}, {**s1, "span": 2, "bam": "2"}, {"span": 3, "loai": "dong", "ket": "xong", "ly_do": "dat"}]) == [])
 
+k, ds, _ = lan(LoiGoi("quá tải", token=123), {"stop_reason": "refusal", "content": []}); dat("Lần gọi hỏng mà có báo token: số đó là số đo, không phải ước lượng", ds[-1]["token_uoc_luong"] == 0, ds[-1])
+_che = [che(x) for x in ("access_token=8301746529", "token: 2358", "tokens=148408")]; dat("Token bí mật toàn chữ số bị che, số đếm token thì không", "8301" not in _che[0] and _che[1:] == ["token: 2358", "tokens=148408"], _che)
+_mau = lambda **x: [{"span": 1, "loai": "mo"}, {"span": 2, "loai": "danh_gia", **x}]; dat("Host kiểm mà CI quá giờ: xếp là quá giờ, không đổ cho mô hình báo sai", phan_loai([*_mau(dat=False, ket_qua="CI CHƯA RÕ: chỉ còn 0.5 giây"), {"span": 3, "loai": "dong", "ket": "xong"}]) == [("ci_qua_gio", 2)])
+dat("Bộ kiểm của host hỏng: có tên, không bị báo là lỗi lạ", phan_loai([*_mau(loi="OSError"), {"span": 3, "loai": "dong", "ket": "loi", "ly_do": "danh_gia_hong"}]) == [("tool_hong", 2)])
 # 5. Cổng ca đánh giá có thật sự đỏ khi cần không
 def cong(sua=None):
     r = subprocess.run([sys.executable, "-c", f"import sys, runpy; sys.path.insert(0, r'{O}'); sys.argv = ['ca.py']; import vet\n{sua or ''}\nrunpy.run_path(r'{O / 'ca.py'}', run_name='__main__')"], capture_output=True, text=True, encoding="utf-8", stdin=subprocess.DEVNULL, env={**os.environ, "PYTHONIOENCODING": "utf-8"}); return r.returncode, r.stdout + r.stderr
 import concurrent.futures as cf
-PHA = {None: "không phá gì", "import vong_lap as v; g = v.GioiHan.__post_init__; v.GioiHan.__post_init__ = lambda s: (object.__setattr__(s, 'lap', 99), g(s))[1]": "bỏ giới hạn lặp", "import phan_loai as p; p.TOOL['khong_khop'] = 'khong_ro'": "phân loại nhầm lỗi sửa", "import xuong_ci as x; g = x.XuongCI.danh_gia; x.XuongCI.danh_gia = lambda s, t: (True, 'CI XANH')": "host tin lời mô hình", "import phan_loai as p; p.LOAI['loai_moi'] = ('', '', '')": "thêm loại lỗi mà quên viết ca"}
+PHA = {None: "không phá gì", "import vong_lap as v; g = v.GioiHan.__post_init__; v.GioiHan.__post_init__ = lambda s: (object.__setattr__(s, 'lap', 99), g(s))[1]": "bỏ giới hạn lặp", "import phan_loai as p; p.TOOL['khong_khop'] = 'khong_ro'": "phân loại nhầm lỗi sửa", "import xuong_ci as x; g = x.XuongCI.danh_gia; x.XuongCI.danh_gia = lambda s, t: (True, 'CI XANH')": "host tin lời mô hình", "import mo_hinh as m, re; m.HET_HAN_MUC = re.compile('(?!)')": "gọi lại khi hết hạn mức", "import xuong_ci as x; x.subprocess = type('S', (), {**vars(x.subprocess), 'TimeoutExpired': KeyError})": "không xử lý CI quá giờ", "import phan_loai as p; p.LOAI['loai_moi'] = ('', '', '')": "thêm loại lỗi mà quên viết ca"}
 with cf.ThreadPoolExecutor(5) as ex: kq = list(ex.map(cong, PHA))
 for (sua, ten), (ma, ra) in zip(PHA.items(), kq): dat(f"Cổng ca đánh giá, {ten}: {'xanh' if not sua else 'đỏ'}", (ma == 0) == (sua is None) and "Traceback" not in ra, ra[-300:])
 print(f"{sum(diem)}/{len(diem)} mục đạt"); sys.exit(not all(diem))

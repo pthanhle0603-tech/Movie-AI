@@ -22,7 +22,8 @@ LOAI = {  # mã: (tên, thuộc về ai, xử lý thế nào)
     "khong_ro": ("Lỗi chưa có tên", "chưa rõ", "người đọc vết, đặt tên, thêm luật và ca đánh giá"),
 }
 TOOL = {"khong_khop": "sua_khong_khop", "khong_duoc_sua": "dong_ngoai_quyen", "khong_duoc_tao": "dong_ngoai_quyen", "khong_ton_tai": "goi_tool_sai", "sai_khuon": "goi_tool_sai", "cong_cu_la": "goi_tool_sai", "ma_khong_duoc_nhan": "ma_bi_chan"}
-DUNG = {"lap_lai": "lap_lai", "het_luot": "het_ngan_sach", "het_token": "het_ngan_sach", "het_gio": "het_ngan_sach", "refusal": "tu_choi", "max_tokens": "bi_cat", "schema_enforcement_failed": "khuon_hong", "phan_hoi_sai_khuon": "khuon_hong", "phan_hoi_mau_thuan": "khuon_hong", "goi_hong": "goi_hong"}
+DUNG = {"lap_lai": "lap_lai", "het_luot": "het_ngan_sach", "het_token": "het_ngan_sach", "het_gio": "het_ngan_sach", "refusal": "tu_choi", "max_tokens": "bi_cat", "schema_enforcement_failed": "khuon_hong", "phan_hoi_sai_khuon": "khuon_hong", "phan_hoi_mau_thuan": "khuon_hong", "goi_hong": "goi_hong", "danh_gia_hong": "tool_hong"}
+QUA_GIO = ("CI ĐỎ: chạy quá", "CI CHƯA RÕ")
 
 
 def phan_loai(ds):
@@ -40,9 +41,9 @@ def phan_loai(ds):
                 except (ValueError, KeyError, IndexError, TypeError): m = next((v for k, v in TOOL.items() if f'"loai": "{k}"' in x["ket_qua"]), "khong_ro")      # kết quả bị cắt ngắn trong vết
                 them(m)
             elif x.get("ket_qua", "").startswith("CI KHÔNG CHẠY"): them("ma_bi_chan")
-            elif x.get("ket_qua", "").startswith(("CI ĐỎ: chạy quá", "CI CHƯA RÕ")): them("ci_qua_gio")
+            elif x.get("ket_qua", "").startswith(QUA_GIO): them("ci_qua_gio")
             elif x["ten"] == "doc_tep": t = x["tham_so"]["duong_dan"]; da_doc.get(t) == x["bam"] and them("doc_thua"); da_doc[t] = x["bam"]
-        elif x["loai"] == "danh_gia" and (x.get("loi") or not x["dat"]): them("tool_hong" if x.get("loi") else "bao_xong_sai")
+        elif x["loai"] == "danh_gia" and (x.get("loi") or not x["dat"]): them("tool_hong" if x.get("loi") else "ci_qua_gio" if x.get("ket_qua", "").startswith(QUA_GIO) else "bao_xong_sai")
         elif x["loai"] == "cham_an" and x.get("loi"): them("tool_hong")
         elif x["loai"] == "cham_an" and x["truot"] and next((y for y in ds if y["loai"] == "dong"), {}).get("ket") == "xong": them("xanh_ma_sai")
         elif x["loai"] == "dong" and x["ket"] != "xong":

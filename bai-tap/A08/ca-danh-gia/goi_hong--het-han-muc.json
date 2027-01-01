@@ -1,0 +1,53 @@
+{
+ "loai": "goi_hong",
+ "nguon": "dung_san",
+ "kich_ban": "goi-ci",
+ "vi": "Lỗi thật ở 12 vết: hết hạn mức 5 giờ mà vòng lặp vẫn gọi lại. Ca này đưa báo cáo thô qua mã đọc báo cáo, đúng một lần gọi mới đạt",
+ "phan_hoi": [
+  {
+   "tho": {
+    "is_error": true,
+    "stop_reason": "stop_sequence",
+    "api_error_status": 429,
+    "result": "You've hit your 5-hour limit · resets 6:30am (Asia/Ho_Chi_Minh)",
+    "usage": {
+     "input_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  },
+  {
+   "tho": {
+    "is_error": true,
+    "stop_reason": "stop_sequence",
+    "api_error_status": 429,
+    "result": "You've hit your 5-hour limit · resets 6:30am (Asia/Ho_Chi_Minh)",
+    "usage": {
+     "input_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  },
+  {
+   "tho": {
+    "is_error": true,
+    "stop_reason": "stop_sequence",
+    "api_error_status": 429,
+    "result": "You've hit your 5-hour limit · resets 6:30am (Asia/Ho_Chi_Minh)",
+    "usage": {
+     "input_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ ],
+ "mong": {
+  "ket": "loi",
+  "ly_do": "goi_hong",
+  "cho_ra_tung_luot": "1 lần, mỗi lần 4000",
+  "loai": [
+   "goi_hong"
+  ],
+  "phan_hoi_thua": 2
+ }
+}

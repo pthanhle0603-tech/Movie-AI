@@ -12,7 +12,7 @@ from pathlib import Path
 O = Path(__file__).resolve().parent; sys.path[:0] = [str(O.parent / "A01"), str(O.parent / "A05")]
 from vong_lap import LoiGoi, chay
 CHE = [(r"sk-ant-[\w-]{8,}|gh[pousr]_\w{16,}|github_pat_\w{16,}|AKIA[0-9A-Z]{12,}|AIza[\w-]{20,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]*|xox[abpr]-[\w-]{10,}|-----BEGIN[^-]*PRIVATE KEY-----.*?(?:-----END[^-]*-----|$)", "<đã che khóa>"),
-       (r"(?i)\b(bearer|basic)\s+[\w.~+/=-]{8,}", r"\1 <đã che>"), (rf"(?i)({(_t := r"[\w-]*(?:api[_-]?key|secret|token|passw(?:or)?d|passphrase|pwd|mat_khau)[\w-]*")}\\?[\"']?\s*[:=]\s*\\?[\"'])[^\"'\n<][^\"'\n]*", r"\1<đã che>"), (rf"(?i)({_t}\\?[\"']?\s*[:=]\s*)(?!(?<=token[:=])\d+\b|(?<=token[:=]\s)\d+\b|(?<=tokens[:=])\d+\b|(?<=tokens[:=]\s)\d+\b)[^\s\"'<\\][^\s\"'<]*", r"\1<đã che>"), (r"(?i)([a-z][a-z0-9+.-]*://[^\s:/@]+:)[^\s@/]+@", r"\1<đã che>@"),
+       (r"(?i)\b(bearer|basic)\s+[\w.~+/=-]{8,}", r"\1 <đã che>"), (rf"(?i)({(_t := r"[\w-]*(?:api[_-]?key|secret|token|passw(?:or)?d|passphrase|pwd|mat_khau)[\w-]*")}\\?[\"']?\s*[:=]\s*\\?[\"'])[^\"'\n<][^\"'\n]*", r"\1<đã che>"), (rf"(?i)({_t}\\?[\"']?\s*[:=]\s*)(?!(?<=token[:=])\d{{1,7}}\b|(?<=token[:=]\s)\d{{1,7}}\b|(?<=tokens[:=])\d{{1,7}}\b|(?<=tokens[:=]\s)\d{{1,7}}\b)[^\s\"'<\\][^\s\"'<]*", r"\1<đã che>"), (r"(?i)([a-z][a-z0-9+.-]*://[^\s:/@]+:)[^\s@/]+@", r"\1<đã che>@"),
        (r"(?i)(?:[a-z]:|/[a-z](?=/users/)|(?<![\w.]))[\\/]+(?:users|home)[\\/]+(?:[^\\/\"'<>|\n]{1,60}(?=[\\/])|[^\\/\"'\s<]+)", "<thư mục người dùng>")]
 TEN_KIN = re.compile(r"(?i)key|token|secret|passw|credential")
 
@@ -40,7 +40,9 @@ class Vet:
         """Chạy viec(), ghi một span kể cả khi nó ném lỗi. ke(kết quả) trả các trường ghi thêm."""
         a = s.h()
         try: r = viec()
-        except Exception as e: s.ghi(loai, **d, tu_ms=round((a - s.t0) * 1000), ms=round((s.h() - a) * 1000), loi=cat(f"{type(e).__name__}: {e}"), **({"tam_thoi": e.tam_thoi, "token": e.token} if isinstance(e, LoiGoi) else {})); raise
+        except Exception as e:
+            if type(getattr(e, "token", None)) is int: s.do_duoc += e.token      # lần gọi hỏng mà vẫn báo số token thì đó là số đo, không phải ước lượng
+            s.ghi(loai, **d, tu_ms=round((a - s.t0) * 1000), ms=round((s.h() - a) * 1000), loi=cat(f"{type(e).__name__}: {e}"), **({"tam_thoi": e.tam_thoi, "token": e.token} if isinstance(e, LoiGoi) else {})); raise
         so = s.ghi(loai, **d, tu_ms=round((a - s.t0) * 1000), ms=round((s.h() - a) * 1000), **ke(r)); return r, so
     def dong(s, k): s.ghi("dong", ket=k["ket"], ly_do=k["ly_do"], chi_tiet=cat(k.get("chi_tiet"), 300), luot=k["luot"], token=k["token"], token_uoc_luong=k["token"] - s.do_duoc, lan_goi_khong_ro_token=k.get("lan_goi_khong_ro_token", 0), ms=round((s.h() - s.t0) * 1000)); s.f.close()
 
