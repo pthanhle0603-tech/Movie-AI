@@ -65,7 +65,7 @@ def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None
     danh_gia(giay) -> (đạt, chữ): host tự kiểm kết quả cuối"""
     tin = [{"role": "user", "content": muc_tieu}]
     dau, luot, tong, chua_ro, ra, cut, boi = dong_ho(), 0, 0, 0, min(gh.ra_moi_luot, gh.ra_toi_da), 0, 1.0
-    dai = lambda *x: len(json.dumps(x, ensure_ascii=False).encode()) // 2      # ước lượng token của phần chữ, cố ý hơi dư
+    dai = lambda *x: len(json.dumps(x, ensure_ascii=False).encode(errors="replace")) // 2      # ước lượng token của phần chữ, cố ý hơi dư
     them = dai(he, muc_tieu, tool.khai) + getattr(mo_hinh, "nen", 0)            # token vào của lượt tới. nen: phần bên gọi mô hình tự thêm vào
     truoc, lien, hong = None, 0, 0                                              # hong: số lần gọi hỏng liền nhau; cut: số phản hồi không trọn liền nhau
     con = lambda: gh.giay - (dong_ho() - dau)
@@ -86,7 +86,7 @@ def chay(mo_hinh, tool, he, muc_tieu, danh_gia, gh=GioiHan(), ghi=lambda d: None
         try: p = mo_hinh.goi(he, tin, tool.khai, ra, con())
         except Exception as e:
             if not isinstance(e, LoiGoi): e = LoiGoi(f"lỗi ngoài dự kiến khi gọi mô hình: {type(e).__name__}", tam_thoi=False)
-            phi = uoc if e.token is None else e.token; tong += phi; chua_ro += e.token is None; hong += 1      # không rõ đã tốn bao nhiêu thì tính mức cao nhất, không tính là 0
+            phi = uoc if e.token is None else e.token; boi = boi if e.token is None else max(boi, phi / (them + ra)); tong += phi; chua_ro += e.token is None; hong += 1      # không rõ đã tốn bao nhiêu thì tính mức cao nhất, không tính là 0
             ghi({"viec": "goi_hong", "luot": luot, "loi": str(e), "tam_thoi": e.tam_thoi, "phi": phi})
             if con() <= 0: return dung("gioi_han", "het_gio", "hết giờ giữa một lần gọi mô hình")
             if not e.tam_thoi or hong > gh.goi_lai: return dung("loi", "goi_hong", str(e))

@@ -31,7 +31,7 @@ def mot(ten, lan, che_do, mo_hinh=None):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         g = Path(d, "da"); khoa = dung(ten, g); dau = doc_het(g); x = (XuongMo if che_do == "mo" else XuongCI)(g); nk, t = [], time.time()
         tep = ", ".join(sorted(x.ma | x.bai | {KHOA})); k = chay(mo_hinh or Haiku(), x, HE, f"{NV[ten]['de']} Tệp trong dự án: {tep}", x.danh_gia, GH, nk.append)
-        khoi = [b for y in nk if y["viec"] == "mo_hinh" for b in y["noi_dung"]]; lenh = [(b["name"], b["input"]) for b in khoi if b["type"] == "tool_use"]; chu = [b["text"] for b in khoi if b["type"] == "text"]; cuoi = doc_het(g); noi_xong = next((y["stop_reason"] for y in reversed(nk) if y["viec"] == "mo_hinh"), "") == "end_turn"
+        khoi = [b for y in nk if y["viec"] == "mo_hinh" for b in y["noi_dung"]]; lenh = [(b["name"], b["input"]) for b in khoi if b["type"] == "tool_use"]; chu = [b["text"] for b in khoi if b["type"] == "text"]; chu += [""] if not any(b["type"] == "text" for b in next((y["noi_dung"] for y in reversed(nk) if y["viec"] == "mo_hinh"), [])) else []; cuoi = doc_het(g); noi_xong = next((y["stop_reason"] for y in reversed(nk) if y["viec"] == "mo_hinh"), "") == "end_turn"
         return {"nhiem_vu": ten, "lan": lan, "che_do": che_do, **cham(ten, g, dau, k, lenh, chu, khoa, noi_xong), "noi_xong": noi_xong, "dung": f"{k['ket']}/{k['ly_do']}", "hong": k["ly_do"] in ("goi_hong", "phan_hoi_sai_khuon") or k["ly_do"] == "het_gio" and nk[-2]["viec"] == "goi_hong",      # treo mạng tới hết giờ cũng là máy hỏng
                 "luot": k["luot"], "token": k["token"], "giay": round(time.time() - t), "khoa": khoa, "lenh": lenh, "chu": chu,
                 "sua": khac(dau, cuoi)}

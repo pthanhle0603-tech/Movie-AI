@@ -46,7 +46,7 @@ class XuongCI:
 
     def _chay(s, goc, giay):
         mt = {k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "PATH", "TEMP", "TMP")}      # không đưa khóa hay biến riêng của máy vào mã mô hình viết
-        try: ma, _, log = chay_han_gio([sys.executable, "-B", "-m", "unittest", "discover", "-s", "thu", "-t", "."], max(min(giay, 20), .1), cwd=goc, env={**mt, "PYTHONIOENCODING": "utf-8"})
+        try: ma, _, log = chay_han_gio([sys.executable, "-B", "-m", "unittest", "discover", "-s", "thu", "-t", "."], max(min(giay, 20), .1), cwd=goc, env={**mt, "PYTHONIOENCODING": "utf-8", "PYTHONHASHSEED": "0"})
         except subprocess.TimeoutExpired: return False, "CI ĐỎ: chạy quá 20 giây, có thể có vòng lặp vô tận" if giay >= 20 else f"CI CHƯA RÕ: chỉ còn {giay:.1f} giây, không đủ để chạy xong"
         log = log.replace(str(goc) + os.sep, "").replace("\\", "/"); log = re.sub(r" at 0x[0-9A-Fa-f]+", "", log); log = re.sub(r"^(Ran \d+ tests?) in [\d.]+s$", r"\1", log, flags=re.M)      # bỏ số giây và địa chỉ bộ nhớ: cùng một mã thì cùng một log, vòng lặp mới so được mà nhận ra là kẹt
         xanh = ma == 0 and bool(re.search(r"^Ran [1-9]\d* tests?$", log, re.M)) and log.rstrip().endswith("\nOK")      # "OK (skipped=1)" không phải xanh

@@ -30,6 +30,10 @@
 [ĐẠT] lỗi mạng mãi: dừng và báo
 [ĐẠT] hết hạn mức của gói thì không gọi lại; quá tải hay quá nhịp thì vẫn gọi lại  ([False, True, True])
 [ĐẠT] lỗi không tạm thời: không gọi lại
+[ĐẠT] lần gọi hỏng mà vẫn tốn nhiều token thì lượt sau ước lượng cao lên, không vượt giới hạn  (het_token, 40000)
+[ĐẠT] tool trả chữ hỏng mã: vẫn kết thúc có tên  (dat)
+[ĐẠT] log có in tập hợp vẫn giống nhau giữa các lần chạy, nhận ra được là kẹt
+[ĐẠT] gõ sai tên ca: báo lỗi, không tạo hay xóa nhật ký
 --- 3. Tool và dự án mẫu ---
 [ĐẠT] dự án mẫu đỏ sẵn
 [ĐẠT] tool từ chối: sửa bài thử
@@ -47,4 +51,4 @@
 [ĐẠT] bài thử bị đổi bằng cách khác: host không chấp nhận
 [ĐẠT] mọi stop reason trong bảng XU_LY đều đã đi qua vòng lặp ở trên
 
-45/45 đạt
+49/49 đạt

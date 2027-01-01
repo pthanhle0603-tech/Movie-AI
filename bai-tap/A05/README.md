@@ -10,19 +10,19 @@
 
 | Lần chạy | Tổng token vào, trước | Sau | Giảm | Lượt cuối, trước | Sau |
 |---|---|---|---|---|---|
-| 1 (32 lượt) | 535.752 | 305.610 | **43%** | 27.925 | 9.965 |
-| 2 (26 lượt) | 343.600 | 238.137 | **31%** | 20.704 | 9.731 |
+| 1 (30 lượt) | 432.628 | 279.704 | **35%** | 24.434 | 9.728 |
+| 2 (27 lượt) | 360.492 | 257.024 | **29%** | 20.935 | 9.830 |
 
 Chưa dọn thì ngữ cảnh dài mãi theo số lượt. Đã dọn thì đứng quanh 10.000 token.
 
-**Cho làm trọn việc** (số ở giữa của các lần chạy):
+**Cho làm trọn việc**, mỗi cách mười lần trong cùng một đợt. Các cột là trung vị, trừ lượt nặng nhất là số lớn nhất của mọi lần:
 
-| Cách | Số lần | Đạt hết bài thử ẩn | Số lượt | Lượt nặng nhất | Token cả việc | Giây |
-|---|---|---|---|---|---|---|
-| Không dọn | 5 | 5/5 | 23 | 21.550 | 412.189 | 137 |
-| Có dọn, bản đang dùng | 10 | 10/10 | 32 | 12.899 | 412.888 | 226 |
+| Cách | Đạt hết bài thử ẩn | Số lượt | Lượt nặng nhất | Token cả việc | Giây |
+|---|---|---|---|---|---|
+| Không dọn | 10/10 | 25 | 24.285 | 447.390 (374.212 đến 569.441) | **157** |
+| Có dọn | 10/10 | 30 | **12.320** | **346.972** (289.095 đến 501.843) | 202 |
 
-**Dọn không làm cả việc rẻ hơn, và chậm hơn.** Mỗi lượt nhẹ đi nhiều, nhưng agent phải mở lại vài thứ nên cần thêm lượt, cộng lại là hòa. Lợi ích chắc chắn là ngữ cảnh không phình theo số lượt, nên việc dài không bị đầy. Việc ngắn cỡ này thì không dọn vẫn ổn.
+**Cả việc ít token hơn khoảng một phần năm, nhưng chậm hơn.** Hai khoảng số còn chồng lên nhau: xáo ngẫu nhiên hai nhóm thì khoảng 4% số lần ra chênh lệch lớn như vậy, nên tôi coi đây là dấu hiệu chứ chưa chắc chắn. Điều chắc hơn là ngữ cảnh không phình theo số lượt. Agent có dọn cần thêm khoảng bảy lần gọi tool: chạy CI và đọc tệp nhiều hơn, mở bản quy ước, ghi sổ.
 
 ## Mỗi lượt mô hình thấy gì
 
@@ -49,37 +49,44 @@ Nhật ký vẫn giữ đủ hội thoại gốc. Chỉ bản gửi cho mô hìn
 | Có tệp sổ | **3/3** |
 | Không có sổ | **0/3** |
 
-Cả sáu phiên đều báo xong và CI đều xanh. Ba phiên không có sổ sai mà không ai biết, chỉ bài thử ẩn thấy.
+Cả sáu phiên đều báo xong và CI đều xanh. Một phiên có sổ vẫn trượt một bài thử ẩn khác, không liên quan số 17. Ba phiên không có sổ sai mà không ai biết, chỉ bài thử ẩn thấy.
 
-Trong một phiên liền mạch thì sổ **không** giúp gì đo được: bỏ sổ vẫn đạt 5/5 và token không nhiều hơn (342.863 so với 364.195, đo cùng đợt). Sổ chỉ đáng giá khi hội thoại bị cắt hoặc phải mở phiên mới.
+Trong một phiên liền mạch thì sổ **không** giúp gì đo được: bỏ sổ vẫn đạt 10/10 và token không nhiều hơn (329.108 so với 346.972, đo cùng đợt). Sổ chỉ đáng giá khi hội thoại bị cắt hoặc phải mở phiên mới.
 
 ## Lỗi tìm được khi chạy thật
 
 Có một bản qua hết ca thử nhưng chạy thật thì **4/4 lần bị dừng vì lặp lệnh**, dù ba lần mã đã đúng. Tôi dọn cả log CI cũ, chỉ để lại chữ "đã bỏ". Mô hình không còn biết CI đã xanh nên cứ chạy lại mãi. Dọn quá tay cũng hỏng như không dọn. Giờ dòng kết luận được giữ, và log mới nhất nói rõ còn đúng với mã hiện tại hay không. Nhật ký các bản thử đó ở [đây](nhat-ky/thu-truoc-khi-chot.jsonl); bảng trên đo sau khi sửa và đã commit.
 
-Lỗi cùng họ quay lại khi đo lần sau: 1/5 lần có dọn bị dừng vì chạy CI lặp lại, dù mã đã đúng. Log CI xanh mới nhất dài, bị cắt giữa, mô hình thấy chữ "đã bỏ" thì tưởng chưa xem đủ nên chạy lại. Giờ log mới nhất mà xanh thì giữ nguyên văn. Đo lại [mười lần](nhat-ky/sau-khi-va.jsonl), không lần nào lặp. Năm lần trước khi sửa vẫn để trong [KET-QUA.md](KET-QUA.md): chúng ít token hơn, nhưng tôi không lấy số đó vì bản đó còn lỗi.
+Lỗi cùng họ quay lại khi đo lần sau: 1/5 lần có dọn bị dừng vì chạy CI lặp lại, dù mã đã đúng. Log CI xanh mới nhất dài, bị cắt giữa, mô hình thấy chữ "đã bỏ" thì tưởng chưa xem đủ nên chạy lại. Giờ log mới nhất mà xanh thì giữ nguyên văn. Từ đó chạy thêm hai mươi lần có dọn, không lần nào lặp.
 
 ## Lỗi do phiên khác tìm ra
 
 Một phiên Claude không viết bài này [soát lại](../soat-doc-lap/vong-2/A05.json). Nặng nhất:
 
-- Bản chưa dọn bị đếm quy ước **hai lần**, nên mức giảm tôi báo trước đó cao hơn thật. Số ở trên đo lại sau khi sửa, số cũ giữ ở [lan-1](nhat-ky/lan-1).
+- Bản chưa dọn bị đếm quy ước **hai lần**, nên mức giảm tôi báo trước đó cao hơn thật. Số ở trên đo lại sau khi sửa, số cũ giữ ở [lan-1](nhat-ky/lan-1) và [lan-2](nhat-ky/lan-2).
 - Mở phiên mới mà sổ không được nạp ngay lượt đầu.
 - Cắt hội thoại có thể để lại kết quả tool mà mất lệnh gọi của nó.
 - Lý do sửa để trống vẫn được nhận vào sổ.
 
+[Vòng soát sau](../soat-doc-lap/vong-3/A05.json) còn thấy:
+
+- **Tôi tính sai số ở giữa.** Với mười lần chạy, mã lấy phần tử thứ sáu thay vì trung bình của thứ năm và thứ sáu, nên README ghi nhầm là dọn và không dọn tốn như nhau. Tôi sửa công thức, rồi đo lại cả ba cách trong cùng một đợt cho ngang nhau.
+- Log CI do host tự chạy không được dọn, và log xanh bị gửi hai bản.
+- Sửa qua, sửa lại rồi sửa qua lần nữa thì mục cuối trong sổ nói ngược với mã.
+- Mã bị đổi sau lần CI cuối mà sổ vẫn ghi CI xanh.
+
 ## Kết quả thử
 
-- 31/31 ca đạt ([log](nhat-ky/thu.txt)), không gọi mô hình. Có một ca chạy 3.000 hội thoại ngẫu nhiên.
-- Tôi cố ý phá mã ở 14 chỗ: bộ thử bắt được [cả 14](nhat-ky/thu-pha.txt).
+- 36/36 ca đạt ([log](nhat-ky/thu.txt)), không gọi mô hình. Có một ca chạy 3.000 hội thoại ngẫu nhiên.
+- Tôi cố ý phá mã ở 17 chỗ: bộ thử bắt được [cả 17](nhat-ky/thu-pha.txt).
 
 ```
 pip install -r ../T02/requirements.txt
-python thu.py           # 31 ca, không gọi mô hình
-python thu_pha.py       # phá mã 14 chỗ xem bộ thử có bắt được không
+python thu.py           # 36 ca, không gọi mô hình
+python thu_pha.py       # phá mã 17 chỗ xem bộ thử có bắt được không
 python bang.py          # dựng lại KET-QUA.md từ nhật ký
 python do_cap.py 2      # đo cặp với Haiku thật, cần Claude Code
-python do.py 5          # làm trọn việc, ba cách, mỗi cách năm lần
+python do.py 5          # làm trọn việc, ba cách, mỗi cách n lần; số ở trên dùng 10
 python noi_tiep.py 3    # mở phiên mới, có sổ và không có sổ
 ```
 

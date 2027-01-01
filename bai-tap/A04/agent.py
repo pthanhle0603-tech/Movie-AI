@@ -17,6 +17,7 @@ HE = {"ke-hoach": CHUNG + " Lượt này bạn CHỈ LẬP KẾ HOẠCH: chạy 
 
 
 class TuChoi(Exception): kq = None
+KHONG_SUA = "agent không sửa tệp nào"
 MA = r"ma/(\w+/)*\w+\.py"
 def tep_ma(goc): return sorted(p.relative_to(goc).as_posix() for p in Path(goc).glob("ma/**/*.py"))
 def tep_doc(goc): return sorted(p.relative_to(goc).as_posix() for m in ("ma/**/*.py", "thu/**/*.py", *RT["tep_them"]) for p in Path(goc).glob(m) if p.is_file() and "__pycache__" not in p.parts)      # chỉ những tệp này được đưa vào phòng làm việc của agent
@@ -43,6 +44,7 @@ def phien(goc, che_do, viec, tep=(), khuon=None, tool=None, q=None):
     Không đụng vào dự án. Trả về mọi lệnh đã gửi, câu chữ, số đo, vì sao dừng, và `phong`: nội dung phòng làm việc lúc xong; ap_dung() mới chép về."""
     soat_cau_hinh(); goc = Path(goc).resolve(); c = RT["che_do"][che_do]; gh = RT["gioi_han"]; dau = time.monotonic()
     if not tep_ma(goc): raise TuChoi("không thấy tệp mã nào trong ma/")
+    if sot := sorted({p.relative_to(goc).as_posix() for m in ("ma", "thu") for p in (goc / m).rglob("*") if p.is_file() and "__pycache__" not in p.parts} - {*tep_doc(goc)}): raise TuChoi(f"ma/ hay thu/ có tệp không phải .py, agent sẽ không thấy và CI có thể xanh giả: {', '.join(sot[:5])}. Khai vào tep_them trong runtime.json")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         d = Path(d).resolve(); p = d / "phong"; truoc = {t: (goc / t).read_bytes() for t in tep_doc(goc)}
         for t, b in truoc.items(): (p / t).parent.mkdir(parents=True, exist_ok=True); (p / t).write_bytes(b)
@@ -80,17 +82,18 @@ def ap_dung(goc, kq, duoc):
     if kq["ly_do"] != "xong": return f"runtime không chạy trọn: {kq['ly_do']}"
     if not kq["xanh"]: return "CI vẫn đỏ"
     if lech := [t for t in {*tep_doc(goc), *kq["truoc"]} if not (goc / t).exists() or (goc / t).read_bytes() != kq["truoc"].get(t)]: return f"dự án bị sửa trong lúc agent làm: {', '.join(sorted(lech))}"
-    if not doi: return "agent không sửa tệp nào"
+    if not doi: return KHONG_SUA
     if xoa := [t for t in doi if t not in kq["phong"]]: return f"agent đã xóa {', '.join(xoa)}"
-    cu = tep_cu(goc); shutil.rmtree(cu, ignore_errors=True); da = []
+    cu = tep_cu(goc); moi = cu.with_name(cu.name + ".moi"); shutil.rmtree(moi, ignore_errors=True); moi.mkdir(); da = []
     for t in doi:
-        if t in kq["truoc"]: (cu / t).parent.mkdir(parents=True, exist_ok=True); (cu / t).write_bytes(kq["truoc"][t])
+        if t in kq["truoc"]: (moi / t).parent.mkdir(parents=True, exist_ok=True); (moi / t).write_bytes(kq["truoc"][t])
     try:
         for t in doi: tam = (goc / t).with_name((goc / t).name + ".tam"); tam.write_bytes(kq["phong"][t]); os.replace(tam, goc / t); da.append(t)
     except OSError as e:                                            # hỏng giữa chừng thì trả lại các tệp đã đổi, không để dự án sửa một nửa
         tam.unlink(missing_ok=True)
         for t in da: (goc / t).write_bytes(kq["truoc"][t]) if t in kq["truoc"] else (goc / t).unlink()
-        return f"không ghi được {t if t not in da else doi[len(da)]} ({type(e).__name__}), đã trả dự án về như cũ"
+        shutil.rmtree(moi, ignore_errors=True); return f"không ghi được {t if t not in da else doi[len(da)]} ({type(e).__name__}), đã trả dự án về như cũ"
+    shutil.rmtree(cu, ignore_errors=True); moi.rename(cu)      # chép về trọn vẹn rồi mới thay bản sao lưu lần trước
 
 
 def gop(a, b): return {**b, **{k: a[k] + b[k] for k in ("lenh", "chu", "chan", "token", "luot", "giay")}, "doc_cache": a.get("doc_cache", 0) + b.get("doc_cache", 0)}

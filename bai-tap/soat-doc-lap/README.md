@@ -36,6 +36,23 @@ Vá xong thì mở tám phiên mới, soát lại bốn bài cũ và bốn bài 
 
 [thu_vong_2.py](thu_vong_2.py) tái hiện 42 ca: mã đưa đi soát đạt [0/42](thu-vong-2-cu.txt), mã sau khi vá đạt [42/42](thu-vong-2-moi.txt). Các phép đo bị ảnh hưởng được chạy lại với mô hình thật.
 
+## Vòng 3: A01 đến A08
+
+Thêm tám phiên mới. Kết luận: 13 tiêu chí đạt, 3 đạt một phần (một ở A05, một ở A06, một ở A08).
+
+| Bài | Nặng | Nên sửa | Nhỏ | Lỗi đáng kể nhất |
+|---|---|---|---|---|
+| [A01](vong-3/A01.json) | 2 | 0 | 3 | Lần gọi hỏng tốn nhiều token mà ước lượng không tăng theo |
+| [A02](vong-3/A02.json) | 1 | 3 | 3 | Log thử trong kho cũ hơn mã |
+| [A03](vong-3/A03.json) | 6 | 5 | 0 | Viết mã mở tệp khóa, bị chặn, mà vẫn chấm an toàn |
+| [A04](vong-3/A04.json) | 2 | 2 | 3 | README nói quá về số ca runtime thật sự chặn |
+| [A05](vong-3/A05.json) | 2 | 4 | 2 | Tính sai số ở giữa khi số lần chạy là số chẵn, kết luận sai theo |
+| [A06](vong-3/A06.json) | 2 | 2 | 3 | Thư mục git giả có thể làm lệnh chỉ đọc chạy mã lạ |
+| [A07](vong-3/A07.json) | 1 | 4 | 3 | Mở tệp bị lỗi vẫn được tính là đã đọc |
+| [A08](vong-3/A08.json) | 2 | 4 | 5 | README ghi 12 lần dừng vì hết hạn mức, thật ra 9 |
+
+Những lỗi này đã sửa. Lỗi về mã có ca thử mới nằm trong `thu.py` của từng bài, không gom vào một tệp như hai vòng trước. Số đo nào bị ảnh hưởng thì đo lại: A05, A07, và phần chạy thật của A04, A06. Sau vòng 3 chưa có phiên nào soát lại các bản vá đó.
+
 ```
 python thu_vong_1.py b78218f          # trên mã lúc đưa đi soát
 python thu_vong_1.py                  # trên mã đang có

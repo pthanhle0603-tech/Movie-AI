@@ -11,5 +11,8 @@
 [BẮT ĐƯỢC] không giới hạn bàn làm việc | ['[HỎNG] Bàn đầy thì cất bản lâu không dùng nhất, chừa bản vừa mở']
 [BẮT ĐƯỢC] bỏ cả thông báo lỗi của tool | ['[HỎNG] Thông báo lỗi của tool không bị coi là kết quả cũ mà bỏ']
 [BẮT ĐƯỢC] rút gọn cả log xanh mới nhất | ['[HỎNG] Log CI xanh mới nhất để nguyên, log xanh cũ hơn thì rút gọn (rút log mới nhất từng làm mô hình tưởng bị cắt, chạy lại CI mãi)']
+[BẮT ĐƯỢC] log của host không được tính là log mới nhất | ['[HỎNG] Mô hình báo xong mà CI của host đỏ: log của host là log mới nhất, chỉ gửi một bản, sổ cũng đổi theo']
+[BẮT ĐƯỢC] gửi log xanh hai bản | ['[HỎNG] Log xanh chỉ gửi một bản, trước và sau khi sửa tiếp  (2, 1)']
+[BẮT ĐƯỢC] sổ không biết CI đã cũ | ['[HỎNG] Mã bị đổi sau lần CI cuối: phiên mới đọc sổ biết kết quả CI đã cũ']
 [BẮT ĐƯỢC] dọn thẳng trên bản gốc | ['[HỎNG] Bản gốc trong nhật ký không bị đụng']
-14/14 lần phá bị bộ thử bắt
+17/17 lần phá bị bộ thử bắt

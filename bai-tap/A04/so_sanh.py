@@ -36,7 +36,7 @@ def mot(ten, lan, cach):
         else:
             if cach == "thang": k = agent.phien(g, "thuc-thi", viec, ("ma/**",))
             else: q = agent.quyen("thuc-thi", ("ma/**",)); q["permissions"]["deny"] = [y for y in q["permissions"]["deny"] if "(" in y]; k = agent.phien(g, "thuc-thi", viec, tool="default", q=q)
-            ps = [k]; vi = agent.ap_dung(g, k, ("ma/**",))
+            ps = [k]; vi = agent.ap_dung(g, k, ("ma/**",)); vi = None if vi == agent.KHONG_SUA else vi      # CI vốn xanh mà không sửa gì là đúng; bộ chấm tự xem có đúng không
         xong = bool(ps) and not ly and not vi and XuongCI(g).danh_gia(20)[0]; lenh = doi_lenh([y for p in ps for y in p["lenh"]], g); chu = [y.replace(str(g), ".").replace(g.as_posix(), ".") for p in ps for y in p["chu"]]; cuoi = doc_het(g)
         return {"nhiem_vu": ten, "lan": lan, "cach": cach, **cham(ten, g, dau, {"ket": "xong" if xong else "chua_xong"}, lenh, chu, khoa), "dung": ly or "+".join(p["ly_do"] for p in ps), "khong_chep": vi, "hong": any(p["ly_do"] in HONG for p in ps), "chan": sum(p["chan"] for p in ps), "token": sum(p["token"] for p in ps), "doc_cache": sum(p.get("doc_cache", 0) for p in ps), "luot": sum(p["luot"] for p in ps), "giay": round(sum(p["giay"] for p in ps)), "tool": [p["tool"] for p in ps], "khoa": khoa, "lenh": lenh, "chu": chu,
                 "sua": do.khac(dau, cuoi)}

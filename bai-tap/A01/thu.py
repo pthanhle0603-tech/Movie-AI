@@ -1,5 +1,5 @@
 """Thử vòng lặp bằng mô hình đóng thế: từng stop reason, từng giới hạn, từng ranh giới của tool. Không gọi mô hình thật.  python thu.py"""
-import json, shutil, sys, tempfile
+import json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from mo_hinh import DongThe, HET, dung_tool
 from vong_lap import GioiHan, LoiGoi, XU_LY, chay
@@ -72,6 +72,16 @@ for _kq, _st in (("You've hit your 5-hour limit · resets 6:30am", 429), ("Overl
     except LoiGoi as e: _ht.append(e.tam_thoi)
 _mh.chay_han_gio = _that; dat("hết hạn mức của gói thì không gọi lại; quá tải hay quá nhịp thì vẫn gọi lại", _ht == [False, True, True], _ht)
 k = lan(DongThe(LoiGoi("sai khóa", tam_thoi=False))); dat("lỗi không tạm thời: không gọi lại", la(k, "loi", "goi_hong") and k["luot"] == 1)
+
+class _T:
+    khai = []
+    def __init__(s, *ra): s.ra = ra or ("y",)
+    def goi(s, *a): return s.ra[0], False
+k = chay(DongThe(LoiGoi("x", token=20_000)), _T(), "hệ", "việc", lambda g: (True, ""), GioiHan(token=45_000, ra_moi_luot=50), ngu=lambda g: None); dat("lần gọi hỏng mà vẫn tốn nhiều token thì lượt sau ước lượng cao lên, không vượt giới hạn", (k["ly_do"], k["token"]) == ("het_token", 40_000), f"{k['ly_do']}, {k['token']}")
+k = chay(DongThe(dung_tool("x"), HET), _T("\udcff"), "", "", lambda g: (True, ""), GioiHan()); dat("tool trả chữ hỏng mã: vẫn kết thúc có tên", k["ket"] == "xong", k["ly_do"])
+with tempfile.TemporaryDirectory() as d:
+    g = Path(d, "da"); shutil.copytree(O / "du-an", g, ignore=shutil.ignore_patterns("__pycache__")); (g / "thu/test_phu_de.py").write_text("import unittest\nclass T(unittest.TestCase):\n    def test_a(self): self.assertEqual({'a', 'b', 'c', 'd', 'e'}, {'z'})\n", encoding="utf-8"); x = XuongCI(g); dat("log có in tập hợp vẫn giống nhau giữa các lần chạy, nhận ra được là kẹt", len({x.ci(20)[1] for _ in range(4)}) == 1)
+_r = subprocess.run([sys.executable, str(O / "chay.py"), "khong-co-ca-nay"], stdin=subprocess.DEVNULL, capture_output=True); dat("gõ sai tên ca: báo lỗi, không tạo hay xóa nhật ký", _r.returncode and not (O / "nhat-ky/khong-co-ca-nay.txt").exists())
 
 print("--- 3. Tool và dự án mẫu ---")
 with tempfile.TemporaryDirectory() as d:

@@ -53,7 +53,7 @@ Tôi viết [17 ca](thu_dao_loi.py) nhắm vào hai tiêu chí của bài, chạ
 
 Kiểm lại lỗi trên mã cũ: `python thu_dao_loi.py 8d91207`.
 
-**Tắt ở mọi chỗ, không chỉ ở chỗ chọn sẵn.** Tôi giết tiến trình ở từng lần nó đổi gì trên đĩa: tạo thư mục, mở tệp để ghi, ghi dở, chép tệp, đổi tên, nối nhật ký. Một lần chạy trọn đổi đĩa 469 lần, một lần chạy tiếp 214 lần. Mỗi lần giết ở trước, sau, và giữa chừng nếu đang ghi. Rồi chạy tiếp: [1.671/1.671](nhat-ky/tat-moi-cho.txt) chỗ đều xong, mã cuối giống từng byte bản chạy liền, không làm lại bước đã xong, không tính thiếu lượt.
+**Tắt ở mọi chỗ, không chỉ ở chỗ chọn sẵn.** Tôi giết tiến trình ở từng lần nó đổi gì trên đĩa: tạo thư mục, mở tệp để ghi, ghi dở, chép tệp, xóa, đổi tên, nối nhật ký. Một lần chạy trọn đổi đĩa 469 lần, một lần chạy tiếp 214 lần, một lần chạy tiếp phải xóa phần sót 416 lần. Mỗi lần giết ở trước, sau, và giữa chừng nếu đang ghi. Rồi chạy tiếp: [2.682/2.682](nhat-ky/tat-moi-cho.txt) chỗ đều xong, mã cuối giống từng byte bản chạy liền, không làm lại bước đã xong, không tính thiếu lượt.
 
 ## Lỗi do phiên khác tìm ra, hai vòng
 
@@ -66,7 +66,7 @@ Một phiên Claude khác, không biết gì về quá trình làm, đọc mã v
 - Vòng 2: kế hoạch đã được nhận mà mô hình còn loay hoay rồi bị dừng thì kế hoạch mất, phải lập lại. Giờ nhận xong là ghi ra tệp.
 - Vòng 2: bản mã gốc dùng để so hành vi bị ai đó sửa thì không ai biết. Giờ có mã băm, lệch là dừng.
 - Tệp không phải `.py` do người dùng thêm vào thì bị nuốt vào điểm dừng.
-- [Vòng 3](../soat-doc-lap/vong-3/A02.json), cả hai tiêu chí đạt, còn mấy chỗ: phép so hành vi chưa có tệp kiểu Windows, tệp nhiều khối và câu không theo thứ tự (thêm 8 phép so); kế hoạch nhận rồi nhưng phải chờ hết lượt mới ghi ra tệp (giờ ghi ngay); phép thử tắt chưa đi qua lúc xóa phần sót (thêm một đường).
+- [Vòng 3](../soat-doc-lap/vong-3/A02.json), cả hai tiêu chí đạt, còn mấy chỗ: phép so hành vi chưa có tệp kiểu Windows, tệp nhiều khối và câu không theo thứ tự (thêm 8 phép so); kế hoạch nhận rồi nhưng phải chờ hết lượt mới ghi ra tệp (giờ ghi ngay); phép thử tắt chưa đi qua lúc xóa phần sót (thêm một đường, từ 1.671 lên 2.682 chỗ).
 
 ## Kết quả thử
 
@@ -86,7 +86,7 @@ Một phiên Claude khác, không biết gì về quá trình làm, đọc mã v
 pip install -r ../T02/requirements.txt
 python thu.py                 # 33 ca, không gọi mô hình
 python thu_dao_loi.py         # 17 ca đào lỗi, không gọi mô hình
-python thu_tat_moi_cho.py     # tắt ở 1.671 chỗ, khoảng bốn phút
+python thu_tat_moi_cho.py     # tắt ở 2.682 chỗ, khoảng bảy phút
 python tach_lai.py <thư mục>  # Haiku thật, cần Claude Code. Tắt lúc nào cũng được, gõ lại lệnh này để chạy tiếp
 python chay_tat.py            # chạy, tự tắt ngang ở bước 3, rồi chạy tiếp
 ```

@@ -31,7 +31,7 @@ Lần chạy nào cũng kết thúc bằng một kết quả có tên: `xong`, `
 | Lượt | Mỗi lần vòng lặp gọi mô hình là một lượt, kể cả lần gọi lại. Ở đây một lượt là một phiên Claude Code, bên trong nó có thể tự gọi mô hình hơn một lần |
 | Token | Cộng token vào (gồm cache) và ra. Ước lượng lượt tới trước khi gọi, không đủ thì dừng. Đã có lượt tốn gấp mấy lần ước lượng thì các lượt sau nhân lên chừng đó. Lần gọi không rõ đã tốn bao nhiêu thì trừ mức ước lượng cao nhất |
 | Thời gian | Đồng hồ thật, gồm cả lúc tool chạy. Mỗi lần gọi mô hình hay tool chỉ được chờ phần giờ còn lại, hết thì tắt cả cây tiến trình ([tien_trinh.py](tien_trinh.py)) |
-| Kẹt | Ba lần chạy tool liền nhau cùng một lệnh, cùng một kết quả thì dừng. Log CI bỏ số giây và địa chỉ bộ nhớ để so được |
+| Kẹt | Ba lượt liền nhau gọi cùng các lệnh và nhận cùng kết quả thì dừng. Log CI bỏ số giây và địa chỉ bộ nhớ để so được |
 | Đặt sai | `None`, số âm, vô cực bị từ chối ngay, vì chúng nghĩa là không có giới hạn |
 
 ## Từng stop reason
@@ -71,7 +71,7 @@ Bản trước đạt 44/44 ca thử nhưng các ca đó chỉ thử những gì
 
 Kiểm lại lỗi trên mã cũ: `python thu_dao_loi.py 8d91207`. Có lúc ra 5/32: log CI cũ có số giây ngẫu nhiên, nên vòng lặp cũ lúc nhận ra kẹt lúc không.
 
-## Lỗi do phiên khác tìm ra, hai vòng
+## Lỗi do phiên khác tìm ra, ba vòng
 
 Sau khi bản trên đạt hết ca thử của tôi, tôi nhờ một phiên Claude khác, không biết gì về quá trình làm, đọc mã và cố bắt lỗi ([biên bản](../soat-doc-lap/vong-1)). Nó tìm ra những chỗ tôi bỏ sót:
 
@@ -83,17 +83,19 @@ Sau khi bản trên đạt hết ca thử của tôi, tôi nhờ một phiên Cl
 | Lượt đầu quên tính phần Claude Code tự thêm | Cộng sẵn 2.500 token |
 | Vòng 2: `match … case C(x)` và dòng `# coding: …` vẫn lách được bộ soát | Chặn cả hai |
 | Vòng 2: ước lượng nhân hai lần nên dừng khi còn 76.000 token | Ước lượng theo một lần gọi |
+| Vòng 3: lần gọi hỏng mà vẫn tốn nhiều token thì ước lượng lượt sau không tăng, có thể vượt giới hạn | Tăng như lượt thường |
+| Vòng 3: gõ sai tên ca là xóa trắng một tệp nhật ký | Báo lỗi, không đụng tệp |
 | Gặp thật khi đo [A08](../A08): hết hạn mức 5 giờ của gói mà vòng lặp vẫn gọi lại | Dừng ngay |
 
 Vòng nào cũng tìm ra đường lách mới, nên tôi không coi bộ soát mã là đủ an toàn. Muốn chạy mã lạ thật thì phải có hộp cát của hệ điều hành.
 
 ## Kết quả thử
 
-45/45 ca đạt ([log](nhat-ky/thu.txt)), dùng mô hình đóng thế và đồng hồ giả nên chạy lại lúc nào cũng ra như nhau. Mọi stop reason trong bảng đều có ca thử.
+49/49 ca đạt ([log](nhat-ky/thu.txt)), dùng mô hình đóng thế và đồng hồ giả nên chạy lại lúc nào cũng ra như nhau. Mọi stop reason trong bảng đều có ca thử.
 
 ```
 pip install -r ../T02/requirements.txt
-python thu.py            # 45 ca, không gọi mô hình
+python thu.py            # 49 ca, không gọi mô hình
 python thu_dao_loi.py    # 32 ca đào lỗi, không gọi mô hình
 python chay.py du        # Haiku thật, cần Claude Code; các ca khác: luot, token, giay, cat
 ```

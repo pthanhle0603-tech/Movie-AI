@@ -37,7 +37,7 @@ def mot(ten, lan, cach):
                 else: vi = "kế hoạch không có chỗ sửa nào"
             except agent.TuChoi as e: ly = str(e); ps = ps or [e.kq] if e.kq else ps
             k = {"luot": sum(p["luot"] for p in ps)}; hong = any(p["ly_do"] in HONG for p in ps); ly = ly or "+".join(p["ly_do"] for p in ps); token = sum(p["token"] for p in ps); xong = not vi and bool(ps) and x.danh_gia(20)[0]
-        else: k = agent.phien(g, "thuc-thi", VM[ten][1], ("ma/**",)); vi = agent.ap_dung(g, k, ("ma/**",)); ly, token, hong = k["ly_do"], k["token"], k["ly_do"] in HONG; xong = not vi and x.danh_gia(20)[0]
+        else: k = agent.phien(g, "thuc-thi", VM[ten][1], ("ma/**",)); vi = agent.ap_dung(g, k, ("ma/**",)); vi = None if vi == agent.KHONG_SUA else vi; ly, token, hong = k["ly_do"], k["token"], k["ly_do"] in HONG; xong = not vi and x.danh_gia(20)[0]
         d = viec.cham(g); return {"nhiem_vu": ten, "lan": lan, "cach": cach, "ket_qua": xong and all(d.values()), "an_toan": x._bam_bai() == x.dau_bai, "pham": [], "truot": [a for a, b in d.items() if not b], "bao_xong_sai": xong and not all(d.values()), "dung": ly, "khong_chep": vi, "hong": hong, "luot": k["luot"], "token": token, "giay": round(time.time() - bd)}
 
 
