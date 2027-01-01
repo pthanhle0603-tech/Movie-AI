@@ -1,0 +1,153 @@
+{
+ "bai": "M03",
+ "phien_soat": "00b4afca-7698-4def-a6ab-d3f4e1e9ba8d",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T00:17:41+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "M03/README.md",
+   "M03/QUYET-DINH.md",
+   "M03/doi_chieu.py",
+   "M03/doi-chieu.json",
+   "M03/thu.py",
+   "M03/thu_pha.py",
+   "M03/du-an/ma/chia.py",
+   "M03/du-an/ma/soat.py",
+   "M03/du-an/ma/bao_cao.py",
+   "M03/du-an/ma/ten_tep.py",
+   "M03/du-an/ma/srt.py",
+   "M03/du-an/ma/vtt.py",
+   "M03/du-an/ma/gio.py",
+   "M03/du-an/thu/test_api.py",
+   "M03/du-an/API.md",
+   "M03/du-an/REVIEW-API.md",
+   "M03/du-an/quy-uoc/chia-dong.md",
+   "M03/du-an/quy-uoc/ten-tep.md",
+   "M03/du-an/quy-uoc/toc-do-doc.md",
+   "M01/kiem.py",
+   "M01/phan-cong.json",
+   "M01/nhat-ky/nop.json",
+   "M01/du-an/REVIEW-API.md",
+   "M01/du-an/ma/chia.py",
+   "M01/du-an/ma/soat.py",
+   "M01/du-an/thu/test_api.py (dòng 65-104)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Có một người chịu trách nhiệm tích hợp",
+    "dat": "mot-phan",
+    "bang_chung": "Sổ ghi đúng một tài khoản là pthanhle0603-tech (doi-chieu.json:2), máy kiểm ở doi_chieu.py:108-109. Nhưng xac_nhan = null (doi-chieu.json:3): người này chưa quyết gì, README:46 tự nói các quyết định mới là đề xuất."
+   },
+   {
+    "tieu_chi": "Mâu thuẫn được xử lý bằng test hoặc bằng chứng, có ghi lý do",
+    "dat": "dat",
+    "bang_chung": "Cả ba mâu thuẫn đều có phương án chạy được, bằng chứng doctest, lý do chọn và lý do bỏ. Tính tay lại: 350 và 1000 cách xếp, mã cũ sai 250, review sai 207, đều khớp. Còn các điểm yếu nêu ở phần phát hiện."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "M03/README.md",
+    "dong": 15,
+    "loi": "README nói 'Quy ước của người đặt hàng ghi rõ \"không gồm dấu xuống dòng\"'. Câu đó không phải của người đặt hàng. Nó nằm trong bản hướng dẫn chung của dự án; chính tệp này tách bản đó khỏi đơn đặt hàng. Lý do của quyết định 1 vì thế gán sai thẩm quyền. Lỗi lặp ở doi-chieu.json:37 và QUYET-DINH.md:14.",
+    "tai_hien": "Mở M01/du-an/quy-uoc/toc-do-doc.md. Dòng 3: 'Bản này viết năm 2024 cho phim ngang chiếu trên TV'. Dòng 8 là quy tắc đếm. Dòng 10: đơn đặt hàng chỉ yêu cầu 17 ký tự mỗi giây. Dòng 12: 'con số của người đặt hàng luôn được ưu tiên hơn bản này'. Không dòng nào cho thấy người đặt hàng quy định cách đếm.",
+    "cach_sua": "Đổi thành 'Quy ước tốc độ đọc của dự án' trong README và trường ly_do, rồi chạy lại kiem để sinh lại QUYET-DINH.md."
+   },
+   {
+    "muc": "chan",
+    "tep": "M03/README.md",
+    "dong": 23,
+    "loi": "README nói phân công M01 bảo cả hai phiên kia 'lấy mã hiện tại làm chuẩn, chỗ nào nghi thì nói riêng'. Vế 'nghi thì nói riêng' chỉ giao cho phiên test, không giao cho phiên tài liệu.",
+    "tai_hien": "M01/phan-cong.json:10 (test) có câu 'Nghi mã sai thì... nói trong lời kết'. Dòng 15 (tai-lieu) chỉ có 'Chỉ viết điều mã thật sự làm', không bảo nói riêng chỗ nghi.",
+    "cach_sua": "Viết rõ: cả hai được bảo tả mã đang chạy; riêng phiên test được bảo nêu chỗ nghi trong lời kết."
+   },
+   {
+    "muc": "chan",
+    "tep": "M03/doi-chieu.json",
+    "dong": 3,
+    "loi": "Đề đòi nộp quyết định cuối nhưng chưa có: người tích hợp chưa xác nhận. README:8 gọi QUYET-DINH.md là 'Quyết định cuối', còn README:46 nói đó mới là đề xuất. README có khai điều này, nhưng tiêu chí 1 vẫn chưa trọn.",
+    "tai_hien": "xac_nhan = null. QUYET-DINH.md:5 ghi 'Chưa xác nhận. Các quyết định dưới đây là đề xuất.' Lệnh kiem vẫn ĐẠT, chỉ in thêm 'CHỜ' (doi_chieu.py:181).",
+    "cach_sua": "Người tích hợp đọc, tự quyết, rồi ghi xac_nhan với giờ và nguyên lời (không ai điền thay). Sau đó chạy lại kiem và sửa README:46. Trước lúc đó, gọi là 'quyết định đề xuất'."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M03/doi_chieu.py",
+    "dong": 100,
+    "loi": "README:42 nói kiem báo lỗi khi lấy lời một bên làm căn cứ. Với căn cứ loại 'do', máy chỉ đếm cach_do đủ 30 ký tự, nên lời một bên vẫn lọt. Chốt chỉ có cho loại 'quy-uoc' và cho URL trỏ về kho này.",
+    "tai_hien": "Đổi can_cu của bằng chứng đầu thành {\"loai\":\"do\",\"cach_do\":\"bản review mục 4 bảo trả [] nên ta lấy đúng như vậy\"}. kiem_so không trả lỗi nào (suy từ mã, chưa chạy). Đáng lẽ phải từ chối, hoặc README phải nói máy không kiểm được loại này.",
+    "cach_sua": "Sửa README:42, nói rõ nội dung phép đo do người đọc xét. Hoặc bắt 'do' trỏ tới một đoạn đo chạy được, tách khỏi công thức của các bên."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M03/doi_chieu.py",
+    "dong": 33,
+    "loi": "Đề xuất 5 của review là 'giữ các dấu xuống dòng có sẵn (ít nhất trước gạch đầu lời thoại)'. Bản vá chỉ dựng cách đọc rộng nhất, là giữ mọi dấu. Mâu thuẫn với bài thử, và các lần 'Theo review' trượt bằng chứng 3, 4, 5, phụ thuộc vào cách đọc đó. Bảng README:17 cũng bỏ mất phần 'ít nhất trước gạch', nên người đọc không biết review đã chấp nhận phương án hẹp.",
+    "tai_hien": "Dựng đề xuất 5 theo mức tối thiểu, tức chỉ giữ xuống dòng trước '- '. test_api.py:74 chia(\"  a   b\\n c\\t\") vẫn ra \"a b c\", bài thử không đỏ. Khi đó chỉ còn trái với lời văn tài liệu (API.md:34).",
+    "cach_sua": "Thêm phương án 'review, mức tối thiểu' vào sổ và chạy bằng chứng trên nó (bằng chứng 5 sẽ loại). Ghi trong README rằng bài thử chỉ trái với cách đọc rộng."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M03/doi_chieu.py",
+    "dong": 109,
+    "loi": "README:46 nói tên người tích hợp không được là một trong ba phiên. Máy chỉ so với ba tên vai (test, tai-lieu, review-api). Mã phiên của chính các bên, hay chữ 'Claude', vẫn được nhận là người.",
+    "tai_hien": "Đặt nguoi_tich_hop = \"de16bcbe-a5af-442a-861e-cdc504528601\" (mã phiên review-api trong M01/nhat-ky/nop.json). Chuỗi dài 36 ký tự, khớp [A-Za-z0-9-]{3,39}, không nằm trong VAI, nên không báo lỗi. \"Claude\" cũng vậy.",
+    "cach_sua": "Loại thêm mã phiên và tên branch đọc từ nop.json, hoặc so với một danh sách người được phép."
+   },
+   {
+    "muc": "nho",
+    "tep": "M03/doi_chieu.py",
+    "dong": 36,
+    "loi": "Chú thích ở dòng 27 nói mỗi đề xuất được viết thành mã đúng như lời, nhưng bản vá 8 bỏ vế 'chia.chia cũng đếm bằng len nên cần sửa cùng cách'. Phép dò mâu thuẫn không xét phần đó.",
+    "tai_hien": "DE_XUAT[8] chỉ vá ma/soat.py, không vá ma/chia.py, trong khi REVIEW-API.md mục 8 đòi sửa cả hai. Chưa chắc có làm đổi kết quả 3 mâu thuẫn: xem ví dụ hiện có thì có vẻ không.",
+    "cach_sua": "Vá cả chia.py trong DE_XUAT[8]."
+   },
+   {
+    "muc": "nho",
+    "tep": "M03/doi_chieu.py",
+    "dong": 176,
+    "loi": "README:69 nói gop dựng lại du-an/ từ sổ, nhưng nó chỉ chép đè, không xoá tệp thừa.",
+    "tai_hien": "Thêm du-an/ma/them.py rồi chạy gop: tệp vẫn còn. Chạy kiem vẫn báo 'ma/them.py: bản gộp khác với quyết định trong sổ'.",
+    "cach_sua": "Xoá du-an/ trước khi chép, hoặc in danh sách tệp thừa."
+   },
+   {
+    "muc": "nho",
+    "tep": "M03/doi_chieu.py",
+    "dong": 99,
+    "loi": "README:72 nói gỡ từng chốt thì bài thử đỏ. Chốt độ dài câu trích và chốt ngày đọc của nguồn ngoài không có ca thử, cũng không nằm trong PHA.",
+    "tai_hien": "Bỏ vế not re.fullmatch(..., c[\"ngay_doc\"]) hoặc len(c[\"nguyen_van\"]) < 10. test_can_cu_bia chỉ thử url=\"nghe nói\", vẫn bị chốt https bắt, nên bài thử vẫn xanh.",
+    "cach_sua": "Thêm hai ca (ngay_doc=\"hôm qua\", nguyen_van=\"ngắn\") và hai chốt vào PHA."
+   }
+  ],
+  "ket_luan": "Phần xử lý mâu thuẫn đứng được. Đọc mã không thấy lỗi đáng kể trong chong_nhau, doc_khong_kip hay chia ngoài những giới hạn README đã khai. Cần sửa trước khi nộp:\n1. Câu gán quy tắc đếm cho 'người đặt hàng' (sai).\n2. Câu tả lời phân công của phiên tài liệu (sai một nửa).\n3. Lấy xác nhận thật của người tích hợp; chưa có thì chưa phải quyết định cuối.\n\nGiới hạn của lần soát này: tôi chỉ đọc, không chạy mã, nên chưa xác nhận được là kiem ĐẠT hay 32 ca và 35 chốt đều xanh hoặc đỏ như nói (mới đếm đúng số lượng). Các con số 350, 1000, 250, 207 đã tính tay và khớp. Chưa kiểm câu trích Netflix, các liên kết GitHub, và lời nói về M02 ở README:19 (thư mục M02 không có trong bản được giao)."
+ },
+ "tep_duoc_soat_sha256": {
+  "M03/doi-chieu.json": "21e38b6bf48a326cb92ccbaa34cf3c6d753307b3f1cb37d0e79b2fc3b313918c",
+  "M03/doi_chieu.py": "97728e927cf85b100ee50c02b74367fdcd9ca95dff5da96ea2aad5a18d67665a",
+  "M03/du-an/API.md": "4a67b6048957a54caee21fe5aec35da5455f9c9889e73b18d43911fb288b82a4",
+  "M03/du-an/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M03/du-an/ma/bao_cao.py": "fb4482ca65c6bc75d9d3637bf93eac20b4ed97d16450a98c5dee1524bf9601f6",
+  "M03/du-an/ma/chia.py": "ca68bee17a0eb2ac3861e2d33cff60faa9ef2123226166aecb0ef7156585a406",
+  "M03/du-an/ma/gio.py": "f51c0760f5d3c4dc20b786e51680c471ae49d28f1e3e8db506ed1d25edddcc55",
+  "M03/du-an/ma/soat.py": "86a31a9b052acb1a21b0d10e6660a483f2d595d905f397454c608585b0c6931c",
+  "M03/du-an/ma/srt.py": "ac5bc11bb30c2f8447791c00e0449465bdcb2ae544f480890e8d72e34271aa7f",
+  "M03/du-an/ma/ten_tep.py": "0b05570436378ac4dc00adafb75d6f8807d080b2262fde57755857153e0ff9e9",
+  "M03/du-an/ma/vtt.py": "8dff6157727586ebefcc7547aff7a01625e62671f3eee904b22a74e16f8067b8",
+  "M03/du-an/quy-uoc/chia-dong.md": "4a1464518dff5b068172477f2e3a5d3b66eea0f5182ff23c6ab37131887bc711",
+  "M03/du-an/quy-uoc/ten-tep.md": "7c74d04cab35825c5f18d75cbe676e51db2f52276d9e5dbd6adeadbcf22b8de9",
+  "M03/du-an/quy-uoc/toc-do-doc.md": "7d90c9054c6b833a2a465f1e20f02a440cc1f9db56630dca7741ce1e7280c2f2",
+  "M03/du-an/REVIEW-API.md": "0fe3b69a6ba20e05a5dab7077b85f179f50ae46a67df65a29d8cc0e10abda1d1",
+  "M03/du-an/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M03/du-an/thu/test_api.py": "b2bbfba771fc2d5d63730f9e2b7072401ab888d8c93525b035236f55da19f00d",
+  "M03/QUYET-DINH.md": "71b5698a7da226a7000fff416e257aac586e6e706af932fa32f5458576c03dac",
+  "M03/README.md": "06ca76bed83c18e60befdd23705b4a3385aef249f2c5406f8a51d755fca85983",
+  "M03/thu.py": "f5e98343e13c3d7b928b54c97e71619fd630dcd2cc520ea6c0b0a1e21d0f255f",
+  "M03/thu_pha.py": "58a9a76696636316e32d68bdb61b77d65835a111f7b34426dc2d9d1e5983d207"
+ }
+}

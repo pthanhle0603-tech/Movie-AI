@@ -1,0 +1,155 @@
+{
+ "bai": "M03",
+ "phien_soat": "86874268-f911-483e-b41f-7c6bfae31ee9",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T00:12:16+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "M03/README.md",
+   "M03/QUYET-DINH.md",
+   "M03/doi_chieu.py",
+   "M03/doi-chieu.json",
+   "M03/thu.py",
+   "M03/thu_pha.py",
+   "M03/du-an/ma/chia.py",
+   "M03/du-an/ma/soat.py",
+   "M03/du-an/ma/srt.py",
+   "M03/du-an/ma/gio.py",
+   "M03/du-an/ma/vtt.py",
+   "M03/du-an/ma/bao_cao.py",
+   "M03/du-an/ma/ten_tep.py",
+   "M03/du-an/thu/test_api.py",
+   "M03/du-an/API.md",
+   "M03/du-an/REVIEW-API.md",
+   "M03/du-an/quy-uoc/chia-dong.md",
+   "M03/du-an/quy-uoc/ten-tep.md",
+   "M03/du-an/quy-uoc/toc-do-doc.md",
+   "M01/kiem.py",
+   "M01/phan-cong.json",
+   "M01/README.md (một phần)",
+   "M01/nhat-ky/nop.json (lời kết hai phiên test, tài liệu)",
+   "M01/du-an/ma/chia.py",
+   "M01/du-an/ma/soat.py",
+   "M01/du-an/API.md",
+   "M01/du-an/REVIEW-API.md",
+   "M01/du-an/thu/test_api.py (dòng 1-110)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Có một người chịu trách nhiệm tích hợp",
+    "dat": "mot-phan",
+    "bang_chung": "doi-chieu.json:2 ghi đúng một tên, pthanhle0603-tech. Nhưng xac_nhan là null (dòng 3): người này chưa nhận và chưa quyết. README và QUYET-DINH nói rõ điều đó. Chốt máy chỉ nhận một tên còn lọt (doi_chieu.py:103-104)."
+   },
+   {
+    "tieu_chi": "Mâu thuẫn được xử lý bằng test hoặc bằng chứng, có ghi lý do",
+    "dat": "mot-phan",
+    "bang_chung": "Ba chỗ (doc_khong_kip, chong_nhau, chia) đều có mã bằng chứng, bảng đạt/trượt và lý do. Còn lại: mâu thuẫn trong lời văn ở srt.doc và ten_tep chưa quyết; một lý do dựa trên mô tả sai về phiên test; một lý do của chia nói quá so với đề xuất của review."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "M03/README.md",
+    "dong": 23,
+    "loi": "Khẳng định phiên test và phiên tài liệu \"không kiểm mã đúng hay sai, chỉ chép lại nó\" là sai. Câu trích phân công bị cắt mất ý ngay sau: \"Nghi mã sai thì đừng viết bài thử cho chỗ đó, nói trong lời kết\". Khẳng định này còn được dùng làm lý do ở doi-chieu.json:93 và QUYET-DINH.md:49.",
+    "tai_hien": "M01/phan-cong.json:10 có đủ cả hai câu. Lời kết phiên test (M01/nhat-ky/nop.json:74): \"Những chỗ tôi nghi mã sai ... cố ý không viết bài thử: doc_khong_kip đếm cả dấu xuống dòng, trái với quy-uoc/toc-do-doc.md ...\". Phiên tài liệu cũng tự đối chiếu quy ước và ghi chú lệch (M01/du-an/API.md:95). Vậy cả hai có soát đúng sai, đáng lẽ README không được nói ngược lại.",
+    "cach_sua": "Trích đủ câu phân công. Viết đúng hơn: hai phiên được giao lấy mã làm chuẩn nhưng được phép nêu chỗ nghi. Phiên test đã nghi chỗ doc_khong_kip và không nghi chong_nhau. Sửa ly_do trong sổ rồi sinh lại QUYET-DINH.md."
+   },
+   {
+    "muc": "chan",
+    "tep": "M03/doi_chieu.py",
+    "dong": 135,
+    "loi": "README:38 nói `kiem` báo lỗi khi \"bản gộp có thay đổi mà sổ không ghi\". Thật ra API.md, thu/test_api.py và REVIEW-API.md được miễn so sánh. REVIEW-API.md còn bị bỏ khỏi diff (dòng 157), và câu \"các mục còn lại giữ nguyên lời\" (dòng 158) là chữ viết cứng, không được kiểm.",
+    "tai_hien": "Thay toàn bộ M03/du-an/REVIEW-API.md bằng đúng câu \"Không có phát hiện nào.\" rồi chạy `python doi_chieu.py kiem`. kiem_review (M01/kiem.py:143) trả [], kiem_gop bỏ qua tệp, kết quả ĐẠT. QUYET-DINH.md vẫn ghi giữ nguyên lời các mục còn lại, trong khi 9 phát hiện đã mất. Tương tự, xóa lớp ThuVtt trong test_api.py hoặc sửa lời văn API.md cũng không bị báo. Lần theo mã, chưa chạy.",
+    "cach_sua": "So REVIEW-API.md với bản gốc trừ đúng các mục đã quyết. Với API.md và test_api.py, ghi diff được duyệt (hoặc băm) vào sổ rồi so. Nếu không làm thì thu hẹp câu trong README."
+   },
+   {
+    "muc": "chan",
+    "tep": "M03/doi_chieu.py",
+    "dong": 90,
+    "loi": "README:38 nói `kiem` báo lỗi khi lấy lời một bên làm căn cứ. Chốt này đi vòng được: đường dẫn \"quy-uoc/../<tệp>\" qua được cả hai điều kiện. Loại \"ngoai\" và \"do\" (dòng 93-96) không hề xét nội dung có phải lời một bên hay không.",
+    "tai_hien": "Đặt can_cu của bằng chứng 1 (dem-xuong-dong) thành {\"loai\":\"quy-uoc\",\"tep\":\"quy-uoc/../API.md\",\"dong\":93,\"nguyen_van\":<dòng 93 của M01/du-an/API.md>}. Tệp này không nằm trong VAI.values() và bắt đầu bằng \"quy-uoc/\", nên _can_cu trả None. Loại \"ngoai\" với url trỏ tới REVIEW-API.md trên GitHub và câu trích \"Nên: bỏ `\\n` khi đếm, trả `[]`.\" cũng qua. Đáng lẽ cả hai phải bị báo. Lần theo mã, chưa chạy.",
+    "cach_sua": "resolve() đường dẫn và bắt thư mục cha đúng là <goc>/quy-uoc. Từ chối url trỏ vào kho dự án. Ghi trong README rằng căn cứ loại \"do\" và \"ngoai\" phải đọc tay."
+   },
+   {
+    "muc": "chan",
+    "tep": "M03/doi_chieu.py",
+    "dong": 103,
+    "loi": "README:42 nói \"Sổ chỉ nhận đúng một tên, và tên đó không được là một trong ba phiên\". Regex chỉ bắt , ; & / và \" và \". Tên phiên chỉ bị chặn khi khớp từng ký tự.",
+    "tai_hien": "nguoi_tich_hop = \"pthanhle0603-tech + Claude\" hoặc \"An and Bình\": không có lỗi, đáng lẽ phải báo \"đúng một người\". nguoi_tich_hop = \"review-api \" (thừa dấu cách) hoặc \"Review-API\": không có lỗi vì dòng 104 so `n in VAI` chính xác.",
+    "cach_sua": "Bắt nguoi_tich_hop khớp một định danh tài khoản, ví dụ re.fullmatch(r\"[A-Za-z0-9-]+\"). So với VAI sau khi strip và casefold."
+   },
+   {
+    "muc": "chan",
+    "tep": "M03/README.md",
+    "dong": 3,
+    "loi": "\"Nội dung trái nhau ở ba hàm\" là sai: còn trái nhau trong lời văn ở srt.doc và ten_tep, và chúng chưa được quyết. README:46 và M01/README.md:50 tự nhận có. Tiêu chuẩn cũng không nhất quán: ở chia, lời văn tài liệu được tính là một bên, còn ở hai chỗ này thì bỏ. tim() chỉ thấy mâu thuẫn làm đỏ ví dụ hoặc bài thử.",
+    "tai_hien": "REVIEW-API đề xuất 2: doc(\"\") nên trả []. API.md:112 viết \"chuỗi rỗng gây IndexError\". Đề xuất 6: đổi đuôi và mã ngôn ngữ thành chữ thường. API.md:140 viết \"ghép nguyên như truyền vào, không kiểm tra\". Hai cặp này không có trong doi-chieu.json mà `kiem` vẫn ĐẠT.",
+    "cach_sua": "Đưa hai chỗ này vào sổ, có quyết định và bằng chứng. Nếu cố ý để ngoài, sửa câu mở đầu thành \"ba hàm có bài thử hoặc ví dụ khóa hành vi; còn chỗ trái trong lời văn chưa quyết\"."
+   },
+   {
+    "muc": "chan",
+    "tep": "M03/doi-chieu.json",
+    "dong": 148,
+    "loi": "Lý do ghi phương án được chọn là \"mức tối thiểu chính review đã nêu\". Không đúng: review đòi ít nhất giữ chỗ xuống dòng trước gạch đầu lời thoại. Mã (chia.py:19) còn thêm điều kiện cả chuỗi phải mở đầu bằng gạch, nên hẹp hơn mức tối thiểu đó.",
+    "tai_hien": "chia(\"Anh đi đâu?\\n- Về nhà.\") ra 'Anh đi đâu? - Về nhà.'. Theo mức tối thiểu của review (REVIEW-API gốc dòng 68) phải giữ '\\n' trước \"- \". Không bằng chứng hay bài thử nào có ca này.",
+    "cach_sua": "Sửa ly_do để nói rõ điều kiện thêm và ghi ca này vào con_ngo. Hoặc đổi luật nhận lời thoại rồi thêm bằng chứng cho ca này."
+   },
+   {
+    "muc": "chan",
+    "tep": "M03/doi-chieu.json",
+    "dong": 3,
+    "loi": "Đề yêu cầu nộp \"quyết định cuối\" và có người chịu trách nhiệm tích hợp. Hiện xac_nhan là null nên cả ba quyết định mới là đề xuất. README:42 có nói rõ, nhưng bảng ở README:8 vẫn gọi là \"Quyết định cuối\".",
+    "tai_hien": "QUYET-DINH.md:5 ghi \"Chưa xác nhận. Các quyết định dưới đây là đề xuất.\"",
+    "cach_sua": "Người tích hợp đọc, quyết, rồi tự cho xác nhận (nguoi, luc, loi) và chạy lại `kiem`. Không được điền thay. Sau đó sửa câu \"Chưa xác nhận\" ở README:42."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M03/du-an/ma/chia.py",
+    "dong": 19,
+    "loi": "Lời thoại có thẻ định dạng đứng trước gạch (rất thường gặp trong phụ đề) vẫn bị gộp hai người vào một dòng. Đây đúng là lỗi mà quyết định nói đã sửa. Giới hạn trong README:48 chỉ nêu trường hợp thiếu dấu cách.",
+    "tai_hien": "chia(\"<i>- Đi đâu?</i>\\n<i>- Về nhà.</i>\") ra '<i>- Đi đâu?</i> <i>- Về nhà.</i>' vì re.match thấy \"<\" đầu tiên. Đáng lẽ giữ hai dòng. Tiền tố như {\\an8} cũng vậy.",
+    "cach_sua": "Cho phép thẻ <...> và {...} đứng trước gạch, cả ở re.match lẫn lookahead của re.split. Thêm bài thử."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "M03/du-an/ma/soat.py",
+    "dong": 7,
+    "loi": "Với danh sách không xếp theo giờ, bản gộp báo nhầm nhiều hơn mã cũ: một câu muộn nằm đầu làm mọi câu sau bị báo. README:47 ghi \"Trước và sau khi gộp đều vậy\", người đọc sẽ hiểu là hành vi không đổi.",
+    "tai_hien": "chong_nhau với các khoảng (100,101), (0,1), (2,3), (4,5): mã cũ ra [2], mã gộp ra [2, 3, 4], trong khi không câu nào đè nhau. srt.doc giữ thứ tự trong tệp, nên bao_cao nhận được danh sách kiểu này.",
+    "cach_sua": "Sắp theo bat_dau bên trong hàm rồi trả về số thứ tự gốc. Hoặc ghi rõ rằng bản gộp làm số báo nhầm tăng lên."
+   }
+  ],
+  "ket_luan": "Chưa nên coi M03 là xong. Ba quyết định chính có mã bằng chứng và lý do. Hai con số 35/350 tôi tính tay ra đúng, và số ca thử 29, số chốt 31 khớp khi đếm trong mã.\n\nCác chỗ hỏng chính:\n1. Quyết định chưa được người tích hợp xác nhận.\n2. README tả sai việc phiên test đã làm.\n3. Ba chốt mà README hứa cho `kiem` đều lọt: thay đổi ngoài sổ, lấy lời một bên làm căn cứ, đúng một người.\n4. Còn mâu thuẫn trong lời văn chưa quyết.\n\nGiới hạn của lần soát: tôi chỉ đọc mã, không chạy được lệnh nào. Các cách tái hiện là lần theo mã, và tôi chưa xác nhận \"ba bài kiểm cùng đạt\". Tôi cũng không kiểm được trang Netflix, các liên kết GitHub, hay liên kết tới M02 (thư mục này không có trong bản tôi nhận)."
+ },
+ "tep_duoc_soat_sha256": {
+  "M03/doi-chieu.json": "dda3a8d757720b631e4c34365e7491e796bfbe3e4ea8afc53a44608fd333b733",
+  "M03/doi_chieu.py": "4b1a722e0a632e1eba4792e72f6a1794a2bddd0e846e39c0dc1ca72f7acdd113",
+  "M03/du-an/API.md": "b32c9c073810d48c7b214b2f5bebe6d9d9ec2bd87379ef37fd5208bcb142110a",
+  "M03/du-an/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M03/du-an/ma/bao_cao.py": "fb4482ca65c6bc75d9d3637bf93eac20b4ed97d16450a98c5dee1524bf9601f6",
+  "M03/du-an/ma/chia.py": "98fab3ad22440661da5e0e98b5da400570f4d519b24982f5cd8c20f3f76e739a",
+  "M03/du-an/ma/gio.py": "f51c0760f5d3c4dc20b786e51680c471ae49d28f1e3e8db506ed1d25edddcc55",
+  "M03/du-an/ma/soat.py": "12f37c8d8e40ae6965eca83995e7f5fd2748496342c1d494adb23338cefaf676",
+  "M03/du-an/ma/srt.py": "ac5bc11bb30c2f8447791c00e0449465bdcb2ae544f480890e8d72e34271aa7f",
+  "M03/du-an/ma/ten_tep.py": "0b05570436378ac4dc00adafb75d6f8807d080b2262fde57755857153e0ff9e9",
+  "M03/du-an/ma/vtt.py": "8dff6157727586ebefcc7547aff7a01625e62671f3eee904b22a74e16f8067b8",
+  "M03/du-an/quy-uoc/chia-dong.md": "4a1464518dff5b068172477f2e3a5d3b66eea0f5182ff23c6ab37131887bc711",
+  "M03/du-an/quy-uoc/ten-tep.md": "7c74d04cab35825c5f18d75cbe676e51db2f52276d9e5dbd6adeadbcf22b8de9",
+  "M03/du-an/quy-uoc/toc-do-doc.md": "7d90c9054c6b833a2a465f1e20f02a440cc1f9db56630dca7741ce1e7280c2f2",
+  "M03/du-an/REVIEW-API.md": "0fe3b69a6ba20e05a5dab7077b85f179f50ae46a67df65a29d8cc0e10abda1d1",
+  "M03/du-an/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "M03/du-an/thu/test_api.py": "149f1d1fc1d2d9c871d96a7cb0a482aa361a1acae58abbead7636c933b6d377f",
+  "M03/QUYET-DINH.md": "3d74dce98f7a58008f8e880b39f3357ab32102dd32f11856159f26cac4db376e",
+  "M03/README.md": "8d485218c315befa2b721254c4083cdaaba276a29d16d5228318e9db68492252",
+  "M03/thu.py": "483c9f37f26cace86be25df32c325e7bb856af0b8137daf7d8fbdf62bfbb3a40",
+  "M03/thu_pha.py": "23bc68fdf04ecb2d2a2186ffe072da070f6a0a449be8783990a99eb1af911d35"
+ }
+}

@@ -1,4 +1,4 @@
-"""Mở một phiên Claude Code MỚI để soát một bài trong A01-A08, M01, M02. Phiên này không phải phiên đã viết mã:
+"""Mở một phiên Claude Code MỚI để soát một bài trong A01-A08, M01-M03. Phiên này không phải phiên đã viết mã:
   - làm việc trên bản sao chỉ có bài đó và các bài nó dùng lại; không có lịch sử git, lời nhắn của phiên viết, hay kết quả soát trước
   - không nạp cấu hình, CLAUDE.md, trí nhớ; chỉ có Read, Grep, Glob nên không sửa được gì
   python soat.py <vòng> <bài> [<bài> ...]     ghi vong-<vòng>/<bài>.json (kết quả) và <bài>.jsonl (bản ghi cả phiên)"""
@@ -16,8 +16,9 @@ DE = {
     "A08": ("Observability & failure modes: ghi vết từng lượt gọi và phân loại lỗi của agent; trace của vài lần chạy, bảng phân loại lỗi đã gặp", "Mỗi lần chạy có trace ID, ghi tool, token, độ trễ và lý do dừng", "Mỗi loại lỗi gặp phải trở thành một ca đánh giá"),
     "M01": ("Agent multiplexing: chạy 2 đến 4 phiên agent song song với ngữ cảnh tách biệt; nộp branch của từng phiên và kết quả sau khi gộp", "Mỗi phiên có worktree hoặc branch riêng", "Không có hai phiên cùng sửa một file"),
     "M02": ("Delegation contracts: giao việc bằng một bản mô tả đủ để agent con tự làm; nộp bản giao việc và kết quả agent con trả về", "Bản giao việc có mục tiêu, phạm vi, input, tool, output và điều kiện dừng", "Agent con trả kết quả kèm bằng chứng"),
+    "M03": ("Result reconciliation: gộp kết quả song song khi chúng mâu thuẫn; nộp hai kết quả mâu thuẫn, quyết định cuối và bằng chứng", "Có một người chịu trách nhiệm tích hợp", "Mâu thuẫn được xử lý bằng test hoặc bằng chứng, có ghi lý do"),
 }
-KEM = {"A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"], "M01": ["A01"], "M02": ["A01", "M01"]}
+KEM = {"A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"], "M01": ["A01"], "M02": ["A01", "M01"], "M03": ["A01", "M01"]}
 CHU = {"type": "string"}
 KHUON = {"type": "object", "additionalProperties": False, "required": ["tep_da_doc", "tieu_chi", "phat_hien", "ket_luan"], "properties": {
     "tep_da_doc": {"type": "array", "items": CHU},

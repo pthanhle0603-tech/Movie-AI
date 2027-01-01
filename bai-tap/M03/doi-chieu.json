@@ -1,0 +1,296 @@
+{
+ "nguoi_tich_hop": "pthanhle0603-tech",
+ "xac_nhan": null,
+ "ten_phuong_an": {
+  "giu-nguyen": "Giữ mã hiện tại",
+  "de-xuat-4": "Theo review",
+  "de-xuat-5": "Theo review",
+  "de-xuat-10": "Theo review",
+  "cung-hien": "Hỏi thẳng có lúc nào cùng hiện không",
+  "chi-giu-truoc-loi-thoai": "Chỉ giữ chỗ xuống dòng trước lời thoại",
+  "review-toi-thieu": "Theo review, mức tối thiểu"
+ },
+ "mau_thuan": [
+  {
+   "id": "dem-xuong-dong",
+   "ten": "doc_khong_kip: có đếm dấu xuống dòng không",
+   "ham": "soat.doc_khong_kip",
+   "de_xuat": 4,
+   "hai_ben": [
+    {
+     "ben": "review-api",
+     "dong": 57,
+     "nguyen_van": "Nên: bỏ `\\n` khi đếm, trả `[]`.",
+     "noi": "Không đếm"
+    },
+    {
+     "ben": "tai-lieu",
+     "dong": 93,
+     "nguyen_van": "Trả danh sách số thứ tự (đếm từ 1) của câu có **hơn** 17 ký tự mỗi giây (hằng `TOC_DO`). Số ký tự là `len(chu)`, gồm cả dấu cách, dấu câu và **cả ký tự xuống dòng**. Thời lượng nhỏ hơn 0,001 giây được tính là 0,001 giây.",
+     "noi": "Có đếm, và ghi chú là trái quy ước"
+    }
+   ],
+   "phuong_an": [
+    "giu-nguyen",
+    "de-xuat-4"
+   ],
+   "chon": "de-xuat-4",
+   "ly_do": "Quy ước tốc độ đọc của dự án nói thẳng là không đếm. Thật ra cả ba phiên đều thấy: phiên tài liệu ghi chú chỗ lệch và để người giữ mã quyết, phiên test nói trong lời kết là nghi mã sai nên không viết bài thử cho chỗ này.",
+   "vi_sao_bo": {
+    "giu-nguyen": "Báo oan câu vừa đúng ngưỡng chỉ vì nó được ngắt làm hai dòng."
+   },
+   "bang_chung": [
+    {
+     "noi": "Câu 17 ký tự, ngắt hai dòng, hiện 1 giây thì không bị báo",
+     "can_cu": {
+      "loai": "quy-uoc",
+      "tep": "quy-uoc/toc-do-doc.md",
+      "dong": 8,
+      "nguyen_van": "- Đếm ký tự gồm cả dấu cách và dấu câu, không gồm dấu xuống dòng."
+     },
+     "ca": ">>> from ma.soat import doc_khong_kip\n>>> doc_khong_kip([{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"Anh về\\nnhà đi nhé.\"}])\n[]\n"
+    },
+    {
+     "noi": "Câu 18 ký tự, ngắt hai dòng thì vẫn bị báo",
+     "can_cu": {
+      "loai": "quy-uoc",
+      "tep": "quy-uoc/toc-do-doc.md",
+      "dong": 10,
+      "nguyen_van": "Đơn đặt hàng đang làm yêu cầu 17 ký tự mỗi giây, mã dùng số này."
+     },
+     "ca": ">>> from ma.soat import doc_khong_kip\n>>> doc_khong_kip([{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\" * 9 + \"\\n\" + \"a\" * 9}])\n[1]\n"
+    }
+   ],
+   "sua_theo": [
+    [
+     "thu/test_api.py",
+     "        self.assertEqual(doc_khong_kip([c(5, 7, \"a\" * 34)]), [])\n",
+     "        self.assertEqual(doc_khong_kip([c(5, 7, \"a\" * 34)]), [])\n        self.assertEqual(doc_khong_kip([c(0, 1, \"a\" * 9 + \"\\n\" + \"a\" * 8)]), [])\n        self.assertEqual(doc_khong_kip([c(0, 1, \"a\" * 9 + \"\\n\" + \"a\" * 9)]), [1])\n"
+    ],
+    [
+     "API.md",
+     "Số ký tự là `len(chu)`, gồm cả dấu cách, dấu câu và **cả ký tự xuống dòng**.",
+     "Số ký tự gồm cả dấu cách và dấu câu, **không gồm dấu xuống dòng**, theo `quy-uoc/toc-do-doc.md`."
+    ],
+    [
+     "API.md",
+     "Lưu ý: `quy-uoc/toc-do-doc.md` quy định không đếm dấu xuống dòng, mã thì có đếm.\n\n",
+     ""
+    ],
+    [
+     "API.md",
+     "\"a\" * 9 + \"\\n\" + \"a\" * 8}])\n[1]",
+     "\"a\" * 9 + \"\\n\" + \"a\" * 8}])\n[]"
+    ]
+   ]
+  },
+  {
+   "id": "chong-cau-truoc-nua",
+   "ten": "chong_nhau: có tính câu đứng trước nữa không",
+   "ham": "soat.chong_nhau",
+   "de_xuat": 10,
+   "hai_ben": [
+    {
+     "ben": "review-api",
+     "dong": 133,
+     "nguyen_van": "Nên: so với giờ kết thúc muộn nhất của mọi câu trước, trả `[2, 3]`.",
+     "noi": "So với mọi câu trước, ca mẫu ra [2, 3]"
+    },
+    {
+     "ben": "test",
+     "dong": 89,
+     "nguyen_van": "self.assertEqual(chong_nhau([c(0, 10), c(1, 2), c(3, 4)]), [2])",
+     "noi": "Cùng ca đó ra [2]"
+    },
+    {
+     "ben": "tai-lieu",
+     "dong": 79,
+     "nguyen_van": "Trả danh sách số thứ tự (đếm từ 1) của câu bắt đầu trước khi câu đứng ngay trước nó kết thúc. Chỉ so hai câu liền nhau theo thứ tự trong danh sách, không tự sắp xếp. Bắt đầu đúng lúc câu trước kết thúc thì không tính.",
+     "noi": "Chỉ so hai câu liền nhau"
+    }
+   ],
+   "phuong_an": [
+    "giu-nguyen",
+    "de-xuat-10",
+    "cung-hien"
+   ],
+   "chon": "cung-hien",
+   "ly_do": "Không quy ước nào nói tới, nên đo thẳng trên màn hình. Review đúng là mã cũ bỏ sót, nhưng công thức nó đề nghị lại báo nhầm khi danh sách không xếp theo giờ, còn nhiều hơn mã cũ. Hỏi thẳng hai câu có lúc nào cùng hiện hay không thì hết cả hai lỗi. Bài thử và tài liệu đông hơn nhưng không đưa căn cứ nào ngoài mã hiện tại.",
+   "vi_sao_bo": {
+    "giu-nguyen": "Sai 250 trên 1000 cách xếp: vừa bỏ sót câu đè lên một câu dài, vừa báo nhầm khi danh sách lộn thứ tự.",
+    "de-xuat-10": "Sai 207 trên 1000 cách xếp, đều là báo nhầm khi danh sách lộn thứ tự. Một câu muộn đứng đầu làm mọi câu sau bị báo."
+   },
+   "con_ngo": "Câu đè nhau thì chỉ câu đứng sau trong danh sách bị báo, như trước giờ.",
+   "bang_chung": [
+    {
+     "noi": "Với mọi bộ ba câu xếp sẵn theo giờ bắt đầu, báo sai 0 bộ",
+     "can_cu": {
+      "loai": "do",
+      "cach_do": "với từng giây, xem câu nào đang hiện; câu nào cùng hiện với một câu đứng trước trong danh sách thì phải được báo. Cách này không dùng lại công thức của bên nào"
+     },
+     "ca": ">>> from ma.soat import chong_nhau\n>>> KHOANG = [(a, b) for a in range(4) for b in range(a + 1, 5)]\n>>> BO = [(x, y, z) for x in KHOANG for y in KHOANG for z in KHOANG if x[0] <= y[0] <= z[0]]\n>>> def thay(bo): return [i + 1 for i in range(3) if any(set(range(*bo[i])) & set(range(*bo[j])) for j in range(i))]\n>>> len(BO)\n350\n>>> sum(chong_nhau([{\"bat_dau\": a, \"ket_thuc\": b} for a, b in bo]) != thay(bo) for bo in BO)\n0\n"
+    },
+    {
+     "noi": "Với mọi bộ ba câu, thứ tự nào cũng có, báo sai 0 bộ",
+     "can_cu": {
+      "loai": "do",
+      "cach_do": "như trên, thêm các danh sách không xếp theo giờ. srt.doc giữ nguyên thứ tự trong tệp nên danh sách kiểu này có thật"
+     },
+     "ca": ">>> from ma.soat import chong_nhau\n>>> KHOANG = [(a, b) for a in range(4) for b in range(a + 1, 5)]\n>>> BO = [(x, y, z) for x in KHOANG for y in KHOANG for z in KHOANG]\n>>> def thay(bo): return [i + 1 for i in range(3) if any(set(range(*bo[i])) & set(range(*bo[j])) for j in range(i))]\n>>> len(BO)\n1000\n>>> sum(chong_nhau([{\"bat_dau\": a, \"ket_thuc\": b} for a, b in bo]) != thay(bo) for bo in BO)\n0\n"
+    },
+    {
+     "noi": "Câu bắt đầu đúng lúc câu trước tắt thì không bị báo",
+     "can_cu": {
+      "loai": "do",
+      "cach_do": "câu thứ nhất tắt ở giây 1, câu thứ hai hiện từ giây 1, nên không lúc nào thấy cả hai"
+     },
+     "ca": ">>> from ma.soat import chong_nhau\n>>> chong_nhau([{\"bat_dau\": 0, \"ket_thuc\": 1}, {\"bat_dau\": 1, \"ket_thuc\": 2}])\n[]\n"
+    }
+   ],
+   "sua_theo": [
+    [
+     "thu/test_api.py",
+     "    def test_chong_nhau_chi_so_voi_cau_lien_truoc(self):\n        self.assertEqual(chong_nhau([c(0, 10), c(1, 2), c(3, 4)]), [2])\n",
+     "    def test_chong_nhau_voi_moi_cau_truoc(self):\n        self.assertEqual(chong_nhau([c(0, 10), c(1, 2), c(3, 4)]), [2, 3])\n        self.assertEqual(chong_nhau([c(0, 3), c(1, 2), c(3, 4)]), [2])\n        self.assertEqual(chong_nhau([c(100, 101), c(0, 1), c(2, 3)]), [])\n"
+    ],
+    [
+     "API.md",
+     "của câu bắt đầu trước khi câu đứng ngay trước nó kết thúc. Chỉ so hai câu liền nhau theo thứ tự trong danh sách, không tự sắp xếp.",
+     "của câu có lúc hiện cùng một câu đứng trước nó trong danh sách. Danh sách không cần xếp theo giờ."
+    ],
+    [
+     "API.md",
+     ">>> chong_nhau(cau)\n[2]\n",
+     ">>> chong_nhau(cau)\n[2, 3]\n"
+    ],
+    [
+     "API.md",
+     "Câu 3 ở trên vẫn nằm trong thời gian của câu 1 nhưng không được báo.",
+     "Câu 3 ở trên không đè lên câu 2, nhưng câu 1 vẫn đang hiện nên nó được báo."
+    ]
+   ]
+  },
+  {
+   "id": "xuong-dong-co-san",
+   "ten": "chia: có giữ dấu xuống dòng có sẵn không",
+   "ham": "chia.chia",
+   "de_xuat": 5,
+   "hai_ben": [
+    {
+     "ben": "review-api",
+     "dong": 68,
+     "nguyen_van": "Nên: giữ các dấu xuống dòng có sẵn (ít nhất trước gạch đầu lời thoại), chỉ ngắt thêm trong từng dòng.",
+     "noi": "Giữ, ít nhất là trước gạch đầu lời thoại"
+    },
+    {
+     "ben": "test",
+     "dong": 74,
+     "nguyen_van": "self.assertEqual(chia(\"  a   b\\n c\\t\"), \"a b c\")",
+     "noi": "Gộp thành dấu cách (chỉ trái khi review muốn giữ mọi dấu)"
+    },
+    {
+     "ben": "tai-lieu",
+     "dong": 34,
+     "nguyen_van": "- Mọi khoảng trắng, kể cả xuống dòng có sẵn, được gộp thành một dấu cách trước khi xếp.",
+     "noi": "Gộp mọi dấu xuống dòng"
+    }
+   ],
+   "phuong_an": [
+    "giu-nguyen",
+    "de-xuat-5",
+    "review-toi-thieu",
+    "chi-giu-truoc-loi-thoai"
+   ],
+   "chon": "chi-giu-truoc-loi-thoai",
+   "ly_do": "Mỗi bên đúng một nửa. Review đúng ở lời thoại hai người, bài thử đúng ở câu thường. Ví dụ của cả hai bên đều chạy đúng với cách này. Nó hẹp hơn đề xuất của review một chút: chỉ coi là lời thoại khi câu mở đầu bằng gạch, để không nhầm với gạch nối như Hà Nội - Sài Gòn.",
+   "vi_sao_bo": {
+    "giu-nguyen": "Dồn lời hai người vào một dòng, người xem không biết ai nói câu nào.",
+    "de-xuat-5": "Chia lại câu đã chia cho phim ngang sang phim dọc thì ra dòng cụt, vì chỗ ngắt cũ bị giữ lại.",
+    "review-toi-thieu": "Nhầm gạch nối giữa câu thường với lời thoại khi chia lại một câu đã chia."
+   },
+   "con_ngo": "Lời thoại mà người thứ nhất không có gạch, như \"Anh đi đâu?\" rồi \"- Về nhà.\", vẫn bị gộp: máy không phân biệt được với gạch nối. Chỗ ngắt do người biên tập tự tay đặt trong câu thường vẫn bị gộp nếu chạy chia sau khi biên tập. Quy ước không nói bước nào trước. Trong một câu thoại mà có gạch nối giữa câu rơi đúng đầu dòng thì chia lại sẽ nhầm thành người nói thứ hai.",
+   "bang_chung": [
+    {
+     "noi": "Hai người nói thì mỗi người một dòng",
+     "can_cu": {
+      "loai": "ngoai",
+      "ten": "Netflix, hướng dẫn phụ đề tiếng Việt, mục 6",
+      "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/220447048-Vietnamese-Timed-Text-Style-Guide",
+      "nguyen_van": "Use a hyphen followed by a space to indicate two speakers in one subtitle, with a maximum of one speaker per line.",
+      "ngay_doc": "2027-01-02"
+     },
+     "ca": ">>> from ma.chia import chia\n>>> chia(\"- Đi đâu?\\n- Về nhà.\")\n'- Đi đâu?\\n- Về nhà.'\n"
+    },
+    {
+     "noi": "Có thẻ định dạng trước gạch thì cũng vậy",
+     "can_cu": {
+      "loai": "ngoai",
+      "ten": "Netflix, hướng dẫn phụ đề tiếng Việt, mục 6",
+      "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/220447048-Vietnamese-Timed-Text-Style-Guide",
+      "nguyen_van": "Use a hyphen followed by a space to indicate two speakers in one subtitle, with a maximum of one speaker per line.",
+      "ngay_doc": "2027-01-02"
+     },
+     "ca": ">>> from ma.chia import chia\n>>> chia(\"<i>- Đi đâu?</i>\\n<i>- Về nhà.</i>\")\n'<i>- Đi đâu?</i>\\n<i>- Về nhà.</i>'\n"
+    },
+    {
+     "noi": "Chia 42 rồi chia lại 28 ra đúng như chia 28 từ đầu",
+     "can_cu": {
+      "loai": "quy-uoc",
+      "tep": "quy-uoc/chia-dong.md",
+      "dong": 7,
+      "nguyen_van": "- Nên ngắt sau dấu phẩy hay trước từ nối, nhưng việc này do người biên tập làm bằng tay. Máy chỉ xếp đầy từng dòng từ trái sang."
+     },
+     "ca": ">>> from ma.chia import chia\n>>> cau = \"Tôi đứng ở cửa rất lâu, nghe tiếng mưa rơi trên mái tôn mà không dám gõ.\"\n>>> chia(chia(cau, 42), 28) == chia(cau, 28)\nTrue\n"
+    },
+    {
+     "noi": "Xuống dòng trước số âm không phải lời thoại, vẫn xếp đầy dòng",
+     "can_cu": {
+      "loai": "quy-uoc",
+      "tep": "quy-uoc/chia-dong.md",
+      "dong": 7,
+      "nguyen_van": "- Nên ngắt sau dấu phẩy hay trước từ nối, nhưng việc này do người biên tập làm bằng tay. Máy chỉ xếp đầy từng dòng từ trái sang."
+     },
+     "ca": ">>> from ma.chia import chia\n>>> chia(\"Ngoài trời\\n-5 độ.\")\n'Ngoài trời -5 độ.'\n"
+    },
+    {
+     "noi": "Gạch nối giữa câu thường không phải lời thoại: chia 14 rồi chia lại 42 thì liền một dòng",
+     "can_cu": {
+      "loai": "quy-uoc",
+      "tep": "quy-uoc/chia-dong.md",
+      "dong": 7,
+      "nguyen_van": "- Nên ngắt sau dấu phẩy hay trước từ nối, nhưng việc này do người biên tập làm bằng tay. Máy chỉ xếp đầy từng dòng từ trái sang."
+     },
+     "ca": ">>> from ma.chia import chia\n>>> chia(\"Tàu từ Hà Nội - Sài Gòn\", 14)\n'Tàu từ Hà Nội\\n- Sài Gòn'\n>>> chia(chia(\"Tàu từ Hà Nội - Sài Gòn\", 14), 42)\n'Tàu từ Hà Nội - Sài Gòn'\n"
+    },
+    {
+     "noi": "Lời thoại dài vẫn được ngắt ở 42",
+     "can_cu": {
+      "loai": "quy-uoc",
+      "tep": "quy-uoc/chia-dong.md",
+      "dong": 5,
+      "nguyen_van": "- Mỗi dòng dài nhất 42 ký tự với phim ngang, 28 ký tự với phim dọc."
+     },
+     "ca": ">>> from ma.chia import chia\n>>> max(len(d) for d in chia(\"- \" + \"mưa \" * 15 + \"\\n- Ừ.\").split(\"\\n\")) <= 42\nTrue\n"
+    }
+   ],
+   "sua_theo": [
+    [
+     "thu/test_api.py",
+     "        self.assertEqual(chia(\"  a   b\\n c\\t\"), \"a b c\")\n",
+     "        self.assertEqual(chia(\"  a   b\\n c\\t\"), \"a b c\")\n        self.assertEqual(chia(\"Ngoài trời\\n-5 độ.\"), \"Ngoài trời -5 độ.\")\n        self.assertEqual(chia(\"Hà Nội\\n- Sài Gòn\"), \"Hà Nội - Sài Gòn\")\n        self.assertEqual(chia(\"<i>- Đi đâu?</i>\\n{\\\\an8}- Về nhà.\"), \"<i>- Đi đâu?</i>\\n{\\\\an8}- Về nhà.\")\n\n    def test_loi_thoai_moi_nguoi_mot_dong(self):\n        self.assertEqual(chia(\"- Đi đâu?\\n- Về nhà.\"), \"- Đi đâu?\\n- Về nhà.\")\n        self.assertEqual(chia(\"- aa bb cc\\n\\n  - dd\", 7), \"- aa bb\\ncc\\n- dd\")\n"
+    ],
+    [
+     "API.md",
+     "- Mọi khoảng trắng, kể cả xuống dòng có sẵn, được gộp thành một dấu cách trước khi xếp.\n",
+     "- Mọi khoảng trắng, kể cả xuống dòng có sẵn, được gộp thành một dấu cách trước khi xếp. Trừ lời thoại: khi `chu` mở bằng gạch ngang và dấu cách (có thể sau thẻ định dạng) thì chỗ xuống dòng trước mỗi gạch như vậy được giữ.\n"
+    ],
+    [
+     "API.md",
+     "'a\\nphiêulưu\\nb'\n",
+     "'a\\nphiêulưu\\nb'\n>>> chia(\"- Đi đâu?\\n- Về nhà.\")\n'- Đi đâu?\\n- Về nhà.'\n"
+    ]
+   ]
+  }
+ ],
+ "chua_quyet": "Mâu thuẫn ở trang này là chỗ hai bên đòi hai kết quả khác nhau cho cùng một lời gọi: làm theo review thì bài thử hay ví dụ chạy được của phiên khác phải đỏ. Chín đề xuất còn lại không đụng bài thử hay ví dụ nào. Bảy cái trong đó vẫn lệch với lời văn của tài liệu, vì tài liệu tả mã đang chạy: đề xuất 1 và 2 (`srt.doc` với dòng trống và tệp rỗng), 3, 6 và 7 (`ten_tep` không nhận dấu tổ hợp, ghép nguyên đuôi, đổi mọi chữ lạ thành gạch nối), 8 (`doc_khong_kip` đếm cả thẻ), 9 (`ra_moc` không kiểm số âm). Ai làm các đề xuất đó thì phải sửa cả lời văn."
+}

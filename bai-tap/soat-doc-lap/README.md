@@ -1,4 +1,4 @@
-# Soát độc lập A01 đến A08, M01, M02
+# Soát độc lập A01 đến A08, M01 đến M03
 
 Phiên viết mã không tự chấm mình. [soat.py](soat.py) mở một phiên Claude Code mới cho từng bài:
 
@@ -53,7 +53,7 @@ Thêm tám phiên mới. Kết luận: 13 tiêu chí đạt, 3 đạt một ph�
 
 Những lỗi này đã sửa. Lỗi về mã có ca thử mới nằm trong `thu.py` của từng bài, không gom vào một tệp như hai vòng trước. Số đo nào bị ảnh hưởng thì đo lại: A05, A07, và phần chạy thật của A04, A06. Sau vòng 3 chưa có phiên nào soát lại các bản vá đó.
 
-## M01 và M02
+## M01 đến M03
 
 | Bài | Vòng | Tiêu chí 1 | Tiêu chí 2 | Nặng | Nên sửa | Nhỏ | Lỗi đáng kể nhất |
 |---|---|---|---|---|---|---|---|
@@ -62,6 +62,8 @@ Những lỗi này đã sửa. Lỗi về mã có ca thử mới nằm trong `th
 | M01 | [3](vong-3/M01.json) | Đạt | Đạt | 0 | 4 | 5 | Máy chấm cho 0 điểm lặng lẽ khi bài thử đang đỏ |
 | M02 | [1](vong-1/M02.json) | Đạt | Một phần | 5 | 4 | 2 | Bằng chứng đúng mà sai mục vẫn được nhận |
 | M02 | [2](vong-2/M02.json) | Đạt | Đạt | 3 | 2 | 3 | Lời trả lại để lộ ca kiểm riêng của người giao |
+| M03 | [1](vong-1/M03.json) | Một phần | Một phần | 7 | 2 | 0 | Theo review ở `chong_nhau` làm báo nhầm nhiều hơn khi danh sách lộn thứ tự |
+| M03 | [2](vong-2/M03.json) | Một phần | Đạt | 3 | 3 | 3 | Người tích hợp chưa xác nhận |
 
 Các lỗi trên đã sửa, lỗi về mã có ca thử trong `thu.py` của từng bài. Bản vá sau vòng cuối của mỗi bài chưa có phiên nào soát lại.
 
