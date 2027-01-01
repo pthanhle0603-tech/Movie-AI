@@ -23,10 +23,19 @@ def khac(cu, moi, tep):
         if (b := moi.get(tep, {}).get(k)) != a: return f"{tep} đổi hành vi: {k} trước ra {a}, nay ra {b}. Giữ đúng như cũ, kể cả với đầu vào lạ."
 
 
-def do(goc):
-    """Chạy trên bản chép ở goc, giới hạn 20 giây. Trả bảng hành vi."""
+def thieu_ham(cu, moi, chung="ma/thoi_gian.py"):
+    """Mỗi hàm đổi giờ riêng của mã cũ phải có một hàm trong tệp chung cho ra y hệt, không thì bước sau không cách nào làm đúng. Trả câu nói chỗ thiếu, hoặc None."""
+    for tep, ham in cu.items():
+        for ten, bang in ham.items():
+            khac_o = [[k for k in bang if b.get(k) != bang[k]] for b in moi.get(chung, {}).values()]
+            if khac_o and not all(khac_o): continue
+            k = min(khac_o, key=len)[0] if khac_o else next(iter(bang)); return f"{chung} chưa có hàm nào làm y như {ten} cũ của {tep}: {ten}({k}) ra {bang[k]}. Các bản chép khác nhau ở đầu vào lạ; thêm một hàm riêng cho {tep}, đừng đổi hàm đang đúng với tệp khác."
+
+
+def do(goc, *viec):
+    """Chạy trên bản chép ở goc, giới hạn 20 giây. Trả bảng hành vi; thêm "ham" thì trả bảng của từng hàm đổi giờ."""
     from tien_trinh import chay_han_gio
-    mt = {k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "PATH", "TEMP", "TMP")}; return json.loads(chay_han_gio([sys.executable, "-B", str(Path(__file__).resolve())], 20, cwd=goc, env={**mt, "PYTHONIOENCODING": "utf-8"})[1])
+    mt = {k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "PATH", "TEMP", "TMP")}; return json.loads(chay_han_gio([sys.executable, "-B", str(Path(__file__).resolve()), *viec], 20, cwd=goc, env={**mt, "PYTHONIOENCODING": "utf-8"})[1])
 
 
 if __name__ == "__main__":
@@ -35,6 +44,15 @@ if __name__ == "__main__":
         try: return json.dumps(f(), ensure_ascii=False)
         except Exception: return "LỖI"
     nap = lambda t: importlib.import_module(t[:-3].replace("/", "."))
+    if sys.argv[1:] == ["ham"]:               # từng hàm một tham số, và hàm của tệp chung với vài giá trị cho tham số thứ hai
+        for p in sorted(Path("ma").glob("*.py")):
+            for ten, h in list(vars(nap(p.as_posix())).items()):
+                if not callable(h) or getattr(h, "__module__", "") != f"ma.{p.stem}" or not (p.stem == "thoi_gian" or ten.startswith("_")): continue
+                for them in ((), (",",), (".",), (True,), (False,)) if p.stem == "thoi_gian" else ((),):
+                    moc, giay = ({repr(v): thu(lambda: h(v, *them)) for v in ds} for ds in (MOC, GIAY))
+                    for bang in (moc, giay):
+                        if any(x != "LỖI" for x in bang.values()): ra.setdefault(p.as_posix(), {})[ten + repr(them) * bool(them) + (" " if bang is giay and ten in ra.get(p.as_posix(), {}) else "")] = bang
+        print(json.dumps(ra, ensure_ascii=False)); sys.exit()
     for tep, ten, f in goi(): ra.setdefault(tep, {})[ten] = thu(lambda: f(nap(tep)))
     if Path("ma/thoi_gian.py").exists():      # tệp chung phải có đủ hai chiều đổi giờ
         ham = [h for h in vars(nap("ma/thoi_gian.py")).values() if callable(h)]; co = lambda vao, mong: any(thu(lambda: h(vao)) == json.dumps(mong) for h in ham); ra["chung"] = {"mốc ra giây": co("01:02:03,500", 3723.5), "giây ra mốc": co(3723.5, "01:02:03,500")}

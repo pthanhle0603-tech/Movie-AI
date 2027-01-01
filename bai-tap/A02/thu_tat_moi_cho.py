@@ -14,9 +14,9 @@ if sys.argv[1:2] == ["con"]:
             dem[0] += 1; loai.append(ten); trung = dem[0] == k and luc != "do-dang"
             if trung and luc == "truoc": os._exit(137)
             if trung and luc == "giua" and nua: nua(*a); os._exit(137)
-            r = that(*a, **kw)
-            if trung: os._exit(137)
-            return r
+            try: return that(*a, **kw)
+            finally:
+                if trung: os._exit(137)
         return f
     chep, viet, mo, dtn, xoa = shutil.copyfile, Path.write_text, builtins.open, os.replace, os.unlink
     def nua_tep(b, t): f = mo(t, "wb"); f.write(b[:len(b) // 2]); f.close()
@@ -33,7 +33,7 @@ if sys.argv[1:2] == ["con"]:
         return Noi(cho("mở để ghi", mo, lambda t, *a, **k: t)(t, m, *a, **kw), t, "ghi tệp trạng thái" if m == "w" else "nối nhật ký")
     builtins.open = mo_ghi
     import hanh_vi, tach_lai as T; from dong_vai import KE, DienVien; from xuong_ci import XuongCI
-    BANG = json.loads((O / "nhat-ky/hanh-vi-goc.json").read_text(encoding="utf-8")); hanh_vi.do = lambda g: {**BANG, "chung": {}}; XuongCI.ci = lambda s, g: (True, "CI XANH")
+    BANG = json.loads((O / "nhat-ky/hanh-vi-goc.json").read_text(encoding="utf-8")); hanh_vi.do = lambda g, *v: {} if v else {**BANG, "chung": {}}; XuongCI.ci = lambda s, g: (True, "CI XANH")
     if luc == "do-dang": that_dg = T.LamBuoc.danh_gia; T.LamBuoc.danh_gia = lambda s, g: os._exit(137) if s.tep == KE[k]["tep"] else that_dg(s, g)      # dựng một lần chạy bị tắt khi bước 4 đã sửa tệp
     d.mkdir(exist_ok=True); ma = T.chay_lenh(d, DienVien(d.parent / (d.name + ".goi"))); viet(d.parent / (d.name + ".dem"), json.dumps(loai)); sys.exit(ma)
 

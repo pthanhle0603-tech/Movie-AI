@@ -35,7 +35,7 @@ class LapKeHoach(XuongCI):
 
 class LamBuoc(XuongCI):
     """Chỉ sửa được tệp của bước này. Đạt khi CI xanh, tệp không còn tự đổi giờ, và hành vi y như bản gốc."""
-    def __init__(s, goc, tep, chuan=None): s.tep, s.chuan = tep, chuan; super().__init__(goc, sua=() if tep == CHUNG else (tep,), them=(CHUNG,) if tep == CHUNG else ())
+    def __init__(s, goc, tep, chuan=None, ban_goc=None): s.tep, s.chuan, s.ban_goc = tep, chuan, ban_goc; super().__init__(goc, sua=() if tep == CHUNG else (tep,), them=(CHUNG,) if tep == CHUNG else ())
     def danh_gia(s, giay):
         p = s.goc / s.tep
         if not p.exists(): return False, f"Chưa có {s.tep}."
@@ -45,6 +45,7 @@ class LamBuoc(XuongCI):
         if not dat or not s.chuan: return dat, chu
         nay = hanh_vi.do(s.goc)
         if s.tep == CHUNG and (thieu := [k for k, co in nay["chung"].items() if not co]): return False, f"{CHUNG} chưa có hàm đổi {' và '.join(thieu)} chạy đúng, ví dụ '01:02:03,500' và 3723.5."
+        if s.tep == CHUNG and s.ban_goc and (sai := hanh_vi.thieu_ham(hanh_vi.do(s.ban_goc, "ham"), hanh_vi.do(s.goc, "ham"))): return False, sai
         return (False, sai) if (sai := hanh_vi.khac(s.chuan, nay, s.tep)) else (dat, chu)
 
 
@@ -82,7 +83,7 @@ def _lam(s, d, mo_hinh, noi, moc, du_an, gh, tong):
     for b in s.kh["buoc"][s.td["xong_toi"]:]:
         if het(): return "gioi_han"
         n = b["so"]; s.bat_dau(n); noi(f"Bước {n}: {b['tep']} ..."); moc(f"bat_dau_{n}")
-        co = "; ".join(ham(s.goc / CHUNG)); x = LamBuoc(s.goc, b["tep"], chuan)
+        co = "; ".join(ham(s.goc / CHUNG)); x = LamBuoc(s.goc, b["tep"], chuan, s.dd(0))
         k = vong(x, f"Mục tiêu chung: {s.kh['muc_tieu']}\nKế hoạch:\n" + "\n".join(f"{c['so']}. [{'xong' if c['so'] < n else 'BƯỚC NÀY' if c['so'] == n else 'sau'}] {c['tep']}: {c['viec']}" for c in s.kh["buoc"]) + (f"\nHàm đang có trong {CHUNG}: {co}" if co else "") + f"\n\nLàm bước {n}, chỉ sửa {b['tep']}.")
         if k["ket"] != "xong": noi(f"DỪNG ở bước {n}: {k['ket']} / {k['ly_do']}. {k['chi_tiet'].splitlines()[0] if k['chi_tiet'] else ''} Tiến độ đã lưu" + (", chạy lại lệnh cũ để làm tiếp." if s.td["luot"] < tong["luot"] and s.td["token"] < tong["token"] else ". Giới hạn chung đã hết, chạy lại cũng không làm thêm được.")); return k["ket"]
         moc(f"lam_xong_{n}"); s.xong(n, k); noi(f"Bước {n}: xong, {k['luot']} lượt, {k['token']} token. Đã lưu điểm dừng {n}."); moc(f"da_luu_{n}")
