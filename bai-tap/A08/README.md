@@ -30,7 +30,7 @@ Ghi xuống đĩa ngay sau từng việc. Tiến trình chết giữa chừng th
 
 **Vết đã giúp sửa một lỗi thật.** 12 lần chạy có `goi_hong`, 9 lần dừng hẳn vì nó, 3 lần chạm giới hạn giờ hay lượt trước. Mở vết ra thấy câu "You've hit your 5-hour limit": hết hạn mức thì phải chờ hàng giờ, vậy mà vòng lặp cứ coi là lỗi tạm thời và gọi lại. Tôi sửa [mo_hinh.py](../A01/mo_hinh.py) để dừng ngay, giữ cả 12 vết đó trong kho, thêm một ca đánh giá cho đúng câu báo đó, rồi chạy bù 12 lần.
 
-Mười hai loại còn lại trong bảng **chưa gặp thật**, tôi ghi rõ như vậy. Riêng lỗi lặp cùng một lệnh đã gặp ở [A05](../A05), trước khi có phần ghi vết.
+Mười hai loại còn lại trong bảng **chưa gặp thật**, tôi ghi rõ như vậy. Riêng lỗi lặp cùng một lệnh đã gặp thật ở [A05](../A05) và [A01](../A01), ngoài các lần chạy có ghi vết ở đây.
 
 Lỗi mà mô hình, tool hay vòng lặp có báo ra nhưng không khớp luật nào thì vào loại `khong_ro`. Lỗi không ai báo ra thì luật không thấy được.
 

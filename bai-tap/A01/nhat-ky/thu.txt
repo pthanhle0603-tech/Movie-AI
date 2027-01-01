@@ -25,6 +25,10 @@
 [ĐẠT] giờ: mô hình treo thì báo hết giờ, không báo lỗi mạng
 [ĐẠT] lặp: ba lượt liền cùng lệnh cùng kết quả thì dừng
 [ĐẠT] lặp: xen kẽ hai lệnh thì chưa tính là kẹt
+[ĐẠT] đảo qua đảo lại hai lệnh, ba vòng thì dừng  (đảo qua đảo lại: 2 bước y hệt nhau, 3 vòng liền)
+[ĐẠT] sửa qua, chạy CI, sửa lại, chạy CI: ba vòng thì dừng  (đảo qua đảo lại: 4 bước y hệt nhau, 3 vòng liền)
+[ĐẠT] gần giống đảo qua đảo lại nhưng có bước mới: không dừng oan
+[ĐẠT] cùng lệnh mà kết quả đổi: không phải kẹt  (dat)
 [ĐẠT] lặp: nói xong mãi mà vẫn đỏ thì dừng, không báo xong
 [ĐẠT] lỗi mạng một lần: gọi lại được
 [ĐẠT] lỗi mạng mãi: dừng và báo
@@ -51,4 +55,4 @@
 [ĐẠT] bài thử bị đổi bằng cách khác: host không chấp nhận
 [ĐẠT] mọi stop reason trong bảng XU_LY đều đã đi qua vòng lặp ở trên
 
-49/49 đạt
+53/53 đạt

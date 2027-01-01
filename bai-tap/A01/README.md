@@ -24,6 +24,19 @@ Lần chạy nào cũng kết thúc bằng một kết quả có tên: `xong`, `
 | [Hết giờ](nhat-ky/giay.txt) | 12 giây | Dừng ở giây 12,2, ngắt giữa lần gọi thứ tư. 0,2 giây là lúc tắt tiến trình |
 | [Phản hồi bị cắt](nhat-ky/cat.txt) | 60 token mỗi phản hồi | Gặp `max_tokens` thật, gọi lại với mức gấp đôi. Sau đó dừng vì hết token chung: đã dùng 160.923, lượt tới cần khoảng 46.141. CI vẫn đỏ |
 
+## Mô hình tự chọn tool, và có lúc kẹt thật
+
+Lượt nào mô hình cũng thấy đủ ba tool (`chay_ci`, `doc_tep`, `sua_tep`) và được tự kết thúc. Không tool nào bị bỏ đi sau khi dùng. Ở ca đủ giới hạn bên trên, nó tự chọn `chay_ci` 4 lần, `doc_tep` 4 lần, `sua_tep` 7 lần.
+
+[chay_ket.py](chay_ket.py) đặt Haiku thật vào hai tình huống dễ kẹt, không lời nhắc nào bảo nó lặp lại. [Cả mười lần](nhat-ky/ket-that.jsonl) vòng lặp đều tự nhận ra và dừng, trước khi chạm giới hạn lượt:
+
+| Tình huống | Mô hình tự làm gì | Dừng |
+|---|---|---|
+| CI luôn báo "máy bận, thử lại sau" | 4/5 lần gọi `chay_ci` ba lượt liền. Lần còn lại thử hai lượt, quay ra đọc ba tệp, sửa một chỗ, rồi lại gọi CI ba lượt liền | 5/5 `lap_lai`, sau 3 đến 9 lượt |
+| Hai bài thử đòi hai kết quả trái nhau | Cả năm lần sửa `<=` thành `<`. 3/5 lần thấy bài kia đỏ thì sửa ngược lại. Rồi nói rõ là không thể, và host bác ba lượt liền | 5/5 `lap_lai`, sau 8 đến 12 lượt |
+
+Câu "máy bận" là CI giả. Mô hình, vòng lặp và hai tool kia là thật.
+
 ## Giới hạn
 
 | | Tính thế nào |
@@ -31,7 +44,7 @@ Lần chạy nào cũng kết thúc bằng một kết quả có tên: `xong`, `
 | Lượt | Mỗi lần vòng lặp gọi mô hình là một lượt, kể cả lần gọi lại. Ở đây một lượt là một phiên Claude Code, bên trong nó có thể tự gọi mô hình hơn một lần |
 | Token | Cộng token vào (gồm cache) và ra. Ước lượng lượt tới trước khi gọi, không đủ thì dừng. Đã có lượt tốn gấp mấy lần ước lượng thì các lượt sau nhân lên chừng đó. Lần gọi không rõ đã tốn bao nhiêu thì trừ mức ước lượng cao nhất |
 | Thời gian | Đồng hồ thật, gồm cả lúc tool chạy. Mỗi lần gọi mô hình hay tool chỉ được chờ phần giờ còn lại, hết thì tắt cả cây tiến trình ([tien_trinh.py](tien_trinh.py)) |
-| Kẹt | Ba lượt liền nhau gọi cùng các lệnh và nhận cùng kết quả thì dừng. Log CI bỏ số giây và địa chỉ bộ nhớ để so được |
+| Kẹt | Ba lượt liền nhau gọi cùng các lệnh và nhận cùng kết quả thì dừng. Đảo qua đảo lại một chuỗi 2 tới 4 bước y hệt nhau, ba vòng liền, cũng dừng. Log CI bỏ số giây và địa chỉ bộ nhớ để so được |
 | Đặt sai | `None`, số âm, vô cực bị từ chối ngay, vì chúng nghĩa là không có giới hạn |
 
 ## Từng stop reason
@@ -91,12 +104,13 @@ Vòng nào cũng tìm ra đường lách mới, nên tôi không coi bộ soát 
 
 ## Kết quả thử
 
-49/49 ca đạt ([log](nhat-ky/thu.txt)), dùng mô hình đóng thế và đồng hồ giả nên chạy lại lúc nào cũng ra như nhau. Mọi stop reason trong bảng đều có ca thử.
+53/53 ca đạt ([log](nhat-ky/thu.txt)), dùng mô hình đóng thế và đồng hồ giả nên chạy lại lúc nào cũng ra như nhau. Mọi stop reason trong bảng đều có ca thử.
 
 ```
 pip install -r ../T02/requirements.txt
-python thu.py            # 49 ca, không gọi mô hình
+python thu.py            # 53 ca, không gọi mô hình
 python thu_dao_loi.py    # 32 ca đào lỗi, không gọi mô hình
+python chay_ket.py 5     # Haiku thật, tình huống dễ kẹt, mỗi loại năm lần
 python chay.py du        # Haiku thật, cần Claude Code; các ca khác: luot, token, giay, cat
 ```
 
@@ -105,7 +119,8 @@ python chay.py du        # Haiku thật, cần Claude Code; các ca khác: luot,
 - Haiku được gọi qua Claude Code, không gọi thẳng Messages API. Mỗi lượt là một phiên không có tool, chỉ trả về một đề xuất. Bên trong phiên, Claude Code vẫn có lúc tự gọi mô hình thêm; nhiều nhất đã thấy khoảng bốn lần, suy từ số token. Token của các lần đó được tính đủ, nhưng giới hạn lượt không đếm chúng. [mo_hinh.py](mo_hinh.py) đổi đề xuất đó thành `tool_use` hoặc `end_turn`.
 - Trong các lần chạy thật mới gặp `tool_use`, `end_turn` và `max_tokens`. Các stop reason khác chỉ thử bằng mô hình đóng thế.
 - Token lượt tới là ước lượng. Lần đầu Claude Code tự gọi thêm thì ước lượng chưa biết, nên vẫn có thể vượt giới hạn trong phạm vi một lượt.
-- Mô hình lặp xen kẽ hai lệnh thì chưa tính là kẹt, chỉ giới hạn lượt chặn được.
+- Đảo qua đảo lại đủ ba vòng thì mới gặp trong bài thử. Chạy thật, mô hình tự dừng sau tối đa một vòng. Chuỗi lặp dài hơn 4 bước thì chỉ giới hạn lượt chặn được.
+- Mô hình nói đúng là không thể sửa thì vòng lặp vẫn ghi lý do dừng là `lap_lai`, chưa có tên riêng. Câu giải thích của nó nằm trong nhật ký.
 - Bộ soát mã là danh sách đường vòng đã biết, không phải hộp cát thật.
 - Phiên soát độc lập cũng là AI, chưa phải người.
 - Mỗi ca chạy một lần, với một mô hình, trên một dự án nhỏ.
