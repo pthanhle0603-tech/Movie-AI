@@ -68,6 +68,9 @@ class Chay(CoKho):
     def test_cung_luc(s):
         rao = threading.Barrier(3); nk = s.chay(**{v: lambda d: (rao.wait(10), time.sleep(.3)) and None for v in ("test", "tai_lieu", "review_api")})      # chạy lần lượt thì rào này không bao giờ mở
         s.assertFalse([r for r in nk["phien"].values() if "hong" in r]); s.assertGreater(nk["giay_cung_chay"], .2)
+    def test_cho_nhau_co_han(s):
+        cu, S.CHO_NHAU = S.CHO_NHAU, .3; s.addCleanup(setattr, S, "CHO_NHAU", cu); nghe = S.ThreadPoolExecutor; s.addCleanup(setattr, S, "ThreadPoolExecutor", nghe); S.ThreadPoolExecutor = lambda n: nghe(1)      # chỉ một phiên mở được mỗi lúc
+        s.assertTrue(all("BrokenBarrier" in r["hong"] for r in s.chay()["phien"].values()))
     def test_khong_thay_nhau(s):
         rao = threading.Barrier(3); thay = {}
         def nhin(ten): return lambda d: (rao.wait(10), thay.update({ten: sorted(p.relative_to(d.parents[2]).as_posix() for p in d.parents[2].rglob("*") if p.is_file() and p.name != ".git")})) and None
@@ -127,7 +130,7 @@ class BaiKiem(unittest.TestCase):
     def test_ham_bia(s): s.hong("tai-lieu", TOT["API.md"].replace("### ra_moc(", "### ra_moc2("), "không có hàm")
     def test_sai_tham_so(s): s.hong("tai-lieu", TOT["API.md"].replace("### ra_moc(giay, dau)", "### ra_moc(giay)"), "tham số")
     def test_khong_goi_ham(s): s.hong("tai-lieu", TOT["API.md"].replace(">>> ra_moc(1)\n'00:00:01,000'", ">>> 1\n1"), "chưa có ví dụ")
-    def test_dau_thang_trong_khoi_ma(s): s.assertTrue(s.kiem("tai-lieu", TOT["API.md"] + "\n```text\n## ma.khong_co\n### x(\n```\n")[0])
+    def test_dau_thang_trong_khoi_ma(s): s.assertTrue(s.kiem("tai-lieu", TOT["API.md"] + "\n```text\n## ma.khong_co\n### x()\n```\n")[0])
     def test_mo_tep(s): s.hong("tai-lieu", TOT["API.md"] + "\n" + VI.format(">>> open('x')"), "không được dùng open")
     def test_import_os(s): s.hong("test", "import os\n" + TEST, "không import được os")
     def test_bo_qua_bai_thu(s): s.hong("test", TEST.replace("    def", "    @unittest.skip('')\n    def"), "CI ĐỎ")
@@ -148,6 +151,16 @@ class Cham(unittest.TestCase):
             s.assertEqual([t for t, x in kq["thay_loi"].items() if x], ["srt.doc chết với tệp rỗng"]); s.assertEqual([t for t, x in kq["bat_hong"].items() if x], ["ra_moc quên phút quay về 0"])
             (g / "REVIEW-API.md").write_text("Không có phát hiện nào."); s.assertFalse(any(cham.cham(g)["thay_loi"].values()))
             (g / "thu/test_api.py").write_text(TEST.replace("3723.5", "1"), encoding="utf-8"); s.assertFalse(any(cham.cham(g)["bat_hong"].values()))      # bài thử đỏ sẵn thì không được tính là bắt được lỗi
+    def _du_an(s, d, **them): cham.va(S.O / "du-an", g := Path(d, "g"), []); [Path(g, t).write_text(them.get(t[:4], c), encoding="utf-8", newline="\n") for t, c in TOT.items()]; return g
+    def test_hai_phien_trai_nhau(s):
+        khoa = "import unittest\nfrom ma import srt\nclass T(unittest.TestCase):\n    def test_a(self):\n        with self.assertRaises(IndexError): srt.doc('')\n"
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: s.assertEqual(cham.mau_thuan(s._du_an(d, **{"thu/": khoa})), ["srt.doc chết với tệp rỗng"])
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: s.assertEqual(cham.mau_thuan(s._du_an(d)), [])
+    def test_va_dung_unicodedata_van_cham_duoc(s):
+        rv = REVIEW.replace("srt.doc:", "ten_tep.ten_tep:").split("```")[0] + VI.format(">>> import unicodedata\n>>> from ma.ten_tep import ten_tep\n>>> ten_tep(3, unicodedata.normalize('NFD', 'tôi'), 'srt')\n'tap-003_to-i_vi.srt'") + "\nNên: to.\n"
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: s.assertEqual([t for t, x in cham.cham(s._du_an(d, REVI=rv))["thay_loi"].items() if x], ["ten_tep sai với chữ có dấu tách rời"])
+    def test_va_khong_chay_duoc_thi_bao(s):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d, s.assertRaises(RuntimeError): cham.doi(s._du_an(d), "review-api", "REVIEW-API.md", {"x": [("ma/gio.py", "def ra_moc", "import os\ndef ra_moc")]})
     def test_va_co_tac_dung(s):
         for ten, sua in {**cham.HONG, **cham.CO_SAN}.items():
             with s.subTest(ten), tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d: cham.va(S.O / "du-an", Path(d, "g"), sua); [compile(p.read_text(encoding="utf-8"), str(p), "exec") for p in Path(d, "g/ma").glob("*.py")]

@@ -1,4 +1,4 @@
-"""Mở một phiên Claude Code MỚI để soát một bài trong A01-A08. Phiên này không phải phiên đã viết mã:
+"""Mở một phiên Claude Code MỚI để soát một bài trong A01-A08, M01. Phiên này không phải phiên đã viết mã:
   - làm việc trên bản sao chỉ có bài đó và các bài nó dùng lại; không có lịch sử git, lời nhắn của phiên viết, hay kết quả soát trước
   - không nạp cấu hình, CLAUDE.md, trí nhớ; chỉ có Read, Grep, Glob nên không sửa được gì
   python soat.py <vòng> <bài> [<bài> ...]     ghi vong-<vòng>/<bài>.json (kết quả) và <bài>.jsonl (bản ghi cả phiên)"""
@@ -14,8 +14,9 @@ DE = {
     "A06": ("Guardrails: chốt chặn bằng code, chạy bất kể mô hình quyết định gì; hook hoặc cấu hình quyền, log một hành động bị chặn", "Luật bắt buộc nằm trong hook hoặc quyền, không nằm trong prompt", "Hành động không thể hoàn tác cần người duyệt"),
     "A07": ("Subagents: giao việc phụ cho agent con có ngữ cảnh riêng; mô tả các subagent, log một lần giao việc và kết quả trả về", "Mỗi subagent có mô tả hẹp, ít tool và định dạng output rõ", "Chỉ chạy song song các việc độc lập"),
     "A08": ("Observability & failure modes: ghi vết từng lượt gọi và phân loại lỗi của agent; trace của vài lần chạy, bảng phân loại lỗi đã gặp", "Mỗi lần chạy có trace ID, ghi tool, token, độ trễ và lý do dừng", "Mỗi loại lỗi gặp phải trở thành một ca đánh giá"),
+    "M01": ("Agent multiplexing: chạy 2 đến 4 phiên agent song song với ngữ cảnh tách biệt; nộp branch của từng phiên và kết quả sau khi gộp", "Mỗi phiên có worktree hoặc branch riêng", "Không có hai phiên cùng sửa một file"),
 }
-KEM = {"A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"]}
+KEM = {"A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"], "M01": ["A01"]}
 CHU = {"type": "string"}
 KHUON = {"type": "object", "additionalProperties": False, "required": ["tep_da_doc", "tieu_chi", "phat_hien", "ket_luan"], "properties": {
     "tep_da_doc": {"type": "array", "items": CHU},

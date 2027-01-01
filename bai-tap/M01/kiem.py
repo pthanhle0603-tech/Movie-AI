@@ -36,7 +36,7 @@ def chay_vi_du(goc, khoi):
         if not vd: return [f"ví dụ {i}: khối python phải viết kiểu >>> kèm kết quả, để máy chạy kiểm được"]
         if e := soat_ma("\n".join(v.source for v in vd), PHEP - {"unittest"}): return [f"ví dụ {i}: {e}"]
     for p in sorted(Path(goc, "ma").glob("**/*.py")):
-        if e := soat_ma(p.read_bytes(), {"re", "math", "ma"}): return [f"{p.name}: {e}"]
+        if e := soat_ma(p.read_bytes(), {"re", "math", "ma", "unicodedata"}): return [f"{p.name}: {e}"]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         g = Path(d, "g"); shutil.copytree(Path(goc, "ma"), g / "ma", ignore=shutil.ignore_patterns("__pycache__")); (g / "khoi.json").write_text(json.dumps(khoi), encoding="utf-8"); (g / "chay.py").write_text(CHAY, encoding="utf-8")
         mt = {k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "PATH", "TEMP", "TMP")}
@@ -53,7 +53,7 @@ def muc(md, dau): return [(k.split("\n", 1)[0].strip(), k) for k in re.split(rf"
 def kiem_test(goc, tep):
     chu = Path(goc, tep).read_text(encoding="utf-8")
     if e := soat_ma(chu, PHEP): return [e]
-    dat, log = XuongCI(goc).ci(20); return [] if dat else [log]
+    x = XuongCI(goc); x.duoc_import.add("unicodedata"); dat, log = x.ci(20); return [] if dat else [log]
 
 
 def kiem_tai_lieu(goc, tep):
