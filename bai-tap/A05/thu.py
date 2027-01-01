@@ -55,6 +55,9 @@ dat("Sửa tệp xong thì nội dung cũ của nó không còn được gửi �
 dat("Nội dung mới lấy từ đĩa, có mặt ngay lượt sau", "\\nTOC_DO = 17" in chu(gui[3]))
 dat("Luôn chỉ có một log CI, là bản mới nhất", all(chu(m).count("FAILED (") <= 1 for m in gui) and chu(gui[-1]).count("FAILED (") == 1)
 dat("Log chạy trước khi sửa thì nói rõ đã sửa mấy chỗ từ đó", "đã sửa 1 chỗ" in chu(gui[3]) and "còn đúng với mã hiện tại" in chu(gui[-1]))
+_lx = "CI XANH\n.............\n" + "-" * 70 + "\nRan 13 tests\nOK"; _tx = [{"role": "user", "content": "đề"}]
+for _i in (1, 2): _tx += [{"role": "assistant", "content": [{"type": "tool_use", "id": f"x{_i}", "name": "chay_ci", "input": {}}]}, {"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"x{_i}", "content": _lx}]}]
+_dx = don(_tx); dat("Log CI xanh mới nhất để nguyên, log xanh cũ hơn thì rút gọn (rút log mới nhất từng làm mô hình tưởng bị cắt, chạy lại CI mãi)", _dx[-1]["content"][0]["content"] == _lx and "đã có log mới hơn" in _dx[2]["content"][0]["content"])
 dat("Log CI đã bỏ vẫn giữ dòng kết luận XANH hay ĐỎ", all(k["content"].startswith("CI ĐỎ") for t in gui[-1][1:-1] for k in t["content"] if k["type"] == "tool_result" and k["tool_use_id"] in "be"))
 (g / "ma/gio.py").write_text("DOI_NGOAI = 1\n", encoding="utf-8"); dat("Tệp bị đổi từ bên ngoài thì lượt sau thấy bản mới", "DOI_NGOAI" in chu(mh.soan(mh.tin)))
 g, so, gui, mh = lan(*[doc(f"ma/{t}.py", t) for t in ("srt", "vtt", "gio", "soat", "chia", "ten_tep")], HET, muc_ban=900)

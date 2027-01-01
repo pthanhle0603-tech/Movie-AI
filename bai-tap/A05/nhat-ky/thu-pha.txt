@@ -1,5 +1,8 @@
 [BẮT ĐƯỢC] không bỏ nội dung tệp cũ | ['[HỎNG] Mỗi thứ đang mở có đúng một bản, không vừa trên bàn vừa trong hội thoại']
-[BẮT ĐƯỢC] cắt lẻ một tin, làm mồ côi kết quả | ['[HỎNG] 3000 hội thoại ngẫu nhiên: mỗi kết quả vẫn đi sau đúng lệnh gọi của nó, đề bài và lượt cuối còn nguyên, không bao giờ dài ra  (9750 sai)']
+[BẮT ĐƯỢC] cắt lẻ một tin, làm mồ côi kết quả | ['[HỎNG] 3000 hội thoại ngẫu nhiên: mỗi kết quả vẫn đi sau đúng lệnh gọi của nó, đề bài và lượt cuối còn nguyên, không bao giờ dài ra  (1971 sai)']
+[BẮT ĐƯỢC] cắt theo số tin, không nhìn đầu đoạn giữ lại | ['[HỎNG] 3000 hội thoại ngẫu nhiên: mỗi kết quả vẫn đi sau đúng lệnh gọi của nó, đề bài và lượt cuối còn nguyên, không bao giờ dài ra  (459 sai)']
+[BẮT ĐƯỢC] nhãn log CI không soi tệp thật | ['[HỎNG] Tệp bị đổi từ ngoài sau khi chạy CI thì log không còn được gọi là còn đúng']
+[BẮT ĐƯỢC] rút gọn cả lệnh sửa hụt | ['[HỎNG] Lệnh sửa hụt giữ nguyên đoạn đã thử, chỉ lệnh sửa được mới rút gọn']
 [BẮT ĐƯỢC] sổ tay đọc từ bộ nhớ | ['[HỎNG] Quyết định và điều ghi nhớ đầu tiên vẫn tới tay mô hình sau khi hội thoại bị cắt']
 [BẮT ĐƯỢC] không cắt hội thoại dài | ['[HỎNG] Hội thoại đã bị cắt thật']
 [BẮT ĐƯỢC] phiên mở lại không được xem sổ | ['[HỎNG] Phiên mới hoàn toàn, chỉ còn tệp sổ: lượt đầu đã thấy quyết định của phiên trước']
@@ -7,5 +10,6 @@
 [BẮT ĐƯỢC] bỏ luôn dòng CI XANH hay ĐỎ | ['[HỎNG] Log CI đã bỏ vẫn giữ dòng kết luận XANH hay ĐỎ']
 [BẮT ĐƯỢC] không giới hạn bàn làm việc | ['[HỎNG] Bàn đầy thì cất bản lâu không dùng nhất, chừa bản vừa mở']
 [BẮT ĐƯỢC] bỏ cả thông báo lỗi của tool | ['[HỎNG] Thông báo lỗi của tool không bị coi là kết quả cũ mà bỏ']
+[BẮT ĐƯỢC] rút gọn cả log xanh mới nhất | ['[HỎNG] Log CI xanh mới nhất để nguyên, log xanh cũ hơn thì rút gọn (rút log mới nhất từng làm mô hình tưởng bị cắt, chạy lại CI mãi)']
 [BẮT ĐƯỢC] dọn thẳng trên bản gốc | ['[HỎNG] Bản gốc trong nhật ký không bị đụng']
-10/10 lần phá bị bộ thử bắt
+14/14 lần phá bị bộ thử bắt

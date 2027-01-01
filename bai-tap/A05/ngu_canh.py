@@ -72,7 +72,7 @@ def don(tin, dang_mo=(), giu=1, giu_luot=3, tran=2_500, cat=True):
         sau = [t for r, t, _ in ds[vt + 1:] if not r.get("is_error")]; noi = ts.get("duong_dan") or ts.get("ten")
         vi = "xem phần ĐANG MỞ" if ten in ("doc_tep", "doc_quy_uoc") and noi in dang_mo else None if vt >= len(ds) - giu else \
              f"đã cất cho gọn, cần thì gọi {ten} lại" if ten in ("doc_tep", "doc_quy_uoc") else None
-        if ten == "chay_ci": vi = "đã có log mới hơn" if "chay_ci" in sau else "xem phần LOG CI GẦN NHẤT"
+        if ten == "chay_ci": vi = "đã có log mới hơn" if "chay_ci" in sau else None if k["content"].startswith("CI XANH") else "log vẫn đủ, nằm ở phần LOG CI GẦN NHẤT"      # log xanh mới nhất để nguyên: rút đi thì mô hình tưởng log bị cắt, chạy lại CI mãi
         moi = (k["content"].split("\n")[0][:60] + "\n" if ten == "chay_ci" else "") + f"[đã bỏ {len(k['content'])} ký tự: {vi}]"      # log CI giữ dòng kết luận XANH hay ĐỎ
         if vi and uoc(moi) < uoc(k["content"]): k["content"] = moi
     hong = {k["tool_use_id"] for k, _, _ in ds if k.get("is_error")}

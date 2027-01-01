@@ -1,6 +1,7 @@
 """Đọc phụ đề .srt hoặc .vtt thành danh sách câu."""
 
-from ma.thoi_gian import doc_giay
+
+from ma.thoi_gian import giay_doc as _giay
 
 
 def doc(noi_dung):
@@ -11,5 +12,5 @@ def doc(noi_dung):
         if i is None:
             continue
         dau, cuoi = dong[i].split(" --> ")
-        cau.append({"bat_dau": doc_giay(dau), "ket_thuc": doc_giay(cuoi), "chu": "\n".join(dong[i + 1:])})
+        cau.append({"bat_dau": _giay(dau), "ket_thuc": _giay(cuoi), "chu": "\n".join(dong[i + 1:])})
     return cau

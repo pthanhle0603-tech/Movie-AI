@@ -52,15 +52,18 @@ Tôi viết [17 ca](thu_dao_loi.py) nhắm vào hai tiêu chí của bài, chạ
 
 Kiểm lại lỗi trên mã cũ: `python thu_dao_loi.py 8d91207`.
 
-**Tắt ở mọi chỗ, không chỉ ở chỗ chọn sẵn.** Tôi giết tiến trình ở từng lần chạm vào đĩa: mở tệp để ghi, ghi dở, đổi tên, tạo thư mục, xóa. Một lần chạy trọn chạm đĩa 219 lần, một lần chạy tiếp 97 lần. Rồi chạy tiếp: [810/810](nhat-ky/tat-moi-cho.txt) xong, mã cuối giống từng byte bản chạy liền, không làm lại bước đã xong, không tính thiếu lượt.
+**Tắt ở mọi chỗ, không chỉ ở chỗ chọn sẵn.** Tôi giết tiến trình ở từng lần nó đổi gì trên đĩa: tạo thư mục, mở tệp để ghi, ghi dở, chép tệp, đổi tên, nối nhật ký. Một lần chạy trọn đổi đĩa 469 lần, một lần chạy tiếp 214 lần. Mỗi lần giết ở trước, sau, và giữa chừng nếu đang ghi. Rồi chạy tiếp: [1.671/1.671](nhat-ky/tat-moi-cho.txt) chỗ đều xong, mã cuối giống từng byte bản chạy liền, không làm lại bước đã xong, không tính thiếu lượt.
 
-## Lỗi do phiên khác tìm ra
+## Lỗi do phiên khác tìm ra, hai vòng
 
 Một phiên Claude khác, không biết gì về quá trình làm, đọc mã và nhật ký ([biên bản](../soat-doc-lap/vong-1)). Lỗi nặng nhất nằm ngay trong kết quả tôi đã nộp:
 
 - **Mã sau khi gom có đổi hành vi.** Mã cũ của `doi.py` nhận `00:00:05:00`, mã mới văng lỗi. CI vẫn xanh vì không bài thử nào có đầu vào đó. Giờ host so hành vi ở từng bước, và tôi đã chạy lại từ đầu.
 - Tệp chung thiếu hàm vẫn được nhận ở bước 1, rồi kẹt ở các bước sau.
-- Lần tắt trước đây chỉ thử ở chỗ đổi tên tệp (188 chỗ), chưa thử lúc đang ghi dở. Giờ là 810 chỗ.
+- Lần tắt trước đây chỉ thử ở chỗ đổi tên tệp (188 chỗ), chưa thử lúc đang ghi dở.
+- Vòng 2: README nói đã thử giết lúc tạo thư mục và mở tệp, nhưng bộ thử lúc đó **không hề thử** hai loại này. Tôi bọc thêm cho đủ rồi chạy lại, từ 810 lên 1.671 chỗ. Mã không phải sửa gì.
+- Vòng 2: kế hoạch đã được nhận mà mô hình còn loay hoay rồi bị dừng thì kế hoạch mất, phải lập lại. Giờ nhận xong là ghi ra tệp.
+- Vòng 2: bản mã gốc dùng để so hành vi bị ai đó sửa thì không ai biết. Giờ có mã băm, lệch là dừng.
 - Tệp không phải `.py` do người dùng thêm vào thì bị nuốt vào điểm dừng.
 
 ## Kết quả thử
@@ -79,7 +82,7 @@ Một phiên Claude khác, không biết gì về quá trình làm, đọc mã v
 pip install -r ../T02/requirements.txt
 python thu.py                 # 29 ca, không gọi mô hình
 python thu_dao_loi.py         # 17 ca đào lỗi, không gọi mô hình
-python thu_tat_moi_cho.py     # tắt ở 810 chỗ, vài phút
+python thu_tat_moi_cho.py     # tắt ở 1.671 chỗ, khoảng bốn phút
 python tach_lai.py <thư mục>  # Haiku thật, cần Claude Code. Tắt lúc nào cũng được, gõ lại lệnh này để chạy tiếp
 python chay_tat.py            # chạy, tự tắt ngang ở bước 3, rồi chạy tiếp
 ```
@@ -88,8 +91,8 @@ python chay_tat.py            # chạy, tự tắt ngang ở bước 3, rồi ch
 
 - Tắt trong lúc lập kế hoạch thì phải lập lại từ đầu. Phần đã tốn vẫn được tính.
 - Lượt đang chờ lúc bị tắt thì không biết thật ra tốn bao nhiêu, nên trừ mức ước lượng cao nhất.
-- Tắt ở đây là giết tiến trình. Chưa thử rút điện thật.
+- Tắt ở đây là giết tiến trình. Chưa thử rút điện thật. Khi giết ở mọi chỗ thì CI và phép so hành vi được thay bằng câu trả lời sẵn cho nhanh; mã cuối vẫn so từng byte.
 - Mã sau khi gom vẫn còn hai hàm đọc mốc giờ gần giống nhau trong tệp chung, vì hai tệp cũ xử lý đầu vào lạ khác nhau. Đó là cái giá của việc giữ đúng hành vi.
 - Kế hoạch chốt rồi không tự đổi. Giữa chừng thấy kế hoạch sai thì phải bắt đầu lại.
-- Lần chạy thật bị tắt mới làm trọn vẹn ba lần, mỗi bản một lần, với một mô hình, trên một dự án nhỏ.
+- Lần chạy thật bị tắt mới làm trọn vẹn bốn lần, mỗi bản một lần, với một mô hình, trên một dự án nhỏ.
 - Có AI (Claude Code) trợ giúp viết mã và ca thử.

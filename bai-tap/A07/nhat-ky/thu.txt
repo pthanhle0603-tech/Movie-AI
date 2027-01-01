@@ -64,4 +64,16 @@
 [ĐẠT] Xong việc rồi thì hết quyền đọc
 [ĐẠT] tim-cho-sua đọc được ma/, không đọc được log
 [ĐẠT] Agent chính không bị hạn chế đọc
-66/66 mục đạt
+[ĐẠT] Cùng một log viết khác đi thì vẫn là đọc trùng
+[ĐẠT] Lời giao nhắc tới log đang được đọc mà không khai CAN thì bị chặn
+[ĐẠT] Không nhắc gì tới việc khác thì được chạy cùng lúc
+[ĐẠT] Báo cáo đúng khuôn nhưng agent chưa mở tệp lần nào thì bị trả lại
+[ĐẠT] Mở tệp rồi nộp lại thì được nhận
+[ĐẠT] Agent bật lên khi chỉ có một việc chờ thì gắn ngay với việc đó, không đọc được log của việc giao sau
+[ĐẠT] Báo cáo không trích dòng nào thì host nói rõ là chưa kiểm được nội dung
+[ĐẠT] Agent con bị lỗi giữa chừng: ghi là hỏng, giao lại được
+[ĐẠT] Log có byte lạ, ký tự xuống dòng lạ: hook không chết, số dòng vẫn khớp với tool Read
+[ĐẠT] Trích một dòng trống thì bị trả lại
+[ĐẠT] Dòng thật có dấu nháy ngược thì chép nguyên văn vẫn được nhận
+[ĐẠT] Cấu hình gọi hook ở đủ năm chỗ, chốt trước khi chạy mà hỏng thì chặn
+78/78 mục đạt

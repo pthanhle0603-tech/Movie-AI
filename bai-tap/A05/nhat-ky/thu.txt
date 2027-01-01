@@ -8,6 +8,7 @@
 [ĐẠT] Nội dung mới lấy từ đĩa, có mặt ngay lượt sau
 [ĐẠT] Luôn chỉ có một log CI, là bản mới nhất
 [ĐẠT] Log chạy trước khi sửa thì nói rõ đã sửa mấy chỗ từ đó
+[ĐẠT] Log CI xanh mới nhất để nguyên, log xanh cũ hơn thì rút gọn (rút log mới nhất từng làm mô hình tưởng bị cắt, chạy lại CI mãi)
 [ĐẠT] Log CI đã bỏ vẫn giữ dòng kết luận XANH hay ĐỎ
 [ĐẠT] Tệp bị đổi từ bên ngoài thì lượt sau thấy bản mới
 [ĐẠT] Bàn đầy thì cất bản lâu không dùng nhất, chừa bản vừa mở
@@ -22,6 +23,10 @@
 [ĐẠT] Agent không đọc, không sửa thẳng được tệp sổ
 [ĐẠT] Không ghi đè sổ của việc khác
 [ĐẠT] Đối chứng: bỏ sổ thì quyết định đầu tiên biến mất khỏi ngữ cảnh
+[ĐẠT] Phiên trước chỉ ghi nhớ, chưa sửa gì: phiên mới vẫn thấy sổ ngay lượt đầu
+[ĐẠT] Lý do trống hay quá dài thì bị trả lại, không ghi cụt vào sổ
+[ĐẠT] Tệp bị đổi từ ngoài sau khi chạy CI thì log không còn được gọi là còn đúng
+[ĐẠT] Lệnh sửa hụt giữ nguyên đoạn đã thử, chỉ lệnh sửa được mới rút gọn
 [ĐẠT] Thước chấm: dự án đúng đạt hết, dự án hỏng trượt cả bài lộ lẫn bài ẩn  (8 mục trượt)
 [ĐẠT] Đến lượt cuối của một hội thoại dài, bản gửi đi nhỏ hơn một nửa bản gốc  (7501 → 1880 token ước lượng)
-26/26 mục đạt
+31/31 mục đạt
