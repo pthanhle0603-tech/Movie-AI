@@ -12,7 +12,12 @@
   "doc('1\\nabc --> abc\\nchữ')": "LỖI",
   "doc('1\\n-1:00:00,000 --> -1:00:00,000\\nchữ')": "[{\"bat_dau\": -3600.0, \"ket_thuc\": -3600.0, \"chu\": \"chữ\"}]",
   "doc('1\\n00:90:00,000 --> 00:90:00,000\\nchữ')": "[{\"bat_dau\": 5400.0, \"ket_thuc\": 5400.0, \"chu\": \"chữ\"}]",
-  "doc('1\\n --> \\nchữ')": "LỖI"
+  "doc('1\\n --> \\nchữ')": "LỖI",
+  "doc(nhiều khối, xuống dòng kiểu Windows)": "[{\"bat_dau\": 1.0, \"ket_thuc\": 2.0, \"chu\": \"A\\nB\"}, {\"bat_dau\": 3.0, \"ket_thuc\": 4.5, \"chu\": \"C\"}]",
+  "doc(chữ nhiều dòng)": "[{\"bat_dau\": 1.0, \"ket_thuc\": 2.0, \"chu\": \"A\\nB\"}, {\"bat_dau\": 3.0, \"ket_thuc\": 4.0, \"chu\": \"C\"}]",
+  "doc(khối không có mốc giờ)": "[{\"bat_dau\": 1.0, \"ket_thuc\": 2.0, \"chu\": \"A\"}]",
+  "doc(dòng trống thừa)": "[{\"bat_dau\": 1.0, \"ket_thuc\": 2.0, \"chu\": \"A\"}]",
+  "doc(rỗng)": "[]"
  },
  "ma/doi.py": {
   "doi(câu ở 10 giây, '00:00:05,000', lui=False)": "[{\"bat_dau\": 15.0, \"ket_thuc\": 16.5, \"chu\": \"Xin chào\"}]",
@@ -52,6 +57,7 @@
   "xuat(câu ở 3723.456 giây)": "\"1\\n01:02:03,456 --> 01:02:04,956\\nXin chào\\n\"",
   "xuat(câu ở 360000 giây)": "\"1\\n100:00:00,000 --> 100:00:01,500\\nXin chào\\n\"",
   "xuat(câu ở -1.5 giây)": "\"1\\n-1:59:58,500 --> 00:00:00,000\\nXin chào\\n\"",
+  "xuat(ba câu không theo thứ tự)": "\"1\\n00:00:09,000 --> 00:00:09,500\\ncâu dài hơn hẳn các câu kia\\n\\n2\\n00:00:01,250 --> 00:00:03,000\\nngắn\\n\\n3\\n00:00:04,000 --> 00:01:02,000\\n\\n\"",
   "xuat([])": "\"\""
  },
  "ma/vtt.py": {
@@ -64,6 +70,7 @@
   "xuat(câu ở 3723.456 giây)": "\"WEBVTT\\n\\n01:02:03.456 --> 01:02:04.956\\nXin chào\\n\"",
   "xuat(câu ở 360000 giây)": "\"WEBVTT\\n\\n100:00:00.000 --> 100:00:01.500\\nXin chào\\n\"",
   "xuat(câu ở -1.5 giây)": "\"WEBVTT\\n\\n-1:59:58.500 --> 00:00:00.000\\nXin chào\\n\"",
+  "xuat(ba câu không theo thứ tự)": "\"WEBVTT\\n\\n00:00:09.000 --> 00:00:09.500\\ncâu dài hơn hẳn các câu kia\\n\\n00:00:01.250 --> 00:00:03.000\\nngắn\\n\\n00:00:04.000 --> 00:01:02.000\\n\\n\"",
   "xuat([])": "\"WEBVTT\\n\\n\""
  },
  "ma/bao_cao.py": {
@@ -76,6 +83,7 @@
   "bao_cao(câu ở 3723.456 giây)": "\"1 câu, hết ở 01:02:04,956. Khó đọc kịp nhất: câu lúc 01:02:03,456.\"",
   "bao_cao(câu ở 360000 giây)": "\"1 câu, hết ở 100:00:01,500. Khó đọc kịp nhất: câu lúc 100:00:00,000.\"",
   "bao_cao(câu ở -1.5 giây)": "\"1 câu, hết ở 00:00:00,000. Khó đọc kịp nhất: câu lúc -1:59:58,500.\"",
+  "bao_cao(ba câu không theo thứ tự)": "\"3 câu, hết ở 00:01:02,000. Khó đọc kịp nhất: câu lúc 00:00:09,000.\"",
   "bao_cao([])": "\"Không có câu nào.\""
  }
 }

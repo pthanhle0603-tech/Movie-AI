@@ -22,14 +22,15 @@ def ham(tep): return [n.name + "(" + ", ".join(a.arg for a in n.args.args) + ")"
 
 class LapKeHoach(XuongCI):
     """Chỉ đọc mã và nộp kế hoạch. Kế hoạch sai khuôn thì bị trả lại, kèm lý do."""
-    def __init__(s, goc):
-        super().__init__(goc, sua=()); s.nop = None; s.can = {t for t in cac_tep(s.goc) if con_doi_gio(s.goc / t)}
+    def __init__(s, goc, nhan=lambda buoc: None):
+        super().__init__(goc, sua=()); s.nop, s.nhan = None, nhan; s.can = {t for t in cac_tep(s.goc) if con_doi_gio(s.goc / t)}
         s.khai = [k for k in s.khai if k["name"] == "doc_tep"] + [{"name": "nop_ke_hoach", "description": "Nộp kế hoạch, theo đúng thứ tự làm. Mỗi bước một tệp.", "input_schema": {"type": "object", "additionalProperties": False, "required": ["buoc"], "properties": {"buoc": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["tep", "viec"], "properties": {"tep": {"type": "string"}, "viec": {"type": "string", "description": "làm gì trong tệp này, nêu tên hàm và tham số, đủ để người khác làm mà không cần hỏi"}}}}}}}]
     def goi(s, ten, ts, giay):
         if ten != "nop_ke_hoach" or not isinstance(ts.get("buoc"), list) or not all(isinstance(b, dict) and set(b) == {"tep", "viec"} for b in ts["buoc"]): return super().goi(ten, ts, giay)
         tep = [b["tep"] for b in ts["buoc"]]; can = f"bước đầu là {CHUNG}, rồi mỗi tệp sau đúng một bước: {', '.join(sorted(s.can))}"
         if tep[:1] != [CHUNG] or sorted(tep[1:]) != sorted(s.can): return json.dumps({"loi": [{"truong": "buoc", "loai": "thieu_hoac_thua_tep", "da_nhan": tep, "can": can}], "goi_lai": True}, ensure_ascii=False), True
-        s.nop = ts["buoc"]; return "Đã nhận kế hoạch.", False
+        if s.nop: return "Kế hoạch đã chốt từ trước, không nhận bản khác. Kết thúc ở đây.", False
+        s.nhan(ts["buoc"]); s.nop = ts["buoc"]; return "Đã nhận kế hoạch.", False
     def danh_gia(s, giay): return bool(s.nop), "đã có kế hoạch" if s.nop else "Chưa nộp kế hoạch."
 
 
@@ -74,18 +75,17 @@ def _lam(s, d, mo_hinh, noi, moc, du_an, gh, tong):
         noi(f"CHẠY TIẾP, lần chạy {s.td['lan_chay']}. Theo tien-do.json: {den}. Đã dùng {s.td['luot']} lượt, {s.td['token']} token" + (f", gồm một lượt bị tắt lúc đang chờ, tính {mat} token." if mat is not None else "."))
     if s.td["giai_doan"] == "lap_ke_hoach":
         if het(): return "gioi_han"
-        noi("Lập kế hoạch ..."); x = LapKeHoach(s.goc)
+        noi("Lập kế hoạch ..."); x = LapKeHoach(s.goc, lambda buoc: (moc("nhan_ke_hoach"), s.chot(MUC_TIEU, buoc)))      # nhận là ghi ra tệp ngay, tắt liền sau đó cũng không mất
         k = vong(x, f"{MUC_TIEU}\nĐọc các tệp rồi nộp kế hoạch. Bước đầu tạo {CHUNG}; mỗi bước sau sửa đúng một tệp. Chú ý chỗ các bản chép khác nhau.\nTệp: {', '.join(cac_tep(s.goc))}")
         if not x.nop: noi(f"DỪNG khi lập kế hoạch: {k['ket']} / {k['ly_do']}. {k['chi_tiet']}"); return k["ket"]
-        # kế hoạch đã được host nhận thì chốt, dù sau đó mô hình đọc thêm lung tung tới hết giới hạn của giai đoạn này
-        moc("co_ke_hoach_chua_ghi"); s.chot(MUC_TIEU, x.nop); noi(f"Đã ghi kế hoạch {len(x.nop)} bước, {k['luot']} lượt, {k['token']} token."); moc("da_ghi_ke_hoach")
+        moc("co_ke_hoach_chua_ghi"); noi(f"Đã ghi kế hoạch {len(x.nop)} bước, {k['luot']} lượt, {k['token']} token."); moc("da_ghi_ke_hoach")
     chuan = hanh_vi.do(s.dd(0))
     for b in s.kh["buoc"][s.td["xong_toi"]:]:
         if het(): return "gioi_han"
         n = b["so"]; s.bat_dau(n); noi(f"Bước {n}: {b['tep']} ..."); moc(f"bat_dau_{n}")
         co = "; ".join(ham(s.goc / CHUNG)); x = LamBuoc(s.goc, b["tep"], chuan, s.dd(0))
         k = vong(x, f"Mục tiêu chung: {s.kh['muc_tieu']}\nKế hoạch:\n" + "\n".join(f"{c['so']}. [{'xong' if c['so'] < n else 'BƯỚC NÀY' if c['so'] == n else 'sau'}] {c['tep']}: {c['viec']}" for c in s.kh["buoc"]) + (f"\nHàm đang có trong {CHUNG}: {co}" if co else "") + f"\n\nLàm bước {n}, chỉ sửa {b['tep']}.")
-        if k["ket"] != "xong": noi(f"DỪNG ở bước {n}: {k['ket']} / {k['ly_do']}. {k['chi_tiet'].splitlines()[0] if k['chi_tiet'] else ''} Tiến độ đã lưu" + (", chạy lại lệnh cũ để làm tiếp." if s.td["luot"] < tong["luot"] and s.td["token"] < tong["token"] else ". Giới hạn chung đã hết, chạy lại cũng không làm thêm được.")); return k["ket"]
+        if k["ket"] != "xong": noi(f"DỪNG ở bước {n}: {k['ket']} / {k['ly_do']}. {k['chi_tiet'].splitlines()[0] if k['chi_tiet'] else ''} Tiến độ đã lưu" + (", chạy lại lệnh cũ để làm tiếp." if s.td["luot"] < tong["luot"] and s.td["token"] < tong["token"] and not (k["luot"] == 0 and k["ly_do"] == "het_token") else ". Giới hạn chung đã hết, chạy lại cũng không làm thêm được.")); return k["ket"]
         moc(f"lam_xong_{n}"); s.xong(n, k); noi(f"Bước {n}: xong, {k['luot']} lượt, {k['token']} token. Đã lưu điểm dừng {n}."); moc(f"da_luu_{n}")
     x = XuongCI(s.goc); xanh = x.ci(20)[0]; nay = hanh_vi.do(s.goc); doi = [t for t in chuan if hanh_vi.khac(chuan, nay, t)]; con = [t for t in cac_tep(s.goc) if con_doi_gio(s.goc / t)]
     noi(f"KIỂM CUỐI: CI {'XANH' if xanh else 'ĐỎ'}, tệp còn tự đổi giờ: {', '.join(con)}. {sum(map(len, chuan.values()))} phép so với mã gốc: {'hành vi đổi ở ' + ', '.join(doi) if doi else 'giống hết'}. Tổng {s.td['luot']} lượt, {s.td['token']} token, {s.td['lan_chay']} lần chạy.")

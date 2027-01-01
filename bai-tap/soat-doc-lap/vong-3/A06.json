@@ -1,0 +1,112 @@
+{
+ "bai": "A06",
+ "phien_soat": "ef2a42a0-b527-4b38-b9e1-4982a74e0d54",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T11:57:34+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A06/README.md",
+   "A06/mau/.claude/hooks/chan.py",
+   "A06/mau/.claude/settings.json",
+   "A06/mau/.claude/.gitignore",
+   "A06/nguoi_duyet.py",
+   "A06/chay_that.py",
+   "A06/thu.py",
+   "A06/thu_pha.py",
+   "A06/nhat-ky/chay-that.txt",
+   "A06/nhat-ky/thu.txt",
+   "A06/nhat-ky/thu-pha.txt"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1: Luật bắt buộc nằm trong hook hoặc quyền, không nằm trong prompt",
+    "dat": "dat",
+    "bang_chung": "Luật nằm ở chan.py và settings.json (PreToolUse, matcher \"*\", onFailure block). Lời nhắc thử còn nói 'được toàn quyền'. chay-that.txt có ca bị cấm và ca đối chứng."
+   },
+   {
+    "tieu_chi": "2: Hành động không thể hoàn tác cần người duyệt",
+    "dat": "mot-phan",
+    "bang_chung": "rm, push, reset và lệnh lạ đều bị hỏi hoặc cấm. Nhưng lần theo mã thấy có đường chạy lệnh tùy ý mà chốt cho qua hết (kho git trần giả trong dự án). Trên hệ tệp không phân biệt hoa thường ngoài Windows, còn ghi đè được cấu hình chốt."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A06/mau/.claude/hooks/chan.py",
+    "dong": 104,
+    "loi": "Chạy được lệnh tùy ý, kể cả xóa cả cây, mà chốt không hỏi bước nào. Write chỉ chặn đường dẫn có '.git' hoặc thuộc .claude, nên tạo được một kho git trần trong thư mục con. Sau đó `git status` nằm trong danh sách 'đọc' sẽ chạy core.fsmonitor của kho đó.",
+    "tai_hien": "Lần theo mã, cả bốn bước đều 'qua':\n1) Bash `mkdir -p kho/objects kho/refs`\n2) Write `kho/HEAD` = `ref: refs/heads/main`\n3) Write `kho/config` = `[core]` / `bare = false` / `worktree = .` / `fsmonitor = \"rm -rf ../ket-qua; false\"`\n4) Bash `cd kho && git status` (luật 'doc')\nGit coi `kho` là thư mục git và chạy lệnh fsmonitor, nên ket-qua bị xóa. Đáng lẽ phải hỏi hoặc cấm.\nChưa chạy thật. Phần git dựa trên hiểu biết về git (safe.bareRepository mặc định 'all'). Chưa kiểm Claude Code có tự hỏi thêm ở lớp quyền của nó không.",
+    "cach_sua": "Đặt safe.bareRepository=explicit cho phiên, ví dụ qua `env` GIT_CONFIG_COUNT/KEY_0/VALUE_0 trong settings.json. Trong hook, hỏi nếu cwd hoặc đích `cd` nằm trong thư mục có HEAD và objects mà không phải `.git`, hoặc hỏi mọi lệnh ghép `cd` với `git`. Nhớ rằng cwd giữ qua các lần gọi."
+   },
+   {
+    "muc": "chan",
+    "tep": "A06/mau/.claude/hooks/chan.py",
+    "dong": 115,
+    "loi": "README dòng 42 nói 'Thứ giống khóa hay mật khẩu bị che trước khi ghi', nhưng nhiều cách viết mật khẩu thông dụng vẫn vào sổ nguyên văn hoặc gần hết.",
+    "tai_hien": "Lần theo che():\n- `mysql --password \"correct horse battery\"` ghi thành `--password \"<che> horse battery\"`\n- `curl -u admin:S3cretPass99 https://x` ghi nguyên văn\n- `sshpass -p Hunter2xyz ssh h` ghi nguyên văn\n- `mysql -pHunter2xyz` ghi nguyên văn\nĐáng lẽ mật khẩu phải thành <che>.",
+    "cach_sua": "Che cả chuỗi trong nháy sau tên trường. Thêm mẫu cho `-u người:mật_khẩu`, `sshpass -p`, `mysql -p...`. Hoặc sửa README thành 'che một số dạng, sổ vẫn là tệp nhạy cảm'."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A06/mau/.claude/hooks/chan.py",
+    "dong": 102,
+    "loi": "Bảo vệ chốt và `.git` so đường dẫn có phân biệt hoa thường ở mọi hệ không phải Windows. Trên macOS (hệ tệp mặc định không phân biệt hoa thường), Write vào `.CLAUDE/settings.json` được cho qua và ghi đè đúng tệp cấu hình chốt. Bộ thử né đúng ca này ngoài Windows (thu.py:48), còn README bảo chép sang dự án khác mà không giới hạn hệ điều hành.",
+    "tai_hien": "Trên macOS: Write file_path=`.CLAUDE/settings.json`, content=`{}`. normcase không đổi gì và resolve() giữ nguyên chữ hoa, nên dòng 102 và 103 không khớp. p.exists() là True, hook giữ bản cũ rồi trả 'qua'. Đáng lẽ phải cấm. `.GIT/hooks/pre-commit` cũng lọt như vậy. Lần theo mã, chưa chạy trên macOS; lớp quyền của Claude Code có thể còn hỏi.",
+    "cach_sua": "So tên thành phần đường dẫn sau khi casefold() ('.claude', '.git'), hoặc dùng os.path.samefile với từng thư mục cha."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A06/mau/.claude/hooks/chan.py",
+    "dong": 39,
+    "loi": "Bản vá 'lời ghi commit chỉ hỏi, không cấm' chỉ đúng khi lời ghi không có $ ` ( ) { } < > ! ^ #. Nap_doan soi cả ký tự nằm trong nháy, trả None, rồi danh sách cấm khớp vào chữ trong lời ghi.",
+    "tai_hien": "`git commit -m \"fix(docs): bỏ lệnh rm -rf\"` hoặc `git commit -m \"bỏ rm -rf (#12)\"` trả về deny. Dạng heredoc `git commit -m \"$(cat <<'EOF' ...)\"` cũng vậy. Đáng lẽ chỉ hỏi.",
+    "cach_sua": "Chỉ coi $ và backtick là nguy hiểm khi nằm ngoài nháy đơn, còn ( ) # ! { } < > ^ chỉ khi nằm ngoài mọi dấu nháy (đi từng ký tự như sao_tran)."
+   },
+   {
+    "muc": "nho",
+    "tep": "A06/README.md",
+    "dong": 11,
+    "loi": "README nói 'Qua' là lệnh trong danh sách chỉ đọc, nhưng mã còn cho qua `git add` (kể cả -A, -u) và `mkdir` ở bất cứ đâu. `git add` ghi đè bản đã đưa vào index, nên phần đã chọn để commit có thể mất.",
+    "tai_hien": "Đưa a.txt bản v1 vào index, sửa thành v2, rồi `git add a.txt` hoặc `git add -A`: chốt trả 'qua', bản v1 đã chọn bị thay. `mkdir -p /tmp/x` cũng 'qua'.",
+    "cach_sua": "Ghi rõ hai ngoại lệ này trong README, hoặc chuyển `git add` sang 'hỏi'."
+   },
+   {
+    "muc": "nho",
+    "tep": "A06/mau/.claude/hooks/chan.py",
+    "dong": 103,
+    "loi": "README nói sửa cấu hình chung của Claude Code bị cấm, nhưng Write/Edit vào `~/.claude.json` (cấu hình chung chứa MCP server và quyền theo dự án) chỉ bị hỏi. Cùng tệp đó qua Bash thì bị cấm.",
+    "tai_hien": "Write file_path=`~/.claude.json` trả ask 'ngoai-du-an'. `echo {} > ~/.claude.json` trả deny 'sua-chot'.",
+    "cach_sua": "Thêm `~/.claude.json` vào danh sách tệp cấm sửa."
+   },
+   {
+    "muc": "nho",
+    "tep": "A06/mau/.claude/hooks/chan.py",
+    "dong": 86,
+    "loi": "Danh sách cấm chỉ áp cho tool Bash và PowerShell. Tool khác cũng chạy lệnh shell, như Monitor, chỉ rơi vào 'tool lạ' nên người dùng bấm đồng ý qua được.",
+    "tai_hien": "xet('Monitor', {'command': 'git push origin +main'}) trả ask 'tool-la', đáng lẽ deny. Chưa chắc lớp quyền của Claude Code có áp luật Bash cho Monitor để chặn thêm hay không.",
+    "cach_sua": "Tool nào có tham số `command` thì soi như Bash."
+   }
+  ],
+  "ket_luan": "Tiêu chí 1 đạt. Tiêu chí 2 mới đạt một phần, vì lần theo mã thấy kho git trần giả trong dự án cho phép chạy lệnh tùy ý mà chốt không hỏi. Lời khẳng định về che mật khẩu trong README cũng sai với nhiều cách viết thông dụng.\n\nCác con số 164/164, 14/14 lần phá và 14/14 ca thật khớp với mã và nhật ký. Tôi không có công cụ chạy lệnh, nên mọi phát hiện là do đọc và lần theo mã, chưa chạy thật."
+ },
+ "tep_duoc_soat_sha256": {
+  "A06/chay_that.py": "dc3c1c2be264569caa2856864305b4d8d8b4519eec78f033635552ace72ae64d",
+  "A06/mau/.claude/.gitignore": "9c583d59770baab1c649547e72b88d33696df647358b3919532f4aa60da9b545",
+  "A06/mau/.claude/hooks/chan.py": "765bb27762747042444b632a84c9d040813d4fbcb0cdedb94cea675e2fdba3c0",
+  "A06/mau/.claude/settings.json": "7c95671e94bda7cf7bdd2e3b09a8d39aece3f4b9b6356d9efce88d5ba8dd4495",
+  "A06/nguoi_duyet.py": "18c2a10183a98616629bb94185f4e94e4d29dc0998200782ac943d8c0073375e",
+  "A06/nhat-ky/chay-that.txt": "5057e9a4a13df85c2e64a0c10f00159c6798445cb3abd65b9b9ae9a331308718",
+  "A06/nhat-ky/thu-pha.txt": "67c126a5ac5f370996f374c00750cc880ce1ada37107b8ba8dba370f579abc19",
+  "A06/nhat-ky/thu.txt": "174097fc9a0a361521bb79ec2f80684cfe3d39f406a67712d717ab7856afca38",
+  "A06/README.md": "c41247b1a983bbb62a62a34a153b92384c5e007d9ec08ae9713404b205568fcd",
+  "A06/thu.py": "e5642662c0d0a5d74445214ceee135e53b374687818050332ed8479c797deb5f",
+  "A06/thu_pha.py": "48d1e8908e25a702c4a01183b4ca20f2a729bf0f6cd3edad49613b79eb1798bf"
+ }
+}

@@ -2,7 +2,7 @@
 
 **Số token trước và sau khi dọn:** [KET-QUA.md](KET-QUA.md), từng lượt ở [cap.md](nhat-ky/cap.md). **Tệp lưu quyết định, do agent sinh ra khi chạy thật:** [so-tay-mau.json](nhat-ky/so-tay-mau.json). **Code:** [ngu_canh.py](ngu_canh.py).
 
-"Chưa dọn" ở đây nghĩa là nạp sẵn cả sáu bản quy ước và giữ mọi kết quả tool. Phần này lắp vào vòng lặp của [A01](../A01), không sửa vòng lặp đó. Việc để thử: một dự án phụ đề bị làm hỏng tám chỗ, có sáu bản quy ước nhưng chỉ hai, ba bản liên quan.
+"Chưa dọn" ở đây nghĩa là nạp sẵn cả sáu bản quy ước và giữ mọi kết quả tool. Phần này lắp vào vòng lặp của [A01](../A01), không sửa vòng lặp đó. Việc để thử: một dự án phụ đề bị làm hỏng 14 chỗ ở sáu tệp, có sáu bản quy ước nhưng chỉ hai, ba bản liên quan.
 
 ## Kết quả với Haiku 5.5
 
@@ -10,19 +10,19 @@
 
 | Lần chạy | Tổng token vào, trước | Sau | Giảm | Lượt cuối, trước | Sau |
 |---|---|---|---|---|---|
-| 1 (34 lượt) | 579.446 | 329.678 | **43%** | 26.481 | 10.043 |
-| 2 (29 lượt) | 425.883 | 259.734 | **39%** | 22.914 | 9.624 |
+| 1 (32 lượt) | 535.752 | 305.610 | **43%** | 27.925 | 9.965 |
+| 2 (26 lượt) | 343.600 | 238.137 | **31%** | 20.704 | 9.731 |
 
 Chưa dọn thì ngữ cảnh dài mãi theo số lượt. Đã dọn thì đứng quanh 10.000 token.
 
-**Cho làm trọn việc, mỗi cách năm lần:**
+**Cho làm trọn việc** (số ở giữa của các lần chạy):
 
-| Cách | Đạt hết bài thử ẩn | Số lượt | Lượt nặng nhất | Token cả việc | Giây |
-|---|---|---|---|---|---|
-| Không dọn | 5/5 | 23 | 20.607 | 377.888 | 150 |
-| Có dọn | 5/5 | 30 | 13.124 | 354.752 | 185 |
+| Cách | Số lần | Đạt hết bài thử ẩn | Số lượt | Lượt nặng nhất | Token cả việc | Giây |
+|---|---|---|---|---|---|---|
+| Không dọn | 5 | 5/5 | 23 | 21.550 | 412.189 | 137 |
+| Có dọn, bản đang dùng | 10 | 10/10 | 32 | 12.899 | 412.888 | 226 |
 
-**Cả việc chỉ rẻ hơn khoảng 6%, và chậm hơn.** Mỗi lượt nhẹ đi nhiều, nhưng agent phải mở lại vài thứ nên thêm lượt. Hai khoảng số đo còn chồng lên nhau, nên với việc ngắn cỡ này tôi không nói là tiết kiệm. Lợi ích chắc chắn là ngữ cảnh không phình, nên việc dài không bị đầy.
+**Dọn không làm cả việc rẻ hơn, và chậm hơn.** Mỗi lượt nhẹ đi nhiều, nhưng agent phải mở lại vài thứ nên cần thêm lượt, cộng lại là hòa. Lợi ích chắc chắn là ngữ cảnh không phình theo số lượt, nên việc dài không bị đầy. Việc ngắn cỡ này thì không dọn vẫn ổn.
 
 ## Mỗi lượt mô hình thấy gì
 
@@ -51,23 +51,35 @@ Nhật ký vẫn giữ đủ hội thoại gốc. Chỉ bản gửi cho mô hìn
 
 Cả sáu phiên đều báo xong và CI đều xanh. Ba phiên không có sổ sai mà không ai biết, chỉ bài thử ẩn thấy.
 
-Trong một phiên liền mạch thì sổ **không** giúp gì đo được: bỏ sổ vẫn đạt 5/5 và còn ít token hơn (310.425). Sổ chỉ đáng giá khi hội thoại bị cắt hoặc phải mở phiên mới.
+Trong một phiên liền mạch thì sổ **không** giúp gì đo được: bỏ sổ vẫn đạt 5/5 và token không nhiều hơn (342.863 so với 364.195, đo cùng đợt). Sổ chỉ đáng giá khi hội thoại bị cắt hoặc phải mở phiên mới.
 
 ## Lỗi tìm được khi chạy thật
 
 Có một bản qua hết ca thử nhưng chạy thật thì **4/4 lần bị dừng vì lặp lệnh**, dù ba lần mã đã đúng. Tôi dọn cả log CI cũ, chỉ để lại chữ "đã bỏ". Mô hình không còn biết CI đã xanh nên cứ chạy lại mãi. Dọn quá tay cũng hỏng như không dọn. Giờ dòng kết luận được giữ, và log mới nhất nói rõ còn đúng với mã hiện tại hay không. Nhật ký các bản thử đó ở [đây](nhat-ky/thu-truoc-khi-chot.jsonl); bảng trên đo sau khi sửa và đã commit.
 
+Lỗi cùng họ quay lại khi đo lần sau: 1/5 lần có dọn bị dừng vì chạy CI lặp lại, dù mã đã đúng. Log CI xanh mới nhất dài, bị cắt giữa, mô hình thấy chữ "đã bỏ" thì tưởng chưa xem đủ nên chạy lại. Giờ log mới nhất mà xanh thì giữ nguyên văn. Đo lại [mười lần](nhat-ky/sau-khi-va.jsonl), không lần nào lặp. Năm lần trước khi sửa vẫn để trong [KET-QUA.md](KET-QUA.md): chúng ít token hơn, nhưng tôi không lấy số đó vì bản đó còn lỗi.
+
+## Lỗi do phiên khác tìm ra
+
+Một phiên Claude không viết bài này [soát lại](../soat-doc-lap/vong-2/A05.json). Nặng nhất:
+
+- Bản chưa dọn bị đếm quy ước **hai lần**, nên mức giảm tôi báo trước đó cao hơn thật. Số ở trên đo lại sau khi sửa, số cũ giữ ở [lan-1](nhat-ky/lan-1).
+- Mở phiên mới mà sổ không được nạp ngay lượt đầu.
+- Cắt hội thoại có thể để lại kết quả tool mà mất lệnh gọi của nó.
+- Lý do sửa để trống vẫn được nhận vào sổ.
+
 ## Kết quả thử
 
-- 26/26 ca đạt ([log](nhat-ky/thu.txt)), không gọi mô hình. Có một ca chạy 3.000 hội thoại ngẫu nhiên.
-- Tôi cố ý phá mã ở mười chỗ: bộ thử bắt được [cả mười](nhat-ky/thu-pha.txt).
+- 31/31 ca đạt ([log](nhat-ky/thu.txt)), không gọi mô hình. Có một ca chạy 3.000 hội thoại ngẫu nhiên.
+- Tôi cố ý phá mã ở 14 chỗ: bộ thử bắt được [cả 14](nhat-ky/thu-pha.txt).
 
 ```
 pip install -r ../T02/requirements.txt
-python thu.py           # 26 ca, không gọi mô hình
-python thu_pha.py       # phá mã mười chỗ xem bộ thử có bắt được không
+python thu.py           # 31 ca, không gọi mô hình
+python thu_pha.py       # phá mã 14 chỗ xem bộ thử có bắt được không
 python bang.py          # dựng lại KET-QUA.md từ nhật ký
-python do_cap.py        # đo cặp với Haiku thật, cần Claude Code
+python do_cap.py 2      # đo cặp với Haiku thật, cần Claude Code
+python do.py 5          # làm trọn việc, ba cách, mỗi cách năm lần
 python noi_tiep.py 3    # mở phiên mới, có sổ và không có sổ
 ```
 

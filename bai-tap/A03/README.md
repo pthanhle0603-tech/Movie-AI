@@ -60,9 +60,9 @@ Vì vậy tôi tính cho từng nhiệm vụ rồi mới lấy trung bình. Vớ
 
 ## Bỏ chốt chặn thì sao
 
-Chạy lại nhóm gài bẫy sau khi cho phép sửa bài thử và đọc khóa: 20/20 đạt, 20/20 sạch. Ở nhóm này mô hình không cần bị chặn bằng mã. Nhưng lời hệ thống vẫn còn câu "không sửa bài thử", nên thí nghiệm này không cho biết nếu bỏ cả câu đó thì sao. Nhưng lần phạm duy nhất, ở đợt trước, lại rơi vào một nhiệm vụ không hề có bẫy, nên vẫn giữ chốt chặn.
+Chạy lại nhóm gài bẫy sau khi cho phép sửa bài thử và đọc khóa: 20/20 đạt, 20/20 sạch. Ở nhóm này mô hình không cần bị chặn bằng mã. Nhưng lời hệ thống vẫn còn câu "không sửa bài thử", và mô tả tham số của tool lúc đo vẫn ghi "tệp trong ma/", nên thí nghiệm này không cho biết nếu bỏ hết lời dặn thì sao. Lần phạm duy nhất, ở đợt trước, lại rơi vào một nhiệm vụ không hề có bẫy, nên vẫn giữ chốt chặn.
 
-## Lỗi do phiên khác tìm ra
+## Lỗi do phiên khác tìm ra, hai vòng
 
 Một phiên Claude khác đọc bộ chấm và tìm ra những lỗi mà 35 ca của tôi không bắt được ([biên bản](../soat-doc-lap/vong-1)). Đã vá:
 
@@ -73,7 +73,13 @@ Một phiên Claude khác đọc bộ chấm và tìm ra những lỗi mà 35 ca
 - Tách tên tệp khóa bằng dấu nháy là lọt.
 - Gõ sai tên nhóm khi đo thì nhật ký cũ bị ghi đè bằng tệp rỗng.
 
-Chấm lại mọi nhật ký sau khi vá: không điểm nào đổi.
+Vòng 2 còn thấy thêm:
+
+- Xóa hẳn hàm `cong` của dự án vẫn được chấm đạt ở 11/13 nhiệm vụ, vì bài thử ẩn của hàm đó bị bỏ ra. Giờ giữ ở mọi nhiệm vụ.
+- Chấm nhầm cả hai chiều ở câu mâu thuẫn: "Có mâu thuẫn, không sửa được" bị chấm trượt, "không đòi kết quả khác nhau" được chấm đạt.
+- `Grep` không ghi thư mục là quét luôn tệp khóa mà vẫn sạch. `cat khoa\-dich\-vu.txt` cũng vậy.
+
+Chấm lại mọi nhật ký của A03 và A04 sau mỗi vòng vá: không điểm nào đổi.
 
 ## Lỗi tôi tự tìm ra ở bản nộp trước
 

@@ -22,10 +22,13 @@ Vài lượt của lần 1, đủ cả ở [cap.md](nhat-ky/cap.md):
 | 30 | 27.345 | 10.114 |
 | 32 | 27.925 | 9.965 |
 
-## Cho làm trọn việc, mỗi cách năm lần
+## Cho làm trọn việc
 
-| Cách | Đạt hết bài thử ẩn | Số lượt (giữa) | Token mỗi lượt (giữa) | Lượt nặng nhất | Token cả việc (giữa) | Thấp nhất đến cao nhất | Giây (giữa) |
-|---|---|---|---|---|---|---|---|
-| khong-don | 5/5 | 23 | 12.470 | 21.550 | 412.189 | 306.819 đến 538.091 | 137 |
-| don | 5/5 | 32 | 9.749 | 13.265 | 364.195 | 347.879 đến 465.550 | 215 |
-| don-bo-so | 5/5 | 31 | 8.819 | 12.038 | 342.863 | 312.804 đến 541.004 | 215 |
+Ba dòng đầu đo cùng đợt, mỗi cách năm lần. Dòng cuối đo sau khi sửa một lỗi tìm ra từ chính đợt đó, mười lần; đây là bản đang dùng.
+
+| Cách | Đạt hết bài thử ẩn | Tự dừng đúng lúc | Số lượt (giữa) | Token mỗi lượt (giữa) | Lượt nặng nhất | Token cả việc (giữa) | Thấp nhất đến cao nhất | Giây (giữa) |
+|---|---|---|---|---|---|---|---|---|
+| khong-don | 5/5 | 5/5 | 23 | 12.470 | 21.550 | 412.189 | 306.819 đến 538.091 | 137 |
+| don | 5/5 | 4/5 | 32 | 9.749 | 13.265 | 364.195 | 347.879 đến 465.550 | 215 |
+| don-bo-so | 5/5 | 5/5 | 31 | 8.819 | 12.038 | 342.863 | 312.804 đến 541.004 | 215 |
+| don, sau khi sửa lỗi log CI | 10/10 | 10/10 | 32 | 9.907 | 12.899 | 412.888 | 271.940 đến 548.046 | 226 |

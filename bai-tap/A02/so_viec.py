@@ -70,6 +70,7 @@ class SoViec:
         if con := [t for t in ("ma-nguon", "diem-dung", "ke-hoach.json", "KE-HOACH.md", "luot.jsonl", "bo-do") if (s.d / t).exists()]: raise HongTrangThai(f"không có tien-do.json nhưng thư mục đã có {', '.join(con)}. Không tự xóa; muốn làm lại từ đầu thì chọn thư mục khác")
         s.td = {"phien_ban": PHIEN_BAN, "giai_doan": "chuan_bi", "bam_ke_hoach": None, "bam_goc": None, "xong_toi": 0, "dang_lam": None, "dang_goi": None, "tep": {}, "token": 0, "luot": 0, "lan_chay": 1, "nhat_ky": []}; s.luu(); s.chuan_bi(du_an)
     def chuan_bi(s, du_an):
+        if s.goc.exists() and (la := set(s.tep_ma()) - set(s.tep_ma(Path(du_an)))): raise HongTrangThai(f"ma-nguon có tệp không phải của dự án: {', '.join(sorted(la))}. Chương trình không xóa; chuyển tệp đó đi rồi chạy tiếp")
         shutil.rmtree(s.goc, ignore_errors=True); shutil.copytree(du_an, s.goc, ignore=shutil.ignore_patterns("__pycache__"))      # chỉ tới đây khi tien-do.json ghi là chính ta đang chép dở
         s._chep(0); goc = s.tep_ma(s.dd(0)); s.td.update(tep=goc, bam_goc=s.bam_tep(goc), giai_doan="lap_ke_hoach"); s.luu()
     def chot(s, muc_tieu, buoc):

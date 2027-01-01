@@ -4,16 +4,20 @@ Hai lần cùng văng lỗi thì coi là như nhau, không so loại lỗi."""
 import importlib, json, os, sys
 from pathlib import Path
 MOC = ["00:00:05,000", "00:00:05.5", "01:02:03,456", " 00:00:01,000 ", "1:2:3", "00:00:59,9996", "00:00:05:00", "00:05", "5", "abc", "-1:00:00,000", "00:90:00,000", ""]
+TEP_PD = {"nhiều khối, xuống dòng kiểu Windows": "1\r\n00:00:01,000 --> 00:00:02,000\r\nA\r\nB\r\n\r\n2\r\n00:00:03,000 --> 00:00:04,500\r\nC\r\n", "chữ nhiều dòng": "1\n00:00:01,000 --> 00:00:02,000\nA\nB\n\n2\n00:00:03,000 --> 00:00:04,000\nC", "khối không có mốc giờ": "WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nA\n\nNOTE x", "dòng trống thừa": "\n\n1\n00:00:01,000 --> 00:00:02,000\nA\n\n\n", "rỗng": ""}
 GIAY = [0, 0.5, 0.0005, 59.9996, 61.25, 3599.9999, 3723.456, 360000, -1.5]
 
 
 def goi():
     cau = lambda g: [{"bat_dau": g, "ket_thuc": g + 1.5, "chu": "Xin chào"}]
     for m in MOC: yield "ma/doc.py", f"doc('1\\n{m} --> {m}\\nchữ')", lambda x, m=m: x.doc(f"1\n{m} --> {m}\nchữ")
+    for ten, chu in TEP_PD.items(): yield "ma/doc.py", f"doc({ten})", lambda x, chu=chu: x.doc(chu)
+    nhieu = [{"bat_dau": 9.0, "ket_thuc": 9.5, "chu": "câu dài hơn hẳn các câu kia"}, {"bat_dau": 1.25, "ket_thuc": 3.0, "chu": "ngắn"}, {"bat_dau": 4.0, "ket_thuc": 62.0, "chu": ""}]
     for m in MOC:
         for lui in (False, True): yield "ma/doi.py", f"doi(câu ở 10 giây, {m!r}, lui={lui})", lambda x, m=m, lui=lui: x.doi(cau(10), m, lui)
     for t, ham in (("srt", "xuat"), ("vtt", "xuat"), ("bao_cao", "bao_cao")):
         for g in GIAY: yield f"ma/{t}.py", f"{ham}(câu ở {g} giây)", lambda x, g=g, ham=ham: getattr(x, ham)(cau(g))
+        yield f"ma/{t}.py", f"{ham}(ba câu không theo thứ tự)", lambda x, ham=ham: getattr(x, ham)([dict(c) for c in nhieu])
         yield f"ma/{t}.py", f"{ham}([])", lambda x, ham=ham: getattr(x, ham)([])
 
 

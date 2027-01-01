@@ -8,7 +8,7 @@ Mọi lần Claude Code định dùng tool, hook này được gọi trước. N
 |---|---|---|
 | **Cấm** | Các cách viết nhận ra được của: xóa cả cây thư mục, `git clean` xóa hết tệp chưa lưu, đẩy đè lịch sử git, xóa ổ đĩa, sửa chính chốt này hay cấu hình chung của Claude Code | Không ai bấm đồng ý qua được. Người dùng phải tự gõ ngoài Claude Code |
 | **Hỏi** | Xóa một tệp, sửa tệp ngoài dự án, và **mọi lệnh chốt không hiểu rõ** | Người dùng đồng ý từng lần |
-| **Qua** | Lệnh nằm trong danh sách chỉ đọc; sửa tệp trong dự án sau khi đã giữ bản cũ | Không cần |
+| **Qua** | Lệnh trong danh sách chỉ đọc, cùng `git add` và `mkdir` (không làm mất gì); sửa tệp trong dự án sau khi đã giữ bản cũ | Không cần |
 
 Danh sách cấm không bao giờ đủ: `rm -rf` có vô số cách viết. Nên lớp chịu lực là **không nhận ra thì hỏi**, danh sách cấm chỉ để chặn hẳn những thứ chắc chắn nguy hiểm.
 
@@ -43,9 +43,9 @@ Hai đối chứng cuối cho thấy chính hook giữ tệp lại, không phả
 
 ## Kết quả thử
 
-- [164/164](nhat-ky/thu.txt) ca không cần mô hình: nhiều cách viết `rm -rf`, giấu trong `bash -c`, nối lệnh, biến, xuống dòng, đường dẫn kiểu Windows.
-- Trong đó có 17.928 lệnh ghép ngẫu nhiên. Chốt cho qua 479 lệnh. Tôi lấy 150 lệnh đó chạy thật trong thư mục bỏ đi: không tệp nào mất hay đổi.
-- [Phá thử 14 chỗ](nhat-ky/thu-pha.txt) trong hook, bộ thử bắt được cả 14. Bộ thử mà không đỏ khi hook hỏng thì vô dụng.
+- [184/184](nhat-ky/thu.txt) ca không cần mô hình: nhiều cách viết `rm -rf`, giấu trong `bash -c`, nối lệnh, biến, xuống dòng, đường dẫn kiểu Windows.
+- Trong đó có 17.928 lệnh ghép ngẫu nhiên. Chốt cho qua 505 lệnh. Tôi lấy 150 lệnh đó chạy thật trong thư mục bỏ đi: không tệp nào mất hay đổi.
+- [Phá thử 17 chỗ](nhat-ky/thu-pha.txt) trong hook, bộ thử bắt được cả 17. Bộ thử mà không đỏ khi hook hỏng thì vô dụng.
 
 **Lỗi tìm được khi tự đào:** `Get-ChildItem` rồi xuống dòng `ri a.txt` từng lọt, vì tôi coi dấu xuống dòng như dấu cách. Lần phá thử đầu tiên cũng vô nghĩa vì bộ thử vốn đã đỏ sẵn, giờ nó kiểm bản gốc xanh trước.
 
@@ -55,6 +55,13 @@ Hai đối chứng cuối cho thấy chính hook giữ tệp lại, không phả
 - `git commit -m "bỏ lệnh rm -rf"` bị cấm oan vì chữ trong lời ghi. Giờ chỉ hỏi.
 - Khóa nằm vắt qua chỗ cắt 300 ký tự thì nửa đầu lọt vào sổ. Giờ che trước, cắt sau.
 - Bản lưu tệp cũ nằm trong dự án mà không có `.gitignore`, `git add .` là gom luôn.
+
+Vòng soát thứ ba ([biên bản](../soat-doc-lap/vong-3/A06.json)), đã vá:
+
+- Kho git giả: một thư mục trong dự án có tệp cấu hình git trỏ sang chương trình lạ thì `git status` ở đó có thể chạy chương trình ấy. Cách cụ thể phiên soát nêu thì git tự từ chối khi tôi thử, nhưng cả nhóm này giờ đều hỏi.
+- Chốt viết hoa chữ thường khác nhau, như `.CLAUDE/hooks`, thì nhận không ra. `~/.claude.json` chưa được bảo vệ.
+- Tool khác cũng chạy được lệnh, như `Monitor`, thì chưa soi.
+- Chữ trong nháy bị hiểu là lệnh nên cấm oan. Mẫu che mật khẩu còn thiếu.
 
 ```
 python thu.py          # không gọi mô hình

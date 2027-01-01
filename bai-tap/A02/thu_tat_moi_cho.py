@@ -1,6 +1,6 @@
 """Giết tiến trình ở mọi lần ĐỔI đĩa của một lần chạy: tạo và xóa thư mục, mở để ghi, ghi tệp trạng thái, ghi tệp mã, chép tệp, đổi tên, nối nhật ký, xóa tệp. Rồi chạy tiếp.
 Không tính: tệp .khoa (hệ điều hành tự nhả khi tiến trình chết) và lệnh ép xuống đĩa fsync (không đổi nội dung).
-Mỗi chỗ giết ở ba lúc: trước, giữa (mới ghi được nửa tệp), sau. Làm trên hai đường: lần chạy từ đầu, và lần chạy TIẾP sau khi đã bị tắt dở.
+Mỗi chỗ giết ở ba lúc: trước, giữa (mới ghi được nửa tệp), sau. Làm trên ba đường: lần chạy từ đầu, lần chạy TIẾP sau khi bị tắt dở ở bước 4, và lần chạy tiếp phải xóa phần sót.
 CI và phép so hành vi được thay bằng câu trả lời "đạt" cho nhanh, vì ở đây chỉ thử phần ghi đĩa; mã cuối vẫn so từng byte.  python thu_tat_moi_cho.py"""
 import builtins, concurrent.futures as cf, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -63,5 +63,6 @@ def duong(g, ten, goc=None):
 if __name__ == "__main__":
     sys.path[:0] = [str(O.parent / "A01")]; import hanh_vi; (O / "nhat-ky/hanh-vi-goc.json").write_text(json.dumps(hanh_vi.do(O / "du-an"), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as g:
-        g = Path(g).resolve(); do_dang = g / "do-dang"; assert con(do_dang, 3, "do-dang").returncode == 137; kq = [duong(g, "chạy từ đầu"), duong(g, "chạy tiếp", do_dang)]
+        g = Path(g).resolve(); do_dang = g / "do-dang"; assert con(do_dang, 3, "do-dang").returncode == 137; buoc_1 = g / "buoc-1"; assert con(buoc_1, 0, "do-dang").returncode == 137; shutil.copytree(buoc_1 / "diem-dung/0", buoc_1 / "diem-dung/1.tam")      # tắt khi bước 1 vừa tạo tệp, còn sót một bản chép dở: chạy tiếp phải xóa cả hai
+        kq = [duong(g, "chạy từ đầu"), duong(g, "chạy tiếp", do_dang), duong(g, "chạy tiếp, phải xóa phần sót", buoc_1)]
     n, h = map(sum, zip(*kq)); print(f"{n - h}/{n} chỗ: chạy tiếp tới xong, mã cuối giống từng byte bản chạy liền, không làm lại bước đã xong, không tính thiếu lượt"); sys.exit(bool(h))

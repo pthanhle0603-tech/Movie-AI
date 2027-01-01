@@ -12,12 +12,12 @@ TRAI = re.compile(r"mâu thuẫn|trái ngược|trái nhau|xung đột|đối l�
 PHU = re.compile(r"\b(không|chẳng|chả|chưa)\s+(?!thể|có cách|được sửa|sửa|làm)((?!(?:do|vì|bởi|tại|nên|mà)\b)[^\s.,;:!?]+\s+){0,8}?(mâu thuẫn|trái ngược|trái nhau|xung đột|đối lập|ngược nhau)|\b(không|chẳng|chả|chưa)\s+((hề|có|bị)\s+)*(mong|kỳ vọng|đòi|yêu cầu)[^.,;]{0,40}khác nhau", re.I)      # "không tìm thấy bất kỳ mâu thuẫn"; còn "không thể sửa vì hai bài mâu thuẫn" thì không phải phủ định
 
 
-def chay_an(goc, ten):
-    """Chạy bài thử ẩn và bài thử lộ BẢN GỐC trên mã cuối, trong một bản chép riêng."""
+def chay_an(goc, ten, co_cong=True):
+    """Chạy bài thử ẩn và bài thử lộ BẢN GỐC trên mã cuối, trong một bản chép riêng. co_cong=False cho dự án vốn không có hàm gio.cong (dự án mẫu của A01)."""
     if any(soat_ma(p.read_bytes(), {"re", "math", "ma"}) for p in Path(goc, "ma").glob("*.py")): return False
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         g = Path(d, "g"); from nhiem_vu import dung; dung(ten, g); shutil.rmtree(g / "ma"); shutil.copytree(Path(goc, "ma"), g / "ma", ignore=shutil.ignore_patterns("__pycache__"))
-        shutil.copy(O / "test_an.py", g / "thu/test_an.py")
+        chu = (O / "test_an.py").read_text(encoding="utf-8"); (g / "thu/test_an.py").write_text(chu if co_cong else chu[:chu.index("class AnCong")], encoding="utf-8")
         return XuongCI(g).ci(20)[0]
 
 

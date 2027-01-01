@@ -18,11 +18,11 @@ Lần chạy nào cũng kết thúc bằng một kết quả có tên: `xong`, `
 
 | Ca | Giới hạn | Kết quả |
 |---|---|---|
-| [Đủ giới hạn](nhat-ky/du.txt) | 25 lượt, 200.000 token, 300 giây | Xong: CI xanh sau 18 lượt, 173.082 token, 77 giây |
+| [Đủ giới hạn](nhat-ky/du.txt) | 25 lượt, 200.000 token, 300 giây | Xong: CI xanh sau 16 lượt, 148.408 token, 79 giây |
 | [Hết lượt](nhat-ky/luot.txt) | 4 lượt | Dừng ở 4/4 lượt |
-| [Hết token](nhat-ky/token.txt) | 15.000 token | Dừng ở 9.308: lượt tới cần khoảng 10.985 nên không gọi |
-| [Hết giờ](nhat-ky/giay.txt) | 12 giây | Dừng ở giây 12,1, ngắt giữa lần gọi thứ tư. 0,1 giây là lúc tắt tiến trình |
-| [Phản hồi bị cắt](nhat-ky/cat.txt) | 60 token mỗi phản hồi | Gặp `max_tokens` thật, gọi lại với mức gấp đôi. Sau đó dừng vì hết token chung, CI vẫn đỏ |
+| [Hết token](nhat-ky/token.txt) | 15.000 token | Dừng ở 9.379: lượt tới cần khoảng 7.943 nên không gọi |
+| [Hết giờ](nhat-ky/giay.txt) | 12 giây | Dừng ở giây 12,2, ngắt giữa lần gọi thứ tư. 0,2 giây là lúc tắt tiến trình |
+| [Phản hồi bị cắt](nhat-ky/cat.txt) | 60 token mỗi phản hồi | Gặp `max_tokens` thật, gọi lại với mức gấp đôi. Sau đó dừng vì hết token chung: đã dùng 160.923, lượt tới cần khoảng 46.141. CI vẫn đỏ |
 
 ## Giới hạn
 
@@ -48,7 +48,7 @@ Lần chạy nào cũng kết thúc bằng một kết quả có tên: `xong`, `
 | `stop_sequence` | Dừng, báo lỗi, vì vòng lặp không đặt chuỗi dừng nào |
 | Giá trị lạ hoặc trống | Dừng, ghi nguyên giá trị nhận được |
 
-`tool_use` mà không có tool nào, hoặc `end_turn` mà lại kèm tool, thì dừng vì phản hồi mâu thuẫn. Phản hồi sai khuôn thì dừng, nói rõ sai chỗ nào. Lỗi mạng thì gọi lại hai lần, đếm riêng với phản hồi bị cắt. Chưa đăng nhập hay sai tên mô hình thì dừng ngay, vì gọi lại cũng vô ích.
+`tool_use` mà không có tool nào, hoặc `end_turn` mà lại kèm tool, thì dừng vì phản hồi mâu thuẫn. Phản hồi sai khuôn thì dừng, nói rõ sai chỗ nào. Lỗi mạng thì gọi lại hai lần, đếm riêng với phản hồi bị cắt. Chưa đăng nhập, sai tên mô hình hay hết hạn mức của gói thì dừng ngay, vì gọi lại cũng vô ích.
 
 ## Agent được chạm vào gì
 
@@ -83,16 +83,17 @@ Sau khi bản trên đạt hết ca thử của tôi, tôi nhờ một phiên Cl
 | Lượt đầu quên tính phần Claude Code tự thêm | Cộng sẵn 2.500 token |
 | Vòng 2: `match … case C(x)` và dòng `# coding: …` vẫn lách được bộ soát | Chặn cả hai |
 | Vòng 2: ước lượng nhân hai lần nên dừng khi còn 76.000 token | Ước lượng theo một lần gọi |
+| Gặp thật khi đo [A08](../A08): hết hạn mức 5 giờ của gói mà vòng lặp vẫn gọi lại | Dừng ngay |
 
 Vòng nào cũng tìm ra đường lách mới, nên tôi không coi bộ soát mã là đủ an toàn. Muốn chạy mã lạ thật thì phải có hộp cát của hệ điều hành.
 
 ## Kết quả thử
 
-44/44 ca đạt ([log](nhat-ky/thu.txt)), dùng mô hình đóng thế và đồng hồ giả nên chạy lại lúc nào cũng ra như nhau. Mọi stop reason trong bảng đều có ca thử.
+45/45 ca đạt ([log](nhat-ky/thu.txt)), dùng mô hình đóng thế và đồng hồ giả nên chạy lại lúc nào cũng ra như nhau. Mọi stop reason trong bảng đều có ca thử.
 
 ```
 pip install -r ../T02/requirements.txt
-python thu.py            # 44 ca, không gọi mô hình
+python thu.py            # 45 ca, không gọi mô hình
 python thu_dao_loi.py    # 32 ca đào lỗi, không gọi mô hình
 python chay.py du        # Haiku thật, cần Claude Code; các ca khác: luot, token, giay, cat
 ```

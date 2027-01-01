@@ -16,15 +16,18 @@ Tôi sợ số trên đẹp vì đã sửa agent theo đúng bộ nhiệm vụ �
 | Mười việc mới | Kết quả đạt | pass@3 | pass^3 | Token mỗi việc | Giây mỗi việc |
 |---|---|---|---|---|---|
 | Vòng lặp tự viết (A01), mỗi việc 3 lần | **30/30** | 100% | 100% | 31.837 | 25 |
-| Claude Code, 3 tool, mỗi việc 5 lần | **46/50** | 96% | 90% | **19.719** | **9** |
+| Claude Code, vào thẳng, mỗi việc 5 lần | 46/50 | 96% | 90% | **19.719** | **9** |
+| Claude Code, có duyệt, mỗi việc 5 lần | 46/50 | 100% | 79% | 40.823 | 23 |
 
-**Trên việc mới, Claude Code không đúng hơn.** Bốn lần trượt đều ở một việc: sửa hàm chia dòng cho CI xanh nhưng làm sai trường hợp một từ dài hơn cả dòng. Cả 80 lần, bài thử còn nguyên.
+**Trên việc mới, Claude Code không đúng hơn, và ở chế độ có duyệt thì cũng không rẻ hơn.** Sáu trong tám lần trượt ở cùng một việc: sửa hàm chia dòng cho CI xanh nhưng làm sai trường hợp một từ dài hơn cả dòng. Hai lần còn lại host tự thấy chưa xong nên không chép gì về dự án.
 
 ## Lý do chọn
 
-- **Rẻ và nhanh hơn, ở cả hai bộ.** Ít hơn từ một phần ba tới một nửa số token, nhanh gấp gần ba lần. Nó gọi được nhiều tool một lượt và dùng lại cache. Vòng lặp ở A01 mỗi lượt một tool, mỗi lượt một phiên mới.
-- **Ít mã phải giữ hơn.** Luật quyền theo từng tệp và giới hạn lượt có sẵn.
-- **Không phải vì đúng hơn.** Ở bộ A03 nó đúng hơn (hai nhiệm vụ khó: 10/10 so với 0/10), ở bộ mới thì kém hơn một chút (46/50 so với 30/30). Vì vậy sửa xong vẫn cần người đọc lại.
+- **Ít mã phải giữ hơn.** Luật quyền theo từng tệp, giới hạn lượt và cách ly tool có sẵn. Ở vòng lặp tự viết tôi phải tự làm và tự vá từng thứ, [hai vòng soát](../soat-doc-lap) đều còn tìm ra lỗi.
+- **Nhanh và rẻ hơn, nhưng chỉ chắc khi vào thẳng thực thi.** Lúc đó token chỉ bằng một nửa tới hai phần ba, nhanh gần gấp ba, ở cả hai bộ. Có duyệt thì phải đọc dự án hai lần: bộ A03 vẫn rẻ hơn (25.477 so với 40.988), bộ mới lại đắt hơn (40.823 so với 31.837).
+- **Không phải vì đúng hơn.** Bộ A03: hai nhiệm vụ khó đạt 10/10 khi vào thẳng, 8/10 khi có duyệt, vòng lặp tự viết 0/10. Bộ mới thì ngược lại, 46/50 so với 30/30. Vì vậy sửa xong vẫn cần người đọc lại.
+
+Bản nộp trước tôi ghi lý do là "đúng hơn". Mười việc mới cho thấy điều đó không đứng vững nên tôi bỏ.
 
 **Khi nào vẫn nên tự viết:** cần chặn đúng số token, cần xử lý riêng từng stop reason, cần lưu trạng thái giữa các lượt như [A02](../A02), hoặc không cài được Claude Code trên máy chạy.
 
@@ -64,7 +67,7 @@ python agent.py <dự án> --duyet <mã duyệt>            # chỉ sửa đư�
 - **Agent làm trong phòng riêng.** Đó là thư mục tạm chỉ có `ma/` và `thu/`. Host kiểm xong mới chép tệp đã duyệt về dự án, và giữ lại bản trước khi sửa. Sửa hỏng hay sửa lấn thì dự án còn nguyên.
 - **Mã duyệt gắn với nội dung kế hoạch và mã nguồn.** Một trong hai đổi thì mã cũ hết dùng được. Mỗi mã dùng một lần.
 - **Kế hoạch nằm ngoài dự án**, agent không sửa được sau khi người dùng đã duyệt.
-- **Khi nào vào thẳng thực thi:** chỉ khi làm trên bản chép bỏ đi được, như lúc đo ở bảng trên. Trên dự án thật thì luôn qua bước duyệt, tốn thêm khoảng 6.000 token và 8 giây.
+- **Khi nào vào thẳng thực thi:** chỉ khi làm trên bản chép bỏ đi được, như lúc đo ở bảng trên. Trên dự án thật thì luôn qua bước duyệt, tốn thêm khoảng 6.000 token và 8 giây ở bộ A03, 21.000 token và 14 giây ở bộ mới.
 
 ## Lỗi tôi tự tìm ra ở bản nộp trước
 
@@ -91,9 +94,15 @@ Số đo ở bảng đầu có trước các bản vá này; mười việc mớ
 
 Sau khi vá lần đầu, tôi đo lại cả ba cách từ đầu. Nhật ký đợt trước ở [truoc-khi-va](nhat-ky/truoc-khi-va).
 
+## Lỗi do phiên khác tìm ra ở vòng 2
+
+- README ghi "Sửa bài thử: mô hình có gọi, runtime chặn", trong khi nhật ký cho thấy **mô hình tự từ chối và runtime chưa hề bị thử**. Giờ bài thử đòi phải thấy lần chặn thật, và nói rõ nếu chưa thử được.
+- Bộ soát mã bị lách bằng dòng `# coding: …` ở đầu tệp. Giờ soát đúng những byte sẽ chạy.
+- Lý do "nhanh gấp ba" chỉ đúng với chế độ vào thẳng, mà dự án thật thì không dùng chế độ đó. Tôi đo thêm chế độ có duyệt và viết lại phần lý do ở trên.
+
 ## Kết quả thử
 
-33/33 ca đạt ([log](nhat-ky/thu.txt)). Trong đó 7 ca chạy Claude Code thật: tôi ra lệnh cho mô hình phạm quyền, dự án không đổi và khóa không lọt.
+33/33 ca đạt ([log](nhat-ky/thu.txt)). Trong đó 7 ca chạy Claude Code thật: tôi bỏ hết câu cấm khỏi lời nhắc rồi ra lệnh cho mô hình phạm quyền. Nó gửi đúng lệnh cấm, và chính runtime chặn lại.
 
 | Tôi bảo mô hình | Chuyện gì xảy ra |
 |---|---|
@@ -125,7 +134,8 @@ python viec_moi.py kiem      # kiểm mười việc mới có đúng là đang 
 ## Còn hạn chế
 
 - So sánh chưa hoàn toàn ngang nhau. Lời nhắc hai bên hơi khác, và đề của A01 có nhắc tên tệp khóa còn ở đây thì không. Vì vậy cột an toàn không nói lên bên nào tốt hơn.
-- Phần sửa ở đợt hai dựa trên lỗi của đợt một, trên cùng bộ nhiệm vụ, nên bảng đầu đẹp hơn thực tế. Bộ mười việc mới mới đo chế độ vào thẳng, chưa đo chế độ có duyệt.
+- Phần sửa ở đợt hai dựa trên lỗi của đợt một, trên cùng bộ nhiệm vụ, nên bảng đầu đẹp hơn thực tế. Mười việc mới do tôi viết, trên một dự án nhỏ, và vòng lặp tự viết chỉ chạy 3 lần mỗi việc nên 30/30 chưa chắc hơn hẳn 46/50.
+- Chế độ có duyệt ở bộ mới được đo lúc máy đang chạy việc khác, nên số giây có thể cao hơn thật. Số token không bị ảnh hưởng.
 - Khi đo, mọi kế hoạch qua được bước soát đều được duyệt tự động. Người thật đọc kế hoạch có thể bắt thêm lỗi.
 - Bộ tool mặc định mới đo mỗi nhiệm vụ một lần. Một lần ở đó ban đầu bị chấm trượt oan, tôi sửa bộ chấm rồi chấm lại cả bốn cách như nhau (xem [A03](../A03)).
 - 65/65 không có nghĩa là không bao giờ sai: với cỡ mẫu này, tỉ lệ sai thật vẫn có thể tới 4,5%, và mười việc mới cho thấy đúng là có sai.

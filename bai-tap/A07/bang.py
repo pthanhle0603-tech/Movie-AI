@@ -1,8 +1,8 @@
 """Gom nhật ký thành KET-QUA.md, và kiểm lại từ nhật ký: agent con chỉ dùng Read, Grep; việc phụ thuộc bắt đầu sau khi việc nó cần đã xong.  python bang.py"""
-import json, re, sys
+import json, re, statistics, sys
 from collections import Counter
 from pathlib import Path
-O = Path(__file__).resolve().parent; sys.stdout.reconfigure(encoding="utf-8"); so = lambda n: f"{round(n):,}".replace(",", "."); giua = lambda v: sorted(v)[len(v) // 2]
+O = Path(__file__).resolve().parent; sys.stdout.reconfigure(encoding="utf-8"); so = lambda n: f"{round(n):,}".replace(",", "."); giua = statistics.median
 def doc(t): p = O / f"nhat-ky/{t}.jsonl"; return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
 
 
