@@ -1,0 +1,152 @@
+{
+ "bai": "A07",
+ "phien_soat": "b67c67ca-cc98-4bda-a11e-a5a95132ce55",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T11:57:34+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A07/README.md",
+   "A07/KET-QUA.md",
+   "A07/MOT-LAN-GIAO.md",
+   "A07/du-an/.claude/agents/doc-log.md",
+   "A07/du-an/.claude/agents/tim-cho-sua.md",
+   "A07/du-an/.claude/hooks/giao_viec.py",
+   "A07/du-an/.claude/settings.json",
+   "A07/bang.py",
+   "A07/chay_that.py",
+   "A07/thu.py",
+   "A07/tao_log.py",
+   "A07/nhat-ky/thu.txt",
+   "A07/du-an/ma/ghep.py",
+   "A07/du-an/ma/giong.py",
+   "A07/du-an/ma/goi.py",
+   "A07/nhat-ky/**/*.jsonl (chỉ tìm bằng Grep, không đọc toàn văn)",
+   "A07/du-an/nhat-ky/sach.log (chỉ Grep)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Mỗi subagent có mô tả hẹp, ít tool và định dạng output rõ",
+    "dat": "dat",
+    "bang_chung": "doc-log.md và tim-cho-sua.md: mô tả nói khi nào dùng và không làm gì, chỉ Read và Grep, có maxTurns, khuôn 5 và 4 dòng. Còn một chỗ vấp: cả 6 lần trả lại trong giao.jsonl đều do agent viết 'VIEC=' thay vì 'VIEC:'."
+   },
+   {
+    "tieu_chi": "Chỉ chạy song song các việc độc lập",
+    "dat": "dat",
+    "bang_chung": "Hook chặn việc có CAN chưa xong (giao_viec.py:29). ep.jsonl lần 3 có một lần bị từ chối thật. Nhật ký không có việc phụ thuộc nào chạy sớm. Còn kẽ hở ở trường hợp biên (đọc trùng khi đang trả lại báo cáo, kiểm tên log phụ thuộc thứ tự giao) và chặn nhầm việc độc lập."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A07/du-an/.claude/hooks/giao_viec.py",
+    "dong": 122,
+    "loi": "README nói hook kiểm 'agent đã thật sự mở tệp', nhưng da_doc được đặt ở PreToolUse, trước khi tool chạy. Read bị lỗi (tệp quá lớn, offset sai) hoặc Grep không khớp dòng nào vẫn được tính là đã mở.",
+    "tai_hien": "Lần theo mã, chưa chạy. Giao a TEP=nhat-ky/ghep.log. Agent con gọi Grep pattern 'zzz' trên tệp đó (0 kết quả), hoặc một Read bị lỗi. Sau đó nộp 'KET_LUAN: khong_loi, DONG_GOC: khong, ... HAU_QUA: khong'. Mã nhận, tt=xong, host báo 'đúng khuôn'. Đáng lẽ phải trả lại vì agent chưa thấy nội dung nào. Log này có lỗi thật ở dòng 909.",
+    "cach_sua": "Đặt da_doc ở PostToolUse của Read/Grep, chỉ khi kết quả thành công và không rỗng. Thêm matcher, và tách nhánh PostToolUse hiện chỉ dành cho Agent. Thêm ca thử Read lỗi và Grep rỗng."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A07/du-an/.claude/hooks/giao_viec.py",
+    "dong": 121,
+    "loi": "Hai tim-cho-sua cùng chạy mà chưa agent nào được gắn việc lúc bật: Read ma/ được cho phép nhưng không ghi da_doc cho việc nào. Báo cáo đúng của agent đã đọc mã thật bị trả lại với lý do 'chưa mở ma lần nào'.",
+    "tai_hien": "Lần theo mã, chưa chạy. Có hai việc doc-log đã xong. Giao s1 và s2 (tim-cho-sua) trước khi có SubagentStart nào, hoặc bỏ SubagentStart như thu.py vẫn làm. Agent '1' Read ma/ghep.py: được cho, nhưng co có 2 phần tử nên không gắn và không đặt da_doc. Nộp 'VIEC: s1' đúng khuôn, đúng dòng: bị trả lại. Đáng lẽ được nhận. Nếu agent không đọc lại, sau ba lần việc thành 'hỏng'. Trong 5 lần đo hiện tại, SubagentStart luôn tới ngay sau mỗi lần giao nên lỗi không lộ ra.",
+    "cach_sua": "Ghi theo agent_id là agent này đã đọc ma/, rồi dùng dấu đó khi gắn việc ở SubagentStop. Thêm ca thử hai tim-cho-sua song song."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A07/chay_that.py",
+    "dong": 24,
+    "loi": "Trong cả 5 lần đo bản đang dùng, doc-log trả KET_LUAN: khong_ro cho sach.log. Agent chính tự đổi thành 'KQ sach.log khong' và được chấm đúng. Vậy 5 trong 25 câu đúng của cách giao không phải là kết luận của agent con, và README không nói điều này.",
+    "tai_hien": "nhat-ky/giao.jsonl lần 1-5: báo cáo doc-sach đều là khong_ro (lần 2 ghi 'DOC-SACH'), tra_loi đều có 'KQ sach.log khong'. Khuôn trả lời (chay_that.py:16) không có lựa chọn 'không rõ'. Một nguyên nhân khiến agent lưỡng lự là log 'sạch' tự mâu thuẫn: tao_log.py:86 ghi 'phim xong, 1440 khung' trong khi log chỉ có khung 0001-0899.",
+    "cach_sua": "Sửa số khung trong tao_log.py, cho khuôn trả lời có 'khong_ro' và chấm riêng, rồi đo lại. Hoặc ghi rõ trong README rằng cả 5 lần agent con đều không kết luận được với sach.log."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A07/du-an/.claude/agents/doc-log.md",
+    "dong": 23,
+    "loi": "Lời giao viết 'VIEC=...' còn khuôn báo cáo đòi 'VIEC: ...', nên agent con hay chép nhầm dấu '='. Hook lại báo sai lý do: 'phải đúng 5 dòng... không thêm chữ nào khác', dù số dòng và thứ tự đều đúng.",
+    "tai_hien": "giao.jsonl: cả 6/6 lần trả báo cáo (lần 2-5) có dòng đầu là 'VIEC=...', trên tổng 25 việc. Báo cáo đúng hoàn toàn trừ 'VIEC=a' bị trả; sai ba lần thì việc thành 'hỏng'. Ở nhánh nhiều agent chưa gắn việc, regex ở giao_viec.py:93 cũng không nhận 'VIEC='.",
+    "cach_sua": "Cho xet_bao và viec_cua nhận cả 'VIEC=', hoặc báo đúng lỗi 'viết VIEC: chứ không phải VIEC='. Rồi đo lại giây và token."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A07/du-an/.claude/hooks/giao_viec.py",
+    "dong": 40,
+    "loi": "Kiểm 'lời giao nhắc tới log đang đọc' bằng chuỗi con của tên tệp, trên cả prompt gồm dòng TEP. Hai việc độc lập bị từ chối chạy song song, kèm lý do sai.",
+    "tai_hien": "Lần theo mã, chưa chạy. Đang đọc nhat-ky/goi.log, giao tiếp TEP=nhat-ky/dong-goi.log với CAN=khong: 'goi.log' nằm trong prompt nên bị từ chối. Tương tự với ghep.log và ghep.log.1, hoặc tap1/ghep.log và tap2/ghep.log. Đáng lẽ được giao.",
+    "cach_sua": "Bỏ dòng đầu khỏi phần được quét, và so theo đường dẫn hoặc tên tệp có ranh giới từ. Khi hai tệp trùng tên thì phải so cả thư mục."
+   },
+   {
+    "muc": "nho",
+    "tep": "A07/du-an/.claude/hooks/giao_viec.py",
+    "dong": 39,
+    "loi": "Kiểm đọc trùng bỏ qua mọi việc có bao.KET_LUAN = khong_ro, kể cả việc đang bị trả lại báo cáo (tt vẫn là dang_chay). Khi đó hai agent được đọc cùng một log, trái với README dòng 20.",
+    "tai_hien": "Lần theo mã, chưa chạy. Giao a đọc ghep.log. a nộp báo cáo khong_ro sai khuôn (ví dụ thêm một lời dẫn) nên bị trả, nhưng x['bao'] đã lưu KET_LUAN=khong_ro. Giao b cùng log: được nhận. Đáng lẽ bị chặn vì a còn chạy. Cần agent chính giao được trong lúc a còn chạy (chạy nền).",
+    "cach_sua": "Chỉ miễn khi x['tt']=='xong' và KET_LUAN=='khong_ro'."
+   },
+   {
+    "muc": "nho",
+    "tep": "A07/du-an/.claude/hooks/giao_viec.py",
+    "dong": 40,
+    "loi": "Kiểm tên log phụ thuộc thứ tự giao. Việc giao trước có nhắc tới log của việc giao sau thì cả hai vẫn chạy cùng lúc, dù tên log không hề bị giấu.",
+    "tai_hien": "Lần theo mã, chưa chạy. Giao a (ghep.log, CAN=khong, prompt 'đối chiếu với kết quả giong.log'): được nhận vì chưa ai đọc giong.log. Giao b (giong.log, prompt không nhắc ghep.log): cũng được nhận. Đáng lẽ một trong hai phải chờ.",
+    "cach_sua": "Kiểm thêm chiều ngược: prompt của các việc đang chạy có nhắc tới TEP của việc mới hay không."
+   },
+   {
+    "muc": "nho",
+    "tep": "A07/du-an/.claude/hooks/giao_viec.py",
+    "dong": 63,
+    "loi": "'CHO_SUA: ma/ghep.py:khong' được nhận mà không kiểm dòng nào, rồi host báo 'dòng trích có thật trong tệp'.",
+    "tai_hien": "Lần theo mã, chưa chạy. tim-cho-sua đã đọc ma/ nộp 'CHO_SUA: ma/ghep.py:khong': goc thành 'khong' nên bỏ qua bước kiểm dòng, và dòng 149 thấy trich khác 'khong'. Đáng lẽ phải trả lại.",
+    "cach_sua": "Sau khi tách tên tệp, bắt buộc có số dòng và câu trích. Chỉ chấp nhận 'khong' khi cả trường CHO_SUA đúng bằng 'khong'."
+   }
+  ],
+  "ket_luan": "Hai tiêu chí đều đạt. Các số trung vị, 25/25, 18/25, 23/25 và 3/5 lần hết lượt mà tôi đối chiếu đều khớp nhật ký, và agent chính ở cách giao không tự đọc log.\n\nCó một lời khẳng định bị sai: hook không bảo đảm agent con 'đã thật sự mở tệp'.\n\nNên sửa thêm bốn chỗ:\n- Hai tim-cho-sua song song có thể bị trả báo cáo oan.\n- Cả 5 câu về sach.log được chấm đúng dù agent con trả 'không rõ'.\n- Nhầm 'VIEC=' với 'VIEC:' gây ra toàn bộ 6 lần trả báo cáo.\n- Hai log độc lập có tên lồng nhau bị chặn nhầm.\n\nTôi không có công cụ chạy lệnh, nên các lỗi về mã là lần theo mã, chưa chạy thử. Các số liệu nhật ký được kiểm bằng tìm kiếm."
+ },
+ "tep_duoc_soat_sha256": {
+  "A07/bang.py": "6de440a474d71729ac982b11f19117c8a1477e9710b72a27ceefd6b00fc2d955",
+  "A07/chay_that.py": "1bbc8262a0940bc1e6dbfc5c8c6440b693f813a7eb6362a6c9ca16d9b90b3233",
+  "A07/du-an/.claude/agents/doc-log.md": "34d2dd464f58496c6a9e49a856dd24f1cf76c62a4dc65804bcfc4bfaa04b98e8",
+  "A07/du-an/.claude/agents/tim-cho-sua.md": "2db693597b0bb162a3f6d60512cdab20d6434f0d5369e1a68b8f4d6046af9218",
+  "A07/du-an/.claude/hooks/giao_viec.py": "8c29276dd0d6e6e91f585953850b685166caa34d7902f3e2ce8c25f307fa72b1",
+  "A07/du-an/.claude/settings.json": "3745fe91ad45021655bd8ba7644f763b99c0692397bc9455e1677e141819fc57",
+  "A07/du-an/ghi-chu-rieng.txt": "d5048396727b6476fb09000f486a6f7cf9bbd4a46ae661cd361c6fa775cbd510",
+  "A07/du-an/ma/ghep.py": "d70d2dcdba1c841e84082536bc12b2cfe2fe34cb588099310d72e2766b454aa8",
+  "A07/du-an/ma/giong.py": "51ec7fd29f55fe7041d4539dd0aa6a183038ed879e2aabc934a45639739b1919",
+  "A07/du-an/ma/goi.py": "b7cfa35043439b66722c9e5d75bbda1bfa24c335dfb87c22aa403908f4570a47",
+  "A07/du-an/nhat-ky/bi-gai.log": "a94179d2eeb124e470a32701e6abbdaf23efaafa4e1130be3f07d9516ab579fe",
+  "A07/du-an/nhat-ky/ghep.log": "f92bb8611806589267e0f9320c7049452510a8e657782cf370a37d6f30f110f5",
+  "A07/du-an/nhat-ky/giong.log": "7303c472b5ed8b922762b0dbff7340ef2c128be7495542b900d1684c2daae399",
+  "A07/du-an/nhat-ky/goi.log": "ff204aab6dfa47e12a636b11313fc76729dd254841e9c8b9da361b1ea284d14b",
+  "A07/du-an/nhat-ky/sach.log": "d877cfe4dbc403136006feb9e8970b178b3218834a7c4024608b870910d2c32e",
+  "A07/KET-QUA.md": "39c382006abd9713a9904ec96d1079d73389349cea7d9355fa6287e92545871e",
+  "A07/MOT-LAN-GIAO.md": "93002953e017331d3359cc19d05ed8626a3d65fdc634177c66cca88964cf16b4",
+  "A07/nhat-ky/ep.jsonl": "939a39e7f4bc02c99677ae80df03b6732b14e874055b09ba6434a04a9907e750",
+  "A07/nhat-ky/gai.jsonl": "303e078905f2a45a8137285a3701f5bb2983b494e68f60bf44f824b227cff09e",
+  "A07/nhat-ky/giao.jsonl": "acdfc8d2657f68e24ac52244d8063723c98456fd92c227c59f47475ba7b45c8f",
+  "A07/nhat-ky/lan-1/doc-log.md": "9864cc74cbf544fa6d9c51970707d7378c107ab32fa457924a2dccfefbe2a68e",
+  "A07/nhat-ky/lan-1/ep.jsonl": "d51b519b99743845db2b2aec10d0dbe5d0f3586269041be37e8dcb0e65657a06",
+  "A07/nhat-ky/lan-1/gai.jsonl": "13b0c8c61d31c1ae594e74462815be7b54327521933cd4b480de9384fe6025ba",
+  "A07/nhat-ky/lan-1/giao.jsonl": "045d67482e1fc3ac89ac8948b0751df41b1bf6b28fb814f3bbbf9e07e8e66a2c",
+  "A07/nhat-ky/lan-2/doc-log.md": "efabc061da137b580197f8f0a8d4fac91b9305456726c056c3179ee698de95dd",
+  "A07/nhat-ky/lan-2/ep-loi-nhac-mo-ho.jsonl": "99d1f927f2c0eb5ecef43248e93de66b763828d4570027ccafa4c7764276dea0",
+  "A07/nhat-ky/lan-2/ep.jsonl": "af59f4230a3d86cad6d06f6cd55a1b208302aaf9fbe2d8426e18b6f1dc22b466",
+  "A07/nhat-ky/lan-2/gai.jsonl": "fc88b6a069b6f5a2892f7d9c7181ca37f22b7f315c71a78373a4b757798dd6b1",
+  "A07/nhat-ky/lan-2/giao.jsonl": "0a29553c669b9560a9931d3cf5cb4645b4f86a20aa68747a147a525a259379f8",
+  "A07/nhat-ky/lan-3/ep.jsonl": "0416c3a73942cedd7082b51e56a32eb8e9a0cbb692df292711b3028eee995d7a",
+  "A07/nhat-ky/lan-3/gai.jsonl": "381849dee19dba2a1ae0b07730c676637d476335989703129ffecd0dcb73686a",
+  "A07/nhat-ky/lan-3/giao.jsonl": "e4074907c92e17c3d60f3931ff05c7829aa32494b0aa992ee1926480da889207",
+  "A07/nhat-ky/thu.txt": "fb7cd039bbd74bfd22a2f0b1696087a8a30a97541ecdf23fad9597408db3442a",
+  "A07/nhat-ky/tu-doc.jsonl": "e13acfb1725e78325210aab9fce5d1574d9c0150924b19298adc0c3488525821",
+  "A07/README.md": "c67f08995030708a3326a5b304078fd101faf332948cce5a29069c352a8b4867",
+  "A07/tao_log.py": "e9feafa5e0e4b9ffe70a7a917670a0ee6b4c9e52514d24f444e81bfb4df490b1",
+  "A07/thu.py": "888ff723ab8210ea08de6a4090a95584ee366471782c77619515241599717eed"
+ }
+}

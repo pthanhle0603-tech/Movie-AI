@@ -1,5 +1,5 @@
 --- 1. Không mất mã, không mất tiến độ ---
-[ĐẠT] mất tien-do.json: dừng và báo, không xóa mã đã làm để bắt đầu lại  (mã thoát 3: DỪNG, trạng thái không khớp: không có tien-do.json nhưng thư mục đã có ma-nguon, diem-dung, ke-hoach.json. Không tự xóa; muốn làm lại từ đầu thì chọn thư mục khác)
+[ĐẠT] mất tien-do.json: dừng và báo, không xóa mã đã làm để bắt đầu lại  (mã thoát 3: DỪNG, trạng thái không khớp: không có tien-do.json nhưng thư mục đã có ma-nguon, diem-dung, ke-hoach.json, KE-HOACH.md, luot.jsonl. Không tự xóa; muốn làm lại từ đầu thì )
 [ĐẠT] thư mục đã có ma-nguon của người khác: không xóa  (mã thoát 3: DỪNG, trạng thái không khớp: không có tien-do.json nhưng thư mục đã có ma-nguon. Không tự xóa; muốn làm lại từ đầu thì chọn thư mục khác)
 [ĐẠT] người dùng sửa tệp khác TRONG LÚC đang chạy một bước: không nuốt vào điểm dừng  (mã thoát 3: DỪNG, trạng thái không khớp: tệp đổi ngoài kế hoạch: ma/bao_cao.py. Chương trình không ghi đè và không tính vào điểm dừng. Bản trước đó ở diem-dung/1/; trả tệp về như cũ )
 [ĐẠT] người dùng sửa giữa hai bước  (mã thoát 3: DỪNG, trạng thái không khớp: tệp đổi ngoài kế hoạch: ma/bao_cao.py. Chương trình không ghi đè và không tính vào điểm dừng. Bản trước đó ở diem-dung/2/; trả tệp về như cũ )
@@ -12,8 +12,8 @@
 [ĐẠT] lần gọi hỏng mà đã tốn token: tính đúng số đã tốn  (ghi 2800 token, thật ra 2800)
 --- 3. Hai tiến trình, trạng thái hỏng ---
 [ĐẠT] hai tiến trình cùng một thư mục: cái sau bị từ chối, cái trước chạy trọn  (tiến trình thứ hai gọi mô hình 0 lần, mã thoát 3: DỪNG, trạng thái không khớp: một tiến trình khác đang chạy trên thư mục này)
-[ĐẠT] tiến trình giữ khóa bị tắt ngang: chạy tiếp được ngay  (mã thoát 0: KIỂM CUỐI: CI XANH, tệp còn tự đổi giờ: ma/thoi_gian.py. Tổng 14 lượt, 2100 token, 2 lần chạy.)
-[ĐẠT] tien-do.json là JSON đúng nhưng rỗng  (mã thoát 3: DỪNG, trạng thái không khớp: tien-do.json không dùng được: phien_ban là None, cần 2)
+[ĐẠT] tiến trình giữ khóa bị tắt ngang: chạy tiếp được ngay  (mã thoát 0: KIỂM CUỐI: CI XANH, tệp còn tự đổi giờ: ma/thoi_gian.py. 77 phép so với mã gốc: giống hết. Tổng 14 lượt, 2100 token, 2 lần chạy.)
+[ĐẠT] tien-do.json là JSON đúng nhưng rỗng  (mã thoát 3: DỪNG, trạng thái không khớp: tien-do.json không dùng được: phien_ban là None, cần 3)
 [ĐẠT] tien-do.json có số token âm  (mã thoát 3: DỪNG, trạng thái không khớp: tien-do.json không dùng được: token phải là số nguyên không âm, đang là -900000)
 [ĐẠT] tien-do.json có số lượt là chữ  (mã thoát 3: DỪNG, trạng thái không khớp: tien-do.json không dùng được: luot phải là số nguyên không âm, đang là '8')
 [ĐẠT] tien-do.json trỏ tới bước không có  (mã thoát 3: DỪNG, trạng thái không khớp: điểm dừng 99 thiếu hoặc đã bị sửa)

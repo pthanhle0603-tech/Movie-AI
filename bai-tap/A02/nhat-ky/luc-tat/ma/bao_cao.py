@@ -1,9 +1,9 @@
 """Báo cáo ngắn về một tệp phụ đề."""
 
 
-from ma.thoi_gian import moc_srt
-
-_moc = moc_srt
+def _moc(giay):
+    ms = round(giay * 1000)
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
 def bao_cao(cau):

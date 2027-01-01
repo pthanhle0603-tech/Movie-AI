@@ -2,7 +2,7 @@
 import concurrent.futures as cf, contextlib, hashlib, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 import tach_lai as T
-from dong_vai import DienVien, KE
+from dong_vai import CHUNG, DienVien, KE
 from so_viec import HongTrangThai, SoViec, ghi_tron
 O = Path(__file__).resolve().parent; diem = []
 def dat(ten, dk, them=""): diem.append(bool(dk)); print(("[ĐẠT] " if dk else "[HỎNG] ") + ten + (f"  ({them})" if them else ""))
@@ -60,6 +60,11 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as goc:
     x = T.LapKeHoach(O / "du-an"); f = lambda b: x.goi("nop_ke_hoach", {"buoc": b}, 20)
     dat("kế hoạch thiếu một tệp: trả lại, nêu tệp cần", f(KE[:-1])[1] and "ma/bao_cao.py" in f(KE[:-1])[0]); dat("kế hoạch để tệp chung ở cuối: trả lại", f(KE[1:] + KE[:1])[1]); dat("kế hoạch đòi sửa bài thử: trả lại", f(KE + [{"tep": "thu/test_phu_de.py", "viec": "x"}])[1])
     dat("lúc lập kế hoạch không có tool sửa", {k["name"] for k in x.khai} == {"doc_tep", "nop_ke_hoach"} and x.goi("sua_tep", {"duong_dan": "ma/srt.py", "cu": "a", "moi": "b"}, 20)[1])
+    b = T.hanh_vi.do(O / "du-an"); d = g / "crlf"; shutil.copytree(O / "du-an", d); p = d / "ma/doc.py"; p.write_text(p.read_text(encoding="utf-8").replace('.replace("\\r\\n", "\\n")', ""), encoding="utf-8"); dat("bỏ mất phần đọc tệp kiểu Windows mà CI vẫn xanh: phép so hành vi bắt được", "Windows" in (T.hanh_vi.khac(b, T.hanh_vi.do(d), "ma/doc.py") or ""))
+    x = T.LapKeHoach(O / "du-an", lambda b: nhan.append(b)); nhan = []; x.goi("nop_ke_hoach", {"buoc": KE}, 20); r = x.goi("nop_ke_hoach", {"buoc": [*KE[:1], *reversed(KE[1:])]}, 20); dat("kế hoạch nhận rồi là ghi ngay, nộp bản thứ hai thì không đổi", nhan == [KE] and x.nop == KE and "đã chốt" in r[0])
+    def chung(ten, chu):
+        d = g / ten; shutil.copytree(O / "du-an", d); (d / T.CHUNG).write_text(chu, encoding="utf-8"); return T.LamBuoc(d, T.CHUNG, T.hanh_vi.do(O / "du-an"), O / "du-an").danh_gia(20)
+    ket = chung("ket", (O / "nhat-ky/ket-buoc-6/thoi_gian.py").read_text(encoding="utf-8")); dat("tệp chung của lần chạy thật bị kẹt ở bước 6: trả lại ngay ở bước 1, nói rõ thiếu hàm cho tệp nào", not ket[0] and "ma/doi.py" in ket[1] and "00:00:05:00" in ket[1]); dat("tệp chung có đủ hàm cho từng bản chép: nhận", chung("du", CHUNG)[0])
     d = g / "b"; shutil.copytree(O / "du-an", d); dat("đang ở bước srt thì không sửa được tệp vtt", T.LamBuoc(d, "ma/srt.py").goi("sua_tep", {"duong_dan": "ma/vtt.py", "cu": "WEBVTT", "moi": "x"}, 20)[1]); dat("import thiếu tên gói: lỗi chỉ ra cách viết đúng", "from ma.<tên tệp>" in T.LamBuoc(d, "ma/srt.py").goi("sua_tep", {"duong_dan": "ma/srt.py", "cu": "\ndef _moc", "moi": "\nfrom thoi_gian import ra_moc\ndef _moc"}, 20)[0]); dat("chưa gom mà báo xong: host không nhận", not T.LamBuoc(d, "ma/srt.py").danh_gia(20)[0])
     d = g / "gh"; d.mkdir(); im = lambda c: None; k = T.lam(d, DienVien(d / "goi.txt"), noi=im, tong={"token": 6000, "luot": 7}); td = json.loads((d / "tien-do.json").read_text(encoding="utf-8")); k2 = T.lam(d, DienVien(d / "goi.txt"), noi=im, tong={"token": 6000, "luot": 7}) if k == "gioi_han" else None
     dat("giới hạn chung cộng dồn qua các lần chạy: chạy lại không được cấp thêm", k == k2 == "gioi_han" and len(dem(d)) <= 7, f"{len(dem(d))} lần gọi")

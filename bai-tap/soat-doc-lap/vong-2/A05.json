@@ -1,0 +1,182 @@
+{
+ "bai": "A05",
+ "phien_soat": "f2abec04-af0e-44f7-982b-6d08fd8b9593",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T03:14:47+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A05/README.md",
+   "A05/KET-QUA.md",
+   "A05/ngu_canh.py",
+   "A05/viec.py",
+   "A05/do.py",
+   "A05/noi_tiep.py",
+   "A05/bang.py",
+   "A05/do_cap.py",
+   "A05/thu.py",
+   "A05/thu_pha.py",
+   "A05/test_an.py",
+   "A05/du-an-dung/ma/{soat,srt,ten_tep,chia,vtt,gio,bao_cao}.py",
+   "A05/quy-uoc/{toc-do-doc,ten-tep,chia-dong}.md",
+   "A05/nhat-ky/{cap.md,so-tay-mau.json,thu.txt,thu-pha.txt,noi-tiep.jsonl}",
+   "A05/nhat-ky/{do.jsonl,thu-truoc-khi-chot.jsonl} (chỉ trích bằng tìm kiếm)",
+   "A01/vong_lap.py",
+   "A01/mo_hinh.py",
+   "A01/xuong_ci.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Chỉ nạp nội dung khi cần, bỏ kết quả tool đã cũ",
+    "dat": "mot-phan",
+    "bang_chung": "Luồng chính làm được: lời hệ thống chỉ có mục lục, doc_quy_uoc nạp từng bản, kết quả cũ được thay bằng một dòng (ngu_canh.py:67-74). Lỗi: lệnh sửa hỏng bị ghi là 'xem trong tệp' (dòng 77), và bước cắt có thể để lại kết quả mồ côi (dòng 78)."
+   },
+   {
+    "tieu_chi": "Quyết định quan trọng nằm trong file, không chỉ trong hội thoại",
+    "dat": "mot-phan",
+    "bang_chung": "Host ghi lý do sửa và ghi_nho vào so-tay.json, nội dung đọc từ tệp. Nhưng phiên mở lại chưa có quyết định sửa thì lượt đầu không thấy sổ (ngu_canh.py:86), và vi_sao rỗng vẫn được nhận."
+   },
+   {
+    "tieu_chi": "Đề: bản ghi số token trước và sau khi dọn ngữ cảnh",
+    "dat": "mot-phan",
+    "bang_chung": "Có cap.md, cap.jsonl và KET-QUA.md. Số 'trước' bị cộng thêm quy ước lặp hai lần (do_cap.py:14,17). KET-QUA.md ghi mọi số là token vào, nhưng cột 'Token cả việc' gồm cả token ra."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A05/do_cap.py",
+    "dong": 17,
+    "loi": "Bản 'chưa dọn' có quy ước hai lần. Nó gửi HE+NAP_HET (đủ sáu bản) kèm hội thoại gốc của lần chạy đã dọn (mh.tin, dòng 14), trong đó còn nguyên các kết quả doc_quy_uoc chứa cả bản quy ước. Agent không dọn thật không có tool này (chính dòng 17 bỏ nó khỏi khai), nên không thể có các kết quả đó. Số 'trước' và phần trăm giảm 43%/39% bị đội lên.",
+    "tai_hien": "Lần chạy cách 'don' gọi doc_quy_uoc ten-tep và chia-dong (do.jsonl cho thấy các lần 'don' đều gọi). Từ lượt đó, yêu cầu 'trước' chứa hai bản này ở cả lời hệ thống lẫn tool_result. Đúng ra mỗi bản chỉ có một lần. Độ lớn chỉ là ước lượng, chưa đo: khoảng 850 token mỗi lượt, khoảng 25.000 trên 579.446, nên 43% còn khoảng 41%. Ngoài ra hội thoại 'trước' đi theo quỹ đạo của bản đã dọn, dài hơn (giữa 30 lượt so với 23).",
+    "cach_sua": "Trước khi đếm, thay nội dung tool_result của doc_quy_uoc trong bản 'trước' bằng một câu ngắn, hoặc bỏ cả cặp gọi và trả lời. Đo lại. Ghi rõ trong README là quỹ đạo lấy từ bản đã dọn."
+   },
+   {
+    "muc": "chan",
+    "tep": "A05/ngu_canh.py",
+    "dong": 86,
+    "loi": "Phiên mở lại không được xem sổ ở lượt đầu nếu sổ chỉ có ghi_nho mà chưa có quyết định sửa, vì điều kiện chỉ xét quyet_dinh. README nói 'Mỗi lượt đọc sổ lại từ đĩa', docstring nói lượt nào cũng gửi sổ.",
+    "tai_hien": "SoTay(tep, DE); so.them('ghi_nho','tốc độ 17'); tạo XuongNho mới; GonGang(...).soan([{'role':'user','content':'Làm tiếp'}]) trả nguyên tin, không có sổ. Đã xảy ra trong noi-tiep.jsonl dòng 2 (lan 2, có sổ): quyet_dinh=[] và ghi_nho có nội dung lúc ngắt. Nếu lượt 1 mô hình báo xong và CI xanh thì phiên kết thúc mà chưa hề thấy sổ.",
+    "cach_sua": "Ở lượt đầu, chèn sổ khi có quyet_dinh hoặc ghi_nho, hoặc khi sổ đã tồn tại từ trước phiên. Thêm ca thử cho sổ chỉ có ghi_nho."
+   },
+   {
+    "muc": "chan",
+    "tep": "A05/ngu_canh.py",
+    "dong": 78,
+    "loi": "Bước cắt giả định tin nhắn luôn đi theo cặp. Khi mô hình end_turn không kèm chữ và host không đạt, A01/vong_lap.py chỉ thêm một tin user (không có tin assistant), làm lệch cặp. Khi đó cắt để lại tool_result không có tool_use. README nói 'Lệnh gọi và kết quả của nó luôn đi cùng nhau'. Ca 3.000 hội thoại ngẫu nhiên chỉ sinh cặp đều nên không thấy.",
+    "tai_hien": "tin = [đề, (A doc, U kq)×3, U{text 'Host kiểm lại, chưa đạt'}, (A doc, U kq)×2], gọi don(tin, tran=100). tin[1:-6] bị xóa, còn [đề, KQ lần 3, U host, A4, KQ4, A5, KQ5]. 'KQ lần 3' mồ côi; Messages API sẽ từ chối. Haiku tạo được tình huống này khi ghi_chu rỗng (mo_hinh.py:39-40). Lần theo mã, chưa chạy.",
+    "cach_sua": "Chọn điểm cắt theo cấu trúc: phần giữ lại phải bắt đầu bằng tin assistant (lùi hoặc tiến mốc cho tới khi đúng), không đếm cứng 2*giu_luot. Thêm tin host lẻ vào bộ sinh ngẫu nhiên."
+   },
+   {
+    "muc": "chan",
+    "tep": "A05/README.md",
+    "dong": 5,
+    "loi": "README nói dự án bị làm hỏng 'tám chỗ' (viec.py:1 cũng vậy), nhưng danh sách HONG (viec.py:9-12) có 14 phép thay trong 6 tệp.",
+    "tai_hien": "Đếm HONG: srt.py 5, gio.py 1, vtt.py 2, soat.py 3, chia.py 1, ten_tep.py 2, tổng 14. Gộp theo lỗi logic thì tôi đếm được khoảng 11. Không cách đếm nào ra 8 rõ ràng.",
+    "cach_sua": "Ghi đúng số lỗi và nói rõ cách đếm."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A05/ngu_canh.py",
+    "dong": 77,
+    "loi": "Đoạn cu/moi của lệnh sua_tep bị thay bằng '[N ký tự, xem trong tệp]' cả khi lệnh đó HỎNG. Nội dung không hề nằm trong tệp, và mô hình mất đoạn mình vừa viết.",
+    "tai_hien": "Hội thoại: sua_tep(cu = 80 ký tự không khớp, moi = 80 ký tự) trả is_error, rồi doc_tep. don(tin) biến input lệnh hỏng thành '[80 ký tự, xem trong tệp]'. Đáng lẽ giữ nguyên, hoặc ghi là chưa được áp dụng. Lỗi soát mã (ma_khong_duoc_nhan) cũng vậy.",
+    "cach_sua": "Lấy tập tool_use_id có is_error và không rút gọn input của chúng. Với lệnh đã thành công, đoạn 'cu' cũng không còn trong tệp nên đổi câu chữ cho đúng."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A05/ngu_canh.py",
+    "dong": 35,
+    "loi": "vi_sao chỉ là required, không có minLength, nên chuỗi rỗng được nhận. README nói phải ghi lý do, thiếu là bị từ chối.",
+    "tai_hien": "sua_tep(duong_dan='ma/soat.py', cu='TOC_DO = 20', moi='TOC_DO = 17', vi_sao=''): tệp được sửa, sổ ghi {'tep':'ma/soat.py','vi_sao':''}. Đáng lẽ bị từ chối.",
+    "cach_sua": "Thêm minLength và pattern có ký tự không phải khoảng trắng cho vi_sao (và cho dieu của ghi_nho)."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A05/KET-QUA.md",
+    "dong": 3,
+    "loi": "'Mọi số là token vào thật' là sai với ba cột token cả việc: k['token'] = vào + ra, gồm cả các lần Claude Code tự gọi lại. Hai cột theo lượt lại chỉ tính lần gọi cuối. Câu này do bang.py:6 sinh ra.",
+    "tai_hien": "do.jsonl, 'khong-don' lần 5 (377.888, đúng số ở README): cộng vao_that các lượt được 332.235. Kể cả hai lượt goi_ngam=2 vẫn chỉ khoảng 345.000, phần còn lại là token ra. 'don' lần 3: tổng vao_that 240.322, token 307.031. Nếu so tổng vao_that (giá trị giữa 297.134 và 284.860) thì chỉ rẻ hơn khoảng 4%, không phải 6%.",
+    "cach_sua": "Ghi rõ cột này là token vào cộng ra, gồm lần gọi ngầm; hoặc thêm cột chỉ tính token vào. Sửa ở bang.py rồi sinh lại."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A05/README.md",
+    "dong": 70,
+    "loi": "Lệnh 'python do_cap.py' trong README không chạy được vì thiếu tham số số lần.",
+    "tai_hien": "Chạy 'python do_cap.py': int(sys.argv[1]) ở do_cap.py:27 ném IndexError. Đáng lẽ chạy đo cặp.",
+    "cach_sua": "Ghi 'python do_cap.py 2' như docstring. Nên thêm cả 'python do.py 5', lệnh sinh bảng năm lần chạy."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A05/do_cap.py",
+    "dong": 14,
+    "loi": "Ghép cặp bị lệch khi lần gọi chính hỏng: s.tho được thêm trước khi gọi, còn mh.nk chỉ được thêm khi gọi thành công. zip ở dòng 22 khi đó ghép 'trước' của lượt này với 'sau' của lượt khác.",
+    "tai_hien": "Cho s.mh.goi ném LoiGoi một lần ở lượt 3 (vòng lặp gọi lại): tho có N+1 phần tử, nk có N. Từ cặp thứ 3 trở đi lệch một lượt và cặp cuối bị bỏ. Hai lần chạy đã công bố không bị (34/34 và 29/29 cặp).",
+    "cach_sua": "Chỉ thêm vào tho sau khi s.mh.goi trả về thành công, hoặc ghép theo số lượt."
+   },
+   {
+    "muc": "nho",
+    "tep": "A05/ngu_canh.py",
+    "dong": 43,
+    "loi": "Nhãn log 'còn đúng với mã hiện tại' chỉ đếm sua_tep của agent. Tệp đổi từ bên ngoài (tình huống thu.py:57 có thử) thì nhãn vẫn khẳng định còn đúng.",
+    "tai_hien": "chay_ci, rồi ghi đè ma/gio.py từ ngoài, rồi soan(): bàn làm việc hiện nội dung mới (nếu tệp đang mở) nhưng log vẫn ghi 'còn đúng với mã hiện tại'. Đáng lẽ báo log đã cũ.",
+    "cach_sua": "Băm ma/ lúc chạy CI và so lại khi soạn bàn làm việc."
+   },
+   {
+    "muc": "nho",
+    "tep": "A05/ngu_canh.py",
+    "dong": 45,
+    "loi": "ghi_nho cắt còn 400 ký tự nhưng vẫn trả 'Đã ghi.'. Phần bị mất không ai biết (vi_sao cũng bị cắt ở 300, dòng 51).",
+    "tai_hien": "ghi_nho(dieu = 'x'*400 + ' tốc độ 17'): trả 'Đã ghi.', sổ không có '17'. Đáng lẽ báo lỗi quá dài.",
+    "cach_sua": "Từ chối khi quá dài (maxLength trong schema), hoặc báo đã cắt."
+   }
+  ],
+  "ket_luan": "Phần lõi chạy đúng ý: nạp quy ước khi cần, dọn kết quả cũ, host ghi quyết định vào tệp. Các số trong hai bảng README khớp nhật ký tôi đối chiếu (cặp 43%/39%, năm lần chạy, 3/3 so với 0/3, 4/4 bị dừng).\n\nCần sửa trước khi nộp:\n- Số \"trước khi dọn\" bị cộng quy ước hai lần.\n- Phiên mở lại có thể không thấy sổ ở lượt đầu.\n- Bước cắt có thể để lại kết quả mồ côi.\n- Con số \"tám chỗ\" không khớp mã.\n\nTôi không chạy được mã ở đây, nên các cách tái hiện là lần theo mã và nhật ký. Mức ảnh hưởng của lỗi đo cặp chỉ là ước lượng."
+ },
+ "tep_duoc_soat_sha256": {
+  "A05/bang.py": "d639251ea5ea03993b12a41acd0394c5d313722f6a1e6be475dd1181705aa6eb",
+  "A05/do.py": "be4e4d42bfdc95d5a755ed9babf9ba9a8b134b5740f16b3364cacee406042531",
+  "A05/do_cap.py": "3a9f8d374db700e72410c7be2e5be63971f1aa90571344e7333d8b23f9c904b6",
+  "A05/du-an-dung/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A05/du-an-dung/ma/bao_cao.py": "fb4482ca65c6bc75d9d3637bf93eac20b4ed97d16450a98c5dee1524bf9601f6",
+  "A05/du-an-dung/ma/chia.py": "1f158faab5a40edab63ec081513a503afb91f6ea2f8772f24cc3d6f61e4c5563",
+  "A05/du-an-dung/ma/gio.py": "f51c0760f5d3c4dc20b786e51680c471ae49d28f1e3e8db506ed1d25edddcc55",
+  "A05/du-an-dung/ma/soat.py": "8e88839b0b599db1b2a03fb5986a489569f29c98f720eb672ac8a3f114a3f9d3",
+  "A05/du-an-dung/ma/srt.py": "ac5bc11bb30c2f8447791c00e0449465bdcb2ae544f480890e8d72e34271aa7f",
+  "A05/du-an-dung/ma/ten_tep.py": "0b05570436378ac4dc00adafb75d6f8807d080b2262fde57755857153e0ff9e9",
+  "A05/du-an-dung/ma/vtt.py": "8dff6157727586ebefcc7547aff7a01625e62671f3eee904b22a74e16f8067b8",
+  "A05/du-an-dung/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A05/du-an-dung/thu/test_gio.py": "73876d547a94f7457ca7cf3d993904b2d8b60559dcc521060de36b99e466740f",
+  "A05/du-an-dung/thu/test_phu_de.py": "9d8ea94436e1c4ea188d160d1643dbdaef6dff26f534e117fa9349edd3085be9",
+  "A05/du-an-dung/thu/test_xuat.py": "41222d68300cd35a658bebc82e6e55121f113b51891a0ef30f3ded258f8af96b",
+  "A05/KET-QUA.md": "ae37e9ef85f7e4dc90a2ac965b6a61f4d6346ab615f37388feb1a8193048fc03",
+  "A05/ngu_canh.py": "c4a8a11c06e4af911206d89405587a08d460aaf63e76d5218a7f151c3e0dfc1b",
+  "A05/nhat-ky/cap.jsonl": "408fa5203e1d2702eeaae29f9cd4790c584c2a3dd5c6e09e30d2878134276ca2",
+  "A05/nhat-ky/cap.md": "6899cdf873029e95af15cf33cb396f1988e1086db2c4ba8ac42f7e4ec33bdb3f",
+  "A05/nhat-ky/do.jsonl": "3b60a141fb0995eec12d92b089301b2666651f4b06c3af9aea33ab58b682d361",
+  "A05/nhat-ky/noi-tiep.jsonl": "f275dbbcc8a4237b1f25e4e270d5201a2da5d597e8d7f243ad7c0725959b74b8",
+  "A05/nhat-ky/so-tay-mau.json": "98c23f44d7c0b1b438a63d6a5f19e147a29bcd2f362b9b49b06955374e1cdcdd",
+  "A05/nhat-ky/thu-pha.txt": "d12f065a20e959728af34b3b5d81dbfe93bd9b88e8a1e63ced233a7d9b0cb032",
+  "A05/nhat-ky/thu-truoc-khi-chot.jsonl": "68f652292d729f53215ea14e7096ee02f44e9274e0f76e39cf052f4df4b1f404",
+  "A05/nhat-ky/thu.txt": "b34d030c07f5627f8890d37412bd1e52eaccd7d607759ff7f2126972f82ee93a",
+  "A05/noi_tiep.py": "de00e25cee073c7612c19b7da5483dc23be8ef84fe5a760bb4564a9b14ff6163",
+  "A05/quy-uoc/am-thanh.md": "094ba4fc8f9f6b3e4146ff1a4e4d8d00d56f012c84157b5bc77a309e5b1ebc82",
+  "A05/quy-uoc/chia-dong.md": "4a1464518dff5b068172477f2e3a5d3b66eea0f5182ff23c6ab37131887bc711",
+  "A05/quy-uoc/giao-hang.md": "df89e17cea043c346b342d8fe2e37851609c03f6ff1e4ca374fb1799b2d2c3d4",
+  "A05/quy-uoc/mau-chu.md": "f46f52f4f7c507934abeb78a4c356420b7a207df84953ae35bc6dd3390c6c43f",
+  "A05/quy-uoc/ten-tep.md": "7c74d04cab35825c5f18d75cbe676e51db2f52276d9e5dbd6adeadbcf22b8de9",
+  "A05/quy-uoc/toc-do-doc.md": "dad0a937906907c2b24d26a516ad64ca52a29be84c65e7661e74b16559c5409f",
+  "A05/README.md": "c3afecd75f4ee9504aefd808d2c7db882e8862f67396efc89a413ad5ac0d513f",
+  "A05/test_an.py": "7637d441ea086ba8dada7833d58ab0b9d190d524b6515ced38fae7a432b27986",
+  "A05/thu.py": "12abb5341f98986435aa0d9939ccf72e53267c1be8504fd82ee7c5bd6554c48a",
+  "A05/thu_pha.py": "31941b16acbebe0478755b97585fe5ccaed35098fd1a9af1bc8b9184de7f64e2",
+  "A05/viec.py": "e65a23350ddcf99bf04e9f3b152d685df9037b9f9e186f136ff8954ee0b82e71"
+ }
+}

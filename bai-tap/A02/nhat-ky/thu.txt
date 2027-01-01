@@ -1,5 +1,5 @@
 --- 1. Chạy liền một mạch ---
-[ĐẠT] sáu bước xong, CI xanh, chỉ còn một tệp đổi giờ  (KIỂM CUỐI: CI XANH, tệp còn tự đổi giờ: ma/thoi_gian.py. Tổng 14 lượt, 2100 token, 1 lần chạy.)
+[ĐẠT] sáu bước xong, CI xanh, chỉ còn một tệp đổi giờ  (KIỂM CUỐI: CI XANH, tệp còn tự đổi giờ: ma/thoi_gian.py. 77 phép so với mã gốc: giống hết. Tổng 14 lượt, 2100 token, 1 lần chạy.)
 --- 2. Tắt hẳn ở từng thời điểm, rồi chạy tiếp ---
 [ĐẠT] có kế hoạch mà chưa ghi  (chạy tiếp từ bước 1, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
 [ĐẠT] vừa ghi kế hoạch  (chạy tiếp từ bước 1, không làm lại bước đã xong, mã cuối y hệt bản chạy liền)
@@ -26,10 +26,14 @@
 [ĐẠT] kế hoạch để tệp chung ở cuối: trả lại
 [ĐẠT] kế hoạch đòi sửa bài thử: trả lại
 [ĐẠT] lúc lập kế hoạch không có tool sửa
+[ĐẠT] bỏ mất phần đọc tệp kiểu Windows mà CI vẫn xanh: phép so hành vi bắt được
+[ĐẠT] kế hoạch nhận rồi là ghi ngay, nộp bản thứ hai thì không đổi
+[ĐẠT] tệp chung của lần chạy thật bị kẹt ở bước 6: trả lại ngay ở bước 1, nói rõ thiếu hàm cho tệp nào
+[ĐẠT] tệp chung có đủ hàm cho từng bản chép: nhận
 [ĐẠT] đang ở bước srt thì không sửa được tệp vtt
 [ĐẠT] import thiếu tên gói: lỗi chỉ ra cách viết đúng
 [ĐẠT] chưa gom mà báo xong: host không nhận
 [ĐẠT] giới hạn chung cộng dồn qua các lần chạy: chạy lại không được cấp thêm  (7 lần gọi)
 [ĐẠT] tăng giới hạn thì làm tiếp tới xong
 
-29/29 đạt
+33/33 đạt

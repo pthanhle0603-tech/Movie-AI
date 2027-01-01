@@ -1,9 +1,6 @@
 """Xuất phụ đề .vtt cho web. Mốc giờ dùng dấu chấm, không dùng dấu phẩy."""
 
-
-from ma.thoi_gian import moc_vtt
-
-_moc = moc_vtt
+from ma.thoi_gian import moc_vtt as _moc
 
 
 def xuat(cau):

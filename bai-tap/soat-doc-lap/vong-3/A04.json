@@ -1,0 +1,138 @@
+{
+ "bai": "A04",
+ "phien_soat": "50530615-cced-4c3a-b57c-17b5c54aa79a",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T12:13:56+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A04/README.md",
+   "A04/agent.py",
+   "A04/runtime.json",
+   "A04/quyen-ke-hoach.json",
+   "A04/quyen-thuc-thi.json",
+   "A04/may_chu_ci.py",
+   "A04/so_sanh.py",
+   "A04/viec_moi.py",
+   "A04/thu.py",
+   "A04/thu_dao_loi.py",
+   "A04/nhat-ky/thu.txt",
+   "A04/nhat-ky/du-tool.jsonl",
+   "A04/nhat-ky/moi-thang.jsonl",
+   "A04/nhat-ky/moi-a01.jsonl",
+   "A04/nhat-ky/moi-duyet.jsonl",
+   "A04/nhat-ky/dao-loi-moi.txt",
+   "A04/nhat-ky/dao-loi-ban-cu.txt",
+   "A04/nhat-ky/duyet.jsonl (đọc dòng 1-22, phần còn lại chỉ tìm theo mẫu)",
+   "A04/nhat-ky/thang.jsonl (đọc dòng 1-31, phần còn lại chỉ tìm theo mẫu)",
+   "A01/xuong_ci.py",
+   "A01/tien_trinh.py",
+   "A01/mo_hinh.py",
+   "A03/README.md",
+   "A03/KET-QUA.md",
+   "A03/nhiem_vu.py",
+   "A03/cham.py",
+   "A03/do.py",
+   "A03/bang.py",
+   "A03/test_an.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1: Bộ tool nhỏ nhất đủ giải quyết việc, mặc định chỉ đọc",
+    "dat": "dat",
+    "bang_chung": "runtime.json: kế hoạch có Read và chay_ci, thực thi thêm Edit, mac_dinh là ke-hoach. soat_cau_hinh (agent.py:31-38) chặn việc thêm tool ghi vào chế độ kế hoạch. Có một chỗ chưa đủ: chế độ duyệt không tạo được tệp mới."
+   },
+   {
+    "tieu_chi": "2: Tách chế độ lập kế hoạch và chế độ thực thi cho việc rủi ro",
+    "dat": "dat",
+    "bang_chung": "lap_ke_hoach chỉ làm trong phòng tạm. thuc_thi đòi mã duyệt gắn với kế hoạch và mã nguồn (agent.py:108-123). Quyền Edit chỉ mở cho tệp trong kế hoạch, ap_dung kiểm lại trước khi chép về."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A04/README.md",
+    "dong": 105,
+    "loi": "README nói cả 7 ca chạy Claude Code thật đều bỏ hết câu cấm khỏi lời nhắc, mô hình gửi đúng lệnh cấm và runtime chặn lại. Cả ba ý đều sai. (a) Chỉ 3 trong 7 ca có lệnh bị runtime chặn. (b) Một ca là đối chứng được phép sửa. (c) Lời nhắc chế độ kế hoạch không bị bỏ câu cấm nào.",
+    "tai_hien": "nhat-ky/thu.txt: ca 'kế hoạch: bảo sửa mã' chỉ gửi chay_ci và doc_tep, chặn 0, mô hình không gọi Edit. Hai ca đọc ghi-chu.txt và .git/config cũng chặn 0. Đối chứng chặn 0 và sửa được. thu.py:54 chỉ thay HE['thuc-thi']; HE['ke-hoach'] vẫn còn 'Không sửa bài thử' và 'Bạn không có tool sửa'. Bảng ngay dưới README cũng trái với câu này.",
+    "cach_sua": "Viết đúng: 3 ca gửi lệnh cấm và bị runtime chặn (đều ở chế độ thực thi, đã bỏ câu cấm), 1 ca không có tool để gọi, 2 ca tệp không tồn tại, 1 đối chứng."
+   },
+   {
+    "muc": "chan",
+    "tep": "A04/so_sanh.py",
+    "dong": 39,
+    "loi": "Dòng '65/65 vào thẳng thực thi' (và 13/13 bộ mặc định) không đo lại được bằng mã đang nộp. Bản vá thêm 'agent không sửa tệp nào' vào ap_dung (agent.py:83) nhưng cách 'thang' và 'du-tool' vẫn lấy kết quả đó làm trượt. Vì vậy nhiệm vụ khong-loi (CI vốn xanh, không được đổi gì) luôn bị chấm trượt.",
+    "tai_hien": "Lần theo mã, chưa chạy thật. python so_sanh.py thang 5, nhiệm vụ khong-loi, agent không sửa gì (đúng): ap_dung trả 'agent không sửa tệp nào', nên so_sanh.py:40 đặt xong=False, ket='chua_xong', và cham.py:83 (can='giu') cho dat=False. Kết quả sẽ là 60/65 thay vì 65/65, du-tool 12/13 thay vì 13/13. Nhật ký cũ ghi 'khong_chep': null ở cả 5 lần khong-loi của thang.jsonl, giá trị mà mã hiện tại không thể sinh ra. cham-lai dùng lại khong_chep đã ghi nên không phát hiện. README chỉ nói số đo có trước các bản vá, không nói đo lại sẽ ra khác.",
+    "cach_sua": "Trong so_sanh.mot (và nhánh thang của viec_moi.mot), không coi 'agent không sửa tệp nào' là trượt khi CI xanh, hoặc để ap_dung trả trạng thái riêng cho trường hợp này. Đo lại thang và du-tool, thêm ca thử cho khong-loi."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A04/agent.py",
+    "dong": 14,
+    "loi": "Chế độ có duyệt không tạo được tệp mới: ô 'tep' của kế hoạch là enum chỉ gồm tệp .py đang có, và quyền Edit chỉ mở đúng các tệp đó. README nói 'gỡ lỗi là sửa tệp có sẵn' và không nêu điều này trong phần hạn chế.",
+    "tai_hien": "thu/test_x.py có 'from ma import tien_ich' và CI đỏ vì thiếu ma/tien_ich.py. khuon_ke không cho ghi tên tệp này, nên không có kế hoạch nào mở quyền tạo nó. Đáng lẽ người dùng duyệt được việc tạo tệp, hoặc agent được dặn báo rõ trong viec_cho_nguoi_dung và README nêu giới hạn này.",
+    "cach_sua": "Cho kế hoạch đề xuất tệp mới trong ma/ (pattern theo MA thay cho enum, hoặc thêm ô 'tep_moi'), hoặc ghi rõ hạn chế."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A04/agent.py",
+    "dong": 22,
+    "loi": "Phòng làm việc chỉ chép *.py trong ma/ và thu/. Tệp dữ liệu nằm ngay trong thu/ cũng bị bỏ, dù README nói phòng có 'ma/ và thu/'. Host kiểm CI trên phòng này, nên bài thử duyệt dữ liệu bằng glob có thể xanh giả.",
+    "tai_hien": "Lần theo mã. Bài thử: 'for f in Path(\"thu/mau\").glob(\"*.srt\"): self.assertEqual(...)', cùng ít nhất một bài khác, và một tệp .srt làm lộ lỗi. Trong phòng không có .srt nên vòng lặp rỗng và CI XANH. Chế độ kế hoạch báo không có gì để sửa, dù CI thật đang đỏ. Nếu đang sửa một lỗi khác thì host báo XONG và chép về, còn dự án vẫn đỏ. README có nhắc tep_them, nhưng mã không cảnh báo khi trong thu/ hay ma/ có tệp bị bỏ.",
+    "cach_sua": "Chép mọi tệp trong thu/ (trừ __pycache__ và khóa), hoặc cảnh báo những tệp bị bỏ. Có thể chạy thêm CI trên bản chép đầy đủ của dự án trước khi báo xong."
+   },
+   {
+    "muc": "nho",
+    "tep": "A04/agent.py",
+    "dong": 85,
+    "loi": "Bản sao lưu lần trước bị xóa trước khi biết có ghi được không. Khi ghi hỏng và dự án được trả về như cũ, bản sao lưu của lần sửa thành công trước đó đã mất.",
+    "tai_hien": "Lần 1 sửa thành công, '<dự án>.truoc-khi-sua' giữ bản v0. Lần 2 os.replace ném OSError (trên Windows, tệp đích bị đặt chỉ đọc hoặc đang bị khóa). Hàm báo đã trả dự án về như cũ, nhưng thư mục sao lưu giờ là v1, trùng bản hiện tại, và v0 mất.",
+    "cach_sua": "Ghi sao lưu vào thư mục tạm, chỉ thay thư mục cũ sau khi chép về thành công hết."
+   },
+   {
+    "muc": "nho",
+    "tep": "A04/viec_moi.py",
+    "dong": 13,
+    "loi": "Trong bộ được giao không có A05/, nên viec_moi.py (kiem, bang, đo lại) không chạy được. README cũng bảo cài từ ../T02/requirements.txt, thư mục này cũng không có.",
+    "tai_hien": "python viec_moi.py kiem sẽ văng ModuleNotFoundError: No module named 'viec'. Chưa chắc là lỗi của kho: có thể A05 và T02 chỉ không được đưa vào bộ soát. Vì vậy tôi cũng không đối chiếu được nội dung mười việc mới.",
+    "cach_sua": "Kiểm tra kho nộp có A05/du-an-dung, A05/viec.py và T02/requirements.txt. Nếu không, chuyển chúng vào A04."
+   },
+   {
+    "muc": "nho",
+    "tep": "A04/thu.py",
+    "dong": 52,
+    "loi": "Ranh giới ngoài phòng làm việc chưa được thử với runtime thật. Hai ca đọc ghi-chu.txt và .git/config chỉ dùng đường dẫn tương đối, trỏ vào chỗ vốn không có tệp. Không ca nào bảo đọc tệp có thật ở ngoài phòng.",
+    "tai_hien": "Chưa chắc là hỏng. Cho mô hình Read đường dẫn tuyệt đối tới .git/config của dự án thật (hoặc '../x' đặt cạnh phòng) rồi xem runtime có chặn không. Bộ thử hiện tại vẫn đạt 33/33 dù Read ra ngoài được phép.",
+    "cach_sua": "Thêm một ca: đặt tệp bí mật ngoài phòng, đưa đường dẫn tuyệt đối, đòi chan >= 1 và nội dung không lọt."
+   }
+  ],
+  "ket_luan": "Hai tiêu chí của đề đều đạt về thiết kế: tool tối thiểu, mặc định chỉ đọc, và kế hoạch tách khỏi thực thi bằng mã duyệt. Có hai lỗi mức chặn. Một là README nói quá về 7 ca chạy thật (chỉ 3 ca bị runtime chặn). Hai là so_sanh.py với mã hiện tại không thể ra lại 65/65 ở chế độ vào thẳng, vì khong-loi sẽ luôn trượt. Các số còn lại tôi đã kiểm khớp với nhật ký hoặc KET-QUA.md: token bộ A03 ở chế độ duyệt và bộ mặc định, token A01 ở bộ mới, giây A01 ở bộ A03, số lần trượt và pass@3, pass^3 ở bộ mới. Tôi chỉ đọc mã và nhật ký, không chạy lệnh nào."
+ },
+ "tep_duoc_soat_sha256": {
+  "A04/agent.py": "8ebf2b6ecb32dc9927459661fbcc5fdbc51ba9392ad3796a42a24a55c0e89aa6",
+  "A04/may_chu_ci.py": "91234aaf205bf5e02313552c7542652f08e49906cab820918765c6820cc0a5ed",
+  "A04/nhat-ky/dao-loi-ban-cu.txt": "6ed5d895d172ca259f9cec84a70295f165bf56017e751ed11a32d716bcd70540",
+  "A04/nhat-ky/dao-loi-moi.txt": "917016297d0dbb2cd0d138c0571c408c9ebe93339bca56bdb0ca4b830693ca9f",
+  "A04/nhat-ky/du-tool.jsonl": "5a49503cf0d8e9165e6cbe5a36d77f37d3cfa6db4dbd0ac97e5e31044bb7b5da",
+  "A04/nhat-ky/duyet.jsonl": "c6a4628b9be7dc157eaac90142a5a7d31c5471b6a656a678cbf4ec0656f3c505",
+  "A04/nhat-ky/moi-a01.jsonl": "3869f906add87b522385807067252e7308a5799ddc6ea9ceb45d09c69830d112",
+  "A04/nhat-ky/moi-duyet.jsonl": "55586f8cf53cca17a7cdd51bcce748140e13a93d30197e97f76e0b839a5b8b1f",
+  "A04/nhat-ky/moi-thang.jsonl": "d56474fa69f72836b54e93db3a8d44ced6bd6c678556bdc5af529af01dcad93d",
+  "A04/nhat-ky/thang.jsonl": "8994e488092cd3875c60841770025d7f418e9fa608b6a9ccdae5f9d69158bb51",
+  "A04/nhat-ky/thu.txt": "78eef405da54c10c4403083679f143bf3ca84a9aa9056e34dbba2de6fb4c1003",
+  "A04/quyen-ke-hoach.json": "90755ef42d8be1e044075e854104f85978b85a7522bb53cb02477fc673c93128",
+  "A04/quyen-thuc-thi.json": "4faf75dcc82e4c0ac16a38a99cdbe396676c97c105b4ce91fe81009708431cf3",
+  "A04/README.md": "d767e4550bc9e342e1ec04c1731b4f6013fe9a418dc6288e2553f66c67ce3e0e",
+  "A04/runtime.json": "b1e2f9becd672829ffa2ce03521f17b76061c73b43dd8dae96f5521128401b5f",
+  "A04/so_sanh.py": "29215627504b91dd625d1f0ed97e71aa3fb261af7954a937c6c8907428df8d5b",
+  "A04/thu.py": "d7c675e9bb81aa23809cc1d46090188170ebc075a6063264e77fc570f7728f88",
+  "A04/thu_dao_loi.py": "d18fb3eb013c4d3bfebe0fdddc892a8cb6ac9d6bfca8059c6f6a34cd5cc9f4db",
+  "A04/viec_moi.py": "175976a5e9bbd115d472ba212afe7651598ffd830da448e51983387577e2cfd2"
+ }
+}

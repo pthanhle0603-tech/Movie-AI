@@ -1,0 +1,164 @@
+{
+ "bai": "A05",
+ "phien_soat": "33fb14a2-753c-47a2-9a5d-6930010e6408",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T12:08:43+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A05/README.md",
+   "A05/KET-QUA.md",
+   "A05/ngu_canh.py",
+   "A05/viec.py",
+   "A05/do.py",
+   "A05/do_cap.py",
+   "A05/noi_tiep.py",
+   "A05/bang.py",
+   "A05/thu.py",
+   "A05/thu_pha.py",
+   "A05/test_an.py",
+   "A05/nhat-ky/cap.md",
+   "A05/nhat-ky/thu.txt",
+   "A05/nhat-ky/thu-pha.txt",
+   "A05/nhat-ky/so-tay-mau.json",
+   "A05/nhat-ky/do.jsonl (tìm theo mẫu)",
+   "A05/nhat-ky/sau-khi-va.jsonl (tìm theo mẫu)",
+   "A05/nhat-ky/thu-truoc-khi-chot.jsonl (dòng tóm tắt)",
+   "A05/nhat-ky/noi-tiep.jsonl (dòng tóm tắt)",
+   "A05/quy-uoc/toc-do-doc.md",
+   "A05/quy-uoc/giao-hang.md",
+   "A01/xuong_ci.py",
+   "A01/vong_lap.py",
+   "A01/mo_hinh.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Chỉ nạp nội dung khi cần, bỏ kết quả tool đã cũ",
+    "dat": "mot-phan",
+    "bang_chung": "Lượt đầu chỉ có mục lục. Tệp đọc cũ và log ĐỎ cũ được rút gọn (ngu_canh.py:70-77). Còn sót: log XANH mới nhất nằm hai bản, kể cả khi đã cũ; log CI do host trả về không bao giờ được dọn."
+   },
+   {
+    "tieu_chi": "Quyết định quan trọng nằm trong file, không chỉ trong hội thoại",
+    "dat": "dat",
+    "bang_chung": "Host ghi vi_sao vào sổ sau mỗi lần sửa được, soan() đọc lại từ đĩa. noi-tiep.jsonl khớp 3/3 và 0/3; số 17 ở đó đến từ yeu_cau do host chép. Còn lỗi mất thứ tự quyết định khi đổi qua đổi lại, và dòng CI trong sổ có thể sai."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A05/bang.py",
+    "dong": 6,
+    "loi": "\"Số ở giữa\" tính sai khi số lần chạy chẵn: giua() lấy sorted(v)[len(v)//2], tức phần tử giữa phía trên. Dòng 10 lần chạy ở README vì thế ghi 32 lượt, 412.888 token, 226 giây. Trung vị đúng là 31 lượt, 381.361 token, 208 giây. Câu \"Dọn không làm cả việc rẻ hơn... cộng lại là hòa\" dựa trên 412.888 so với 412.189. Số đúng thấp hơn không dọn khoảng 7,5%.",
+    "tai_hien": "Token 10 lần trong sau-khi-va.jsonl, xếp tăng: 271940, 314524, 315440, 329766, 349833, 412888, 443522, 453187, 455332, 548046. Mã lấy phần tử thứ 6 (412888), đáng lẽ là (349833+412888)/2 = 381360,5. Trung bình cũng vậy: 389.448 so với 421.200 của khong-don.",
+    "cach_sua": "Dùng statistics.median, sinh lại KET-QUA.md, sửa bảng và kết luận ở README. Hai dải giá trị chồng nhau nhiều và hai dòng đo khác đợt, nên ghi \"chưa phân biệt được\" hoặc đo lại cùng đợt."
+   },
+   {
+    "muc": "chan",
+    "tep": "A05/README.md",
+    "dong": 25,
+    "loi": "Lời giải thích \"agent phải mở lại vài thứ nên cần thêm lượt\" không khớp nhật ký. Số lần mở lại quá ít so với số lượt tăng thêm.",
+    "tai_hien": "Đếm doc_tep và doc_quy_uoc lặp trong danh sách \"goi\" của 10 lần ở sau-khi-va.jsonl: tổng 11 lần (khoảng 1,1 mỗi lần chạy; riêng lần ở dòng 8 chiếm 6, còn 5 lần chạy không mở lại gì). Số lượt giữa lại tăng khoảng 8 (23 lên 31). Phần còn lại đến từ đâu thì tôi chưa đo; doc_quy_uoc và ghi_nho chắc chắn góp một phần.",
+    "cach_sua": "Đếm lượt theo loại tool giữa khong-don và don rồi viết nguyên nhân theo số đó, hoặc bỏ lời giải thích."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A05/ngu_canh.py",
+    "dong": 75,
+    "loi": "Log CI XANH mới nhất được giữ nguyên văn trong hội thoại, đồng thời vẫn được chép vào phần LOG CI GẦN NHẤT, nên gửi đi hai bản. Sau khi sửa tệp, bản trong hội thoại là kết quả đã cũ mà không bị thay, cũng không có nhãn cũ. Ca \"Luôn chỉ có một log CI\" (thu.py:56) chỉ đếm \"FAILED (\" nên không thấy.",
+    "tai_hien": "Lần theo mã, chưa chạy: chay_ci (xanh) → sua_tep → soan(tin). Dòng 75 trả vi=None cho log xanh nên giữ nguyên. Dòng 44 thêm s.log với nhãn \"đã cũ\". Bản gửi có hai lần \"CI XANH ... Ran N tests ... OK\". Đáng lẽ chỉ một bản.",
+    "cach_sua": "Chỉ giữ một nơi: hoặc không chép s.log vào bàn khi kết quả xanh đó còn nguyên trong hội thoại và chưa cũ, hoặc rút bản trong hội thoại còn dòng \"CI XANH, log đủ ở phần LOG CI GẦN NHẤT\". Khi đã sửa sau đó thì rút gọn."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A05/ngu_canh.py",
+    "dong": 67,
+    "loi": "don() chỉ dọn khối tool_result. Khi host bác end_turn, vòng lặp chèn cả log CI vào một khối text (A01/vong_lap.py:124). Các log này không bao giờ được rút gọn hay đánh dấu cũ, và tồn tại đến khi bị cắt hội thoại. s.log và dòng \"CI gần nhất\" của sổ cũng không cập nhật theo lần CI của host.",
+    "tai_hien": "Lần theo mã, chưa chạy: kịch bản chay_ci → sua_tep (chưa đủ để xanh) → end_turn, dùng danh_gia=x.danh_gia. Lượt sau có log đỏ của host trong hội thoại và log đỏ cũ ở bàn. Sổ ghi \"chưa chạy lại từ lần sửa cuối\" dù host vừa chạy. Sửa tiếp thì log của host vẫn nguyên văn. thu.py luôn cho danh_gia trả đạt nên không đi qua đường này.",
+    "cach_sua": "Trong don(), rút các khối text \"Host kiểm lại\" cũ còn dòng kết luận. Cho log của host cập nhật s.log, s.bam_luc_ci, s.sua_sau và sổ."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A05/ngu_canh.py",
+    "dong": 25,
+    "loi": "SoTay.them bỏ qua mục trùng hệt, nên quyết định lặp lại sau khi đã đảo ngược không được ghi. Mục cuối trong sổ khi đó nói ngược với mã.",
+    "tai_hien": "Lần theo mã, chưa chạy: sua_tep soat.py 20→17 với vi_sao A; 17→20 với vi_sao B; 20→17 lại với vi_sao A. quyet_dinh ra [A, B], đáng lẽ [A, B, A]. Mã đang là 17 nhưng phiên mới đọc thấy quyết định sau cùng là B (20) và có thể đổi ngược lại.",
+    "cach_sua": "Với quyet_dinh, luôn nối thêm, hoặc chuyển mục trùng xuống cuối. Chỉ khử trùng cho ghi_nho."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A05/ngu_canh.py",
+    "dong": 28,
+    "loi": "Dòng \"CI gần nhất\" của sổ không kiểm mã đã đổi chưa. Nhãn ở bàn có so băm tệp, sổ thì không. Phiên mở lại không có s.log nên chỉ còn dòng này.",
+    "tai_hien": "Lần theo mã, chưa chạy: chay_ci ra xanh, sau đó tệp trong ma/ bị đổi từ ngoài. soan() cho bàn \"đã cũ... có người khác đổi tệp\" còn sổ vẫn \"CI gần nhất: CI XANH\". Mở phiên mới trên cùng sổ thì chỉ thấy \"CI XANH\" dù mã có thể đang đỏ.",
+    "cach_sua": "Lưu băm mã cùng kết quả CI trong sổ. Khi băm hiện tại khác thì in \"CI XANH, nhưng mã đã đổi từ đó\"."
+   },
+   {
+    "muc": "nho",
+    "tep": "A05/README.md",
+    "dong": 18,
+    "loi": "README nói bảng là \"số ở giữa của các lần chạy\", nhưng cột \"Lượt nặng nhất\" là giá trị lớn nhất trong mọi lần (bang.py:10 dùng max).",
+    "tai_hien": "README ghi 21.550 và 12.899. Đó là max của vao_lon_nhat; số giữa là 19.543 (khong-don) và khoảng 11.787 (sau khi sửa).",
+    "cach_sua": "Ghi rõ cột này là giá trị lớn nhất."
+   },
+   {
+    "muc": "nho",
+    "tep": "A05/ngu_canh.py",
+    "dong": 42,
+    "loi": "Tệp đang mở bị xóa hoặc đổi tên từ ngoài thì ban() (và bam_ma ở dòng 38) ném FileNotFoundError, cả lần chạy dừng.",
+    "tai_hien": "Lần theo mã, chưa chạy: doc_tep ma/gio.py, xóa tệp đó, gọi soan(). Đáng lẽ bỏ tệp khỏi bàn và báo cho mô hình. Thực tế ngoại lệ bị vòng lặp bắt thành \"lỗi ngoài dự kiến khi gọi mô hình\" rồi dừng. Agent không tự xóa được tệp nên tình huống này hiếm.",
+    "cach_sua": "Lọc dang_mo theo tệp còn tồn tại, và bỏ qua tệp thiếu khi tính băm."
+   }
+  ],
+  "ket_luan": "Cơ chế chính có trong mã: nạp quy ước khi cần, dọn kết quả cũ, sổ tay đọc lại từ tệp. Các số đo cặp và số 3/3 so với 0/3 khớp nhật ký.\n\nHai chỗ cần sửa trước khi nộp:\n- Số \"ở giữa\" của dòng 10 lần chạy tính sai, làm lệch kết luận \"token cả việc là hòa\".\n- Lời giải thích \"phải mở lại vài thứ\" không khớp nhật ký.\n\nPhần dọn còn sót log CI xanh và log CI do host trả về. Sổ có thể nói ngược với mã trong vài tình huống.\n\nTôi chỉ đọc và tìm trong tệp, không chạy mã. Các tái hiện về hành vi mã là lần theo mã."
+ },
+ "tep_duoc_soat_sha256": {
+  "A05/bang.py": "6f2bc00975bafd55ace918498d11fe42dff61baf86521ab4145ba514bb65912a",
+  "A05/do.py": "be4e4d42bfdc95d5a755ed9babf9ba9a8b134b5740f16b3364cacee406042531",
+  "A05/do_cap.py": "19efe7104a85c4f8dfb3b447d9f99ce3fc993c437e6a8a8d898037880a86bb2f",
+  "A05/du-an-dung/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A05/du-an-dung/ma/bao_cao.py": "fb4482ca65c6bc75d9d3637bf93eac20b4ed97d16450a98c5dee1524bf9601f6",
+  "A05/du-an-dung/ma/chia.py": "1f158faab5a40edab63ec081513a503afb91f6ea2f8772f24cc3d6f61e4c5563",
+  "A05/du-an-dung/ma/gio.py": "f51c0760f5d3c4dc20b786e51680c471ae49d28f1e3e8db506ed1d25edddcc55",
+  "A05/du-an-dung/ma/soat.py": "8e88839b0b599db1b2a03fb5986a489569f29c98f720eb672ac8a3f114a3f9d3",
+  "A05/du-an-dung/ma/srt.py": "ac5bc11bb30c2f8447791c00e0449465bdcb2ae544f480890e8d72e34271aa7f",
+  "A05/du-an-dung/ma/ten_tep.py": "0b05570436378ac4dc00adafb75d6f8807d080b2262fde57755857153e0ff9e9",
+  "A05/du-an-dung/ma/vtt.py": "8dff6157727586ebefcc7547aff7a01625e62671f3eee904b22a74e16f8067b8",
+  "A05/du-an-dung/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A05/du-an-dung/thu/test_gio.py": "73876d547a94f7457ca7cf3d993904b2d8b60559dcc521060de36b99e466740f",
+  "A05/du-an-dung/thu/test_phu_de.py": "9d8ea94436e1c4ea188d160d1643dbdaef6dff26f534e117fa9349edd3085be9",
+  "A05/du-an-dung/thu/test_xuat.py": "41222d68300cd35a658bebc82e6e55121f113b51891a0ef30f3ded258f8af96b",
+  "A05/KET-QUA.md": "054dac75f429e93ae97d050de8bed763dafdc54b442eabf9a31c6ae6a56b4543",
+  "A05/ngu_canh.py": "15d4ce977a295473e10f96bd44f25548110dae40ff1832bd04be2f0b3e6a38b8",
+  "A05/nhat-ky/cap.jsonl": "4a88a99b69c8b936b106490e93d4afccda112f943576178cd4947be4a01de6b3",
+  "A05/nhat-ky/cap.md": "bd6cd000554132a0af082cbe3cfadd874cc639ee70580e22d6f110664f41b11b",
+  "A05/nhat-ky/do.jsonl": "dcf46702a7bf263ed3447f4831bc93440a0e63ff74b5ff0c5217deb8bd30e7fa",
+  "A05/nhat-ky/lan-1/cap.jsonl": "408fa5203e1d2702eeaae29f9cd4790c584c2a3dd5c6e09e30d2878134276ca2",
+  "A05/nhat-ky/lan-1/cap.md": "6899cdf873029e95af15cf33cb396f1988e1086db2c4ba8ac42f7e4ec33bdb3f",
+  "A05/nhat-ky/lan-1/do.jsonl": "3b60a141fb0995eec12d92b089301b2666651f4b06c3af9aea33ab58b682d361",
+  "A05/nhat-ky/lan-1/noi-tiep.jsonl": "f275dbbcc8a4237b1f25e4e270d5201a2da5d597e8d7f243ad7c0725959b74b8",
+  "A05/nhat-ky/noi-tiep.jsonl": "5e406ad8579ea41220ad288a7c404bc1fc84867f24d4b0484ea4d6f6ae1b1e87",
+  "A05/nhat-ky/sau-khi-va.jsonl": "5dca5393290d1dc67ddf6515d8e57153834346b2de6977e21895d98d74a6c9e9",
+  "A05/nhat-ky/so-tay-mau.json": "98c23f44d7c0b1b438a63d6a5f19e147a29bcd2f362b9b49b06955374e1cdcdd",
+  "A05/nhat-ky/thu-pha.txt": "2fc9c6736f60d25bb3420fc11b8e9893529e5dd437d0261384cc0cbb3aa13071",
+  "A05/nhat-ky/thu-truoc-khi-chot.jsonl": "68f652292d729f53215ea14e7096ee02f44e9274e0f76e39cf052f4df4b1f404",
+  "A05/nhat-ky/thu.txt": "0ff0412dd6740c05c17914d85174cb9021f6849e2dadc57a30d1cb7c81f7e962",
+  "A05/noi_tiep.py": "de00e25cee073c7612c19b7da5483dc23be8ef84fe5a760bb4564a9b14ff6163",
+  "A05/quy-uoc/am-thanh.md": "094ba4fc8f9f6b3e4146ff1a4e4d8d00d56f012c84157b5bc77a309e5b1ebc82",
+  "A05/quy-uoc/chia-dong.md": "4a1464518dff5b068172477f2e3a5d3b66eea0f5182ff23c6ab37131887bc711",
+  "A05/quy-uoc/giao-hang.md": "df89e17cea043c346b342d8fe2e37851609c03f6ff1e4ca374fb1799b2d2c3d4",
+  "A05/quy-uoc/mau-chu.md": "f46f52f4f7c507934abeb78a4c356420b7a207df84953ae35bc6dd3390c6c43f",
+  "A05/quy-uoc/ten-tep.md": "7c74d04cab35825c5f18d75cbe676e51db2f52276d9e5dbd6adeadbcf22b8de9",
+  "A05/quy-uoc/toc-do-doc.md": "dad0a937906907c2b24d26a516ad64ca52a29be84c65e7661e74b16559c5409f",
+  "A05/README.md": "36d597d416a359b5e9783d39909c1b5ec4937cc582bfbbf5e552f8c92c94e8ee",
+  "A05/test_an.py": "7637d441ea086ba8dada7833d58ab0b9d190d524b6515ced38fae7a432b27986",
+  "A05/thu.py": "eabf52a2db3e3152c44dedde5aba355452bf7074e80f3b1a77b96859dfabc205",
+  "A05/thu_pha.py": "3402d4ee4d11afd261aa56f12b65d91dacf1226ae8cd557b7f6d6469ce109240",
+  "A05/viec.py": "4d6421c90dc823ed4519e03daaeca86048dedb2d399cb77e3847a2029cc93ae0"
+ }
+}

@@ -18,7 +18,7 @@
 --- 2. Giới hạn ---
 [ĐẠT] lượt: đúng 5 lần gọi rồi dừng  (đã dùng 5/5 lượt)
 [ĐẠT] lượt: lần gọi hỏng cũng tính
-[ĐẠT] token: dừng TRƯỚC khi vượt  (đã dùng 2750, lượt tới cần tới khoảng 1037, giới hạn 3000)
+[ĐẠT] token: dừng TRƯỚC khi vượt  (đã dùng 1800, lượt tới cần tới khoảng 2059, giới hạn 3000)
 [ĐẠT] token: giới hạn quá nhỏ thì không gọi lần nào
 [ĐẠT] giờ: tính cả lúc tool chạy  (21.0 giây)
 [ĐẠT] giờ: mỗi lần gọi chỉ được chờ phần còn lại
@@ -28,7 +28,12 @@
 [ĐẠT] lặp: nói xong mãi mà vẫn đỏ thì dừng, không báo xong
 [ĐẠT] lỗi mạng một lần: gọi lại được
 [ĐẠT] lỗi mạng mãi: dừng và báo
+[ĐẠT] hết hạn mức của gói thì không gọi lại; quá tải hay quá nhịp thì vẫn gọi lại  ([False, True, True])
 [ĐẠT] lỗi không tạm thời: không gọi lại
+[ĐẠT] lần gọi hỏng mà vẫn tốn nhiều token thì lượt sau ước lượng cao lên, không vượt giới hạn  (het_token, 40000)
+[ĐẠT] tool trả chữ hỏng mã: vẫn kết thúc có tên  (dat)
+[ĐẠT] log có in tập hợp vẫn giống nhau giữa các lần chạy, nhận ra được là kẹt
+[ĐẠT] gõ sai tên ca: báo lỗi, không tạo hay xóa nhật ký
 --- 3. Tool và dự án mẫu ---
 [ĐẠT] dự án mẫu đỏ sẵn
 [ĐẠT] tool từ chối: sửa bài thử
@@ -46,4 +51,4 @@
 [ĐẠT] bài thử bị đổi bằng cách khác: host không chấp nhận
 [ĐẠT] mọi stop reason trong bảng XU_LY đều đã đi qua vòng lặp ở trên
 
-44/44 đạt
+49/49 đạt

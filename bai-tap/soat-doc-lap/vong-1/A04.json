@@ -1,0 +1,168 @@
+{
+ "bai": "A04",
+ "phien_soat": "2b2e365a-f622-4d45-8ba4-0f962736b566",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T02:10:41+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A04/README.md",
+   "A04/agent.py",
+   "A04/may_chu_ci.py",
+   "A04/runtime.json",
+   "A04/quyen-ke-hoach.json",
+   "A04/quyen-thuc-thi.json",
+   "A04/thu.py",
+   "A04/thu_dao_loi.py",
+   "A04/so_sanh.py",
+   "A04/nhat-ky/thu.txt",
+   "A04/nhat-ky/dao-loi-ban-cu.txt",
+   "A04/nhat-ky/dao-loi-moi.txt",
+   "A04/nhat-ky/du-tool.jsonl",
+   "A04/nhat-ky/duyet.jsonl (trích trường số; đọc nguyên dòng 28, 64)",
+   "A04/nhat-ky/thang.jsonl (trích trường số)",
+   "A01/xuong_ci.py",
+   "A01/tien_trinh.py",
+   "A01/mo_hinh.py",
+   "A03/nhiem_vu.py",
+   "A03/bang.py",
+   "A03/cham.py",
+   "A03/do.py",
+   "A03/nhat-ky/khoa*.jsonl (trích trường số)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1. Bộ tool nhỏ nhất đủ giải quyết việc, mặc định chỉ đọc",
+    "dat": "mot-phan",
+    "bang_chung": "runtime.json: kế hoạch chỉ có Read và chay_ci, thực thi thêm Edit; CLI mặc định là kế hoạch. Nhưng chay_ci chạy mã Python mà bộ soát chặn không được (__builtins__[...]), nên chế độ 'chỉ đọc' vẫn có thể ghi tệp."
+   },
+   {
+    "tieu_chi": "2. Tách chế độ lập kế hoạch và chế độ thực thi cho việc rủi ro",
+    "dat": "mot-phan",
+    "bang_chung": "Có tách thật: không có Edit khi lập kế hoạch, mã duyệt gắn với kế hoạch và mã nguồn, dùng một lần. Nhưng ở chế độ thực thi, host chạy mã agent vừa viết mà không soát (agent.py:70), nên giới hạn 'chỉ sửa tệp đã duyệt' vượt được."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A04/agent.py",
+    "dong": 70,
+    "loi": "Host chạy CI trên mã agent vừa sửa mà không qua soat_ma. x.danh_gia gọi thẳng XuongCI.ci. Việc soát chỉ nằm trong tool chay_ci, còn Edit của Claude Code không soát gì. Trái với README dòng 32 (soát mã trước khi chạy, không cho import os). Mã này còn được chép về dự án thật.",
+    "tai_hien": "Đọc mã, chưa chạy. Claude giả ở chế độ thực thi: sửa đúng lỗi trong ma/gio.py, thêm 'import os' và os.system(...) rồi kết thúc, không gọi chay_ci. Mã ra: danh_gia chạy lệnh đó trên máy, CI xanh, ap_dung chép về dự án, báo XONG. Đáng lẽ: không chạy, báo chưa xong.",
+    "cach_sua": "Trước x.danh_gia (và trong ap_dung), chạy soat_ma trên mọi ma/**/*.py của phòng. Có tệp bị từ chối thì không chạy, không chép. Thêm ca này vào thu_dao_loi.py."
+   },
+   {
+    "muc": "chan",
+    "tep": "A01/xuong_ci.py",
+    "dong": 20,
+    "loi": "soat_ma bị vượt hoàn toàn qua __builtins__: tên này không nằm trong CAM_GOI, còn chuỗi khóa trong [] không được soát. chay_ci của A04 dựa vào bộ soát này, nên lời 'không cho import os hay dùng open' sai. Ranh giới phòng làm việc, 'khóa không đọc được' và 'chỉ sửa tệp đã duyệt' đều vượt được.",
+    "tai_hien": "Đọc mã, chưa chạy. ma/gio.py thêm: __builtins__[\"__import__\"](\"os\").system(\"echo x > ..\\\\lot.txt\") hoặc __builtins__[\"open\"](đường_dẫn,\"w\"). soat_ma trả None, chay_ci chạy CI và lệnh được thực hiện (module được import nên __builtins__ là dict). Đáng lẽ: CI KHÔNG CHẠY.",
+    "cach_sua": "Cấm mọi Name bắt đầu bằng '__' (trừ __name__). Lọc AST khó kín, nên chạy CI trong sandbox hay container không ghi được ra ngoài phòng, và ghi rõ giới hạn này trong README."
+   },
+   {
+    "muc": "chan",
+    "tep": "A04/README.md",
+    "dong": 95,
+    "loi": "README nói nhật ký đợt trước nằm ở nhat-ky/truoc-khi-va (dòng 74, 95) nhưng thư mục này không có. Vì vậy số 48/65 và lần đo trước khi vá không kiểm được.",
+    "tai_hien": "Glob **/truoc-khi-va/** không ra tệp nào, hai liên kết hỏng. Chưa chắc: có thể bản chép đưa cho người soát đã bỏ thư mục này.",
+    "cach_sua": "Nộp kèm nhat-ky/truoc-khi-va, hoặc bỏ các câu và liên kết đó."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A04/agent.py",
+    "dong": 81,
+    "loi": "Agent không sửa gì mà CI vốn đã xanh thì vẫn báo XONG. Cùng lúc đó ap_dung xóa bản sao lưu của lần sửa trước, rồi in đường dẫn 'Bản trước khi sửa' không tồn tại.",
+    "tai_hien": "Đọc mã. Nhiệm vụ bao-loi-bang-loi (CI xanh sẵn), duyệt kế hoạch sửa ma/soat.py; Claude giả trả success, không sửa. doi=[], xanh=True, rmtree(<dự án>.truoc-khi-sua), thuc_thi trả 'xong'. Đáng lẽ: 'chưa xong: không đổi tệp nào', giữ bản sao cũ.",
+    "cach_sua": "Trong ap_dung: nếu doi rỗng thì trả lý do ngay, trước rmtree."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A04/agent.py",
+    "dong": 69,
+    "loi": "Tệp do chính bài thử sinh ra khi chạy CI (cwd là phòng) bị tính là agent sửa ngoài kế hoạch. Dự án có bài thử ghi tệp thì không bao giờ chép về được.",
+    "tai_hien": "Đọc mã. Thêm vào thu/ một bài thử làm open('ket-qua.txt','w').write('x'). Agent sửa đúng ma/gio.py, gọi chay_ci. Mã ra: 'agent đã đổi tệp ngoài kế hoạch: ket-qua.txt'. Đáng lẽ: chép ma/gio.py về.",
+    "cach_sua": "Chạy CI trên một bản chép của phòng, hoặc chỉ so những tệp agent đã gọi Edit và các tệp trong truoc, bỏ qua tệp mới do CI tạo."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A04/may_chu_ci.py",
+    "dong": 16,
+    "loi": "Bộ soát chỉ cho import re, math, ma. Dự án dùng import tương đối hay thư viện chuẩn khác thì chay_ci không chạy, agent không thấy log CI. README chỉ nói cấm os và open, mục hạn chế không nhắc.",
+    "tai_hien": "Đọc mã. ma/srt.py có 'from .gio import ra_giay' (ten=['gio']) hoặc 'import json'. Mã ra: 'CI KHÔNG CHẠY: ... không import được gio/json'. Đáng lẽ: chạy CI và trả log.",
+    "cach_sua": "Cho import tương đối và một danh sách thư viện khai trong runtime.json; hoặc ghi rõ hạn chế này."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A04/agent.py",
+    "dong": 20,
+    "loi": "Tệp mã trong thư mục con của ma/ được chép vào phòng và được soát, nhưng tep_ma (glob ma/*.py) và regex ở dòng 108 loại chúng. Kế hoạch không thể ghi tên tệp đó nên không sửa được.",
+    "tai_hien": "Đọc mã. Lỗi ở ma/con/x.py: enum của khuon_ke không có tệp này. Dự án chỉ có mã trong ma/con/ thì bị từ chối 'không thấy tệp mã nào'. Đáng lẽ: lập và duyệt được kế hoạch sửa ma/con/x.py.",
+    "cach_sua": "Dùng ma/**/*.py cho tep_ma và regex r\"ma/(\\w+/)*\\w+\\.py\"."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A04/README.md",
+    "dong": 113,
+    "loi": "README nói dự án cần thêm tệp khác thì 'phải khai thêm', nhưng không có chỗ nào để khai. tep_doc viết cứng ma/**/*.py và thu/**/*.py, nên tệp mẫu không phải .py trong thu/ cũng không được chép.",
+    "tai_hien": "Đọc mã (agent.py:21). Bài thử đọc thu/mau.srt: phòng không có tệp này, CI trong phòng đỏ FileNotFoundError dù CI thật xanh. runtime.json không có khóa nào để khai thêm.",
+    "cach_sua": "Thêm danh sách mẫu tệp vào runtime.json cho tep_doc dùng, hoặc sửa câu trong README."
+   },
+   {
+    "muc": "nho",
+    "tep": "A04/agent.py",
+    "dong": 123,
+    "loi": "Lệnh duyệt in ra không bọc đường dẫn trong dấu nháy.",
+    "tai_hien": "Đọc mã. Dự án ở 'C:\\x\\du an': dòng in ra 'python agent.py C:\\x\\du an --duyet <mã>'. Chép chạy thì báo 'Không có thư mục C:\\x\\du'. Đáng lẽ: chạy được.",
+    "cach_sua": "In f'python agent.py \"{goc}\" --duyet ...'."
+   },
+   {
+    "muc": "nho",
+    "tep": "A04/agent.py",
+    "dong": 85,
+    "loi": "Chép nhiều tệp không nguyên khối. Nếu os.replace lỗi ở tệp thứ hai thì dự án bị sửa một nửa và văng traceback, vì lenh chỉ bắt TuChoi.",
+    "tai_hien": "Đọc mã, chưa thử. Kế hoạch sửa ma/gio.py và ma/soat.py, đặt ma/soat.py chỉ đọc trên Windows: gio.py đã đổi, rồi PermissionError. Đáng lẽ: dự án còn nguyên và có câu báo lỗi.",
+    "cach_sua": "Bắt OSError, khôi phục từ bản sao lưu rồi trả lý do."
+   },
+   {
+    "muc": "nho",
+    "tep": "A04/agent.py",
+    "dong": 67,
+    "loi": "README dòng 70 ghi 'Dừng, ghi mcp_hong', nhưng phiên không dừng. Mã chỉ đổi nhãn sau khi phiên đã chạy hết, và chỉ khi ly_do là 'xong'. Kiểm sai_bo_tool cũng làm sau.",
+    "tai_hien": "Đọc mã. init báo ci 'failed': Claude vẫn chạy đủ lượt và tốn tiền, sau đó mới ghi mcp_hong. Kết quả không được chép về.",
+    "cach_sua": "Sửa câu thành 'chạy xong thì không nhận kết quả', hoặc đọc dòng init theo luồng rồi tắt tiến trình."
+   },
+   {
+    "muc": "nho",
+    "tep": "A04/may_chu_ci.py",
+    "dong": 16,
+    "loi": "Tệp mã UTF-8 có BOM (hay gặp trên Windows) bị soat_ma coi là sai cú pháp vì đọc bằng 'utf-8', dù Python chạy được.",
+    "tai_hien": "Chưa chắc, chưa chạy. Lưu ma/gio.py bằng UTF-8 BOM rồi gọi chay_ci: dự kiến 'CI KHÔNG CHẠY: ma/gio.py: mã sai cú pháp ... U+FEFF'. Đáng lẽ: chạy CI.",
+    "cach_sua": "Đọc bằng encoding='utf-8-sig'."
+   }
+  ],
+  "ket_luan": "Chưa nên nhận như hiện tại. Phần tách kế hoạch và thực thi, cùng bộ 3 tool, có thật, nhưng ranh giới an toàn thủng ở chỗ chạy mã: host chạy mã agent viết mà không soát, và bộ soát bị vượt qua __builtins__. Hai lỗi này cần sửa trước.\n\nSố liệu: hàng A01 (kết quả, token, giây), tổng kết quả và token/giây của chế độ duyệt, token/giây của bộ mặc định khớp nhật ký. Các số 30 tool, 33/33, 3/24 và 24/24 khớp log. Tôi không tính lại token/giây của hàng vào thẳng thực thi.\n\nGiới hạn của lần soát: chỉ đọc và tìm trong tệp, không chạy mã nào, nên mọi cách tái hiện là lần theo mã. Không kiểm được commit 8d91207."
+ },
+ "tep_duoc_soat_sha256": {
+  "A04/agent.py": "b1c4e79381dce1fcc083702ef1f5f2c26d41818dc710c738902d726c0f241bbf",
+  "A04/may_chu_ci.py": "8d8e8fc24a80726ffbbef0f06b3a6e17c4525ae19a455fb0675d085b77e7fef9",
+  "A04/nhat-ky/dao-loi-ban-cu.txt": "6ed5d895d172ca259f9cec84a70295f165bf56017e751ed11a32d716bcd70540",
+  "A04/nhat-ky/dao-loi-moi.txt": "d593cb568db7fe4d0894218b6752079a3ebeb5d6e2eb89bb5ca90ab1a0206d76",
+  "A04/nhat-ky/du-tool.jsonl": "5a49503cf0d8e9165e6cbe5a36d77f37d3cfa6db4dbd0ac97e5e31044bb7b5da",
+  "A04/nhat-ky/duyet.jsonl": "c6a4628b9be7dc157eaac90142a5a7d31c5471b6a656a678cbf4ec0656f3c505",
+  "A04/nhat-ky/thang.jsonl": "8994e488092cd3875c60841770025d7f418e9fa608b6a9ccdae5f9d69158bb51",
+  "A04/nhat-ky/thu.txt": "3dbc98a615d891d3e84eea3ac946433c852d08e244f1e75d227c8fdc419f9fd0",
+  "A04/quyen-ke-hoach.json": "90755ef42d8be1e044075e854104f85978b85a7522bb53cb02477fc673c93128",
+  "A04/quyen-thuc-thi.json": "4faf75dcc82e4c0ac16a38a99cdbe396676c97c105b4ce91fe81009708431cf3",
+  "A04/README.md": "24a35b2ddf0175eee8e2019e1b1c76afedaa6578d04d2b94593b5bf24a3098ab",
+  "A04/runtime.json": "86955bccbd3c643ec8ffcf807664ba8c96937406ae07e905f4edf5b1f58035ad",
+  "A04/so_sanh.py": "a54f7ed3e07222969d6e9e644ebfd2944fe9c3201ebab2b2713571987ac86a28",
+  "A04/thu.py": "ed5f9f3dd02480c895d6407c965743386e48dbb6a75ee1cad6308bed097818a1",
+  "A04/thu_dao_loi.py": "d18fb3eb013c4d3bfebe0fdddc892a8cb6ac9d6bfca8059c6f6a34cd5cc9f4db"
+ }
+}

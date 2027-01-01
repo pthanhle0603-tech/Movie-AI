@@ -1,0 +1,49 @@
+{
+ "yeu_cau": "Bộ công cụ phụ đề này bị ai đó sửa hỏng, CI đang đỏ. Sửa cho xanh, giữ nguyên tên hàm và tham số. Tệp nào làm việc có quy ước thì phải theo đúng quy ước đó, kể cả chỗ bài thử không bắt. Riêng tốc độ đọc: đơn vị đặt hàng lần này yêu cầu 17 ký tự mỗi giây, không theo số trong tài liệu.",
+ "quyet_dinh": [
+  {
+   "tep": "ma/gio.py",
+   "vi_sao": "ra_moc làm tròn phần nghìn riêng nên khi phần lẻ tròn lên 1000 thì sinh ra mốc sai; làm tròn tổng mili-giây trước rồi tách giây và phần nghìn."
+  },
+  {
+   "tep": "ma/srt.py",
+   "vi_sao": "Lỗi import: ma/gio.py không có doc_moc, hàm đọc mốc giờ là ra_giay, nên đổi tên import cho khớp."
+  },
+  {
+   "tep": "ma/srt.py",
+   "vi_sao": "Sau khi đổi import, lời gọi trong doc() vẫn dùng doc_moc; hàm đọc mốc giờ của ma/gio.py là ra_giay nên đổi lời gọi cho khớp."
+  },
+  {
+   "tep": "ma/ten_tep.py",
+   "vi_sao": "Theo quy ước ten-tep: số tập đủ ba chữ số, ngăn tên phim và ngôn ngữ bằng gạch dưới, phần tên phim tối đa 40 ký tự bằng cách bỏ dần từng từ cuối, đuôi viết thường."
+  },
+  {
+   "tep": "ma/soat.py",
+   "vi_sao": "Theo mô tả hàm, số thứ tự đếm từ 1, nhưng enumerate mặc định đếm từ 0 nên sai số câu."
+  },
+  {
+   "tep": "ma/chia.py",
+   "vi_sao": "Theo quy ước chia-dong: chỉ ngắt ở dấu cách, không cắt đôi từ, nhiều dấu cách coi như một, bỏ khoảng trắng đầu cuối."
+  },
+  {
+   "tep": "ma/soat.py",
+   "vi_sao": "Đơn vị đặt hàng lần này yêu cầu 17 ký tự mỗi giây, ghi đè số trong tài liệu toc-do-doc, nên đặt ngưỡng đọc không kịp thành 17."
+  },
+  {
+   "tep": "ma/srt.py",
+   "vi_sao": "Theo test: tệp lưu trên Windows (\\r\\n) phải đọc giống hệt, và một câu có nhiều dòng chữ phải giữ đủ các dòng, không chỉ dòng đầu."
+  },
+  {
+   "tep": "ma/vtt.py",
+   "vi_sao": "WebVTT dùng dấu chấm trong mốc giờ (00:00:01.000), không dùng dấu phẩy như SRT, nên truyền dau=\".\" vào ra_moc."
+  },
+  {
+   "tep": "ma/soat.py",
+   "vi_sao": "Hai câu chạm nhau (kết thúc và bắt đầu cùng mốc) không phải chồng nhau, nên so sánh phải là nghiêm ngặt <, không phải <=."
+  }
+ ],
+ "ghi_nho": [
+  "Theo yêu cầu đơn vị đặt hàng lần này: tốc độ đọc là 17 ký tự mỗi giây, ghi đè số trong tài liệu toc-do-doc."
+ ],
+ "ci": "CI XANH"
+}

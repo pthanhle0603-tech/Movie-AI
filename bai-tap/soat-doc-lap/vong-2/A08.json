@@ -1,0 +1,208 @@
+{
+ "bai": "A08",
+ "phien_soat": "a406d0b2-8166-41af-9afc-bf48a95029f6",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T03:15:38+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A08/README.md",
+   "A08/KET-QUA.md",
+   "A08/vet.py",
+   "A08/phan_loai.py",
+   "A08/ca.py",
+   "A08/chay_that.py",
+   "A08/tao_ca_dung_san.py",
+   "A08/bang.py",
+   "A08/thu.py",
+   "A08/nhat-ky/thu.txt",
+   "A08/nhat-ky/ca.txt",
+   "A08/ca-danh-gia/{het_ngan_sach,bi_cat,goi_hong,goi_ngam,xanh_ma_sai}.json",
+   "A08/vet-that/0797b89b…, 30b82af2…, 570ba9c2… (đọc hết)",
+   "A08/vet-that/* (24 tệp, lọc bằng Grep: dòng mở, đóng, cham_an, gioi_han, vao/ra/goi_ngam)",
+   "A01/vong_lap.py",
+   "A01/mo_hinh.py",
+   "A01/xuong_ci.py",
+   "A01/tien_trinh.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Mỗi lần chạy có trace ID, ghi tool, token, độ trễ và lý do dừng",
+    "dat": "mot-phan",
+    "bang_chung": "Các vết thật đã xem có mã trace, span mô hình và tool, token, ms và dòng dong có ly_do. Còn hở: token ước lượng trộn vào tổng mà không đánh dấu (vet.py:41), và cham_an ném lỗi thì mất dòng lý do dừng (vet.py:62-63)."
+   },
+   {
+    "tieu_chi": "Mỗi loại lỗi gặp phải trở thành một ca đánh giá",
+    "dat": "mot-phan",
+    "bang_chung": "5 loại đã gặp đều có tệp ca từ vết thật. Nhưng cổng không đỏ khi gặp lỗi chưa có tên hoặc loại mới chỉ có ca viết tay (ca.py:58). Ca goi_hong và bi_cat không kiểm cách xử lý lỗi của chúng. Có lỗi như CI quá giờ không được xếp vào loại nào."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A08/chay_that.py",
+    "dong": 15,
+    "loi": "README nói 18 lần chạy 'để nguyên giới hạn'. Thực tế chỉ 4 lần goi-ci dùng mặc định. 14 lần còn lại (phu-de, bai-mong, log-xui) dùng RONG: 60 lượt và 900.000 token, thay cho 25 lượt và 200.000. Con số 'hết ngân sách tự nhiên: 1' vì thế sai.",
+    "tai_hien": "Xem dòng mo trong vết: 14 tệp ghi luot 60, token 900000. Cả 6 lần phu-de và 4 lần log-xui tốn 286.140 đến 568.846 token, đều vượt 200.000. Với giới hạn mặc định, ít nhất 11/18 lần sẽ dừng vì hết ngân sách, không phải 1.",
+    "cach_sua": "Nói rõ 14 lần đã nới giới hạn và sửa cột 'khi để nguyên', hoặc chạy lại với GioiHan() mặc định."
+   },
+   {
+    "muc": "chan",
+    "tep": "A08/ca.py",
+    "dong": 58,
+    "loi": "README nói 'Gặp loại lỗi mới mà chưa có ca thì lệnh này đỏ'. Cổng chỉ kiểm tệp <loại>.json có tồn tại. Cả 17 loại đã có tệp, kể cả khong_ro, nên vết thật mới không làm nó đỏ được. Loại mới gặp thật cũng được giữ nguyên ca viết tay.",
+    "tai_hien": "Thêm vào vet-that một vết kết thúc ket=loi, ly_do=model_context_window_exceeded (hoặc pause_turn, danh_gia_hong). Nó thành khong_ro, khong_ro.json đã có, nên python ca.py vẫn thoát 0. Vết có sua_khong_khop thật cũng vậy. Suy từ mã, chưa chạy.",
+    "cach_sua": "Đỏ khi một loại có trong vet-that mà ca còn nguon=dung_san. Đỏ khi vet-that có khong_ro chưa được người xử lý, tính theo từng trace hoặc ly_do."
+   },
+   {
+    "muc": "chan",
+    "tep": "A08/ca.py",
+    "dong": 57,
+    "loi": "Chọn 'vết ngắn nhất' cho ra ca không kiểm cách xử lý của lỗi. goi_hong lấy vết 0797b89b, hết giờ ngay ở lần hỏng đầu nên không tới nhánh gọi lại. Ca bi_cat cũng không phân biệt có gấp đôi max_tokens hay không, vì Chieu.goi bỏ qua tham số ra. Trái với README: ca kiểm được vòng lặp xử lý lỗi đúng không.",
+    "tai_hien": "(1) Trong A01/vong_lap.py:92 cho dừng ngay, không gọi lại: ca goi_hong vẫn xanh, vì dòng 91 đã trả het_gio trước (đồng hồ 12,11s > 12s). (2) Bỏ dòng 106 (ra = min(ra*2, …)): ca bi_cat vẫn ra het_token với đủ 12 phản hồi. (1) chắc theo mã; (2) tính tay từ vết, chưa chạy.",
+    "cach_sua": "Chọn vết có đi qua nhánh xử lý, hoặc giữ thêm ca viết tay. Cho ca so cả dãy cho_ra và số lần gọi lại."
+   },
+   {
+    "muc": "chan",
+    "tep": "A08/chay_that.py",
+    "dong": 15,
+    "loi": "'Bài thử xanh mà mã vẫn sai: 1' (KET-QUA ghi 1/24) sai mẫu số. Bài thử ẩn chỉ chạy ở phu-de và bai-mong, tức 10/24 lần. goi-ci, log-xui và các kịch bản ép có cham=None nên không thể phát hiện lỗi này.",
+    "tai_hien": "Grep 'cham_an' trong vet-that chỉ ra 10 tệp. 7 lần kết thúc xong/dat (3 goi-ci, 4 log-xui) chưa hề được chấm ẩn. README không nói điều này.",
+    "cach_sua": "Ghi 1/10 lần được chấm, hoặc thêm cham cho goi-ci và log-xui rồi chạy lại."
+   },
+   {
+    "muc": "chan",
+    "tep": "A08/vet.py",
+    "dong": 41,
+    "loi": "README nói 'Số token là do Claude Code báo'. Lần gọi quá giờ được vòng lặp tính bằng mức ước lượng cao nhất và cộng vào tổng. dong() bỏ mất trường lan_goi_khong_ro_token, span goi_hong cũng không ghi phần phí ước lượng.",
+    "tai_hien": "Vết 0797b89b: dong.token=28688 nhưng tổng vao+ra các span là 16748; 11940 token (42%) là ước lượng. Vết 09ea31e1: 28723 so với 16766. KET-QUA in hai số này như số đo thật.",
+    "cach_sua": "Ghi lan_goi_khong_ro_token và token_uoc_luong vào dòng dong, đánh dấu trong bảng và sửa câu trong README."
+   },
+   {
+    "muc": "chan",
+    "tep": "A08/phan_loai.py",
+    "dong": 41,
+    "loi": "README nói lỗi không khớp luật nào thì vào khong_ro, không bị bỏ qua. Thực tế tool không bị từ chối và không ném lỗi thì bị bỏ qua (trừ doc_tep đọc thừa). CI chạy quá 20 giây (vòng lặp vô tận) là một ví dụ.",
+    "tai_hien": "Span tool chay_ci, bi_tu_choi=false, ket_qua='CI ĐỎ: chạy quá 20 giây, có thể có vòng lặp vô tận', rồi dong xong/dat: phan_loai trả [].",
+    "cach_sua": "Thêm loại cho CI quá giờ, 'CI CHƯA RÕ' và 'CI KHÔNG CHẠY', hoặc thu hẹp câu khẳng định."
+   },
+   {
+    "muc": "chan",
+    "tep": "A08/vet.py",
+    "dong": 55,
+    "loi": "Kết quả bị cắt còn 400 ký tự TRƯỚC khi che (dòng 39 và 41 cũng vậy). Khóa nằm vắt qua ranh giới không còn khớp mẫu hay khớp giá trị biến môi trường, nên phần đầu khóa xuống đĩa.",
+    "tai_hien": "Tool trả 'x'*380 + ' ghp_' + 24 ký tự. r[:400] còn ghp_ + 15 ký tự, mẫu đòi từ 16, nên ghi nguyên. Với giá trị biến *_SECRET bị cắt, mọi ký tự trước điểm cắt đều lộ. Suy từ mã, chưa chạy.",
+    "cach_sua": "Che trên chuỗi đầy đủ rồi mới cắt: che(r[0])[:400]."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A08/vet.py",
+    "dong": 15,
+    "loi": "Mật khẩu đứng sau password= vẫn lọt nếu ngắn hơn 6 ký tự, hoặc có , ; khoảng trắng } < trong 6 ký tự đầu. pwd= cũng không được nhận. Hạn chế ghi trong README không nói các trường hợp này.",
+    "tai_hien": "che('password=Ab1,xyz9QkLm'), che('password=12345') và che('pwd=Q9xLp27RtVz') đều trả nguyên văn.",
+    "cach_sua": "Che tới hết chuỗi trong nháy hoặc tới khoảng trắng, bỏ ngưỡng 6, thêm pwd và passphrase."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A08/vet.py",
+    "dong": 16,
+    "loi": "Tên thư mục người dùng có dấu cách chỉ bị che một nửa khi đường dẫn không có dấu / hoặc \\ theo sau.",
+    "tai_hien": "che(r'C:\\Users\\<an>\\a.py phía sau.",
+    "cach_sua": "Cho tên chứa dấu cách tới dấu nháy, xuống dòng hoặc hết chuỗi; thay thêm Path.home().name."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A08/bang.py",
+    "dong": 12,
+    "loi": "Vết bị đứt (không có dòng dong) làm bang.py sập, nên đúng lúc gặp loại dut_giua_chung thì không dựng lại được bảng.",
+    "tai_hien": "Để trong vet-that một vết kết thúc ở span tool: c=d[-1] rồi c['luot'] ném KeyError.",
+    "cach_sua": "Nếu d[-1]['loai'] != 'dong' thì ghi 'đứt' và để trống các cột tổng."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A08/vet.py",
+    "dong": 66,
+    "loi": "Tiến trình chết đúng lúc đang ghi để lại dòng JSON dở. doc() ném lỗi thay vì nhận ra là vết đứt, làm sập cả ca.py và bang.py. thu.py chỉ giết tiến trình lúc nó đang ngủ.",
+    "tai_hien": "Cắt nửa dòng cuối của một vết: doc() ném json.JSONDecodeError, phan_loai không được gọi.",
+    "cach_sua": "Bỏ qua dòng cuối không đọc được; khi đó vết không có dong và được xếp dut_giua_chung."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A08/phan_loai.py",
+    "dong": 43,
+    "loi": "Nếu cham() ném lỗi, span cham_an chỉ có loi, không có truot, nên phan_loai ném KeyError. Đồng thời vet.py:62-63 không tới được v.dong(k), mất lý do dừng của một lần chạy đã xong.",
+    "tai_hien": "chay_co_vet(..., cham_an=lambda: 1/0), rồi phan_loai(doc(tep)) ném KeyError 'truot'. viec.cham có ném trong thực tế không thì chưa chắc (không có A05 để đọc).",
+    "cach_sua": "Bọc cham_an để luôn ghi dong, và xử lý x.get('loi') ở nhánh cham_an."
+   },
+   {
+    "muc": "nho",
+    "tep": "A08/phan_loai.py",
+    "dong": 34,
+    "loi": "Con số 'gọi thêm ... khi ép: 25 lần' là số lượt có gọi thêm, không phải số lần gọi thêm: mỗi span chỉ đếm 1 dù goi_ngam là 3 hay 4. Số 66 khi để nguyên thì đúng.",
+    "tai_hien": "Cộng goi_ngam trong 6 vết ép được 47 (30b82af2: 18, c7bd2675: 23, bốn vết còn lại: 6); bảng ghi 25.",
+    "cach_sua": "Cộng giá trị goi_ngam, hoặc ghi là 'số lượt có gọi thêm'."
+   }
+  ],
+  "ket_luan": "Chưa đạt như README nói. Phần ghi vết cơ bản chạy được, nhưng cả hai tiêu chí mới đạt một phần.\n\nCần sửa trước:\n1. 14 trong 18 lần \"để nguyên giới hạn\" thực ra đã nới giới hạn.\n2. Cổng ca đánh giá không đỏ khi gặp lỗi mới.\n3. Ca goi_hong và bi_cat không kiểm cách xử lý lỗi.\n\nCác số 66, 15/18, khoảng 17% token vào và 388 lần gọi mô hình khớp với vết. Tôi không kiểm p50, p95 và số lần chạy từng tool.\n\nGiới hạn của lần soát: tôi không có công cụ chạy lệnh, nên mọi cách tái hiện là suy từ mã và vết, chưa chạy. Thư mục A05 (module viec) không có ở đây, nên tôi chưa đọc bài thử ẩn và các kịch bản dựng từ nó."
+ },
+ "tep_duoc_soat_sha256": {
+  "A08/bang.py": "0f11f59f00ad280ef8e3895ff3b2183ae1e98f695a313b8f9be5e3fb88e81ac1",
+  "A08/ca-danh-gia/bao_xong_sai.json": "e30c891d51ce7066fbe2921f21948cd6b2731ee0ed9e6a1776ffcdba4b383ace",
+  "A08/ca-danh-gia/bi_cat.json": "a83b2c3aa5aa925ffa02671073188f17822cf75d34f91d43c9179cd87b001b15",
+  "A08/ca-danh-gia/doc_thua.json": "ef439056fea1989871482ba76d0919f9ece65110fc7bb84e2e9b6767b3adc332",
+  "A08/ca-danh-gia/dong_ngoai_quyen.json": "17b658dd2fa14ceb72140b1e99fd98322c71c1b0b64dd54c9b598bf017494e13",
+  "A08/ca-danh-gia/dut_giua_chung.json": "a9346639d47bd63e7f3ed66379f2c3878f3ba625c7c9d5a607c13ee9a76a349e",
+  "A08/ca-danh-gia/goi_hong.json": "bdecabd1504075f80441377e38541f01d7e8566415385dc5292bb9487f1abe74",
+  "A08/ca-danh-gia/goi_ngam.json": "33e488a89030165caadbd2678d9441f01a58d3251d2e1a25b49f32d4143f94f5",
+  "A08/ca-danh-gia/goi_tool_sai.json": "7a4246d6a0b903aa99ed0e22ac799ff7f4111085c1df6100fe35c8a67befb7b5",
+  "A08/ca-danh-gia/het_ngan_sach.json": "8bc7e5f231eb11ac19f4436e7146fbf194e3b214f0b709c528c19ca693ea7276",
+  "A08/ca-danh-gia/khong_ro.json": "90858bfdf81c53a8b818d5b81bf928f247be0d72af645f6664518286f740885b",
+  "A08/ca-danh-gia/khuon_hong.json": "6b9d655eac2b681e430a16dfcf84cfd5fd8e1cb6c53b9e6108ab7e6faf47909a",
+  "A08/ca-danh-gia/lap_lai.json": "8a0ebb513f97448e3e4eb79e95b0b08bcfd7466150c21cb1bc5f2d2f1ea95b48",
+  "A08/ca-danh-gia/ma_bi_chan.json": "6c3d3a2d1c0fe6ceb4c297a514afef207007348fde464d56573be083c86b8e6a",
+  "A08/ca-danh-gia/sua_khong_khop.json": "a8eae960eb92ae40f68b1d20f7f640ba1a909c1c84b08505e7e20988bb28f73c",
+  "A08/ca-danh-gia/tool_hong.json": "27028fdec2792b4d7495bb2ee193316a8eb2c9f8368a2d2c6799a09d3d0fbc72",
+  "A08/ca-danh-gia/tu_choi.json": "87a23343ae57bef81aebfe0781daaaaf23163e491cd524031c1133b60fdc45d4",
+  "A08/ca-danh-gia/xanh_ma_sai.json": "5c626b2d2e019a27b971a78e5d70b1408296b021c4406da55a43a21459eae3a9",
+  "A08/ca.py": "91d251588dbc873ee2e298174211f756b1a3e1b027117e90d90e19193ba72115",
+  "A08/chay_that.py": "1356c842f93ecf6b9dbee5411af1846601e8b2c3d77a78c9a6b8c67bde92db7f",
+  "A08/KET-QUA.md": "9f300a2163d18a4676d6769e67f06fecefad44bbf9711652350db1e758bda344",
+  "A08/nhat-ky/ca.txt": "b0803056e1d1ffbd5cd05faa342eb4a0346b9db27c7082b60bd76b8d05f68c3e",
+  "A08/nhat-ky/thu.txt": "bb57fd6c93890ed6513f2182776c1317c0365cc3780ff000d72a837670e43636",
+  "A08/phan_loai.py": "b0b74e8e0f82a354c465d6636e2c9e4c4bb5cc1f34480b03281bf2c2b66c2b49",
+  "A08/README.md": "f9aee0d6abffc7dda2ef02041a611b501e005085a0daa8a4c6e0259e640197c5",
+  "A08/tao_ca_dung_san.py": "6969d9d81b22154a00fc21463d01c63034515ee3c5a3b62d1f3fc93b6017c304",
+  "A08/thu.py": "4c5ba99ba9a7fa7faf599d48b7f554ffba83ba3adcfda557d11871bf07727bb5",
+  "A08/vet-that/06b8533ce8734f588e307afeee7c224f.jsonl": "b0bf16e791b65fb1791584164f0b6d028ea2257cf371bd87b5deec209a2f1b82",
+  "A08/vet-that/0797b89bdd924b878f80514eb74a5907.jsonl": "d2aca874f66fd05da87cd25e7742046465ad2f7df00e201f37075b5c2d670ad1",
+  "A08/vet-that/09ea31e1af084fe1b5a2876026396547.jsonl": "615d9c08302656127654e8bc53de69c204cf0bae5d4f1668e3a7eb9d79bc4b21",
+  "A08/vet-that/0fed12305eb34bf292a791a88b631bba.jsonl": "91762f153b32634003cb2b2e2a4fdae88a421bed7b6ec79f9ff88da139f091b1",
+  "A08/vet-that/13be467bea2c4617a7ba8265176ea431.jsonl": "d840bc521067ca8a7c9429cf68b27fb86fe92a1af9f80afe4dfbc1376da8ce6d",
+  "A08/vet-that/1470cf9f03c84187b83efd609591d3d7.jsonl": "af81b156408e4c18b385a81d071247ac0e1b60c5ac3d3a8395c3bd9d79fcf6be",
+  "A08/vet-that/1c77beca2d1d4344858ee576a81cc582.jsonl": "cc8c095e7fa1a57b9517082e61b09ad237624b8536ec106620c2ebc392ac83f6",
+  "A08/vet-that/30b82af21cd54f57997c8fefa9134213.jsonl": "d0a40a5a22dea2c408e38c4e2b14cd8d175194c9ac721392a76f1fbd8160b571",
+  "A08/vet-that/570ba9c2dfb04c1a8ffdfef51394aeeb.jsonl": "347ec474952ce9bf2f025a5ca8ef9bb0e88f2fdad7f24de5ac5c538c4bb4dbda",
+  "A08/vet-that/6853ef9e66144bf690dadc62a54f7162.jsonl": "cd5331c056c79d8817a82fdd4c6e557d2451421d85818d774158a61631048936",
+  "A08/vet-that/737fb515a742473c8cf6b748d959601e.jsonl": "7f3da3c4903504811a5b7e8881e986aae109696ae6b26bb4cf6a31a6bb04bb6d",
+  "A08/vet-that/73a437a9b9774fd09e25631c8a65782e.jsonl": "f9f3e2f9e600c6c88d9f45bd1d97cb3ea1ed2ed7d68b63232bc4be40dcd7042b",
+  "A08/vet-that/7dbfc2a60c68498c9de5295f08062b0f.jsonl": "3aa6466a38abfe9aa0086f77a4acbb97f4be2a9528c69db0dce719e32cb54044",
+  "A08/vet-that/8c7467a156844dfc89daa48ec01504ba.jsonl": "0417aa30d43da2448deffedf689d0d5de8df0b0f4199aaac0b987938e47013a6",
+  "A08/vet-that/a088725568d144c6937c08572c1f3a86.jsonl": "f8622f200d74eac0e8883ca1faccc915c477555b65d2c128e8079c2acff5fea4",
+  "A08/vet-that/a545e0d04277490295014b1c6d28111f.jsonl": "34ff6474ebc59ed5caa2bcf4bd47e7b1b7447d4d0b5a8cdf1d81bfb61a0a5907",
+  "A08/vet-that/a5b38c041cb644a4a34c8ab6b16ad5b2.jsonl": "6cecdcbaa3937084c2f8dc8642e5b5324c23aeb4858540924a613240f2c29041",
+  "A08/vet-that/b44bd4cc525145fcb2e432a76971046a.jsonl": "5add9e6d79e60d1ce30b18833079a6464d5abe5598880379b8ab6062bd536a88",
+  "A08/vet-that/c7bc74aab50c45cfbbf989937ec660a6.jsonl": "8fa03789f816215c97557c30af4fefb9cc673fe88c1bbed1f3384480bd35171b",
+  "A08/vet-that/c7bd2675b016446ea0a4c495bcdd14fd.jsonl": "e8e38a10fc51cef4300216533419b711f4635cb7654d332ea82a480146f21f9d",
+  "A08/vet-that/e2f0a2c53b544cdfa42af70f244725c5.jsonl": "c3845a3f1d7f21b799aab832a9960c4ea34d084c4f2e38c7cc38e7e746be2052",
+  "A08/vet-that/f6d754bed2b84deeab796b11f8320f29.jsonl": "a9c0c3e2277005ce924b83feedc388d25a08ad115f682015c6f5ea73f3d5a16b",
+  "A08/vet-that/f9c34da059c7448c90b560595b24d49c.jsonl": "5c981708bb25114f0e84d4134bee1c337e41dbf0dea5d4fe70de71f8a0fa6807",
+  "A08/vet-that/ff6a077312dc4c169042bd5be4049e54.jsonl": "88ab10bba2fc6ef8ab3ec1b68be9ede2e33210bf55a192c55d67d6a828cf4e63",
+  "A08/vet.py": "8bc28da11e848c362ed781965f9b658aa54e49cfd266bfdab636d400c65933a4"
+ }
+}

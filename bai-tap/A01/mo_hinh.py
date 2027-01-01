@@ -1,16 +1,16 @@
 """Hai mô hình cho vòng lặp: Haiku 5.5 gọi qua Claude Code, và mô hình đóng thế đọc kịch bản viết sẵn để thử."""
-import glob, json, os, shutil, subprocess, tempfile
+import glob, json, os, re, shutil, subprocess, tempfile
 from pathlib import Path
 from tien_trinh import chay_han_gio
 from vong_lap import LoiGoi
 CLI = os.environ.get("CLAUDE_BIN") or shutil.which("claude") or next(iter(sorted(glob.glob(str(Path.home() / ".vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude*")), reverse=True)), None)
-XONG = "ket_thuc"
+XONG = "ket_thuc"; HET_HAN_MUC = re.compile(r"hit your .{0,30}limit", re.I)      # hết hạn mức của gói: gọi lại ngay chỉ tốn lượt, phải chờ hàng giờ
 
 
 class Haiku:
     """Mỗi lượt một phiên Claude Code, tắt hết tool và vòng lặp của nó: nó chỉ trả về một đề xuất, vòng_lap.py quyết định phần còn lại.
     Đề xuất gọi tool đổi thành stop_reason tool_use, đề xuất ket_thuc thành end_turn, và chỉ khi Claude Code báo phản hồi trọn vẹn. Mọi stop reason khác giữ nguyên tên."""
-    ten = "claude-haiku-5-5"
+    ten = "claude-haiku-5-5"; nen = 2_500      # token vào mà Claude Code tự thêm (khuôn trả lời, lời dặn của nó), đo từ các lần chạy thật
     def __init__(s, muc="low"): s.muc, s.so = muc, 0
 
     def goi(s, he, tin, khai, ra, giay):
@@ -25,12 +25,15 @@ class Haiku:
             except subprocess.TimeoutExpired: raise LoiGoi(f"mô hình chưa trả lời sau {giay:.1f} giây")
         try: k = json.loads(chu_ra); u = k["usage"]; dem = {"vao": sum(u.get(t) or 0 for t in ("cache_creation_input_tokens", "cache_read_input_tokens")) + u["input_tokens"], "ra": u["output_tokens"]}
         except (ValueError, KeyError, TypeError, AttributeError): raise LoiGoi(f"báo cáo của Claude Code không đọc được, mã thoát {ma}")
+        cuoi = (u.get("iterations") or [{}])[-1]
+        dem["vao_mot"] = sum(cuoi.get(t) or 0 for t in ("cache_creation_input_tokens", "cache_read_input_tokens", "input_tokens")) or dem["vao"]      # riêng lần gọi cuối: Claude Code có lúc tự gọi lại, dem["vao"] cộng cả các lần đó
         if k.get("api_error") == "max_output_tokens": return {"stop_reason": "max_tokens", "content": [], **dem}
         sr = k.get("stop_reason")
         if sr == "refusal": return {"stop_reason": "refusal", "content": [], "stop_details": k.get("stop_details"), **dem}
+        if k.get("subtype") == "error_max_structured_output_retries": return {"stop_reason": "schema_enforcement_failed", "content": [], **dem}
         if k.get("is_error") and sr in (None, "stop_sequence", "tool_use", "end_turn"):      # lỗi API: Claude Code ghi stop_sequence cho mọi lỗi kiểu này
-            so = k.get("api_error_status") or 0; vinh_vien = k.get("api_error") == "no_credential" or 400 <= so < 500 and so not in (408, 409, 429)
-            raise LoiGoi(f"Claude Code báo lỗi: {str(k.get('result'))[:200]}", tam_thoi=not vinh_vien, token=sum(dem.values()))
+            so = k.get("api_error_status") or 0; vinh_vien = k.get("api_error") == "no_credential" or HET_HAN_MUC.search(str(k.get("result"))) is not None or 400 <= so < 500 and so not in (408, 409, 429)
+            raise LoiGoi(f"Claude Code báo lỗi: {str(k.get('result'))[:200]}", tam_thoi=not vinh_vien, token=dem["vao"] + dem["ra"])
         if sr not in ("tool_use", "end_turn"): return {"stop_reason": sr, "content": [], **dem}
         if not (o := k.get("structured_output")): return {"stop_reason": "schema_enforcement_failed", "content": [], **dem}
         s.so += 1; chu = [{"type": "text", "text": o["ghi_chu"]}] if o["ghi_chu"].strip() else []

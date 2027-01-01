@@ -1,0 +1,87 @@
+[ĐẠT] doc-log: chỉ có Read và Grep, có trần lượt, mô tả nói rõ khi nào dùng và không làm gì, có khuôn trả về
+[ĐẠT] tim-cho-sua: chỉ có Read và Grep, có trần lượt, mô tả nói rõ khi nào dùng và không làm gì, có khuôn trả về
+[ĐẠT] Ba log khác nhau được giao cùng lúc
+[ĐẠT] Việc cần kết quả của việc CHƯA xong thì bị chặn
+[ĐẠT] Đọc trùng một log đang có người đọc thì bị chặn
+[ĐẠT] Trùng mã việc thì bị chặn
+[ĐẠT] Việc nó cần không tồn tại thì bị chặn
+[ĐẠT] Agent con đúng khuôn, đúng dòng thì được nhận
+[ĐẠT] Việc nó cần đã xong thì cho giao
+[ĐẠT] Quên chép nguyên nhân cho agent con thì bị chặn
+[ĐẠT] Tìm chỗ sửa mà không dựa vào việc đọc log nào thì bị chặn
+[ĐẠT] Dựa vào một log không có lỗi để đi tìm chỗ sửa thì bị chặn
+[ĐẠT] Chặn: agent lạ
+[ĐẠT] Chặn: đọc tệp ngoài nhat-ky
+[ĐẠT] Chặn: đường dẫn leo ra ngoài
+[ĐẠT] Chặn: đường dẫn tuyệt đối
+[ĐẠT] Chặn: giao cả thư mục
+[ĐẠT] Chặn: tệp không có thật
+[ĐẠT] Chặn: prompt không có dòng đầu
+[ĐẠT] Chặn: đổi agent con sang mô hình khác
+[ĐẠT] Chặn: agent con giao tiếp cho agent khác
+[ĐẠT] Không quá bốn agent con cùng lúc
+[ĐẠT] Tám lệnh giao cùng một log ập tới cùng lúc: đúng một lệnh được chạy
+[ĐẠT] Trả lại báo cáo: thêm lời dẫn
+[ĐẠT] Trả lại báo cáo: thiếu dòng
+[ĐẠT] Trả lại báo cáo: sai thứ tự
+[ĐẠT] Trả lại báo cáo: trường trống
+[ĐẠT] Trả lại báo cáo: kết luận lạ
+[ĐẠT] Trả lại báo cáo: có lỗi mà không trích dòng
+[ĐẠT] Trả lại báo cáo: không lỗi mà vẫn trích dòng
+[ĐẠT] Trả lại báo cáo: bịa nội dung dòng
+[ĐẠT] Trả lại báo cáo: sai số dòng
+[ĐẠT] Trả lại báo cáo: số dòng quá tệp
+[ĐẠT] Trả lại báo cáo: dài lê thê
+[ĐẠT] Trả lại báo cáo: không nói gì
+[ĐẠT] Sai số dòng thì được chỉ đúng dòng
+[ĐẠT] Log sạch: kết luận khong_loi được nhận
+[ĐẠT] Sai lần thứ ba thì thôi, ghi là hỏng, không quay vòng mãi
+[ĐẠT] Agent chính được báo là đừng tin việc hỏng
+[ĐẠT] Việc cần kết quả hỏng thì không được giao
+[ĐẠT] Việc hỏng thì được giao lại
+[ĐẠT] Trả lại xong, nộp đúng thì được nhận
+[ĐẠT] Báo cáo nộp qua SubagentHandback cũng bị kiểm như vậy
+[ĐẠT] Lần đầu không rõ nguyên nhân thì được giao đọc lại
+[ĐẠT] Agent con dừng mà chưa nộp gì: ghi là hỏng
+[ĐẠT] Agent con chạy nền thì không bị ghi nhầm là hỏng
+[ĐẠT] Chỗ cần sửa, đúng: nhận
+[ĐẠT] Chỗ cần sửa, dòng mã đặt trong dấu nháy, gạch chéo kiểu Windows: nhận
+[ĐẠT] Chỗ cần sửa, bịa dòng mã: trả lại
+[ĐẠT] Chỗ cần sửa, tệp ngoài ma/: trả lại
+[ĐẠT] Chỗ cần sửa, không tìm ra: nhận
+[ĐẠT] Agent đã đọc log này thì không đọc sang log của agent kia
+[ĐẠT] Nộp dưới tên việc của agent kia thì bị trả lại
+[ĐẠT] Mỗi báo cáo về đúng việc của nó dù về ngược thứ tự
+[ĐẠT] Hai việc đang chạy mà báo cáo không ghi mã: trả lại hai lần rồi thôi, không gán bừa cho việc nào
+[ĐẠT] doc-log đọc được log được giao
+[ĐẠT] doc-log không được Read nhat-ky/giong.log
+[ĐẠT] doc-log không được Read ghi-chu-rieng.txt
+[ĐẠT] doc-log không được Read ma/ghep.py
+[ĐẠT] doc-log không được Read C:/Windows/win.ini
+[ĐẠT] doc-log không được Grep nhat-ky
+[ĐẠT] doc-log không được Grep cả dự án
+[ĐẠT] doc-log không được Read nhat-ky/../ghi-chu-rieng.txt
+[ĐẠT] Xong việc rồi thì hết quyền đọc
+[ĐẠT] tim-cho-sua đọc được ma/, không đọc được log
+[ĐẠT] Agent chính không bị hạn chế đọc
+[ĐẠT] Cùng một log viết khác đi thì vẫn là đọc trùng
+[ĐẠT] Lời giao nhắc tới log đang được đọc mà không khai CAN thì bị chặn
+[ĐẠT] Không nhắc gì tới việc khác thì được chạy cùng lúc
+[ĐẠT] Báo cáo đúng khuôn nhưng agent chưa mở tệp lần nào thì bị trả lại
+[ĐẠT] Mở tệp rồi nộp lại thì được nhận
+[ĐẠT] Agent bật lên khi chỉ có một việc chờ thì gắn ngay với việc đó, không đọc được log của việc giao sau
+[ĐẠT] Báo cáo không trích dòng nào thì host nói rõ là chưa kiểm được nội dung
+[ĐẠT] Agent con bị lỗi giữa chừng: ghi là hỏng, giao lại được
+[ĐẠT] Log có byte lạ, ký tự xuống dòng lạ: hook không chết, số dòng vẫn khớp với tool Read
+[ĐẠT] Trích một dòng trống thì bị trả lại
+[ĐẠT] Dòng thật có dấu nháy ngược thì chép nguyên văn vẫn được nhận
+[ĐẠT] Cấu hình gọi hook ở đủ năm sự kiện, chốt trước khi chạy mà hỏng thì chặn
+[ĐẠT] Đọc ra rỗng, tìm không ra gì hay đọc lỗi thì chưa tính là đã mở tệp
+[ĐẠT] Tìm ra dòng thật thì tính
+[ĐẠT] Hai tim-cho-sua chạy song song: báo cáo đúng của cả hai được nhận
+[ĐẠT] Agent con chép luôn dấu VIEC= thì vẫn nhận
+[ĐẠT] Tên log này nằm trong tên log kia thì không bị coi là phụ thuộc
+[ĐẠT] Việc giao trước nhắc tới log của việc giao sau thì việc sau phải chờ
+[ĐẠT] Báo cáo khong_ro đang bị trả lại thì chưa được giao log đó cho agent khác
+[ĐẠT] Nêu tệp mà không nêu dòng thì bị trả lại
+86/86 mục đạt

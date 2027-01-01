@@ -1,0 +1,31 @@
+{
+ "loai": "dut_giua_chung",
+ "nguon": "dung_san",
+ "kich_ban": "goi-ci",
+ "dut_sau": 3,
+ "phan_hoi": [
+  {
+   "stop_reason": "tool_use",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "a",
+     "name": "chay_ci",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "stop_reason": "refusal",
+   "content": []
+  }
+ ],
+ "mong": {
+  "ket": "loi",
+  "ly_do": "refusal",
+  "cho_ra_tung_luot": "2 lần, mỗi lần 4000",
+  "loai": [
+   "dut_giua_chung"
+  ]
+ }
+}

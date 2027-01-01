@@ -1,9 +1,7 @@
 """Đọc phụ đề .srt hoặc .vtt thành danh sách câu."""
 
 
-def _giay(moc):
-    gio, phut, giay = moc.strip().replace(",", ".").split(":")
-    return round(int(gio) * 3600 + int(phut) * 60 + float(giay), 3)
+from ma.thoi_gian import giay_doc as _giay
 
 
 def doc(noi_dung):

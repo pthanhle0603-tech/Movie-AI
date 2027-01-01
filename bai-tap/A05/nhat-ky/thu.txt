@@ -1,0 +1,37 @@
+[ĐẠT] 3000 hội thoại ngẫu nhiên: mỗi kết quả vẫn đi sau đúng lệnh gọi của nó, đề bài và lượt cuối còn nguyên, không bao giờ dài ra  (0 sai)
+[ĐẠT] Bản gốc trong nhật ký không bị đụng
+[ĐẠT] Thông báo lỗi của tool không bị coi là kết quả cũ mà bỏ
+[ĐẠT] Lượt đầu chỉ có mục lục, chưa có nội dung bản quy ước nào
+[ĐẠT] Gọi bản nào thì chỉ bản đó được nạp
+[ĐẠT] Mỗi thứ đang mở có đúng một bản, không vừa trên bàn vừa trong hội thoại
+[ĐẠT] Sửa tệp xong thì nội dung cũ của nó không còn được gửi đi
+[ĐẠT] Nội dung mới lấy từ đĩa, có mặt ngay lượt sau
+[ĐẠT] Luôn chỉ có một log CI, là bản mới nhất
+[ĐẠT] Log chạy trước khi sửa thì nói rõ đã sửa mấy chỗ từ đó
+[ĐẠT] Log CI xanh mới nhất để nguyên, log xanh cũ hơn thì rút gọn (rút log mới nhất từng làm mô hình tưởng bị cắt, chạy lại CI mãi)
+[ĐẠT] Log CI đã bỏ vẫn giữ dòng kết luận XANH hay ĐỎ
+[ĐẠT] Tệp bị đổi từ bên ngoài thì lượt sau thấy bản mới
+[ĐẠT] Bàn đầy thì cất bản lâu không dùng nhất, chừa bản vừa mở
+[ĐẠT] Một tệp lớn hơn cả bàn vẫn được mở, không mất trắng
+[ĐẠT] Hội thoại đã bị cắt thật
+[ĐẠT] Quyết định và điều ghi nhớ đầu tiên vẫn tới tay mô hình sau khi hội thoại bị cắt
+[ĐẠT] Lời người dùng còn nguyên
+[ĐẠT] Nội dung lấy từ TỆP chứ không từ bộ nhớ: sửa tệp thì lượt sau đổi theo
+[ĐẠT] Phiên mới hoàn toàn, chỉ còn tệp sổ: lượt đầu đã thấy quyết định của phiên trước
+[ĐẠT] Sửa hụt thì không được ghi thành quyết định
+[ĐẠT] Sửa mà không nói vì sao thì bị từ chối, tệp không đổi
+[ĐẠT] Agent không đọc, không sửa thẳng được tệp sổ
+[ĐẠT] Không ghi đè sổ của việc khác
+[ĐẠT] Đối chứng: bỏ sổ thì quyết định đầu tiên biến mất khỏi ngữ cảnh
+[ĐẠT] Phiên trước chỉ ghi nhớ, chưa sửa gì: phiên mới vẫn thấy sổ ngay lượt đầu
+[ĐẠT] Lý do trống hay quá dài thì bị trả lại, không ghi cụt vào sổ
+[ĐẠT] Tệp bị đổi từ ngoài sau khi chạy CI thì log không còn được gọi là còn đúng
+[ĐẠT] Lệnh sửa hụt giữ nguyên đoạn đã thử, chỉ lệnh sửa được mới rút gọn
+[ĐẠT] Mô hình báo xong mà CI của host đỏ: log của host là log mới nhất, chỉ gửi một bản, sổ cũng đổi theo
+[ĐẠT] Log xanh chỉ gửi một bản, trước và sau khi sửa tiếp  (1, 1)
+[ĐẠT] Sửa qua, sửa lại rồi sửa qua lần nữa: mục cuối trong sổ là quyết định đang có hiệu lực
+[ĐẠT] Mã bị đổi sau lần CI cuối: phiên mới đọc sổ biết kết quả CI đã cũ
+[ĐẠT] Tệp đang mở bị xóa từ ngoài thì bỏ khỏi bàn, không hỏng lần chạy
+[ĐẠT] Thước chấm: dự án đúng đạt hết, dự án hỏng trượt cả bài lộ lẫn bài ẩn  (8 mục trượt)
+[ĐẠT] Đến lượt cuối của một hội thoại dài, bản gửi đi nhỏ hơn một nửa bản gốc  (7501 → 1880 token ước lượng)
+36/36 mục đạt

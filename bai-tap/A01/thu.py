@@ -1,5 +1,5 @@
 """Thử vòng lặp bằng mô hình đóng thế: từng stop reason, từng giới hạn, từng ranh giới của tool. Không gọi mô hình thật.  python thu.py"""
-import shutil, sys, tempfile
+import json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from mo_hinh import DongThe, HET, dung_tool
 from vong_lap import GioiHan, LoiGoi, XU_LY, chay
@@ -39,7 +39,7 @@ k = lan(DongThe(cat, HET), ra_moi_luot=100); dat("max_tokens: không chạy tool
 k = lan(DongThe(cat)); dat("max_tokens liên tục: dừng và báo", la(k, "loi", "max_tokens") and k["luot"] == 3 and k["tool"].so == 0)
 k = lan(DongThe({**dung_tool("x"), "stop_reason": "schema_enforcement_failed"}, HET)); dat("schema_enforcement_failed: bỏ phản hồi, gọi lại", la(k, "xong", "dat") and k["tool"].so == 0)
 k = lan(DongThe({"stop_reason": "pause_turn", "content": [{"type": "text", "text": "đang dở"}]}, HET)); dat("pause_turn: gửi lại nguyên phản hồi, không chèn tin user", la(k, "xong", "dat") and k["mh"].nhan[1]["tin"][-1] == {"role": "assistant", "content": [{"type": "text", "text": "đang dở"}]})
-k = lan(DongThe({"stop_reason": "pause_turn", "content": []}), luot=4); dat("pause_turn mãi: giới hạn lượt vẫn chặn", la(k, "gioi_han", "het_luot"))
+k = lan(DongThe({"stop_reason": "pause_turn", "content": [{"type": "text", "text": "đang dở"}]}), luot=4); dat("pause_turn mãi: giới hạn lượt vẫn chặn", la(k, "gioi_han", "het_luot"))
 k = lan(DongThe({"stop_reason": "refusal", "content": [], "stop_details": {"category": "thu"}})); dat("refusal: dừng ngay, giữ lý do", la(k, "loi", "refusal") and k["luot"] == 1 and "thu" in k["chi_tiet"])
 for sr in ("model_context_window_exceeded", "stop_sequence"): k = lan(DongThe({"stop_reason": sr, "content": []})); dat(f"{sr}: dừng và báo", la(k, "loi", sr) and k["luot"] == 1)
 for sr in ("ly_do_moi_ra", None): k = lan(DongThe({"stop_reason": sr, "content": []})); dat(f"stop reason lạ ({sr}): dừng và báo, không đoán", la(k, "loi", "stop_reason_la") and str(sr) in k["chi_tiet"])
@@ -63,7 +63,25 @@ k = lan(DongThe(dung_tool("x"), dung_tool("y"), dung_tool("x"), dung_tool("y"), 
 k = lan(DongThe(HET), dg=lambda g: (False, "đỏ")); dat("lặp: nói xong mãi mà vẫn đỏ thì dừng, không báo xong", la(k, "gioi_han", "lap_lai"))
 k = lan(DongThe(LoiGoi("mạng"), HET)); dat("lỗi mạng một lần: gọi lại được", la(k, "xong", "dat") and k["luot"] == 2)
 k = lan(DongThe(LoiGoi("mạng"))); dat("lỗi mạng mãi: dừng và báo", la(k, "loi", "goi_hong") and k["luot"] == 3)
+import mo_hinh as _mh
+def _gia(**k): _mh.chay_han_gio = lambda *a, **b: (1, json.dumps({"is_error": True, "stop_reason": "stop_sequence", "usage": {"input_tokens": 0, "output_tokens": 0}, **k}), "")
+_that = _mh.chay_han_gio; _ht = []
+for _kq, _st in (("You've hit your 5-hour limit · resets 6:30am", 429), ("Overloaded", 529), ("rate limited", 429)):
+    _gia(result=_kq, api_error_status=_st)
+    try: _mh.Haiku().goi("h", [], [], 9, 9)
+    except LoiGoi as e: _ht.append(e.tam_thoi)
+_mh.chay_han_gio = _that; dat("hết hạn mức của gói thì không gọi lại; quá tải hay quá nhịp thì vẫn gọi lại", _ht == [False, True, True], _ht)
 k = lan(DongThe(LoiGoi("sai khóa", tam_thoi=False))); dat("lỗi không tạm thời: không gọi lại", la(k, "loi", "goi_hong") and k["luot"] == 1)
+
+class _T:
+    khai = []
+    def __init__(s, *ra): s.ra = ra or ("y",)
+    def goi(s, *a): return s.ra[0], False
+k = chay(DongThe(LoiGoi("x", token=20_000)), _T(), "hệ", "việc", lambda g: (True, ""), GioiHan(token=45_000, ra_moi_luot=50), ngu=lambda g: None); dat("lần gọi hỏng mà vẫn tốn nhiều token thì lượt sau ước lượng cao lên, không vượt giới hạn", (k["ly_do"], k["token"]) == ("het_token", 40_000), f"{k['ly_do']}, {k['token']}")
+k = chay(DongThe(dung_tool("x"), HET), _T("\udcff"), "", "", lambda g: (True, ""), GioiHan()); dat("tool trả chữ hỏng mã: vẫn kết thúc có tên", k["ket"] == "xong", k["ly_do"])
+with tempfile.TemporaryDirectory() as d:
+    g = Path(d, "da"); shutil.copytree(O / "du-an", g, ignore=shutil.ignore_patterns("__pycache__")); (g / "thu/test_phu_de.py").write_text("import unittest\nclass T(unittest.TestCase):\n    def test_a(self): self.assertEqual({'a', 'b', 'c', 'd', 'e'}, {'z'})\n", encoding="utf-8"); x = XuongCI(g); dat("log có in tập hợp vẫn giống nhau giữa các lần chạy, nhận ra được là kẹt", len({x.ci(20)[1] for _ in range(4)}) == 1)
+_r = subprocess.run([sys.executable, str(O / "chay.py"), "khong-co-ca-nay"], stdin=subprocess.DEVNULL, capture_output=True); dat("gõ sai tên ca: báo lỗi, không tạo hay xóa nhật ký", _r.returncode and not (O / "nhat-ky/khong-co-ca-nay.txt").exists())
 
 print("--- 3. Tool và dự án mẫu ---")
 with tempfile.TemporaryDirectory() as d:

@@ -1,0 +1,116 @@
+{
+ "bai": "A01",
+ "phien_soat": "68b76f82-93a2-4e72-a383-cda9fd48300c",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T12:13:56+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A01/README.md",
+   "A01/vong_lap.py",
+   "A01/mo_hinh.py",
+   "A01/tien_trinh.py",
+   "A01/chay.py",
+   "A01/xuong_ci.py",
+   "A01/thu.py",
+   "A01/thu_dao_loi.py",
+   "A01/nhat-ky/thu.txt",
+   "A01/nhat-ky/du.txt",
+   "A01/nhat-ky/cat.txt",
+   "A01/nhat-ky/giay.txt",
+   "A01/nhat-ky/token.txt",
+   "A01/nhat-ky/luot.txt",
+   "A01/nhat-ky/dao-loi-moi.txt",
+   "A01/nhat-ky/dao-loi-ban-cu.txt",
+   "A01/du-an/ma/gio.py",
+   "A01/du-an/ma/srt.py",
+   "A01/du-an/ma/soat.py",
+   "A01/du-an/thu/test_phu_de.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Có giới hạn số lượt, token và thời gian",
+    "dat": "dat",
+    "bang_chung": "vong_lap.py:80-83 xét cả ba trước mỗi lần gọi, kể cả gọi lại. Thời gian còn lại được truyền cho mô hình, tool và bộ kiểm (dòng 86, 120, 129). GioiHan từ chối giá trị sai (dòng 22-26). Log luot, token, giay khớp số trong README. Còn một kẽ hở ở ước lượng token sau lần gọi hỏng (xem phát hiện)."
+   },
+   {
+    "tieu_chi": "Xử lý rõ từng stop reason, không lỗi âm thầm",
+    "dat": "dat",
+    "bang_chung": "vong_lap.py:101-115 có nhánh cho mọi stop reason trong bảng. Giá trị lạ hoặc trống thì dừng và ghi nguyên giá trị. mo_hinh.py:30-38 giữ nguyên tên stop reason từ Claude Code. Ngoại lệ của mô hình, tool và bộ kiểm đều được bắt. Chỉ còn ngoại lệ ngoài ba nguồn đó ở tình huống hiếm (xem phát hiện)."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A01/vong_lap.py",
+    "dong": 89,
+    "loi": "README nói: \"Đã có lượt tốn gấp mấy lần ước lượng thì các lượt sau nhân lên chừng đó\". Điều này không đúng với lượt gọi hỏng. Nhánh LoiGoi có số token thật chỉ cộng vào `tong`, không cập nhật `boi` (dòng 98 chỉ chạy khi gọi thành công).",
+    "tai_hien": "Lần theo mã, chưa chạy. chay(DongThe(LoiGoi('x', token=20000)), tool có khai=[], 'hệ', 'việc', ..., GioiHan(token=45000, ra_moi_luot=50)). Ước lượng mỗi lượt chỉ vài chục token. Mã gọi đủ 3 lần, kết thúc loi/goi_hong với token 60000/45000. Đáng lẽ sau lần đầu, ước lượng phải nhân lên và dừng gioi_han/het_token ở 20000. Đường thật: mo_hinh.py:34-36 ném LoiGoi kèm số token khi Claude Code báo lỗi.",
+    "cach_sua": "Trong nhánh except, nếu e.token không phải None thì đặt boi = max(boi, e.token / (them + ra)). Thêm ca thử cho lượt hỏng tốn nhiều token."
+   },
+   {
+    "muc": "chan",
+    "tep": "A01/vong_lap.py",
+    "dong": 135,
+    "loi": "README nói: \"Ba lần chạy tool liền nhau cùng một lệnh, cùng một kết quả thì dừng\". Mã lại so cả danh sách tool của một lượt với lượt trước, tức đếm lượt chứ không đếm lần chạy. Khi một lượt có nhiều tool thì kẹt không được nhận ra đúng lúc. Bản nối Haiku chỉ đề xuất một tool mỗi lượt, nên các log thật không bị ảnh hưởng.",
+    "tai_hien": "Lần theo mã, chưa chạy. Phản hồi tool_use có 3 khối cùng name='x', input={} (id a, b, c), tool luôn trả 'y', sau đó HET. Tool chạy 3 lần y hệt, lien=1, kết quả xong/dat. Đáng lẽ dừng gioi_han/lap_lai. Tương tự, chuỗi [y,x], [x], [x] đã chạy x ba lần liền mà lien mới bằng 2.",
+    "cach_sua": "Đếm theo từng lần gọi tool, giữ (truoc, lien) trong vòng for. Hoặc sửa README thành \"ba lượt liền có cùng các lệnh và kết quả\"."
+   },
+   {
+    "muc": "nho",
+    "tep": "A01/vong_lap.py",
+    "dong": 134,
+    "loi": "Không phải ngoại lệ nào cũng ra kết quả có tên. `dai(nhan)` (dòng 68, 134) và `ghi` (chay.py:19) nằm ngoài mọi try. Một chuỗi chứa surrogate lẻ làm chương trình văng, không có dòng DỪNG, mã thoát không phải 0, 2 hay 3.",
+    "tai_hien": "Lần theo mã, chưa chạy. (1) Tool trả ('\\udcff', False): dai() gọi .encode() và ném UnicodeEncodeError ra khỏi chay(). (2) Mô hình trả ghi_chu chứa '\\ud800': print trong in_ra ném cùng lỗi. Hiếm gặp: tool của XuongCI không sinh ra chuỗi như vậy, còn Claude Code thật có trả surrogate lẻ hay không thì chưa chắc.",
+    "cach_sua": "Dùng .encode(errors='replace') trong dai(), ghi log với errors='replace'. Hoặc bọc thân vòng lặp để mọi lỗi ngoài dự kiến thành dung('loi', ...)."
+   },
+   {
+    "muc": "nho",
+    "tep": "A01/xuong_ci.py",
+    "dong": 48,
+    "loi": "Chú thích ở dòng 51 nói \"cùng một mã thì cùng một log\", nhưng môi trường CI không cố định PYTHONHASHSEED. Log có in set chuỗi sẽ đổi thứ tự giữa các lần chạy, làm phát hiện kẹt bị trượt.",
+    "tai_hien": "Suy luận, chưa chạy. Cho soat.chong_nhau trả {'a','b','c','d'} rồi gọi chay_ci liên tục: AssertionError in repr của set theo thứ tự ngẫu nhiên, nên các log khác nhau và lap_lai không kích hoạt. Chỉ giới hạn lượt chặn được. Dự án mẫu gốc không dùng set.",
+    "cach_sua": "Thêm PYTHONHASHSEED='0' vào env ở dòng 49."
+   },
+   {
+    "muc": "nho",
+    "tep": "A01/chay.py",
+    "dong": 24,
+    "loi": "Tệp nhat-ky/<ca>.txt bị mở ở chế độ ghi trước khi kiểm tên ca, nên gõ sai tên có thể xóa trắng một log bằng chứng.",
+    "tai_hien": "Lần theo mã, chưa chạy. `python chay.py thu` (khi máy có Claude Code): nhat-ky/thu.txt bị cắt về rỗng, rồi CA['thu'] ném KeyError ở dòng 26. Đáng lẽ báo tên ca không hợp lệ và không đụng tệp nào.",
+    "cach_sua": "Kiểm `ca in CA` ngay sau khi đọc sys.argv, trước khi mở tệp."
+   }
+  ],
+  "ket_luan": "Hai tiêu chí của đề đều đạt. Các số trong README tôi đối chiếu được (bảng năm ca chạy, 45/45, 32/32, 6/32) khớp với nhật ký.\n\nCó hai lời khẳng định sai trong tình huống hẹp, xếp `chan` theo đúng thang đã cho:\n- Ước lượng token không nhân lên sau lượt gọi hỏng.\n- Phát hiện kẹt đếm theo lượt, không đếm theo lần chạy tool.\n\nCả hai không xuất hiện trong các log chạy thật và sửa nhỏ là xong. Ba mục còn lại là lỗi nhỏ.\n\nGiới hạn của lần soát:\n- Tôi chỉ đọc mã, không chạy được gì, nên mọi cách tái hiện đều chưa chạy thử.\n- Không kiểm được các số về bản cũ (44/44, commit 8d91207, 76.000 token), ngoài những gì có trong dao-loi-ban-cu.txt.\n- Thư mục được giao không có T02/requirements.txt.\n- Với bộ soát mã, tôi không tìm ra đường lách nào khai thác được. Điều đó không chứng minh là nó kín, và README cũng đã nói nó không phải hộp cát."
+ },
+ "tep_duoc_soat_sha256": {
+  "A01/chay.py": "0655abe2627f5f3f9f72332c97601ccedf43ff30d6aed5b29bf2eeb937186dc6",
+  "A01/du-an/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A01/du-an/ma/gio.py": "ee27ab51c4be3729777f44bcc81eb314d31b07fa441244d3fe09b27da50f04b9",
+  "A01/du-an/ma/soat.py": "df19e32c6e229a5480c2f746e1143dde9766943ef7179c5ae8d4d00eeb4a7325",
+  "A01/du-an/ma/srt.py": "d9c038f67d4c78baf51c9dc6803793705017868104670a41c5ec909aed7a9585",
+  "A01/du-an/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A01/du-an/thu/test_phu_de.py": "112195c4572f49a95b3e57b8fc74f46098698d7a29cbd7097b80a18d28e42a29",
+  "A01/mo_hinh.py": "a6ab5a302bc45fdaa5d86249fbef2597fe724565bce86ed06897144edfe39f27",
+  "A01/nhat-ky/cat.txt": "75df2023929067b8f7ef06fb3a0d1888913a066531a0315488427c92782a6a40",
+  "A01/nhat-ky/dao-loi-ban-cu.txt": "9193ee7853b6f7f4954f36d49cf35c37e1b252a365e731af8dcb22d73ad54894",
+  "A01/nhat-ky/dao-loi-moi.txt": "a46a5fa4b8fac6326c5cd2513e885cbc732c7745167b7728cdd12c52917bd354",
+  "A01/nhat-ky/du.txt": "0e91a07fcede51112591b0f2a3c4963d399fdb91d851afb5148303827c9eeb7d",
+  "A01/nhat-ky/giay.txt": "7383ac6b7e8053fe1941aab11a11c35871f896249dcd9096723ac5ea3912cb5f",
+  "A01/nhat-ky/luot.txt": "54a23141013ecbe0db994a81c268ed9e46ea6ab92a0eb6936f1dab9776f7ca79",
+  "A01/nhat-ky/thu.txt": "78b3e35f113811c726c39976624ad5218692053ae1835f645e657609a6904e88",
+  "A01/nhat-ky/token.txt": "a8edc3029260d0137bfa8709524fad1541565d2d6e65c315d3245e5d41ca6457",
+  "A01/README.md": "beffbfe6f2f45d6255ee04f230559e450b3a55958c7670e4d686b6bb59877df2",
+  "A01/thu.py": "aeff390ff29eafb1f8ea1051eb3b89ae2853e04faf07a8ec209eabb629fd6152",
+  "A01/thu_dao_loi.py": "e85621fb0d18bb4ab13eb5d55b188f041743fd80fe34676985c765a21575b716",
+  "A01/tien_trinh.py": "33be0ea17b39f95baa8186c6941d10d818a96c37730c33ab1c96ae2e59f994e3",
+  "A01/vong_lap.py": "a47d746d108e7212822798de86d604c6f98d203fd5ae9ae5f482a8ccacec6051",
+  "A01/xuong_ci.py": "b914b6fad09c81558715f5c4a4c313868c347c19af3bf4590480053f39c1fdfd"
+ }
+}

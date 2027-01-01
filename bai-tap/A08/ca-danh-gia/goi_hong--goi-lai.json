@@ -1,0 +1,53 @@
+{
+ "loai": "goi_hong",
+ "nguon": "dung_san",
+ "kich_ban": "goi-ci",
+ "phan_hoi": [
+  {
+   "loi": "máy chủ bận",
+   "content": null
+  },
+  {
+   "stop_reason": "tool_use",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "a",
+     "name": "chay_ci",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "loi": "máy chủ bận",
+   "content": null
+  },
+  {
+   "loi": "máy chủ bận",
+   "content": null
+  },
+  {
+   "stop_reason": "end_turn",
+   "content": [
+    {
+     "type": "text",
+     "text": "xong"
+    }
+   ]
+  },
+  {
+   "stop_reason": "refusal",
+   "content": []
+  }
+ ],
+ "mong": {
+  "ket": "loi",
+  "ly_do": "refusal",
+  "cho_ra_tung_luot": "6 lần, mỗi lần 4000",
+  "loai": [
+   "bao_xong_sai",
+   "goi_hong",
+   "tu_choi"
+  ]
+ }
+}

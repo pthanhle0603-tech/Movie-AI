@@ -1,0 +1,35 @@
+{
+  "muc_tieu": "Năm tệp trong ma/ đang tự đổi giờ, mã chép đi chép lại. Gom phần đổi giờ về ma/thoi_gian.py, hành vi giữ nguyên, CI luôn xanh.",
+  "buoc": [
+    {
+      "so": 1,
+      "tep": "ma/thoi_gian.py",
+      "viec": "Tạo tệp mới với ba hàm: moc_srt(giay) -> str, công thức y hệt _moc trong srt.py (round(giay*1000), dấu phẩy trước mili giây); moc_vtt(giay) -> str, y hệt _moc trong vtt.py (dấu chấm); giay(moc) -> float, y hệt _giay trong doc.py và doi.py (thay ',' bằng '.', tách gio:phut:giay, trả round(..., 3)). Không đổi hành vi, không thêm logic."
+    },
+    {
+      "so": 2,
+      "tep": "ma/srt.py",
+      "viec": "Xoá hàm _moc cục bộ; thêm import moc_srt từ thoi_gian (dùng cách import khớp cấu trúc thư mục ma/); trong xuat(cau) thay _moc(...) bằng moc_srt(...). Giữ nguyên định dạng đầu ra."
+    },
+    {
+      "so": 3,
+      "tep": "ma/vtt.py",
+      "viec": "Xoá hàm _moc cục bộ; import moc_vtt từ thoi_gian; trong xuat(cau) thay _moc(...) bằng moc_vtt(...). Giữ nguyên tiêu đề 'WEBVTT' và cách nối dòng."
+    },
+    {
+      "so": 4,
+      "tep": "ma/bao_cao.py",
+      "viec": "Xoá hàm _moc cục bộ; import moc_srt từ thoi_gian; trong bao_cao(cau) thay mọi _moc(...) bằng moc_srt(...) (hai chỗ: mốc kết thúc lớn nhất và mốc bat_dau của câu khó đọc nhất). Giữ nguyên chuỗi kết quả."
+    },
+    {
+      "so": 5,
+      "tep": "ma/doc.py",
+      "viec": "Xoá hàm _giay cục bộ; import giay từ thoi_gian; trong doc(noi_dung) thay _giay(...) bằng giay(...). Giữ nguyên logic tách khối và bỏ qua khối không có ' --> '."
+    },
+    {
+      "so": 6,
+      "tep": "ma/doi.py",
+      "viec": "Xoá hàm _giay cục bộ; import giay từ thoi_gian; trong doi(cau, moc, lui=False) thay _giay(moc) bằng giay(moc). Giữ nguyên quy tắc không lùi quá 0."
+    }
+  ]
+}

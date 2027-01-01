@@ -1,8 +1,7 @@
 """Đọc phụ đề .srt hoặc .vtt thành danh sách câu."""
 
-from ma.thoi_gian import giay_tu_moc
 
-_giay = giay_tu_moc
+from ma.thoi_gian import giay_doc as _giay
 
 
 def doc(noi_dung):

@@ -1,0 +1,163 @@
+{
+ "bai": "A02",
+ "phien_soat": "d2ec59f6-5fb5-4f9c-9cd1-4c354a159b03",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T03:12:21+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A02/README.md",
+   "A02/so_viec.py",
+   "A02/tach_lai.py",
+   "A02/chay_tat.py",
+   "A02/thu_tat_moi_cho.py",
+   "A02/dong_vai.py",
+   "A02/thu.py",
+   "A02/thu_dao_loi.py",
+   "A02/hanh_vi.py",
+   "A01/vong_lap.py",
+   "A01/mo_hinh.py",
+   "A01/tien_trinh.py",
+   "A01/xuong_ci.py",
+   "A01/chay.py",
+   "A02/du-an/ma/srt.py",
+   "A02/du-an/ma/vtt.py",
+   "A02/du-an/ma/doc.py",
+   "A02/du-an/ma/doi.py",
+   "A02/du-an/ma/bao_cao.py",
+   "A02/du-an/thu/test_phu_de.py",
+   "A02/nhat-ky/tat-roi-chay-tiep.txt",
+   "A02/nhat-ky/luot.jsonl",
+   "A02/nhat-ky/luc-tat/tien-do.json",
+   "A02/nhat-ky/luc-tat/KE-HOACH.md",
+   "A02/nhat-ky/xong/tien-do.json",
+   "A02/nhat-ky/xong/KE-HOACH.md",
+   "A02/nhat-ky/xong/ke-hoach.json",
+   "A02/nhat-ky/xong/ma/thoi_gian.py",
+   "A02/nhat-ky/thu.txt",
+   "A02/nhat-ky/tat-moi-cho.txt",
+   "A02/nhat-ky/dao-loi-moi.txt",
+   "A02/nhat-ky/dao-loi-ban-cu.txt",
+   "A02/nhat-ky/lan-dau-bi-ket.txt",
+   "A02/nhat-ky/.gitattributes",
+   "A02/nhat-ky/hanh-vi-goc.json (60 dòng đầu)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Kế hoạch và tiến độ được lưu ra file",
+    "dat": "dat",
+    "bang_chung": "so_viec.py:74-75 ghi ke-hoach.json và mã băm; so_viec.py:127-131 ghi tien-do.json và KE-HOACH.md. nhat-ky/luc-tat và nhat-ky/xong có đủ các tệp, số liệu khớp luot.jsonl. Một kẽ hở: kế hoạch host đã nhận vẫn có thể bị bỏ trước khi ghi (xem phát hiện)."
+   },
+   {
+    "tieu_chi": "Dừng giữa chừng vẫn tiếp tục được từ checkpoint",
+    "dat": "dat",
+    "bang_chung": "tat-roi-chay-tiep.txt: tắt ở bước 3, chạy tiếp về điểm dừng 2, làm bước 3-6, không làm lại bước 1-2. Các số 25 lượt/143373 token và 43 lượt/229666 token cộng lại khớp. Lần theo so_viec.py:77-125 không thấy điểm tắt nào làm hỏng việc chạy tiếp; phần này chỉ đọc mã, không chạy lại."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A02/README.md",
+    "dong": 55,
+    "loi": "README nói đã giết tiến trình ở \"từng lần chạm vào đĩa: mở tệp để ghi, ghi dở, đổi tên, tạo thư mục, xóa\". Bộ thử không làm vậy. thu_tat_moi_cho.py:20-29 chỉ bọc os.replace, shutil.copyfile, hàm chép của copytree, Path.write_text, Path.unlink và phần nối vào luot.jsonl. Không bọc: open(...,\"w\") (nên ghi_tron không bao giờ bị giết lúc mở hay đang ghi dở tien-do.json, ke-hoach.json, KE-HOACH.md), mkdir/os.mkdir, shutil.rmtree, Path.write_bytes, open \"r+b\"/\"a+b\". Vì thế 219, 97 và 810 không phải số \"mọi chỗ\". Câu ở README:63 (\"chưa thử lúc đang ghi dở. Giờ là 810 chỗ\") cũng chưa đúng với các tệp trạng thái.",
+    "tai_hien": "Mở nhat-ky/tat-moi-cho.txt: cả hai đường chỉ có 'đổi tên, chép tệp, nối nhật ký, ghi tệp mã'. Không có lần mở tệp để ghi, tạo thư mục hay xóa nào (xóa = 0). Đọc dòng 29: builtins.open chỉ bị bọc khi mode == \"a\" và tên là luot.jsonl. Đáng lẽ các loại thao tác README kể phải có trong số đếm. Đây là lỗi của lời khẳng định; chưa thấy điểm bị bỏ sót nào thật sự làm hỏng việc chạy tiếp.",
+    "cach_sua": "Bọc thêm open ở mọi mode ghi (giết sau khi mở và khi ghi được nửa), os.mkdir, os.unlink/os.rmdir (gồm cả rmtree) và write_bytes, rồi chạy lại và cập nhật số. Hoặc sửa README, chỉ kể đúng bốn loại đã thử."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A02/tach_lai.py",
+    "dong": 77,
+    "loi": "Kế hoạch host đã nhận (\"Đã nhận kế hoạch.\") chỉ được ghi ra đĩa khi vòng lặp kết thúc bằng end_turn. Nếu mô hình gọi thêm tool rồi bị lap_lai, hết lượt, hết giờ, lỗi gọi hoặc bị tắt, x.nop bị bỏ. Không có ke-hoach.json, lần sau phải lập lại và tốn thêm giới hạn chung.",
+    "tai_hien": "Đóng thế: lượt 1 nop_ke_hoach(KE); lượt 2-4 doc_tep ma/thoi_gian.py, lần nào cũng cùng một lỗi. Kết quả: 'DỪNG khi lập kế hoạch: gioi_han / lap_lai', mã 2, giai_doan vẫn là lap_ke_hoach, không có ke-hoach.json. Đáng lẽ kế hoạch đã nhận phải được chốt. Lần chạy thật suýt gặp: luot.jsonl dòng 20-24, sau khi nộp mô hình đọc đúng lệnh này 2 lần liền (ngưỡng là 3), và 3 lượt thừa tốn khoảng 27.800 token.",
+    "cach_sua": "Chốt ngay khi x.nop có giá trị: cho vòng lặp dừng sau khi nộp kế hoạch được nhận, hoặc gọi s.chot(x.nop) dù k['ket'] khác 'xong'."
+   },
+   {
+    "muc": "nho",
+    "tep": "A02/so_viec.py",
+    "dong": 89,
+    "loi": "soat_tien_do dùng t.get cho dang_lam và dang_goi (dòng 42-43), nên tệp thiếu khóa vẫn qua. Sau đó mo() đọc s.td[\"dang_goi\"] và văng KeyError, trái với lời ở tach_lai.py:93 (trạng thái không khớp thì ra một dòng nói rõ, mã 3).",
+    "tai_hien": "Dừng sau bước 3, xóa khóa \"dang_goi\" trong tien-do.json rồi chạy lại: traceback KeyError: 'dang_goi', mã thoát 1. Đáng lẽ: 'tien-do.json không dùng được: thiếu dang_goi', mã 3.",
+    "cach_sua": "Trong soat_tien_do, bắt buộc có đủ mọi khóa, kể cả dang_lam và dang_goi."
+   },
+   {
+    "muc": "nho",
+    "tep": "A02/tach_lai.py",
+    "dong": 85,
+    "loi": "Khi dừng vì hết giới hạn chung giữa một bước, chương trình vẫn in 'chạy lại lệnh cũ để làm tiếp'. Lệnh cũ không thể làm tiếp, và dòng lệnh không có cách tăng TONG (dòng 101-102).",
+    "tai_hien": "Để lượt cuối trong 80 lượt rơi vào giữa một bước: in 'DỪNG ở bước n: gioi_han / het_luot ... chạy lại lệnh cũ để làm tiếp'. Chạy lại: khoi_phuc bỏ tệp dở rồi in 'DỪNG: hết giới hạn chung', và mọi lần sau cũng vậy.",
+    "cach_sua": "Khi đã hết giới hạn chung thì in thông báo của het() thay cho lời mời chạy lại, hoặc cho tăng giới hạn từ dòng lệnh."
+   },
+   {
+    "muc": "nho",
+    "tep": "A02/so_viec.py",
+    "dong": 87,
+    "loi": "mo() chỉ soát điểm dừng hiện tại. diem-dung/0 là mã gốc dùng làm chuẩn so hành vi (tach_lai.py:79) nhưng không được soát, nên nếu nó bị sửa thì chuẩn đổi mà không ai báo.",
+    "tai_hien": "Dừng sau bước 2, sửa diem-dung/0/ma/srt.py (ví dụ đổi dấu phẩy thành dấu chấm) rồi chạy lại. Không dừng: bước srt so với hành vi đã bị sửa, bản gom đúng bị từ chối. Đáng lẽ báo 'điểm dừng 0 đã bị sửa'.",
+    "cach_sua": "Lưu mã băm của diem-dung/0 trong tien-do.json và soát nó mỗi lần mở."
+   },
+   {
+    "muc": "nho",
+    "tep": "A02/tach_lai.py",
+    "dong": 59,
+    "loi": "README:28 nói mỗi tệp được ghi ra bản tạm rồi đổi tên. Chỗ vá dòng dở của luot.jsonl lại dùng write_bytes đè cả tệp, nên tắt đúng lúc đó thì mất nhật ký. Mã do tool ghi (A01/xuong_ci.py:75) và bản cất bo-do/ (so_viec.py:106) cũng ghi thẳng; hai chỗ này còn điểm dừng để khôi phục.",
+    "tai_hien": "luot.jsonl không kết thúc bằng xuống dòng, chạy lại, rồi giết tiến trình sau khi write_bytes đã cắt tệp mà chưa ghi xong: nhật ký các lần trước bị rỗng hoặc cụt. Suy từ mã, chưa chạy thử; cửa sổ thời gian rất hẹp.",
+    "cach_sua": "Chỉ mở ở chế độ nối và ghi thêm một ký tự xuống dòng. Sửa câu trong README cho đúng phạm vi là các tệp trạng thái."
+   }
+  ],
+  "ket_luan": "Hai tiêu chí của đề đều đạt. Log chạy thật khớp với mã và các số trong README tôi đối chiếu được (69 phép so, 29/29, 17/17, 43 lượt, 229.666 token). Có một lời khẳng định sai cần sửa: README nói đã giết tiến trình ở mọi lần chạm đĩa, gồm mở để ghi, tạo thư mục và xóa, nhưng bộ thử và chính nhật ký của nó cho thấy các loại này không được thử. Nên sửa thêm việc kế hoạch đã nhận có thể bị bỏ trước khi ghi ra tệp. Bốn lỗi còn lại là nhỏ. Tôi chỉ đọc mã và nhật ký, không chạy được gì, nên mọi cách tái hiện đều suy từ mã."
+ },
+ "tep_duoc_soat_sha256": {
+  "A02/chay_tat.py": "f2357abfd9e2c4ceddf9d8f9e50a36c4601bef8def45f9216b40145654c88147",
+  "A02/dong_vai.py": "2ebad3ab4f92a274d218dc4fa36bb35263714bec788ef1476e06a859a1e597a2",
+  "A02/du-an/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A02/du-an/ma/bao_cao.py": "7996eed377fdae1e13dbe4d43007f54b6ab26462c0278989138932765ec8705c",
+  "A02/du-an/ma/doc.py": "7ce3ba304aa8816d62bdbbc9baec082b253cf045f581e9da70a8baba172d815d",
+  "A02/du-an/ma/doi.py": "ed3803b26ba1b735906eb15e75dce33cd732b56c209309a0a8a21c6d4bcd8965",
+  "A02/du-an/ma/srt.py": "9012c7498d9ceaeedc7c9ff557a383a30eaa426f9a9fc605b15495a1f954b7a3",
+  "A02/du-an/ma/vtt.py": "814a92bc5a8972e3e29debd28cd4aab93f9b3088503cea25442bfeabba31a223",
+  "A02/du-an/thu/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A02/du-an/thu/test_phu_de.py": "d152addcd66d9414740df376f40585b423073f6ca799e4a17f6ba16dc97b5da2",
+  "A02/hanh_vi.py": "b6a9912f53ab74aaa9f2750d647680d9c14689db65d4d9cf1f5c472f4bb1aae2",
+  "A02/nhat-ky/.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+  "A02/nhat-ky/dao-loi-ban-cu.txt": "0b0465dd2edc3965d91f682afafceb6657c8d457bef336b7c2e66922e402aaf0",
+  "A02/nhat-ky/dao-loi-moi.txt": "07a1ecd5ea892e3fefe70e8aed4c96d170c7c81cb6f74227919aa02a39a1c7ed",
+  "A02/nhat-ky/hanh-vi-goc.json": "a119ed0ac729856b3a74a6735e140b03655bca55293802ed5265eccff6c53771",
+  "A02/nhat-ky/lan-dau-bi-ket.txt": "82842e28b343069670a3e69bb166f406c7c8df9020703301d0939c539279b23b",
+  "A02/nhat-ky/luc-tat/ke-hoach.json": "3dd966f6a901574c47ffcd9468f7464a1dc21cbaa02887b50742699337cd7e6d",
+  "A02/nhat-ky/luc-tat/KE-HOACH.md": "779109bfe02995a1f3ce29acb9d5aacd1a07d6039281e77ad1304693821de68a",
+  "A02/nhat-ky/luc-tat/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A02/nhat-ky/luc-tat/ma/bao_cao.py": "0252f960bb6beeb26440b84443cec25268ea14f734774cb4a0eaeafa121f22ef",
+  "A02/nhat-ky/luc-tat/ma/doc.py": "24967d846f38ab01fdb0dfbac298837ac586a35b926a6ef7e9927ec41f4d29fb",
+  "A02/nhat-ky/luc-tat/ma/doi.py": "ed3803b26ba1b735906eb15e75dce33cd732b56c209309a0a8a21c6d4bcd8965",
+  "A02/nhat-ky/luc-tat/ma/srt.py": "9012c7498d9ceaeedc7c9ff557a383a30eaa426f9a9fc605b15495a1f954b7a3",
+  "A02/nhat-ky/luc-tat/ma/thoi_gian.py": "fe87dd9168ab8293e6760514b01d973e79ed64df2cda8b139d7c910d70581339",
+  "A02/nhat-ky/luc-tat/ma/vtt.py": "814a92bc5a8972e3e29debd28cd4aab93f9b3088503cea25442bfeabba31a223",
+  "A02/nhat-ky/luc-tat/tien-do.json": "29e42afe83369bf94ced1744ac1f700f3b9117107c8da6684008738780135752",
+  "A02/nhat-ky/luot.jsonl": "521c828c47318e7e224eb83672fc06d65e24c0b7812961cdf8489149e6a264d2",
+  "A02/nhat-ky/tat-moi-cho.txt": "132c87f2bd38aa905325d57b7d0ae76c80e9d25de1cdbe8caadb100ca045dc62",
+  "A02/nhat-ky/tat-roi-chay-tiep.txt": "f6a0f917409da5988701f851f91a903629995abdd21f74ea158e3fb3842e3da3",
+  "A02/nhat-ky/thu.txt": "961d99e62591693eee4de9d6908f7d64a2edcc229ee1a96ac818e5caceabde75",
+  "A02/nhat-ky/xong/ke-hoach.json": "3dd966f6a901574c47ffcd9468f7464a1dc21cbaa02887b50742699337cd7e6d",
+  "A02/nhat-ky/xong/KE-HOACH.md": "a0e990581516155dc516b4539685eec61dee1cef5b933293980f327353d00f87",
+  "A02/nhat-ky/xong/ma/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "A02/nhat-ky/xong/ma/bao_cao.py": "0252f960bb6beeb26440b84443cec25268ea14f734774cb4a0eaeafa121f22ef",
+  "A02/nhat-ky/xong/ma/doc.py": "82fe9ac0d308419f5d564b3df5aa84e2d8e4466e95b82dc3686578595d1f30a7",
+  "A02/nhat-ky/xong/ma/doi.py": "352ab26f9ff9d523c2aa41b0ec798233e81171b7d49a9e1b4b95fcc888bd90dd",
+  "A02/nhat-ky/xong/ma/srt.py": "238cfa9d12694abc3ec547aa7ffb35ac9da13df151f431b1b0782517abb0202e",
+  "A02/nhat-ky/xong/ma/thoi_gian.py": "fe87dd9168ab8293e6760514b01d973e79ed64df2cda8b139d7c910d70581339",
+  "A02/nhat-ky/xong/ma/vtt.py": "b73ccedb749a5e0f0f0c3d494d9b47ff1eba3e1270cd621c6547573ca3af3b41",
+  "A02/nhat-ky/xong/tien-do.json": "0934d54712c8857afd6453b5c9767031d0981fef8d3716b932cb858b04441c2e",
+  "A02/README.md": "fd881a590aeff8335df2c342f181f92c9d78eb1b81ee7b43d75972cc7b5e49a1",
+  "A02/so_viec.py": "ea8fd4208cf54ae1d06cfc495026eb58583f1ff4eebfcc3347315aab655846a6",
+  "A02/tach_lai.py": "38fcd393be352308cb49681f55872aa0c74e36980b7788eba2f20795a672a59b",
+  "A02/thu.py": "1e721e46ac0c78dde4962a039b634105247c751e718095dab6d0ece009b97b80",
+  "A02/thu_dao_loi.py": "445be315a195e422f226f29185beba11dd440da87e40d5429368547965c489a8",
+  "A02/thu_tat_moi_cho.py": "a26f2eab7efca085faeee778f412f6204a94e9308bda6678e82f41beadcee1d1"
+ }
+}

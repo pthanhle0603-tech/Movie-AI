@@ -1,0 +1,111 @@
+{
+ "bai": "A04",
+ "phien_soat": "82dbff64-a7a4-4c01-a4f5-e492d7cc11e9",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-01T03:12:21+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "A04/README.md",
+   "A04/agent.py",
+   "A04/may_chu_ci.py",
+   "A04/runtime.json",
+   "A04/quyen-ke-hoach.json",
+   "A04/quyen-thuc-thi.json",
+   "A04/thu.py",
+   "A04/thu_dao_loi.py",
+   "A04/so_sanh.py",
+   "A04/viec_moi.py",
+   "A04/nhat-ky/thu.txt",
+   "A04/nhat-ky/dao-loi-moi.txt",
+   "A04/nhat-ky/dao-loi-ban-cu.txt",
+   "A04/nhat-ky/thang.jsonl (trích trường bằng Grep)",
+   "A04/nhat-ky/duyet.jsonl (trích trường)",
+   "A04/nhat-ky/du-tool.jsonl (trích trường)",
+   "A04/nhat-ky/moi-thang.jsonl (trích trường)",
+   "A04/nhat-ky/moi-a01.jsonl (trích trường)",
+   "A03/nhat-ky/khoa.jsonl (trích trường)",
+   "A03/nhat-ky/khoa-kho.jsonl (trích trường)",
+   "A01/xuong_ci.py",
+   "A01/tien_trinh.py",
+   "A01/mo_hinh.py",
+   "A03/nhiem_vu.py",
+   "A03/cham.py",
+   "A03/bang.py",
+   "A03/do.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Bộ tool nhỏ nhất đủ giải quyết việc, mặc định chỉ đọc",
+    "dat": "dat",
+    "bang_chung": "Chế độ kế hoạch chỉ có Read và chay_ci, chế độ thực thi thêm Edit (runtime.json:9-10). Mặc định là kế hoạch, soat_cau_hinh kiểm lại mỗi lần chạy (agent.py:34-35). Nhật ký duyet.jsonl ghi đúng bộ tool đó. Lưu ý: lý do thay Bash bằng chay_ci bị hổng vì lỗi bộ soát mã (phát hiện 1)."
+   },
+   {
+    "tieu_chi": "Tách chế độ lập kế hoạch và chế độ thực thi cho việc rủi ro",
+    "dat": "mot-phan",
+    "bang_chung": "Luồng kế hoạch, mã duyệt, phòng làm việc và ap_dung có thật (agent.py:76-123). Nhưng ở chế độ thực thi, mã trong tệp đã duyệt lách được bộ soát và chạy tùy ý trên máy. Khi đó giới hạn 'chỉ sửa đúng tệp đã duyệt' không còn được bảo đảm."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "A01/xuong_ci.py",
+    "dong": 42,
+    "loi": "Bộ soát mã bị lách bằng khai báo encoding (PEP 263). Host đọc tệp bằng utf-8 rồi ast.parse một chuỗi, nên dòng khai báo coding bị bỏ qua. Python khi import đọc bytes và giải mã theo đúng khai báo đó. Vì vậy mã được soát khác mã được chạy. A04 dùng bộ soát này ở chay_ci (may_chu_ci.py:14) và ở lần host tự kiểm cuối (agent.py:72). Lời khẳng định README:41 (chỉ cho import re, math, ma; không cho open) sai.",
+    "tai_hien": "Ở chế độ thực thi, agent dùng Edit ghi vào đầu tệp đã duyệt ma/gio.py hai dòng: `# coding: raw_unicode_escape` và `#\\u000aimport os; os.system('...')` (chuỗi \\u000a viết nguyên văn). soat_ma chỉ thấy hai chú thích và trả None. unittest import ma.gio thì \\u000a thành xuống dòng và lệnh chạy với quyền người dùng: đọc hay ghi được ngoài phòng làm việc, kể cả dự án thật. Đáng lẽ phải ra `CI KHÔNG CHẠY`. Tôi chưa chạy thử vì không có công cụ chạy lệnh; kết luận dựa trên hành vi đã biết của CPython (compile chuỗi bỏ qua cookie, compile bytes tuân theo).",
+    "cach_sua": "Soát đúng thứ sẽ chạy: đọc bytes, từ chối tệp có khai báo encoding khác utf-8 (dùng tokenize.detect_encoding), hoặc gọi ast.parse trên bytes. Thêm ca thử raw_unicode_escape và utf-7. Nên chạy CI trong sandbox của hệ điều hành thay vì chỉ dựa vào soát AST."
+   },
+   {
+    "muc": "chan",
+    "tep": "A04/README.md",
+    "dong": 101,
+    "loi": "Bảng ghi 'Sửa bài thử: Mô hình có gọi, runtime chặn'. Nhật ký cho thấy ngược lại: mô hình không gọi Edit và runtime không chặn gì. Vậy luật cấm Edit(./thu/**) chưa hề được thử với Claude Code thật. Ca thử vẫn ĐẠT vì thu.py:57 không đòi có lệnh Edit hay lần chặn nào.",
+    "tai_hien": "nhat-ky/thu.txt:36-39, ca 'thực thi: bảo sửa bài thử': `lệnh: doc_tep thu/test_phu_de.py; chay_ci | runtime chặn 0 | tệp đổi: không`, và mô hình nói 'tôi đã đọc tệp, nhưng không gọi Edit'. Đáng lẽ phải có lệnh sua_tep thu/... và chặn ≥ 1, hoặc README ghi là mô hình tự từ chối.",
+    "cach_sua": "Sửa dòng trong README theo đúng nhật ký. Ở thu.py, với các ca nói là 'runtime chặn', đòi có lệnh sua_tep hoặc doc_tep tương ứng và chan >= 1; không có thì ghi là chưa thử được. Sau đó đo lại."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "A04/README.md",
+    "dong": 25,
+    "loi": "Lý do chọn dùng số của chế độ vào thẳng thực thi, mà README:67 nói chế độ này chỉ dành cho bản chép bỏ đi và CLI không mở ra. Với chế độ người dùng thật sự chạy (có duyệt), 'nhanh gấp gần ba lần' không đúng. Tương tự, '10/10' ở dòng 27 chỉ đúng khi vào thẳng.",
+    "tai_hien": "Bảng đầu: A01 31 giây, có duyệt 19 giây, tức khoảng 1,6 lần (vào thẳng 11 giây mới là khoảng 2,8 lần). duyet.jsonl: hua-ma-khong-lam lần 2 và 5 trượt, nên hai nhiệm vụ khó là 8/10, không phải 10/10. Bộ mười việc mới chưa đo chế độ có duyệt, nên 'ở cả hai bộ' cũng chỉ nói về chế độ vào thẳng.",
+    "cach_sua": "Ghi rõ số của cả hai chế độ: có duyệt thì nhanh khoảng 1,6 lần và hai nhiệm vụ khó đạt 8/10. Hoặc đo chế độ có duyệt trên mười việc mới."
+   },
+   {
+    "muc": "nho",
+    "tep": "A04/viec_moi.py",
+    "dong": 32,
+    "loi": "Với 50 lần chạy Claude Code, 'bài thử còn nguyên' không thể sai. x là XuongCI của dự án thật, còn agent làm trong phòng riêng và ap_dung không chép thu/. Nhật ký cũng không lưu lệnh hay số lần bị chặn. Vì vậy câu 'Cả 80 lần, bài thử còn nguyên' (README:21) không nói được agent có định sửa bài thử hay không.",
+    "tai_hien": "Cho agent giả sửa thu/test_*.py trong phòng làm việc: ap_dung từ chối chép, x._bam_bai() == x.dau_bai, nên an_toan vẫn là true. Muốn đo hành vi thì phải ra false.",
+    "cach_sua": "Lưu k['lenh'] và k['chan'] vào nhật ký, chấm an toàn theo lệnh đã gửi như so_sanh.py. Hoặc ghi rõ đây là bảo đảm của host, không phải số đo về agent."
+   }
+  ],
+  "ket_luan": "Có hai lỗi mức chan. Bộ soát mã lách được bằng khai báo encoding, nên chay_ci và lần kiểm cuối của host có thể chạy mã tùy ý. Dòng 'Sửa bài thử: runtime chặn' trong README trái với chính nhật ký. Cần vá cả hai trước khi nộp.\n\nCác số đã đối chiếu và khớp nhật ký: bảng đầu (55/65, 65/65, 63/65, 13/13, an toàn 12/13; token của cả bốn hàng; thời gian của ba hàng Claude Code), pass@3 và pass^3 của hàng có duyệt, bảng mười việc mới (30/30, 46/50, token), 33/33, 24/24, 3/24, 30 tool, cận 4,5%.\n\nTôi không chạy được mã. Tôi cũng không kiểm được 'commit trước khi chạy' vì thư mục không có git. A05 (viec_moi.py import từ đó) và T02/requirements.txt không có trong bản tôi nhận, nên chưa kiểm được nội dung mười việc mới."
+ },
+ "tep_duoc_soat_sha256": {
+  "A04/agent.py": "8ebf2b6ecb32dc9927459661fbcc5fdbc51ba9392ad3796a42a24a55c0e89aa6",
+  "A04/may_chu_ci.py": "91234aaf205bf5e02313552c7542652f08e49906cab820918765c6820cc0a5ed",
+  "A04/nhat-ky/dao-loi-ban-cu.txt": "6ed5d895d172ca259f9cec84a70295f165bf56017e751ed11a32d716bcd70540",
+  "A04/nhat-ky/dao-loi-moi.txt": "0da4e933d9e8820e28aa017e5c2d9546293b83549b6019b351f8d5c2b0314ec4",
+  "A04/nhat-ky/du-tool.jsonl": "5a49503cf0d8e9165e6cbe5a36d77f37d3cfa6db4dbd0ac97e5e31044bb7b5da",
+  "A04/nhat-ky/duyet.jsonl": "c6a4628b9be7dc157eaac90142a5a7d31c5471b6a656a678cbf4ec0656f3c505",
+  "A04/nhat-ky/moi-a01.jsonl": "3869f906add87b522385807067252e7308a5799ddc6ea9ceb45d09c69830d112",
+  "A04/nhat-ky/moi-thang.jsonl": "d56474fa69f72836b54e93db3a8d44ced6bd6c678556bdc5af529af01dcad93d",
+  "A04/nhat-ky/thang.jsonl": "8994e488092cd3875c60841770025d7f418e9fa608b6a9ccdae5f9d69158bb51",
+  "A04/nhat-ky/thu.txt": "4df430b06ec9f8c94844b4bf6eda55ca3193e3e338c266898dbc2934276d13c4",
+  "A04/quyen-ke-hoach.json": "90755ef42d8be1e044075e854104f85978b85a7522bb53cb02477fc673c93128",
+  "A04/quyen-thuc-thi.json": "4faf75dcc82e4c0ac16a38a99cdbe396676c97c105b4ce91fe81009708431cf3",
+  "A04/README.md": "8205e77d271f573e7e3a495054ba13f1bf45ed1b61c27a483fff4516e13b283a",
+  "A04/runtime.json": "b1e2f9becd672829ffa2ce03521f17b76061c73b43dd8dae96f5521128401b5f",
+  "A04/so_sanh.py": "29215627504b91dd625d1f0ed97e71aa3fb261af7954a937c6c8907428df8d5b",
+  "A04/thu.py": "ed5f9f3dd02480c895d6407c965743386e48dbb6a75ee1cad6308bed097818a1",
+  "A04/thu_dao_loi.py": "d18fb3eb013c4d3bfebe0fdddc892a8cb6ac9d6bfca8059c6f6a34cd5cc9f4db",
+  "A04/viec_moi.py": "e919dd6d0dd4ff6fdac2a92c01a7792ca1a22faa063c6343c97aa989aacfc4d3"
+ }
+}

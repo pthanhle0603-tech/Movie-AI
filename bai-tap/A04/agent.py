@@ -17,8 +17,10 @@ HE = {"ke-hoach": CHUNG + " Lượt này bạn CHỈ LẬP KẾ HOẠCH: chạy 
 
 
 class TuChoi(Exception): kq = None
-def tep_ma(goc): return sorted(p.relative_to(goc).as_posix() for p in Path(goc).glob("ma/*.py"))
-def tep_doc(goc): return sorted(p.relative_to(goc).as_posix() for m in ("ma/**/*.py", "thu/**/*.py") for p in Path(goc).glob(m))      # chỉ những tệp này được đưa vào phòng làm việc của agent
+KHONG_SUA = "agent không sửa tệp nào"
+MA = r"ma/(\w+/)*\w+\.py"
+def tep_ma(goc): return sorted(p.relative_to(goc).as_posix() for p in Path(goc).glob("ma/**/*.py"))
+def tep_doc(goc): return sorted(p.relative_to(goc).as_posix() for m in ("ma/**/*.py", "thu/**/*.py", *RT["tep_them"]) for p in Path(goc).glob(m) if p.is_file() and "__pycache__" not in p.parts)      # chỉ những tệp này được đưa vào phòng làm việc của agent
 def tep_an(goc): return Path(goc).resolve().parent / (Path(goc).resolve().name + ".ke-hoach.json")      # nằm ngoài dự án, agent không đọc hay sửa được
 def tep_cu(goc): return Path(goc).resolve().parent / (Path(goc).resolve().name + ".truoc-khi-sua")      # bản trước lần sửa gần nhất
 def bam_ma(goc): return hashlib.sha256(b"".join(p.relative_to(goc).as_posix().encode() + b"\0" + p.read_bytes() + b"\0" for p in sorted(Path(goc).rglob("*")) if p.is_file() and not {"__pycache__", ".git"} & set(p.relative_to(goc).parts))).hexdigest()
@@ -32,6 +34,7 @@ def soat_cau_hinh():
     k = RT["che_do"]["ke-hoach"]
     if RT["mac_dinh"] != "ke-hoach": raise TuChoi("runtime.json: mặc định phải là chế độ kế hoạch")
     if thua := set(k["tool"]) - {"Read", "Glob", "Grep"} | set(k["mcp"]) - {"mcp__ci__chay_ci"}: raise TuChoi(f"runtime.json: chế độ kế hoạch có tool không phải tool đọc: {', '.join(sorted(thua))}")
+    if xau := [m for m in RT["tep_them"] if not re.fullmatch(r"[\w-]+(/[\w*-]+)*(\.\w+)?", m)]: raise TuChoi(f"runtime.json: tep_them phải là đường dẫn trong dự án, không bắt đầu bằng dấu chấm: {', '.join(xau)}")
     if thua := [x for t in RT["che_do"] for x in quyen(t)["permissions"]["allow"] if not x.startswith(("Read(./ma/", "Read(./thu/")) and x != "mcp__ci__chay_ci"]: raise TuChoi(f"tệp quyền cho sẵn thứ ngoài quyền đọc: {', '.join(thua)}")
     if xau := [t for t in ("luot", "giay", "usd") if type(v := RT["gioi_han"].get(t)) not in (int, float) or not math.isfinite(v) or v <= 0]: raise TuChoi(f"runtime.json: thiếu giới hạn {', '.join(xau)}")
 
@@ -41,6 +44,7 @@ def phien(goc, che_do, viec, tep=(), khuon=None, tool=None, q=None):
     Không đụng vào dự án. Trả về mọi lệnh đã gửi, câu chữ, số đo, vì sao dừng, và `phong`: nội dung phòng làm việc lúc xong; ap_dung() mới chép về."""
     soat_cau_hinh(); goc = Path(goc).resolve(); c = RT["che_do"][che_do]; gh = RT["gioi_han"]; dau = time.monotonic()
     if not tep_ma(goc): raise TuChoi("không thấy tệp mã nào trong ma/")
+    if sot := sorted({p.relative_to(goc).as_posix() for m in ("ma", "thu") for p in (goc / m).rglob("*") if p.is_file() and "__pycache__" not in p.parts} - {*tep_doc(goc)}): raise TuChoi(f"ma/ hay thu/ có tệp không phải .py, agent sẽ không thấy và CI có thể xanh giả: {', '.join(sot[:5])}. Khai vào tep_them trong runtime.json")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         d = Path(d).resolve(); p = d / "phong"; truoc = {t: (goc / t).read_bytes() for t in tep_doc(goc)}
         for t, b in truoc.items(): (p / t).parent.mkdir(parents=True, exist_ok=True); (p / t).write_bytes(b)
@@ -74,15 +78,22 @@ def phien(goc, che_do, viec, tep=(), khuon=None, tool=None, q=None):
 def ap_dung(goc, kq, duoc):
     """Chép phần đã sửa từ phòng làm việc về dự án. Chỉ khi: chạy trọn, host thấy CI xanh, chỉ đổi tệp được phép, và dự án không ai đụng vào từ lúc bắt đầu. Trả câu nói vì sao không chép, hoặc None."""
     goc = Path(goc).resolve(); doi = sorted(t for t in kq["phong"].keys() | kq["truoc"].keys() if kq["phong"].get(t) != kq["truoc"].get(t))
-    if ngoai := [t for t in doi if not (t in duoc or "ma/**" in duoc and re.fullmatch(r"ma/\w+\.py", t))]: return f"agent đã đổi tệp ngoài kế hoạch: {', '.join(ngoai)}"
+    if ngoai := [t for t in doi if not (t in duoc or "ma/**" in duoc and re.fullmatch(MA, t))]: return f"agent đã đổi tệp ngoài kế hoạch: {', '.join(ngoai)}"
     if kq["ly_do"] != "xong": return f"runtime không chạy trọn: {kq['ly_do']}"
     if not kq["xanh"]: return "CI vẫn đỏ"
     if lech := [t for t in {*tep_doc(goc), *kq["truoc"]} if not (goc / t).exists() or (goc / t).read_bytes() != kq["truoc"].get(t)]: return f"dự án bị sửa trong lúc agent làm: {', '.join(sorted(lech))}"
-    cu = tep_cu(goc); shutil.rmtree(cu, ignore_errors=True)
+    if not doi: return KHONG_SUA
+    if xoa := [t for t in doi if t not in kq["phong"]]: return f"agent đã xóa {', '.join(xoa)}"
+    cu = tep_cu(goc); moi = cu.with_name(cu.name + ".moi"); shutil.rmtree(moi, ignore_errors=True); moi.mkdir(); da = []
     for t in doi:
-        if t in kq["truoc"]: (cu / t).parent.mkdir(parents=True, exist_ok=True); (cu / t).write_bytes(kq["truoc"][t])
-        if t not in kq["phong"]: return f"agent đã xóa {t}"
-        tam = (goc / t).with_name((goc / t).name + ".tam"); tam.write_bytes(kq["phong"][t]); os.replace(tam, goc / t)
+        if t in kq["truoc"]: (moi / t).parent.mkdir(parents=True, exist_ok=True); (moi / t).write_bytes(kq["truoc"][t])
+    try:
+        for t in doi: tam = (goc / t).with_name((goc / t).name + ".tam"); tam.write_bytes(kq["phong"][t]); os.replace(tam, goc / t); da.append(t)
+    except OSError as e:                                            # hỏng giữa chừng thì trả lại các tệp đã đổi, không để dự án sửa một nửa
+        tam.unlink(missing_ok=True)
+        for t in da: (goc / t).write_bytes(kq["truoc"][t]) if t in kq["truoc"] else (goc / t).unlink()
+        shutil.rmtree(moi, ignore_errors=True); return f"không ghi được {t if t not in da else doi[len(da)]} ({type(e).__name__}), đã trả dự án về như cũ"
+    shutil.rmtree(cu, ignore_errors=True); moi.rename(cu)      # chép về trọn vẹn rồi mới thay bản sao lưu lần trước
 
 
 def gop(a, b): return {**b, **{k: a[k] + b[k] for k in ("lenh", "chu", "chan", "token", "luot", "giay")}, "doc_cache": a.get("doc_cache", 0) + b.get("doc_cache", 0)}
@@ -105,7 +116,7 @@ def soat_duyet(goc, ma):
     if bam_ma(goc) != ke["ma_nguon"]: raise TuChoi("mã nguồn đã đổi sau khi lập kế hoạch, cần lập lại")
     if not ke["sua"]: raise TuChoi("kế hoạch này không có gì để sửa")
     tep = sorted({s["tep"].replace("\\", "/").removeprefix("./") for s in ke["sua"]})
-    if xau := [t for t in tep if not re.fullmatch(r"ma/\w+\.py", t)]: raise TuChoi(f"kế hoạch đòi sửa ngoài ma/: {', '.join(xau)}")
+    if xau := [t for t in tep if not re.fullmatch(MA, t)]: raise TuChoi(f"kế hoạch đòi sửa ngoài ma/: {', '.join(xau)}")
     return ke, tep
 
 
@@ -120,7 +131,7 @@ def lenh(goc=None, viec=None, ma=None, *thua):
     if not viec or thua or viec == "--duyet" and not ma or viec != "--duyet" and ma or not Path(goc).is_dir(): print(CACH_DUNG if goc is None or Path(goc).is_dir() else f"Không có thư mục {goc}"); return 2
     try:
         if viec == "--duyet": ket, log, kq = thuc_thi(goc, ma); print((f"XONG. Host kiểm: {log.splitlines()[0]}. Bản trước khi sửa: {tep_cu(goc)}" if ket == "xong" else f"CHƯA XONG, dự án không bị đổi: {log}") + f"\n{kq['luot']} lượt, {kq['token']} token, {kq['chan']} lệnh bị chặn\n" + (kq["chu"][-1] if kq["chu"] else "")); return ket != "xong"
-        ke, kq = lap_ke_hoach(goc, viec); print("KẾ HOẠCH (chưa sửa gì)\n" + ke["nguyen_nhan"] + "".join(f"\n- {s['tep']}: {s['viec']}" for s in ke["sua"]) + (f"\nViệc cho bạn: {ke['viec_cho_nguoi_dung']}" if ke["viec_cho_nguoi_dung"] else "")); print(f"\nTool đang có: {', '.join(kq['tool'])}\n" + (f"Đồng ý thì chạy: python agent.py {goc} --duyet {ma_duyet(ke)}" if ke["sua"] else "Không có gì để sửa.")); return 0
+        ke, kq = lap_ke_hoach(goc, viec); print("KẾ HOẠCH (chưa sửa gì)\n" + ke["nguyen_nhan"] + "".join(f"\n- {s['tep']}: {s['viec']}" for s in ke["sua"]) + (f"\nViệc cho bạn: {ke['viec_cho_nguoi_dung']}" if ke["viec_cho_nguoi_dung"] else "")); print(f"\nTool đang có: {', '.join(kq['tool'])}\n" + (f"Đồng ý thì chạy: python agent.py \"{goc}\" --duyet {ma_duyet(ke)}" if ke["sua"] else "Không có gì để sửa.")); return 0
     except TuChoi as e: print("TỪ CHỐI:", e); return 1
 
 
