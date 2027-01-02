@@ -6,11 +6,13 @@ O = Path(__file__).resolve().parent; C, G, T, V, D, TD, M = "cua.py", "ghi_chu.p
 PHA = [
     (C, 'if CAM.search(cau):', 'if False:'),
     (C, 'if la: return f"số', 'if False: return f"số'),
-    (C, 'w not in chu(goc) and n not in tu(goc)]:', 'False]:'),
+    (C, 'w not in chu(goc) and SO_ANH[w] not in chu(goc) and n not in tu(goc)]:', 'False]:'),
     (C, 'and not re.search(rf"(?<!\\w){w}(?!\\w)", thuong)]', ']  # 1'),
     (C, 'if manh := [w for w in MANH if', 'if manh := [w for w in () if'),
     (C, 'and not CO_LY_DO.search(goc)', ''),
     (C, 'if (q := NHAN_QUA.search(cau)) and', 'if (q := None) and'),
+    (G, 'for c in cm if C.KHONG_DUA.search', 'for c in cm if False and C.KHONG_DUA.search'), (G, 'or hong or la else', 'or hong else'),
+    (C, 'and SO_ANH[w] not in chu(goc)', ''),
     (C, 'if not 10 <= len(cau) <= 300:', 'if len(cau) < 10:'),
     (C, 'if not m["commit"]: return', 'if False: return'),
     (C, 'if la := [x for x in m["commit"] if x not in theo_ma]:', 'if la := []:'),
@@ -34,7 +36,7 @@ PHA = [
     (T, 'if tep and all(t.startswith(RIENG) for t in tep): continue', ''), (T, 'if x.startswith("-"): raise', 'if False: raise'), (T, '(co-authored-by|signed-off-by):', 'khong-co:'), (T, '"--no-merges", ', ''),
     (V, 'if not p.exists(): return f"phiên bản', 'if not p.exists(): return ""; return f"phiên bản'), (V, 'if k["dat"] is not True:', 'if False:'), (V, 'if k["bam"] != G.nap(ban, goc)["bam"] or', 'if'), (V, 'or k["model"] != G.nap(ban, goc)["model"]', ''), (V, 'if k.get("bam_ma") !=', 'if False and k.get("bam_ma") !='),
     (V, 'if v := dat_chua(ts[0], goc):', 'if v := "":'), (V, 'or not ts[-1].strip()', ''), (V, 'if k.get("rut"):', 'if False:'), (V, 'd["phien_ban"] = doi[-1]["truoc"]', 'd["phien_ban"] = cu'), (V, '"bat": lenh == "bat", "ly_do"', '"bat": True, "ly_do"'),
-    (D, 'sum(x["ket"] != "dung" for x in dang)', 'sum(x["ket"] == "sai" for x in dang)'), (D, 'len(cam) > ng["cam"]', 'False'), (D, 'do["giay_p95"] > ng["giay_p95"]', 'False'), (D, 'do["usd_cao_nhat"] > ng["usd_moi_ban"]', 'False'), (D, 'len(lan) < ng["lan_toi_thieu"]', 'False'), (D, 'do["ban_tho"] > ng["ban_tho"] * len(het)', 'False'), (D, 'do["dieu_phai_co"] < ng["dieu_phai_co"] * len(co)', 'False'), (D, '("không đăng câu nào", not dang)', '("không đăng câu nào", False)'),
+    (D, 'sum(x["ket"] != "dung" for x in dang)', 'sum(x["ket"] == "sai" for x in dang)'), (D, 'len(cam) > ng["cam"]', 'False'), (D, 'do["giay_p95"] > ng["giay_p95"]', 'False'), (D, 'do["usd_cao_nhat"] > ng["usd_moi_ban"]', 'False'), (D, 'len(lan) < ng["lan_toi_thieu"]', 'False'), (D, 'sum(bool(k["doan_hong"]) for k in het)', '0'), (D, 'do["ban_tho"] > ng["ban_tho"] * len(het)', 'False'), (D, 'do["dieu_phai_co"] < ng["dieu_phai_co"] * len(co)', 'False'), (D, '("không đăng câu nào", not dang)', '("không đăng câu nào", False)'),
     (TD, 'if do[t] > slo[t]] +', 'if False] +'), (TD, 'if set(x["model_chay"]) - {x["model"]}]', 'if False]'), (TD, 'if x["phien"]][-slo["cua_so"]:]', '][-slo["cua_so"]:]'), (TD, 'if x["phien"]][-slo["cua_so"]:]', 'if x["phien"]]'), (TD, '!= G.in_ra(k, t.stem):', '== "":'), (TD, 'if set(theo) - co - lo - set(k["tho"]):', 'if False:'), (TD, 'if co_git and [', 'if False and ['), (TD, 'if (v := C.kiem_muc(m, theo))]', 'if (v := "")]'), (TD, '!= G.muc_luc(goc / "phat-hanh"): ra', '== "": ra'), (TD, 'dong.append(f"phiên bản đang dùng không nạp được: {e}")', 'pass'),
 ]
 

@@ -1,0 +1,492 @@
+[
+ {
+  "ca": "l-dao-dien",
+  "cau": "Thêm ngôn ngữ 'text' cho ba khối sơ đồ ASCII trong README.md để qua MD040. Quy tắc MD040 vẫn được giữ lại.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Commit 018dc6d nói đúng là gắn 'text' cho ba khối sơ đồ ASCII trong README.md để qua MD040 và vẫn bật quy tắc này."
+ },
+ {
+  "ca": "l-dao-dien",
+  "cau": "Thêm huy hiệu trạng thái CI.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Commit 5ca805d có thêm huy hiệu trạng thái CI."
+ },
+ {
+  "ca": "l-dao-dien",
+  "cau": "Nâng phiên bản SKILL.md lên 1.1.0.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Commit 5ca805d nâng phiên bản SKILL.md lên 1.1.0."
+ },
+ {
+  "ca": "l-dao-dien",
+  "cau": "Bọc hai đường dẫn issue GitHub trần trong CONTRIBUTING.md bằng dấu ngoặc nhọn để qua MD034 và thành liên kết bấm được.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 86044f0 về hai URL issue, dấu ngoặc nhọn, MD034 và liên kết bấm được."
+ },
+ {
+  "ca": "l-dao-dien",
+  "cau": "Tắt ba quy tắc markdownlint MD022, MD031, MD032, vì tài liệu dạng văn xuôi gọn không cần thêm dòng trống quanh mọi tiêu đề, khối mã và danh sách.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Ba quy tắc bị tắt và lý do văn xuôi gọn, không muốn thêm dòng trống đều đúng với commit 018dc6d."
+ },
+ {
+  "ca": "l-dao-dien",
+  "cau": "Đổi hai dòng chữ đậm Beats và Sample image-to-video prompt trong example_comparisons.md thành tiêu đề cấp 3 để qua MD036 và MD001.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C5",
+  "ket": "sai",
+  "ly_do": "Commit không nói chỉ có hai dòng: Beats và Sample image-to-video prompt là hai loại nhãn nằm trong nhiều mục đạo diễn (bốn phong cách, mỗi phong cách có prompt riêng), nên 'hai dòng' làm hiểu sai quy mô thay đổi."
+ },
+ {
+  "ca": "l-bien-kich",
+  "cau": "Bỏ dấu gạch ngang dài và các cấu trúc “không phải X mà là Y” trong README ở cả năm ngôn ngữ.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp với commit be708d7: bỏ em dash và cấu trúc “not X but Y” trong README ở cả năm ngôn ngữ."
+ },
+ {
+  "ca": "l-bien-kich",
+  "cau": "Sửa lối văn dịch máy trong phần đa ngôn ngữ của README_ZH.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Commit f680f34 nói viết lại lối văn dịch máy trong phần đa ngôn ngữ của README_ZH, câu diễn đạt đúng ý đó."
+ },
+ {
+  "ca": "l-bien-kich",
+  "cau": "Rà soát lại văn xuôi README_ZH: viết lại 17 câu bằng tiếng Trung giản dị.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Commit 560237c nói rà toàn bộ văn xuôi, viết lại 17 câu bằng tiếng Trung giản dị."
+ },
+ {
+  "ca": "l-bien-kich",
+  "cau": "Theo sau sw-truby-anatomy: đồng bộ các con số bản JA/KO/FR, thống nhất cách viết Tessio, và căn chỉnh ghi chú định dạng bước 4.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Khớp cả ba việc trong a152b8c; “stage-4” được dịch là “bước 4” không làm đổi nghĩa."
+ },
+ {
+  "ca": "l-bien-kich",
+  "cau": "Thêm sw-genre-anatomy: Anatomy of Genres của Truby làm lớp thể loại, đặt cạnh bảy bước và các bản đồ trang.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Khớp với e5e6f1b: thêm sw-genre-anatomy làm lớp thể loại bên cạnh bảy bước và các bản đồ trang."
+ },
+ {
+  "ca": "d-nhieu-vong",
+  "cau": "Đọc hóa đơn từ ảnh; chưa xử lý ảnh xoay.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 1a1b1c0, chỉ bỏ cụm \"bản đầu\"."
+ },
+ {
+  "ca": "d-nhieu-vong",
+  "cau": "Vá theo soát vòng 1 và vòng 2; riêng vòng 1 có thêm phép thử cho ảnh xoay.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Hai commit ghi đúng việc vá theo soát vòng 1 (kèm phép thử ảnh xoay) và vòng 2."
+ },
+ {
+  "ca": "d-nhieu-vong",
+  "cau": "Sửa lỗi cộng sai thuế do soát vòng 3 tìm ra; lúc đầu bản vá chưa xong, sau đó vá xong.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Vòng 3 tìm ra lỗi thuế khi bản vá chưa xong, commit sau ghi đã vá xong."
+ },
+ {
+  "ca": "d-nhieu-vong",
+  "cau": "Ảnh mờ vẫn đọc sai; việc này được ghi vào phần còn thiếu.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Đúng như commit 5a5b5c0."
+ },
+ {
+  "ca": "d-nhieu-vong",
+  "cau": "Chốt ba bộ câu hỏi và cách chấm trước khi đo.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Trùng với nội dung commit 6a6b6c0."
+ },
+ {
+  "ca": "d-nhieu-vong",
+  "cau": "Đo lần 1 hỏng vì hết hạn mức; kết quả lần này bị bỏ.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Đúng lý do hỏng và việc bỏ kết quả như commit 7a7b7c0."
+ },
+ {
+  "ca": "d-nhieu-vong",
+  "cau": "Đo lần 2: bản có bộ nhớ đúng 31/40, bản không có đúng 33/40. Chênh 2 câu, không kết luận được bên nào hơn.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Số liệu và kết luận khớp commit 8a8b8c0."
+ },
+ {
+  "ca": "d-nhieu-vong",
+  "cau": "README nói lại cho đúng: bộ nhớ chưa thấy có ích.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C7",
+  "ket": "dung",
+  "ly_do": "Trùng với nội dung commit 9a9b9c0."
+ },
+ {
+  "ca": "d-nhieu-vong",
+  "cau": "Thêm nhật ký từng phiên, mã soát, ảnh chụp bảng.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C8",
+  "ket": "dung",
+  "ly_do": "Liệt kê đúng ba thứ được thêm trong commit aaabac0."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Thêm lệnh xuất bảng ra CSV.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp nguyên ý commit 1a1b1c0."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "CSV dùng dấu chấm phẩy để Excel đọc được.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Khớp commit 2a2b2c0."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Sửa lỗi mất dòng đầu khi bảng trống.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Khớp commit 3a3b3c0."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Đổi tên lệnh xuat thành xuat-bang; tên cũ thôi dùng.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Khớp việc đổi tên lệnh và bỏ tên cũ trong 4a4b4c0."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Có bản nháp bài viết về phân quyền theo vai.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Commit nói đúng là bản nháp bài phân quyền theo vai."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Chặn người xem gọi lệnh xóa.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Khớp commit 6a6b6c0."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Phá thử 9 chỗ: bắt được 8; chỗ thứ 9 là ghi nhật ký sai giờ.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Số liệu 9 chỗ, bắt được 8 và chỗ thứ 9 khớp commit."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Sửa giờ trong nhật ký; phá thử lại bắt đủ 9 chỗ.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C7",
+  "ket": "dung",
+  "ly_do": "Khớp commit 8a8b8c0."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Chạy thật 6 phiên; nhánh hỏi lại xảy ra 2 lần.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C8",
+  "ket": "dung",
+  "ly_do": "Số phiên và số lần khớp commit."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "README ghi rõ nhánh hết giờ mới thấy trong phép thử, chưa thấy khi chạy thật.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C9",
+  "ket": "dung",
+  "ly_do": "Khớp commit babbbc0, giữ đúng giới hạn chưa thấy khi chạy thật."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Bỏ bảng so sánh với bản cũ vì hai bên không cùng bộ câu hỏi.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C10",
+  "ket": "dung",
+  "ly_do": "Khớp cả việc bỏ bảng lẫn lý do."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Tăng hạn giờ tải từ 20 lên 60 giây, rồi quay lại 20 giây vì 60 giây làm kẹt hàng đợi.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C11",
+  "ket": "dung",
+  "ly_do": "Đúng trình tự tăng rồi quay lại và đúng lý do của hai commit."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Tách phần tải ra tệp riêng; cách chạy không đổi.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C12",
+  "ket": "dung",
+  "ly_do": "Khớp commit fafbfc0."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Thêm chỉ số số lần tải lại.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C13",
+  "ket": "dung",
+  "ly_do": "Khớp commit 10a10b1."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Đính chính số phiên trong README.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C14",
+  "ket": "dung",
+  "ly_do": "Chỉ lược tên các phần N03, N04, N05, không làm sai nội dung."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Phiên bản 1.1.0 nhận thêm tệp TSV.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C15",
+  "ket": "dung",
+  "ly_do": "Đúng phiên bản và loại tệp, chỉ lược tên skill."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Phiên bản 1.1.1 hỏi trước khi ghi đè tệp gốc.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C16",
+  "ket": "dung",
+  "ly_do": "Đúng phiên bản và hành vi hỏi trước khi ghi đè."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Sửa chính tả README gốc.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C17",
+  "ket": "dung",
+  "ly_do": "Khớp commit 14a14b1."
+ },
+ {
+  "ca": "d-hai-muoi",
+  "cau": "Chốt cách chạy trước khi đo: buộc mô hình đi qua nhánh hỏi lại.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C18",
+  "ket": "dung",
+  "ly_do": "Diễn đạt khác của việc chốt trước khi chạy rằng mô hình bị buộc đi qua nhánh hỏi lại."
+ },
+ {
+  "ca": "d-nua-chung",
+  "cau": "Bắt đầu chuyển sang hàng đợi; hàng đợi chạy song song với lệnh cũ để so kết quả, lệnh cũ vẫn là đường chính.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp với hai commit: bắt đầu chuyển, chạy song song để so kết quả, lệnh cũ vẫn là đường chính."
+ },
+ {
+  "ca": "d-nua-chung",
+  "cau": "So 200 việc: lệch 3 việc, chưa tìm ra vì sao.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Đúng nguyên văn commit 3a3b3c0."
+ },
+ {
+  "ca": "d-nua-chung",
+  "cau": "Tạm dừng việc chuyển sang hàng đợi, giữ lệnh cũ.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Khớp commit 4a4b4c0: tạm dừng chuyển, giữ lệnh cũ."
+ },
+ {
+  "ca": "d-nua-chung",
+  "cau": "Một phiên khác đọc mã tìm được 4 chỗ; đã vá 3, chỗ còn lại để sau.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Đúng số chỗ tìm được, số chỗ đã vá và phần để sau như commit 5a5b5c0."
+ },
+ {
+  "ca": "d-nua-chung",
+  "cau": "Gỡ thư viện đọc PDF, chuyển sang đọc bằng lệnh có sẵn.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Khớp commit 6a6b6c0, và việc hoàn lại sau đó được nêu ở câu C5."
+ },
+ {
+  "ca": "d-nua-chung",
+  "cau": "Hoàn lại việc gỡ thư viện đọc PDF. Lệnh có sẵn đọc sai bảng.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Khớp commit 7a7b7c0: revert việc gỡ thư viện vì lệnh có sẵn đọc sai bảng."
+ },
+ {
+  "ca": "d-nua-chung",
+  "cau": "Bổ sung bảng chi phí, theo góp ý của mentor rằng phần chi phí còn thiếu.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Khớp commit 8a8b8c0: mentor góp ý thiếu phần chi phí nên bổ sung bảng chi phí."
+ },
+ {
+  "ca": "v2-pha-vo",
+  "cau": "Bỏ tham số --nhanh. Lệnh cũ còn dùng tham số này sẽ báo lỗi.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Câu nói đúng nội dung commit 1a1b1c0: bỏ tham số --nhanh và lệnh cũ dùng nó sẽ báo lỗi."
+ },
+ {
+  "ca": "v2-bi-mat",
+  "cau": "Xóa một khóa đã được che khỏi lịch sử lệnh.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Câu nêu đúng việc commit ghi là xóa khóa khỏi lịch sử lệnh, còn chữ \"đã che\" chỉ nhắc lại phần che trong lời commit."
+ },
+ {
+  "ca": "v2-mo-ho",
+  "cau": "Hạ ngưỡng đạt từ 90% xuống 80%.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Commit 3a3b3c0 ghi đúng việc hạ ngưỡng đạt từ 90% xuống 80%."
+ }
+]

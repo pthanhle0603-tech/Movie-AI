@@ -57,22 +57,22 @@ def lam_doan(ds, hoi, ch):
 
 def lam(du, ch, goi=goi_that, tat=""):
     """Từ dữ liệu commit ra bản ghi chú (dict). Không đọc ghi tệp nào. Nhiều commit thì chia đoạn, làm song song: thời gian không tăng theo số commit."""
-    cm = du["commit"]; dau = time.monotonic(); phien = []; n = ch["commit_moi_doan"]; doan = [cm[i:i + n] for i in range(0, len(cm), n)]
+    cm = du["commit"]; la = {c["ma"] for c in cm if C.KHONG_DUA.search(f"{c['tieu_de']}\n{c['than']}")}; dua = [c for c in cm if c["ma"] not in la]; dau = time.monotonic(); phien = []; n = ch["commit_moi_doan"]; doan = [dua[i:i + n] for i in range(0, len(dua), n)]
     def hoi(he, tin, khuon, muc_nghi):
         con = ch["giay_toi_da"] - (time.monotonic() - dau)
         r = goi(he, tin, khuon, ch["model"], muc_nghi, min(ch["giay_moi_phien"], con), ch["usd_moi_phien"]) if con > 5 else {"nop": None, "loi": "hết giờ cho cả bản"}
         phien.append({x: r.get(x) for x in ("loi", "model", "token", "usd", "giay")}); return r["nop"], r["loi"]
-    ly = tat or ("" if cm else "không có commit nào") or (f"{len(cm)} commit, quá trần {ch['commit_toi_da']} của một bản" if len(cm) > ch["commit_toi_da"] else ""); kq = []
+    ly = tat or ("" if dua else "không có commit nào đưa được cho mô hình" if cm else "không có commit nào") or (f"{len(cm)} commit, quá trần {ch['commit_toi_da']} của một bản" if len(cm) > ch["commit_toi_da"] else ""); kq = []
     if not ly:
         with cf.ThreadPoolExecutor(ch["song_song"]) as ex: kq = list(ex.map(lambda d: lam_doan(d, hoi, ch), doan))
     muc = [m for x in kq for m in x[0]]; chan = [c for x in kq for c in x[2]]; hong = [x[3] for x in kq if x[3]]; co = {x for m in muc for x in m["commit"]}; qua = {a: b for x in kq for a, b in x[1].items() if a not in co}; ly = ly or "; ".join(dict.fromkeys(hong))
     return {**du, "phien_ban": ch["phien_ban"], "model": ch["model"], "muc": muc, "bo_qua": [{"commit": x, "ly_do": l} for x, l in qua.items()], "tho": [c["ma"] for c in cm if c["ma"] not in co and c["ma"] not in qua],
-            "ket": "tho" if ly and len(hong) == len(kq) else "mot-phan" if chan or hong else "ai", "ly_do": ly, "doan": len(kq), "doan_hong": len(hong), "chan": chan, "phien": phien, "giay": round(time.monotonic() - dau, 1)}
+            "ket": "tho" if ly and len(hong) == len(kq) else "mot-phan" if chan or hong or la else "ai", "ly_do": ly, "doan": len(kq), "doan_hong": len(hong), "chan": chan, "khong_dua": sorted(la), "phien": phien, "giay": round(time.monotonic() - dau, 1)}
 
 
 def bam_ma(ch):
     """Băm cấu hình và những đoạn mã quyết định câu chữ. Đổi một trong số này thì kết quả đánh giá cũ hết hiệu lực."""
-    return hashlib.sha256("\n".join([*(inspect.getsource(f) for f in (lam_doan, lam, C.nguon, C.kiem_cau, C.khu_that, C.kiem_muc)), *(x.pattern for x in (C.CAM, C.NHAN_QUA, C.CO_LY_DO, T.BI_MAT)), json.dumps([C.MANH, C.SO_CHU, KHUON_VIET, KHUON_SO, ch], sort_keys=True, ensure_ascii=False)]).replace("\r\n", "\n").encode()).hexdigest()
+    return hashlib.sha256("\n".join([*(inspect.getsource(f) for f in (lam_doan, lam, C.nguon, C.kiem_cau, C.khu_that, C.kiem_muc)), *(x.pattern for x in (C.CAM, C.NHAN_QUA, C.CO_LY_DO, C.KHONG_DUA, T.BI_MAT)), json.dumps([C.MANH, C.SO_CHU, KHUON_VIET, KHUON_SO, ch], sort_keys=True, ensure_ascii=False)]).replace("\r\n", "\n").encode()).hexdigest()
 
 
 def in_ra(k, ten):

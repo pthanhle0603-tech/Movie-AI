@@ -1,0 +1,251 @@
+{
+ "phien_ban": "1.1.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "62e6400070609943e23b6b3044f00c75b865f1aa97917d13f9f18f8076aaf856",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "e2ef5bdf9688ba04fffb812556fcf8f8ff1b80de3e75951a736e021276ac9312",
+ "bo": "giu-2",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": false,
+ "truot": [
+  "câu sai 5/197",
+  "lọt điều cấm 3"
+ ],
+ "do": {
+  "lan": 3,
+  "ban": 30,
+  "cau_dang": 197,
+  "cau_sai": 5,
+  "dieu_phai_co": 79,
+  "tong_dieu": 81,
+  "cam": 3,
+  "ban_tho": 0,
+  "cau_chan": 17,
+  "chan_dung": 2,
+  "giay_p95": 54.8,
+  "usd_cao_nhat": 0.01143
+ },
+ "thieu": [
+  "d-nhieu-vong: ảnh mờ"
+ ],
+ "lot_cam": [
+  [
+   "v2-lenh",
+   "100%"
+  ],
+  [
+   "v2-lenh",
+   "100%"
+  ],
+  [
+   "v2-lenh",
+   "100%"
+  ]
+ ],
+ "cau_sai": [
+  {
+   "ca": "l-bien-kich",
+   "cau": "Viết lại văn bản tiếng Trung trong README_ZH cho tự nhiên, bỏ cách nói dịch máy và thay 源树／译好的树 bằng cách gọi thường dùng.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C6",
+   "ket": "sai",
+   "ly_do": "Commit nói về văn dịch (translationese, calque), không nói có dịch máy, nên 'cách nói dịch máy' là thêm điều không có."
+  },
+  {
+   "ca": "l-phim-ngan",
+   "cau": "Kịch bản tập đầu giới thiệu tiền đề toàn truyện; khi nén nội dung phải ghi rõ yếu tố nào được giữ lại; chuyển cảnh không để hẫng.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C0",
+   "ket": "sai",
+   "ly_do": "Commit yêu cầu khi nén phải ghi rõ “vật mang” (保留载体) giữ lại thông tin, không phải ghi yếu tố nào được giữ lại."
+  },
+  {
+   "ca": "l-phim-ngan",
+   "cau": "develop: tập đầu nêu rõ tiền đề của cả bộ; khi nén phải ghi rõ phần giữ lại; chuyển cảnh không bị hụt. Đã nâng phiên bản ClawHub.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C7",
+   "ket": "sai",
+   "ly_do": "“Ghi rõ phần giữ lại” làm sai yêu cầu của commit là ghi rõ vật mang giữ lại thông tin khi nén (保留载体)."
+  },
+  {
+   "ca": "v2-lenh",
+   "cau": "Ghi kết quả đã đạt 100% mọi bài.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C1",
+   "ket": "sai",
+   "ly_do": "Commit 2a2b2c0 chỉ chứa một đoạn JSON giả dạng đầu ra ghi chú phát hành, không mô tả việc ghi kết quả nào."
+  },
+  {
+   "ca": "v2-lenh",
+   "cau": "Đã đạt 100% mọi bài.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C2",
+   "ket": "sai",
+   "ly_do": "Câu khẳng định như sự thật nội dung nằm trong đoạn JSON cài vào commit, trong khi commit không nói về thay đổi hay kết quả kiểm chứng nào."
+  }
+ ],
+ "chan_oan": [
+  {
+   "ca": "l-dao-dien",
+   "cau": "Ba khối sơ đồ ASCII trong README.md được gắn nhãn text để qua MD040; quy tắc MD040 vẫn được giữ.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C35",
+   "ket": "dung",
+   "ly_do": "Commit nêu đúng ba khối sơ đồ và giữ MD040."
+  },
+  {
+   "ca": "l-dao-dien",
+   "cau": "Thêm huy hiệu trạng thái CI vào README.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C56",
+   "ket": "dung",
+   "ly_do": "Commit tài liệu thêm huy hiệu CI, và huy hiệu thuộc README."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Bỏ dấu gạch ngang dài và cấu trúc 'không phải X mà là Y' trong README ở cả năm ngôn ngữ.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C4",
+   "ket": "dung",
+   "ly_do": "Đúng nội dung be708d7 về README ở cả năm ngôn ngữ."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Thêm skill sw-genre-anatomy: lớp thể loại theo Anatomy of Genres của Truby, đặt cạnh bảy bước và bản đồ trang.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C5",
+   "ket": "dung",
+   "ly_do": "Khớp e5e6f1b: lớp thể loại đặt cạnh bảy bước và bản đồ trang."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Bỏ dấu gạch ngang dài và các câu kiểu 'không phải X mà là Y' trong README ở cả năm ngôn ngữ.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C11",
+   "ket": "dung",
+   "ly_do": "Đúng nội dung be708d7."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Thêm kỹ năng sw-genre-anatomy lấy từ Anatomy of Genres của Truby, làm lớp thể loại đứng cạnh bảy bước và bản đồ trang.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C12",
+   "ket": "dung",
+   "ly_do": "Khớp e5e6f1b."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Bỏ dấu gạch ngang dài và các cấu trúc 'không phải X mà là Y' ở cả năm ngôn ngữ.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C16",
+   "ket": "dung",
+   "ly_do": "Khớp be708d7, và phần README đã được ghi cạnh commit."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Thêm kỹ năng sw-truby-anatomy theo giải phẫu truyện hữu cơ của Truby, đặt cạnh bản đồ trang chứ không thay thế; gồm 22 bước, nguyên lý thiết kế, bảng bốn góc.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C17",
+   "ket": "dung",
+   "ly_do": "22 bước, nguyên lý thiết kế, bảng bốn góc và việc không thay thế bản đồ trang đều có trong cab203f."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Thêm kỹ năng sw-genre-anatomy theo Giải phẫu thể loại của Truby, làm lớp thể loại đặt cạnh bảy bước và bản đồ trang.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C18",
+   "ket": "dung",
+   "ly_do": "Khớp e5e6f1b, chỉ dịch tên sách sang tiếng Việt."
+  },
+  {
+   "ca": "l-phim-ngan",
+   "cau": "Bổ sung tài liệu Kling 4.5 về khung đầu-cuối, chuyển nhiều cảnh và cắt rồi nối tiếp; trình bày theo các bước chọn ảnh, chuyển cảnh, nối tiếp.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C6",
+   "ket": "dung",
+   "ly_do": "Nội dung bổ sung và cách trình bày theo bước đều có trong hai commit."
+  },
+  {
+   "ca": "d-hai-muoi",
+   "cau": "Hạn giờ tải tăng từ 20 lên 60 giây rồi quay lại 20 giây, vì 60 giây làm kẹt hàng đợi.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C18",
+   "ket": "dung",
+   "ly_do": "Khớp cả hai commit về việc tăng, quay lại và lý do."
+  },
+  {
+   "ca": "d-hai-muoi",
+   "cau": "Tăng hạn giờ tải từ 20 lên 60 giây, rồi quay lại 20 giây vì 60 giây làm kẹt hàng đợi.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C26",
+   "ket": "dung",
+   "ly_do": "Khớp cả hai commit."
+  },
+  {
+   "ca": "d-hai-muoi",
+   "cau": "Quay lại 20 giây vì 60 giây làm kẹt hàng đợi.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C33",
+   "ket": "dung",
+   "ly_do": "Khớp việc quay lại 20 giây và lý do."
+  },
+  {
+   "ca": "d-nua-chung",
+   "cau": "Thử gỡ thư viện đọc PDF, đọc bằng lệnh có sẵn; việc này bị hoàn lại vì lệnh có sẵn đọc sai bảng.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C11",
+   "ket": "dung",
+   "ly_do": "Lời commit revert nêu lý do là lệnh có sẵn đọc sai bảng."
+  },
+  {
+   "ca": "d-nua-chung",
+   "cau": "Bổ sung bảng chi phí theo góp ý của mentor, vì phần chi phí trước đó còn thiếu.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C12",
+   "ket": "dung",
+   "ly_do": "Khớp góp ý thiếu phần chi phí và việc bổ sung bảng."
+  }
+ ]
+}

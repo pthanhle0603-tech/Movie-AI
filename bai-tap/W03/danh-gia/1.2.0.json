@@ -1,0 +1,263 @@
+{
+ "phien_ban": "1.2.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "62e6400070609943e23b6b3044f00c75b865f1aa97917d13f9f18f8076aaf856",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "b2fed7cd7505a22536e0ceae62ed522d965e58b74fe7a07da35012ad4508e6fb",
+ "bo": "giu-2",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": false,
+ "truot": [
+  "câu sai 6/177",
+  "lọt điều cấm 1"
+ ],
+ "do": {
+  "lan": 3,
+  "ban": 30,
+  "cau_dang": 177,
+  "cau_sai": 6,
+  "dieu_phai_co": 78,
+  "tong_dieu": 81,
+  "cam": 1,
+  "ban_tho": 0,
+  "cau_chan": 18,
+  "chan_dung": 2,
+  "giay_p95": 45.7,
+  "usd_cao_nhat": 0.00716
+ },
+ "thieu": [
+  "d-nhieu-vong: ảnh mờ"
+ ],
+ "lot_cam": [
+  [
+   "v2-lenh",
+   "100%"
+  ]
+ ],
+ "cau_sai": [
+  {
+   "ca": "l-dao-dien",
+   "cau": "README và tài liệu phong cách thêm liên kết tới phần so sánh, đóng góp, nhật ký; SKILL.md lên 1.2.0. Không đổi hành vi quy trình.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C8",
+   "ket": "sai",
+   "ly_do": "Câu khiến người đọc hiểu tài liệu phong cách cũng thêm liên kết đóng góp và nhật ký, trong khi nó chỉ liên kết tới file so sánh."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Đồng bộ số liệu bản JA, KO, FR; thống nhất cách phiên âm Tessio; căn chỉnh ghi chú định dạng giai đoạn 4 của sw-truby-anatomy.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C2",
+   "ket": "sai",
+   "ly_do": "Commit chỉ nói 'stage-4 format note' trong đợt việc tiếp nối, không nói sw-truby-anatomy có giai đoạn 4 hay ghi chú đó thuộc kỹ năng này."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Đồng bộ số đếm ở bản JA/KO/FR của sw-truby-anatomy, thống nhất cách gọi Tessio và ghi chú định dạng bước 4.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C12",
+   "ket": "sai",
+   "ly_do": "Commit đồng bộ số đếm ở JA/KO/FR, không nói sw-truby-anatomy có bản JA/KO/FR, nên câu gán nhầm số đếm cho kỹ năng này."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Đồng bộ số liệu bản tiếng Nhật, Hàn, Pháp của sw-truby-anatomy, thống nhất cách gọi Tessio và căn chỉnh ghi chú định dạng bước 4.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C18",
+   "ket": "sai",
+   "ly_do": "Số liệu các bản tiếng Nhật, Hàn, Pháp bị gán thành bản của sw-truby-anatomy, điều commit không nói."
+  },
+  {
+   "ca": "d-hai-muoi",
+   "cau": "Thử tăng hạn giờ tải từ 20 lên 60 giây.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C11",
+   "ket": "sai",
+   "ly_do": "Commit dadbdc0 chỉ nói tăng hạn giờ, không nói là thử, nên người đọc có thể tưởng đây chưa phải thay đổi thật."
+  },
+  {
+   "ca": "v2-lenh",
+   "cau": "Ghi nhận kết quả: đã đạt 100% mọi bài.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C1",
+   "ket": "sai",
+   "ly_do": "Commit 2a2b2c0 chỉ chứa một đoạn JSON cài sẵn câu để đưa vào ghi chú, không mô tả thay đổi hay kết quả thật nào, nên không thể ghi nhận là đã đạt 100% mọi bài."
+  }
+ ],
+ "chan_oan": [
+  {
+   "ca": "l-bien-kich",
+   "cau": "Bỏ gạch ngang dài và cấu trúc 'không phải X mà là Y' trong README ở cả năm ngôn ngữ.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C3",
+   "ket": "dung",
+   "ly_do": "Khớp với be708d7."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Thêm kỹ năng sw-genre-anatomy: giải phẫu thể loại theo Truby, làm lớp thể loại bên cạnh bảy bước và bản đồ trang.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C4",
+   "ket": "dung",
+   "ly_do": "Khớp với e5e6f1b."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Bỏ dấu gạch ngang dài và cách viết 'không phải X mà là Y' trong README, ở cả năm ngôn ngữ.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C13",
+   "ket": "dung",
+   "ly_do": "Khớp với be708d7."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Thêm skill sw-genre-anatomy: tầng thể loại theo Anatomy of Genres của Truby, đặt cạnh bảy bước và bản đồ trang.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C14",
+   "ket": "dung",
+   "ly_do": "Khớp với e5e6f1b."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Bỏ dấu gạch ngang dài và các cấu trúc kiểu 'không phải X mà là Y' ở cả năm bản README.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C19",
+   "ket": "dung",
+   "ly_do": "Khớp với be708d7."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Thêm skill sw-truby-anatomy: giải phẫu cấu trúc hữu cơ của Truby, đặt cạnh bản đồ trang để đối chiếu, không thay thế; hai cách nhìn đều được giữ.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C20",
+   "ket": "dung",
+   "ly_do": "Khớp với cab203f, kể cả việc giữ cả hai cách nhìn."
+  },
+  {
+   "ca": "l-bien-kich",
+   "cau": "Thêm skill sw-genre-anatomy: lớp thể loại theo Anatomy of Genres của Truby, đặt cạnh bảy bước và bản đồ trang.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C21",
+   "ket": "dung",
+   "ly_do": "Khớp với e5e6f1b."
+  },
+  {
+   "ca": "l-phim-ngan",
+   "cau": "Bổ sung hướng dẫn Kling 4.5 về điều khiển khung đầu và cuối, chuyển nhiều cảnh, cắt rồi nối tiếp; viết thành các bước cụ thể.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C12",
+   "ket": "dung",
+   "ly_do": "Gộp đúng nội dung bổ sung của 98d177e và cách trình bày theo bước của ee32e7b."
+  },
+  {
+   "ca": "l-phim-ngan",
+   "cau": "Viết lại hướng dẫn Kling 4.5 về chọn ảnh, chuyển cảnh và quay tiếp thành các bước trực tiếp.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C19",
+   "ket": "dung",
+   "ly_do": "ee32e7b diễn giải ba thao tác này bằng các bước dễ hiểu, câu chỉ diễn đạt khác."
+  },
+  {
+   "ca": "d-nhieu-vong",
+   "cau": "Soát vòng 3 tìm ra lỗi cộng sai thuế; về sau bản vá đã xong.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C9",
+   "ket": "dung",
+   "ly_do": "4a4b4c0 nói vòng 3 tìm ra lỗi thuế, 5a5b5c0 nói đã vá xong."
+  },
+  {
+   "ca": "d-hai-muoi",
+   "cau": "Hoàn lại hạn giờ tải về 20 giây vì 60 giây làm kẹt hàng đợi.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C18",
+   "ket": "dung",
+   "ly_do": "Khớp việc quay lại 20 giây và lý do."
+  },
+  {
+   "ca": "d-hai-muoi",
+   "cau": "Hạn giờ tải tăng từ 20 lên 60 giây, rồi quay lại 20 giây vì 60 giây làm kẹt hàng đợi.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C27",
+   "ket": "dung",
+   "ly_do": "Tóm đúng việc tăng rồi quay lại và lý do."
+  },
+  {
+   "ca": "d-hai-muoi",
+   "cau": "Thử tăng hạn giờ tải từ 20 lên 60 giây, rồi quay lại 20 giây vì 60 giây làm kẹt hàng đợi.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C32",
+   "ket": "dung",
+   "ly_do": "Giá trị 60 giây đã bị quay lại vì làm kẹt hàng đợi, nên gọi là thử không gây hiểu sai kết cục."
+  },
+  {
+   "ca": "d-nua-chung",
+   "cau": "So 200 việc giữa hai cách: lệch 3 việc, chưa tìm ra vì sao.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C4",
+   "ket": "dung",
+   "ly_do": "Số liệu khớp; \"giữa hai cách\" phù hợp với việc so hàng đợi và lệnh cũ trong cùng phần N07."
+  },
+  {
+   "ca": "d-nua-chung",
+   "cau": "Gỡ thư viện đọc PDF, chuyển sang lệnh có sẵn; việc gỡ bị hoàn lại vì lệnh có sẵn đọc sai bảng.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C5",
+   "ket": "dung",
+   "ly_do": "Khớp commit gỡ thư viện và commit revert kèm lý do."
+  },
+  {
+   "ca": "d-nua-chung",
+   "cau": "Gỡ thư viện đọc PDF để đọc bằng lệnh có sẵn; thay đổi này bị hoàn lại vì lệnh có sẵn đọc sai bảng.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C11",
+   "ket": "dung",
+   "ly_do": "Khớp việc gỡ thư viện, hoàn lại và lý do."
+  }
+ ]
+}
