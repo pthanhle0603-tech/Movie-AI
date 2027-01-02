@@ -59,5 +59,6 @@ if __name__ == "__main__":
         with cf.ThreadPoolExecutor(4) as ex: cau = [x for l in ex.map(lambda c: cham_cau(c, [k for l in lan for k in l if k["ca"] == c["ca"]]), bo_ca(bo)) for x in l]
         k = tong(ban, bo, lan, cau); G.ghi(N / f"{ban}-{bo}-cham.json", json.dumps(cau, ensure_ascii=False, indent=1) + "\n")
         G.ghi(N / f"{ban}-{bo}-ket-qua.json", json.dumps(k, ensure_ascii=False, indent=1) + "\n")
+        k["cli"] = G.ban_cli()
         if bo == QUYET and len(lan) >= 3: G.ghi(O / f"danh-gia/{ban}.json", json.dumps(k, ensure_ascii=False, indent=1) + "\n")
         print(json.dumps(k, ensure_ascii=False, indent=1))

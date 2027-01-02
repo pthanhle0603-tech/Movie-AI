@@ -3,7 +3,7 @@ import re, subprocess, unicodedata
 from pathlib import Path
 GOC = Path(__file__).resolve().parents[2]
 RIENG = ("bai-tap/W03/phat-hanh/", "bai-tap/W03/nhat-ky/", "bai-tap/W03/TINH-TRANG.md")      # thứ do chính trợ lý này ghi ra
-BI_MAT = re.compile(r"sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|xox[abprs]-[\w-]{10,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]*|-----BEGIN[^-]*KEY-----|(?i:(?<!\w)[\w-]*(?:password|passwd|mật khẩu|mat_khau|token|secret|api[_-]?key|access[_-]?key|private[_-]?key)(?:[_-]\w+)?[\x22\x27]?\s*[=:]\s*)\S+|sk_(?:live|test)_\w+|[\w.+-]+@[\w-]+\.[\w.-]+|(?i:[a-z]:[\\/]+users[\\/]+|/home/|/users/)[^\\/\s]+")
+BI_MAT = re.compile(r"sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|xox[abprs]-[\w-]{10,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]*|-----BEGIN[^-]*KEY-----(?:[\s\S]*?-----END[^-]*KEY-----|[\s\S]*)|(?i:(?<!\w)[\w-]*(?:password|passwd|mật khẩu|mat_khau|token|secret|api[_-]?key|access[_-]?key|private[_-]?key)(?:[_-]\w+)?[\x22\x27]?\s*[=:]\s*)\S+|sk_(?:live|test)_\w+|[\w.+-]+@[\w-]+\.[\w.-]+|(?i:[a-z]:[\\/]+users[\\/]+|/home/|/users/)[^\\/\s]+")
 che = lambda s: BI_MAT.sub("(đã che)", s)
 
 def che_het(o): return che(o) if isinstance(o, str) else [che_het(x) for x in o] if isinstance(o, list) else {k: v if k == "luc" else che_het(v) for k, v in o.items()} if isinstance(o, dict) else o

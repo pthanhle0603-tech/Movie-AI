@@ -5,7 +5,7 @@
   python van_hanh.py doi <phiên bản> "<lý do>"     chỉ nhận phiên bản đã qua bộ đánh giá
   python van_hanh.py lui "<lý do>"          quay về phiên bản dùng ngay trước đó, nếu nó từng đạt
   python van_hanh.py rut <bản> "<lý do>"    bản đã đăng bị sai: thay câu chữ của AI bằng nguyên lời commit
-  python van_hanh.py rut-cau <bản> <mã commit> "<lý do>"    chỉ thay các câu dẫn commit đó
+  python van_hanh.py rut-cau <bản> "<một đoạn của câu>" "<lý do>"    chỉ thay đúng câu đó
 Lệnh nào cũng chỉ sửa tệp trong kho. Commit và đẩy lên thì mới có hiệu lực: máy nào lệch phiên bản với GitHub sẽ không chạy; git giữ lại bản cũ."""
 import datetime, json, sys
 from pathlib import Path
@@ -41,10 +41,13 @@ def chay(lenh, *ts, goc=O):
         if ts[0] == cu: raise Loi(f"đang dùng {cu} rồi")
         d["phien_ban"] = ts[0]
     elif lenh == "lui":
-        chong = []      # doi thì xếp bản cũ lên chồng, lui thì lấy ra: lui hai lần không quay về bản vừa bỏ
-        for x in so(goc):
-            if x["lenh"] == "doi": chong.append(x["truoc"])
-            elif x["lenh"] == "lui": chong = chong[:-1]
+        chong = []; bo = set()      # doi thì xếp bản cũ lên chồng, lui thì lấy ra. Bản đã bị lui bỏ thì không quay về, trừ khi doi chọn lại
+        for x in [*so(goc), {"lenh": "lui", "truoc": cu, "sau": None}]:
+            if x["lenh"] == "doi": chong.append(x["truoc"]); bo.discard(x["sau"])
+            elif x["lenh"] == "lui":
+                bo.add(x["truoc"])
+                while chong and chong[-1] in bo: chong.pop()
+                if x["sau"] and chong: chong.pop()
         if not chong: raise Loi("không có phiên bản nào trước đó")
         k = goc / "danh-gia" / f"{chong[-1]}.json"      # không đòi đánh giá lại với mã mới: lúc gấp cần lui được ngay
         if not k.exists() or G.doc(k)["dat"] is not True: raise Loi(f"bản trước đó ({chong[-1]}) chưa từng đạt. Đổi sang bản từng đạt bằng lệnh doi, hoặc tat để về nguyên lời commit")
@@ -54,12 +57,12 @@ def chay(lenh, *ts, goc=O):
         if not t.exists(): raise Loi(f"không có bản {ts[0]}")
         k = G.doc(t)
         if lenh == "rut-cau":
-            bo = [m for m in k["muc"] if ts[1] in m["commit"]]
-            if not bo: raise Loi(f"bản {ts[0]} không có câu nào dẫn commit {ts[1]}")
-            k["muc"] = [m for m in k["muc"] if m not in bo]; co = {x for m in k["muc"] for x in m["commit"]} | {x["commit"] for x in k["bo_qua"]}; k["tho"] = [c["ma"] for c in k["commit"] if c["ma"] not in co or c["ma"] == ts[1] or c["ma"] in k["tho"]]; k["chan"] += [{"cau": m["cau"], "commit": m["commit"], "vi": ly, "boi": "rút sau khi đăng"} for m in bo]; k["ket"] = "mot-phan" if k["muc"] else "tho"
+            bo = [m for m in k["muc"] if ts[1] in m["cau"]]
+            if len(bo) != 1: raise Loi(f"đoạn chữ đó khớp {len(bo)} câu trong bản {ts[0]}, cần đúng một")
+            k["muc"] = [m for m in k["muc"] if m not in bo]; co = {x for m in k["muc"] for x in m["commit"]} | {x["commit"] for x in k["bo_qua"]}; k["tho"] = [c["ma"] for c in k["commit"] if c["ma"] not in co or c["ma"] in bo[0]["commit"] or c["ma"] in k["tho"]]; k["chan"] += [{"cau": m["cau"], "commit": m["commit"], "vi": ly, "boi": "rút sau khi đăng"} for m in bo]; k["ket"] = "mot-phan" if k["muc"] else "tho"
         else: k |= {"rut": ly, "ket": "tho", "ly_do": f"bản AI viết đã bị rút: {ly}", "muc": [], "bo_qua": [], "tho": [c["ma"] for c in k["commit"]]}
         k = T.che_het(k)      # rút vì lộ khóa: thêm dạng khóa vào thu_thap.py trước, rồi rút thì chỗ nào cũng được che
-        G.ghi(t, json.dumps(k, ensure_ascii=False, indent=1) + "\n"); G.ghi(t.with_suffix(".md"), G.in_ra(k, ts[0])); G.ghi(t.parent / "README.md", G.muc_luc(t.parent)); them = {"ban": ts[0]} | ({"commit": ts[1]} if lenh == "rut-cau" else {})
+        G.ghi(t, json.dumps(k, ensure_ascii=False, indent=1) + "\n"); G.ghi(t.with_suffix(".md"), G.in_ra(k, ts[0])); G.ghi(t.parent / "README.md", G.muc_luc(t.parent)); them = {"ban": ts[0]} | ({"cau": bo[0]["cau"]} if lenh == "rut-cau" else {})
     G.ghi(goc / "dang-dung.json", json.dumps(d, ensure_ascii=False, indent=1) + "\n"); dong = {"luc": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "lenh": lenh, "truoc": cu, "sau": d["phien_ban"], "bat": d["bat"], "ly_do": ly, **them}
     (goc / "nhat-ky").mkdir(exist_ok=True)
     with open(goc / "nhat-ky/van-hanh.jsonl", "a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(dong, ensure_ascii=False) + "\n")

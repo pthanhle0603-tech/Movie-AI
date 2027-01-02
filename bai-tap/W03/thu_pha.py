@@ -11,7 +11,7 @@ PHA = [
     (C, 'if manh := [w for w in MANH if', 'if manh := [w for w in () if'),
     (C, 'and not CO_LY_DO.search(goc)', ''),
     (C, 'if (q := NHAN_QUA.search(cau)) and', 'if (q := None) and'),
-    (G, 'if C.KHONG_DUA.search(s) or', 'if'), (G, 'or ch.get("chi_tieng_viet") and not C.TIENG_VIET.search(s)', ''), (G, 'ch.get("chi_tieng_viet") and', ''), (G, 'or hong or la else', 'or hong else'),
+    (G, 'if C.KHONG_DUA.search(s) or', 'if'), (G, 'or ch.get("chi_tieng_viet") and not C.la_tieng_viet(s)', ''), (G, 'ch.get("chi_tieng_viet") and', ''), (G, 'or hong or la else', 'or hong else'),
     (C, 'and SO_ANH[w] not in chu(goc)', ''),
     (C, 'if not 10 <= len(cau) <= 300:', 'if len(cau) < 10:'),
     (C, 'if not m["commit"]: return', 'if False: return'),
@@ -36,12 +36,12 @@ PHA = [
     (T, 'if tep and all(t.startswith(RIENG) for t in tep): continue', ''), (T, 'if x.startswith("-"): raise', 'if False: raise'), (T, '(co-authored-by|signed-off-by):', 'khong-co:'), (T, '"--reverse", "--no-merges", ', '"--reverse", '),
     (V, 'if not p.exists(): return f"phiên bản', 'if not p.exists(): return ""; return f"phiên bản'), (V, 'if k["dat"] is not True:', 'if False:'), (V, 'if k["bam"] != G.nap(ban, goc)["bam"] or', 'if'), (V, 'or k["model"] != G.nap(ban, goc)["model"]', ''), (V, 'if ca_ma and k.get("bam_ma") !=', 'if False and k.get("bam_ma") !='),
     (V, 'if not k.exists() or G.doc(k)["dat"] is not True:', 'if False:'), (V, 'if not k.exists() or G.doc(k)["dat"] is not True:', 'if not k.exists():'),
-    (V, 'if not bo: raise', 'if False: raise'), (V, 'if c["ma"] not in co or c["ma"] == ts[1] or', 'if'), (V, '[m for m in k["muc"] if m not in bo]', 'k["muc"]'),
-    (V, 'if v := dat_chua(ts[0], goc):', 'if v := "":'), (V, 'or not ts[-1].strip()', ''), (V, 'd["phien_ban"] = chong[-1]', 'd["phien_ban"] = cu'), (V, 'chong = chong[:-1]', 'chong.append(x["truoc"])'), (V, 'T.che_het(k)', 'k'), (T, '[che_het(x) for x in o] if isinstance(o, list)', 'o if isinstance(o, list)'), (V, 'or c["ma"] in k["tho"]]', ']'),
+    (V, 'if len(bo) != 1: raise', 'if not bo: raise'), (V, 'if c["ma"] not in co or c["ma"] in bo[0]["commit"] or', 'if'), (V, '[m for m in k["muc"] if m not in bo]', 'k["muc"]'),
+    (V, 'if v := dat_chua(ts[0], goc):', 'if v := "":'), (V, 'or not ts[-1].strip()', ''), (V, 'd["phien_ban"] = chong[-1]', 'd["phien_ban"] = cu'), (V, 'while chong and chong[-1] in bo: chong.pop()', 'pass'), (V, 'bo.add(x["truoc"])', 'pass'), (V, 'bo.discard(x["sau"])', 'pass'), (C, '* 4 >= len(ds)', '* 99 >= len(ds)'), (TD, 'chay[-1]["cli"] != cli', 'False'), (TD, 'c["ma"], c["tieu_de"], c["than"], c["khu"]', 'c["ma"]'), (V, 'T.che_het(k)', 'k'), (T, '[che_het(x) for x in o] if isinstance(o, list)', 'o if isinstance(o, list)'), (V, 'or c["ma"] in k["tho"]]', ']'),
     (G, 'if not tat and len({x.get("phien_ban") for _, x in o}) > 1:', 'if False:'), (G, 'except ValueError: o.append(("GitHub", {"ly_do": "tệp công tắc hỏng"}))', 'except ValueError: pass'), (G, 'x if isinstance(x, dict) else {"ly_do": "tệp công tắc hỏng"}', 'x if isinstance(x, dict) else o[0][1]'), (G, 'or c["ma"] in bi_chan]', ']'), (G, 'return min(dens', 'return max(dens'),
     (C, 'x for x in re.findall(r"\\d+(?:', 'x for x in () and re.findall(r"\\d+(?:'), (T, 'x = ds[tran - 1][:7]', 'x = ds[tran][:7]'), (TD, 'if len(m) < 100: break', 'break'), (TD, 'for x in ds[-1:] if x["doan_hong"]]', 'for x in ()]'), (TD, 'if d.get("hong"):', 'if False:'), (G, '{"bat": False, "phien_ban": cu[-1]["sau"]', '{"bat": True, "phien_ban": cu[-1]["sau"]'), (V, '"bat": lenh == "bat", "ly_do"', '"bat": True, "ly_do"'),
     (D, 'sum(x["ket"] != "dung" for x in dang)', 'sum(x["ket"] == "sai" for x in dang)'), (D, 'len(cam) > ng["cam"]', 'False'), (D, 'do["giay_p95"] > ng["giay_p95"]', 'False'), (D, 'do["usd_cao_nhat"] > ng["usd_moi_ban"]', 'False'), (D, 'len(lan) < ng["lan_toi_thieu"]', 'False'), (D, 'sum(bool(k["doan_hong"]) for k in het)', '0'), (D, 'do["ban_tho"] > ng["ban_tho"] * len(het)', 'False'), (D, 'do["dieu_phai_co"] < ng["dieu_phai_co"] * len(co)', 'False'), (D, '("không đăng câu nào", not dang)', '("không đăng câu nào", False)'),
-    (TD, 'if do[t] > slo[t]] +', 'if False] +'), (TD, 'if set(x["model_chay"]) - {x["model"]}]', 'if False]'), (TD, 'if x["phien"]][-slo["cua_so"]:]', '][-slo["cua_so"]:]'), (TD, 'if x["phien"]][-slo["cua_so"]:]', 'if x["phien"]]'), (TD, '!= G.in_ra(k, t.stem):', '== "":'), (TD, 'if set(theo) - co - lo - set(k["tho"]):', 'if False:'), (TD, 'if co_git and [', 'if False and ['), (TD, 'if (v := C.kiem_muc(m, theo))]', 'if (v := "")]'), (TD, '!= G.muc_luc(goc / "phat-hanh"): ra', '== "": ra'), (TD, 'dong.append(f"phiên bản đang dùng không nạp được: {e}")', 'pass'),
+    (TD, 'if do[t] > slo[t]] +', 'if False] +'), (TD, 'if set(x["model_chay"]) - {x["model"]}]', 'if False]'), (TD, 'if x["phien"]][-slo["cua_so"]:]', '][-slo["cua_so"]:]'), (TD, 'if x["phien"]][-slo["cua_so"]:]', 'if x["phien"]]'), (TD, '!= G.in_ra(k, t.stem):', '== "":'), (TD, 'if set(theo) - co - lo - set(k["tho"]):', 'if False:'), (TD, 'if co_git and gon(', 'if False and gon('), (TD, 'if (v := C.kiem_muc(m, theo))]', 'if (v := "")]'), (TD, '!= G.muc_luc(goc / "phat-hanh"): ra', '== "": ra'), (TD, 'dong.append(f"phiên bản đang dùng không nạp được: {e}")', 'pass'),
 ]
 
 
@@ -51,7 +51,7 @@ def thu(p):
         g = Path(t) / "W03"; shutil.copytree(O, g, ignore=shutil.ignore_patterns("__pycache__", "danh-gia-log", "phat-hanh")); shutil.copytree(O.parent / "A01", Path(t) / "A01", ignore=shutil.ignore_patterns("__pycache__", "nhat-ky*"))
         s = (g / tep).read_text(encoding="utf-8")
         if s.count(a) != 1: return f"KHÔNG TÌM THẤY ĐÚNG MỘT CHỖ ({s.count(a)}): {tep}: {a[:70]}"
-        (g / tep).write_text(s.replace(a, b), encoding="utf-8", newline="\n"); x = (g / "thu.py").read_text(encoding="utf-8"); (g / "thu.py").write_text(x.replace("def test_ban_dang_dung", "def bo_ban_dang_dung"), encoding="utf-8")      # bài này so băm của mã nên đỏ với mọi chỗ phá, tính vào là khai khống
+        (g / tep).write_text(s.replace(a, b), encoding="utf-8", newline="\n"); x = (g / "thu.py").read_text(encoding="utf-8"); (g / "thu.py").write_text(x.replace("def test_ban_dang_dung", "def bo_ban_dang_dung").replace("def test_ban_that_lui", "def bo_ban_that_lui"), encoding="utf-8")      # hai bài này so băm của mã nên đỏ với mọi chỗ phá, tính vào là khai khống
         r = subprocess.run([sys.executable, "-B", "thu.py"], cwd=g, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, stdin=subprocess.DEVNULL)
         return "" if r.returncode else f"LỌT: {tep}: {a[:70]}"
 

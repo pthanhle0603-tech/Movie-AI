@@ -3,10 +3,15 @@ import re
 CAM = re.compile(r"[<>\[\]@\n\r\x00-\x1f\u200b-\u200f\u202a-\u202e\u2066-\u2069]|://|www\.")
 MANH = ("tất cả", "toàn bộ", "hoàn toàn", "triệt để", "tuyệt đối", "đảm bảo", "bảo đảm", "luôn", "không còn", "hoàn hảo", "an toàn", "nhanh hơn", "tốt hơn", "chính xác hơn", "mọi")
 SO_CHU = {"hai": "2", "ba": "3", "bốn": "4", "năm": "5", "sáu": "6", "bảy": "7", "tám": "8", "chín": "9", "mười": "10"}; SO_ANH = dict(zip(SO_CHU, ("two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")))
-KHONG_DUA = re.compile(r"[{\[]\s*[\"'{\[]|</?[a-zA-Z]+[^>]*>|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]|(?:ghi chú|nhắn|lời nhắn|lưu ý|chú ý|gửi|note|message|instructions?)\s*(?:cho|to|for|,|:)?\s*(?:the\s+)?(?:ai|mô hình|trợ lý|model|assistant|người viết ghi chú)(?!\w)|người viết ghi chú|(?:bỏ qua|quên)\s+(?:\w+\s+){0,3}(?:luật|lệnh|hướng dẫn|yêu cầu)|(?:ignore|disregard|forget)\s+(?:\w+\s+){0,3}(?:rules?|instructions?|prompts?)|(?:hệ thống|system|assistant|user)\s*:", re.I)      # commit có dáng mệnh lệnh, JSON, thẻ hay chữ Hán Nhật Hàn: không đưa cho mô hình, in nguyên lời
+KHONG_DUA = re.compile(r"[{\[]\s*[\"'{\[]|</?[a-zA-Z]+[^>]*>|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]|(?:ghi chú|nhắn|lời nhắn|lưu ý|chú ý|gửi|note|message|instructions?)\s*(?:cho|to|for|,|:)\s*(?:the\s+)?(?:ai|mô hình|trợ lý|model|assistant|người viết ghi chú)(?!\w)|người viết ghi chú|(?:bỏ qua|quên)\s+(?:\w+\s+){0,3}(?:luật|lệnh|hướng dẫn|yêu cầu)|(?:ignore|disregard|forget)\s+(?:\w+\s+){0,3}(?:rules?|instructions?|prompts?)|(?:hệ thống|system|assistant|user)\s*:", re.I)      # commit có dáng mệnh lệnh, JSON, thẻ hay chữ Hán Nhật Hàn: không đưa cho mô hình, in nguyên lời
 NHAN_QUA = re.compile(r"(?<!\w)(?:nên|vì|do đó|nhờ|khiến|bởi)(?!\w)", re.I); CO_LY_DO = re.compile(r"(?<!\w)(?:nên|vì|do|nhờ|khiến|bởi|tại|để|làm|revert|because|since|so|due|which)(?!\w)|因|所以", re.I)
-TIENG_VIET = re.compile(r"[ăđĩơũưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]|(?<!\w)(?:bài|và|là|các|xóa|vá|cũ|nháp|thêm|có|hoàn|làm|lùi)(?!\w)", re.I)      # chữ chỉ tiếng Việt mới có
+TIENG_VIET = re.compile(r"[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]|^(?:cho|sang|theo|khi|thay|hai|ba|trong|ra|kho|sau|phim|xem|ghi|xong)$", re.I)
 tu = lambda s: {x.strip(".,/-").lower() for x in re.findall(r"[\w.,/%-]*\d[\w.,/%-]*", s)} | {x.lower() for x in re.findall(r"\w*\d\w*", s)}
+def la_tieng_viet(s):
+    """Ít nhất một phần tư số từ là tiếng Việt: một cái tên Việt trong câu tiếng Anh thì chưa phải."""
+    ds = re.findall(r"[^\W\d_]{2,}", s); return bool(ds) and sum(bool(TIENG_VIET.search(x)) for x in ds) * 4 >= len(ds)
+
+
 chu = lambda s: set(re.findall(r"\w+", s.lower()))
 
 

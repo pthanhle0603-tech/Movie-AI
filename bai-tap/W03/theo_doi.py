@@ -28,7 +28,8 @@ def soat_ban(goc=O, co_git=True):
             if t.with_suffix(".md").read_text(encoding="utf-8") != G.in_ra(k, t.stem): ra.append(f"{t.stem}: tệp .md khác với dữ liệu, có người sửa tay")
             ra += [f"{t.stem}: {v}" for m in muc if (v := C.kiem_muc(m, theo))]
             if set(theo) - co - lo - set(k["tho"]): ra.append(f"{t.stem}: có commit không được nhắc tới")
-            if co_git and [c["ma"] for c in T.thu_thap(k["tu"], k["den"])["commit"]] != list(theo): ra.append(f"{t.stem}: danh sách commit không khớp git")
+            gon = lambda ds: [T.che_het([c["ma"], c["tieu_de"], c["than"], c["khu"]]) for c in ds]
+            if co_git and gon(T.thu_thap(k["tu"], k["den"])["commit"]) != gon(k["commit"]): ra.append(f"{t.stem}: lời commit không khớp git")
         except (KeyError, ValueError, OSError, RuntimeError) as e: ra.append(f"{t.stem}: không đọc được ({type(e).__name__}: {str(e)[:80]})")
     if (goc / "phat-hanh/README.md").exists() and (goc / "phat-hanh/README.md").read_text(encoding="utf-8") != G.muc_luc(goc / "phat-hanh"): ra.append("mục lục không khớp các bản đã đăng")
     return ra
@@ -57,9 +58,10 @@ def bao_cao(goc=O, mang=True):
     try: G.nap(d["phien_ban"], goc)
     except (ValueError, OSError) as e: dong.append(f"phiên bản đang dùng không nạp được: {e}")
     dong += soat_ban(goc)
-    if d["bat"] is not True: nhac.append(f"công tắc đang tắt: {d['ly_do']}")
+    if d["bat"] is not True: nhac.append(f"công tắc đang tắt: {d.get('ly_do') or 'không ghi lý do'}")
     if x := tre(goc, slo): nhac.append(x)
-    if len({x["cli"] for x in chay[-2:]}) > 1: nhac.append(f"Claude Code vừa đổi bản: {chay[-2]['cli']} sang {chay[-1]['cli']}. Chạy lại bộ đánh giá rút gọn theo RUNBOOK")
+    p = goc / "danh-gia" / f"{d['phien_ban']}.json"; cli = G.doc(p).get("cli") if p.exists() else None
+    if cli and chay and chay[-1]["cli"] != cli: nhac.append(f"Claude Code đã đổi từ {cli} (lúc đánh giá) sang {chay[-1]['cli']}. Đánh giá lại theo RUNBOOK")
     g = gop_y() if mang else None
     if g and g["mo"]: nhac.append("góp ý chưa xử lý: " + ", ".join(f"#{x}" for x in g["mo"]))
     ten = {"giay_p95": ("Thời gian viết một bản, p95", "giây"), "usd_moi_ban": ("Chi phí quy đổi, bản đắt nhất", "USD"), "ti_le_tho": ("Đoạn mô hình không viết được", ""), "ti_le_cau_bi_chan": ("Câu bị chặn", "")}; f = lambda t, x: f"{x:.0%}" if t.startswith("ti_le") else f"{x:.4g} {ten[t][1]}"
