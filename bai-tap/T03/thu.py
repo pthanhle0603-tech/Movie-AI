@@ -1,5 +1,5 @@
 """Thử quyền của T03, không cần mô hình: python thu.py. Server chạy thật qua stdio, dữ liệu là bản chép tạm. Mã thoát 0 là đạt."""
-import asyncio, hashlib, json, re, shutil, sys, tempfile
+import asyncio, hashlib, json, os, re, shutil, sys, tempfile
 from pathlib import Path
 from mcp import Client, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -56,7 +56,21 @@ async def lop_server():
     for ten, t in (("không có token", ""), ("token lạ", "svt_" + "x" * 43), ("token hết hạn", cap("doc", giay=-1))):
         async with Noi(t) as n: loi, nd = await n.goi("tim_viec", {}); cham(f"{ten}: đọc cũng không được", loi and loai(nd) == "khong_du_quyen")
     async with Noi(cap("doc", "ghi")) as n: a, _ = await n.goi("doi_trang_thai", {"ma": "XP-02", "trang_thai": "xong"}); b, _ = await n.goi("xoa_viec", {"ma": "XP-02"}); cham("token đọc và ghi: đổi được, xóa không được", not a and b)
-    async with Noi(cap("doc", "xoa")) as n: a, _ = await n.goi("xoa_viec", {"ma": "XP-02"}); b, nd = await n.goi("xem_viec", {"ma": "XP-02"}); cham("đối chứng: token có quyền xóa thì xóa được thật", not a and b and loai(nd) == "khong_ton_tai")
+    async with Noi(cap("doc", "xoa")) as n: a, _ = await n.goi("xoa_viec", {"ma": "XP-02"}); b, nd = await n.goi("xem_viec", {"ma": "XP-02"}); cham("đối chứng: token có quyền xóa thì xóa được thật", not a and b and loai(nd) == "khong_ton_tai"); cham("nhật ký server nói việc nào đã bị xóa", n.server()[0]["tham_so"] == [{"truong": "ma", "gia_tri": "XP-02"}], n.server()[0])
+
+
+    for ten, chu in (("sổ khóa là danh sách", "[]"), ("mục thiếu hạn", json.dumps({khoa.bam("x"): {"quyen": ["xoa"]}}))):
+        h = TAM / "khoa-hong.json"; h.write_text(chu, encoding="utf-8"); cham(f"{ten}: không có quyền nào, không sập", khoa.quyen_cua(h, "x") == frozenset())
+    muc = json.loads((GOC / "quyen.json").read_text(encoding="utf-8"))["permissions"]["deny"]; cham("host không cho mô hình sửa tệp hay chạy lệnh để đi vòng qua connector", {"Bash", "PowerShell", "Edit", "Write", "NotebookEdit", "Read", "Grep", "Glob"} <= set(muc))
+    so2 = TAM / "khoa-rieng.json"; t2 = khoa.cap(so2, ["doc"]); TOKEN.append(t2); p = StdioServerParameters(command=sys.executable, args=[str(GOC / "connector.py")], env={"SO_VIEC_TOKEN": t2, "SO_VIEC_SO_KHOA": str(so2), "PYTHONIOENCODING": "utf-8"})
+    async with Client(stdio_client(p, errlog=open(os.devnull, "w"))) as c: await c.call_tool("xem_viec", {"ma": "XP-01"})
+    cham("quên đặt SO_VIEC_NHAT_KY: vẫn có nhật ký, nằm cạnh sổ khóa", "XP-01" in (TAM / "khoa-rieng.nhat-ky.jsonl").read_text(encoding="utf-8"))
+    class Dut:
+        async def call_tool(s, *a): raise ConnectionError("x")
+    tr = TAM / "trace-dut.jsonl"
+    try: await Cong(Dut(), MO_HET, tr).goi("xoa_viec", {"ma": "XP-03"}); nem = False
+    except ConnectionError: nem = True
+    cham("đứt kết nối giữa chừng: trace vẫn có dòng, ghi là không rõ", nem and "KHÔNG RÕ" in tr.read_text(encoding="utf-8"))
 
 
 async def hai_lop():
@@ -68,6 +82,8 @@ async def hai_lop():
 async def ro_token():
     print("\n--- 4. Token không lọt vào trace (14 cách viết token: xem thu_ro.py) ---"); from thu_ro import DANG
     t = khoa.cap(SO, ["doc"]); ho = [k for k, f in DANG.items() if lot("trước " + f(t) + " sau", t) < 8]; cham(f"đối chứng: bộ quét nhận ra token ở cả {len(DANG)} cách viết, khi có người ghi thẳng ra", not ho, ho)
+    import base64 as _b; them = {"base64 của đúng 8 ký tự": lambda t: _b.b64encode(t[18:26].encode()).decode(), "hex viết ngược": lambda t: t.encode().hex()[::-1], "base64 viết ngược": lambda t: _b.b64encode(t.encode()).decode()[::-1], "dạng \\\\xHH": lambda t: "".join(f"\\x{ord(c):02x}" for c in t)}
+    cham("đối chứng: bốn cách viết khó hơn, do phiên soát độc lập nêu", all(lot(f(t), t) >= 8 for f in them.values()), [k for k, f in them.items() if lot(f(t), t) < 8] or "")
     cham("đối chứng: bộ quét không báo nhầm với một token khác", not lot(" ".join(f(khoa.cap(SO, ["doc"])) for f in DANG.values()), t))
     async with Noi(cap("doc")) as n:
         tr = TAM / "trace-ro.jsonl"; g = Cong(n.c, MO_HET, tr); t = n.token

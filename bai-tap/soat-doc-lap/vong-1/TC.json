@@ -1,0 +1,183 @@
+{
+ "bai": "TC",
+ "phien_soat": "29342495-4058-47cd-b0b4-0b347a5dd9c4",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T11:15:22+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "TC/README.md",
+   "TC/host.py",
+   "TC/cong_cu.py",
+   "TC/so_viec.py",
+   "TC/chay_api.py",
+   "TC/chay_that.py",
+   "TC/may_chu_gia.py",
+   "TC/thu.py",
+   "TC/thu_pha.py",
+   "TC/bang.py",
+   "TC/KET-QUA.md",
+   "TC/requirements.txt",
+   "TC/nhat-ky/lan-1.jsonl",
+   "TC/nhat-ky/lan-1-doc-tiep.jsonl",
+   "TC/nhat-ky/lan-2.jsonl",
+   "du-lieu-viec/viec.json",
+   "A01/mo_hinh.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1. Trả tool_result đúng tin, đúng id, chung một tin; is_error kèm câu báo lỗi làm theo được",
+    "dat": "mot-phan",
+    "bang_chung": "Phần ghép đạt: tra_ket_qua (host.py:46-53) trả đủ id, đúng thứ tự, một tin. Số 75 lệnh trong lan-2 đếm lại khớp. Phần câu lỗi chưa đạt: lỗi enum và lỗi dạng của sau_ma không nói giá trị hay dạng cần có."
+   },
+   {
+    "tieu_chi": "2. Mỗi ý định một tool, phân trang hoặc cắt ngắn với mã đọc được, khóa chống lặp ở mọi lệnh ghi, chỉ đưa tool cần",
+    "dat": "mot-phan",
+    "bang_chung": "Hai lệnh ghi đều qua _ghi với khóa, bộ tool do nơi gọi chọn. Còn hỏng: phân trang vẫn sót việc (trái README), mã từ XP-100 không dùng được, ghi chú cũ hơn 5 cái không đọc được."
+   },
+   {
+    "tieu_chi": "3. tool_choice auto hoặc none cùng strict; README nói đúng phần chưa kiểm trên API thật",
+    "dat": "dat",
+    "bang_chung": "yeu_cau (host.py:24) chỉ gửi auto hoặc none, mọi tool qua strict(). README nói đúng là chưa gửi tới API thật. Riêng docstring chay_api.py nói sẽ kiểm none nhưng luồng dự kiến không gửi none."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "TC/cong_cu.py",
+    "dong": 66,
+    "loi": "Câu báo lỗi không làm theo được với trường enum và trường sau_ma. `can` chỉ gồm mô tả trường và các giới hạn trong CHU, không có danh sách enum hay dạng mã. test_sai_nhieu_truong_bao_het chỉ kiểm `can` khác rỗng.",
+    "tai_hien": "Lần theo mã, chưa chạy. cap_nhat_viec {ma:'XP-02', trang_thai:'Xong', ghi_chu:null} ra {truong:'trang_thai', loai:'gia_tri_la', can:'Trạng thái mới. null là giữ nguyên.'}. tim_viec với sau_ma='7' ra can='Để lấy trang sau: mã việc cuối của trang trước. Trang đầu thì null.'. Đáng lẽ phải nêu mo, dang-lam, cho-duyet, xong, và dạng XP-07.",
+    "cach_sua": "Trong soat(), nối thêm enum vào `can`, và ví dụ dạng mã khi trường có pattern. Thêm ca thử kiểm đúng nội dung này."
+   },
+   {
+    "muc": "chan",
+    "tep": "TC/so_viec.py",
+    "dong": 46,
+    "loi": "README dòng 25 nói đổi trạng thái giữa hai trang \"cũng không sót việc\". Sai: việc có mã nhỏ hơn con trỏ mà chuyển vào bộ lọc sau trang 1 sẽ không bao giờ hiện. Bài thử chỉ thử chiều chuyển ra khỏi bộ lọc.",
+    "tai_hien": "Lần theo mã, chưa chạy. tim_viec(None,'mo',None,None) trả XP-02..XP-27. Rồi cap_nhat_viec('XP-01','mo',None,khoa='x'). Rồi tim_viec(None,'mo',None,'XP-27') trả XP-30..XP-47, con_nua=false, tong_khop=19. Gộp hai trang được 18 việc, thiếu XP-01.",
+    "cach_sua": "Sửa README: chỉ bảo đảm việc rời bộ lọc không làm trượt trang; việc mới vào bộ lọc phía trước con trỏ thì bị sót. Nếu cần đủ, khi lật hết mà số đã nhận khác tong_khop thì bảo tìm lại từ đầu."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "TC/so_viec.py",
+    "dong": 69,
+    "loi": "Mã sinh ra từ XP-100 trở đi trái với schema của chính bài (`^XP-[0-9]{2}$`, maxLength 5, cong_cu.py:8 và :19). Việc đó không xem, không cập nhật được, và không dùng được làm sau_ma.",
+    "tai_hien": "Lần theo mã, chưa chạy. Tạo 52 việc mới trên sổ 48 việc: việc cuối nhận mã XP-100. xem_viec {ma:'XP-100'} bị trả sai_dang. Nếu việc cuối một trang là XP-100 thì lam_tiep bảo gọi sau_ma=XP-100, và lệnh đó cũng bị từ chối.",
+    "cach_sua": "Đổi pattern thành ^XP-[0-9]{2,}$, nới maxLength, thêm ca thử vượt XP-99."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "TC/so_viec.py",
+    "dong": 52,
+    "loi": "Ghi chú bị cắt còn 5 cái mới nhất, không có lam_tiep và không tool nào đọc được ghi chú cũ hơn (tim_viec cũng không tìm trong ghi_chu). Mô tả thì có cách đọc tiếp, ghi chú thì không.",
+    "tai_hien": "Lần theo mã. Thêm 6 ghi chú vào XP-02 rồi xem_viec('XP-02'): so_ghi_chu=6, ghi_chu chỉ có cái 2..6. Không tham số nào lấy được ghi chú 1.",
+    "cach_sua": "Thêm cách lật ghi chú cũ, kèm lam_tiep; hoặc ghi rõ đây là hạn chế trong kết quả và README."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "TC/so_viec.py",
+    "dong": 67,
+    "loi": "Chống trùng tiêu đề bỏ hết dấu tiếng Việt, nên hai tiêu đề khác nghĩa bị coi là một. Lỗi báo mới bị từ chối, và mô hình được bảo báo người dùng mã của việc không liên quan.",
+    "tai_hien": "Lần theo mã, chưa chạy. tao_viec 'Cảnh 3 nhân vật bị mù', sau đó tao_viec 'Cảnh 3 nhân vật bị mũ'. Lệnh sau ra da_ton_tai với mã của việc trước. Đáng lẽ phải tạo việc mới.",
+    "cach_sua": "So trùng giữ dấu (chuẩn hóa NFC và chữ thường). Bỏ dấu chỉ nên dùng cho tìm kiếm."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "TC/host.py",
+    "dong": 30,
+    "loi": "Ở lượt none, host không cho mô hình biết là đã hết lượt. Trong nhật ký, cả 5 câu trả lời het-luot của lan-2 đều nói với người dùng là không có công cụ tìm việc, có câu còn nhờ bật công cụ. Host vẫn trả trang_thai='xong', nên nơi gọi không biết câu trả lời bị cụt. README dòng 51 và 59 không nhắc chuyện này, bộ chấm cho 5/5.",
+    "tai_hien": "Đọc nhat-ky/lan-2.jsonl, các dòng ca het-luot, trường tra_loi. Ví dụ lần 5: \"công cụ tim_viec không có trong phiên làm việc này\". Đáng lẽ phải nói đã hết lượt nên danh sách chưa đủ. Chưa chắc API thật với none cho câu chữ giống vậy, vì nhật ký đi qua Claude Code.",
+    "cach_sua": "Ở lượt cuối, thêm lời báo đã hết lượt gọi tool (khối chữ đứng sau các tool_result), và trả một trạng thái riêng khi phải dùng none. Ghi hiện tượng này vào README."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "TC/chay_api.py",
+    "dong": 23,
+    "loi": "Docstring (dòng 3) nói sẽ kiểm \"auto, none và strict\" trên API thật, nhưng với luot=5, none chỉ được gửi ở lượt 5. Luồng dự kiến xong sau khoảng 2 lượt, nên none không bao giờ được gửi. Chạy xong vẫn chưa kiểm được none.",
+    "tai_hien": "Lần theo mã, chưa chạy (tốn tiền). Mô hình gọi cap_nhat_viec ở lượt 1, trả lời ở lượt 2: trường tool_choice ghi vào api-that.jsonl là ['auto','auto']. Đáng lẽ phải có một yêu cầu 'none'.",
+    "cach_sua": "Thêm một yêu cầu riêng với cuoi=True (hoặc một lần chạy luot=2) cho mỗi mô hình."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "TC/so_viec.py",
+    "dong": 22,
+    "loi": "README dòng 57 nói sổ \"có khóa trong một tiến trình\". Thực ra khóa gắn theo từng đối tượng SoViec. Hai đối tượng cùng tệp trong một tiến trình không chặn nhau và dùng chung tệp .tam, nên có thể mất bản ghi hoặc mất khóa chống lặp.",
+    "tai_hien": "Lần theo mã, chưa chạy; kết quả tùy thời điểm nên chưa chắc tái hiện ở mọi lần. a=SoViec(p), b=SoViec(p), hai luồng cùng gọi cap_nhat_viec thêm ghi chú với khóa khác nhau: cả hai đọc cùng bản cũ, bản thay sau đè bản trước (trên Windows cũng có thể ném PermissionError).",
+    "cach_sua": "Dùng một khóa chung theo đường dẫn tệp (cấp mô-đun), hoặc sửa README thành \"khóa trong một đối tượng SoViec\"."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/host.py",
+    "dong": 63,
+    "loi": "Số nguyên dạng 400.0 qua được soat (JSON Schema coi là integer), rồi làm xem_viec ném TypeError khi cắt chuỗi. Mô hình nhận cong_cu_hong, \"không phải lỗi tham số\", \"Gọi lại cũng không được\", trong khi gọi lại với 400 là được.",
+    "tai_hien": "Lần theo mã, chưa chạy. xem_viec {ma:'XP-20', tu_ky_tu:400.0}. Đáng lẽ trả đoạn từ ký tự 400. Chưa chắc mô hình thật có sinh 400.0 khi strict.",
+    "cach_sua": "Ép int cho các trường integer sau khi kiểm."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/host.py",
+    "dong": 69,
+    "loi": "Lỗi khong_ro của tao_viec bảo \"Xem việc đó để biết\", nhưng tạo hỏng thì chưa có mã, và bộ bao-loi không có xem_viec. Câu lỗi không chỉ sang tim_viec là tool dùng được.",
+    "tai_hien": "Bộ bao-loi, cho tao_viec luôn ném LoiMang. lam_tiep nhận được là câu chung của cap_nhat_viec. Đáng lẽ phải bảo tìm theo tiêu đề bằng tim_viec.",
+    "cach_sua": "Viết lam_tiep riêng cho từng tool ghi."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/host.py",
+    "dong": 41,
+    "loi": "Lời nhắc dùng tool có thể được gửi kèm tool_choice none, tức là bảo làm điều không làm được. Xảy ra khi phản hồi bị cắt ăn mất lượt trước lượt cuối.",
+    "tai_hien": "Lần theo mã, chưa chạy. luot=2, phai_goi=True, kịch bản max_tokens, end_turn, end_turn: tool_choice lần lượt là auto, none, none; lời nhắc đi cùng yêu cầu thứ ba. Đáng lẽ lượt nhắc phải là auto.",
+    "cach_sua": "Khi nhắc, đặt tran sao cho lượt kế tiếp còn là auto; lượt max_tokens không tính vào số lượt."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/host.py",
+    "dong": 42,
+    "loi": "Việc bắt buộc gọi tool mà nhắc xong mô hình vẫn không gọi thì host trả trang_thai='xong', giống hệt khi thành công. Nơi gọi phải tự dò vet mới biết.",
+    "tai_hien": "phai_goi=True, kịch bản end_turn hai lần (thu.py dòng 158 chạy đúng đường này): trang_thai='xong'. Đáng lẽ có trạng thái riêng, ví dụ 'khong_goi_tool'.",
+    "cach_sua": "Trả trạng thái riêng khi phai_goi mà da_goi vẫn sai."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/may_chu_gia.py",
+    "dong": 7,
+    "loi": "API đóng thế không từ chối minLength và maxLength trong schema strict, dù README dòng 42 nói strict không ép được độ dài chữ. Nếu strict() để lọt hai khóa này, phía máy chủ giả không bắt được.",
+    "tai_hien": "Lần theo mã. Gắn minLength=2 vào tools[0].input_schema.properties.tu_khoa.anyOf[0] rồi gọi soat(yc): trả None. Đáng lẽ trả lỗi 400.",
+    "cach_sua": "Thêm minLength, maxLength vào CAM và một ca đối chứng."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/thu_pha.py",
+    "dong": 60,
+    "loi": "Không chạy đối chứng trên bản chép chưa gỡ gì. Nếu thu.py hỏng vì môi trường (thiếu thư viện, lỗi nhập), mọi chốt đều được tính là \"đỏ\" và vẫn in 44/44.",
+    "tai_hien": "Lần theo mã, chưa chạy. Chạy thu_pha.py ở môi trường thiếu jsonschema: mọi tiến trình con có returncode khác 0, kết quả 44/44 và mã thoát 0. Đáng lẽ phải dừng và báo bản gốc không xanh.",
+    "cach_sua": "Chạy thu.py trên bản chép nguyên trước, đỏ thì thoát với lỗi."
+   }
+  ],
+  "ket_luan": "Phần ghép tool_use với tool_result và việc chỉ dùng auto/none cùng strict làm đúng như bài nói. Các số 21/24, 11/13, 40/40, 75 lệnh, 47 ca và 44 chốt khớp với nhật ký hoặc mã (đếm tay).\n\nHai chỗ cần sửa trước khi nộp:\n1. Câu lỗi của trường enum và sau_ma không cho biết phải điền gì.\n2. Lời khẳng định phân trang \"không sót việc\" là sai.\n\nNên sửa thêm: mã từ XP-100, ghi chú cũ không đọc được, chống trùng bỏ dấu, câu trả lời ở lượt none, chay_api không gửi none, khóa theo đối tượng.\n\nGiới hạn của lần soát này: tôi chỉ đọc mã và nhật ký, không có công cụ chạy lệnh. Chưa chạy thu.py, thu_pha.py hay bất kỳ cách tái hiện nào; tất cả là lần theo mã."
+ },
+ "tep_duoc_soat_sha256": {
+  "TC/bang.py": "ddd5fcefa49f9597524c69bfef5a79ade3b13463f8a27824e001eb7d8073f106",
+  "TC/chay_api.py": "4645a24ee39aa80ea896ef2e219e4baac95da389bcb3498d53c88ac2ff6906dd",
+  "TC/chay_that.py": "4cfc5692ed86a46743e4129c340e6bc97727f5aa077f9bdace19708e44685b38",
+  "TC/cong_cu.py": "1458608fe75b082521429a9a5fa382c8880203ae92664aa5200015cbe73cc93b",
+  "TC/host.py": "f43e6e84af6f955c02c632821909cc34f99e1a8c338e9c3a8bf646419812d080",
+  "TC/KET-QUA.md": "8b7ec8f80aebe32f7c4119911c818c69db86d8be83cce4039fb8624042efd298",
+  "TC/may_chu_gia.py": "bfd5ce7f15986daf0c1fb2edf588c62a4b6c7601cab97ba7621092c980098e87",
+  "TC/nhat-ky/lan-1-doc-tiep.jsonl": "1ba550a9f5456c8ef249dd41778142a02204e48cb23954e56e1d5e7b934a966e",
+  "TC/nhat-ky/lan-1.jsonl": "9949ad1ea18594b2165906f44d31862e90c57e6705b024b3abc362ed8a927bf0",
+  "TC/nhat-ky/lan-2.jsonl": "086de14d7a00254bc65d6a7924fe324886980350bd6b2b5596c7a67d9dd79cd9",
+  "TC/README.md": "c761f4616451fd9c815a0711809abbf0d53ff2bd44bbd3432b7584333d5a63c2",
+  "TC/requirements.txt": "7909e4fb0b1d3c2e7a1f9b42cc7e836f681eafc0e42cdd5bd5415a5446eacf05",
+  "TC/so_viec.py": "1db9d3d2072aae8c5db98f69b286ae271efbd60441574d2afa4f41a7ba90ee6b",
+  "TC/thu.py": "1ab999a698a8e26e7082bb7f3726ceb3da2588f8e2438b2898a1ba1db48a70d1",
+  "TC/thu_pha.py": "14cfb2118d5238247d9cb71dc534fcc617d413e858b7891bc1ff04aa6e92078a"
+ }
+}

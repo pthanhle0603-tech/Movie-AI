@@ -28,5 +28,7 @@ class Cong:
         if muc == "deny":
             nd = json.dumps({"loi": [{"truong": None, "loai": "host_tu_choi", "can": "người dùng đổi luật hoặc đồng ý"}], "goi_lai": False, "lam_tiep": "Host từ chối, lệnh chưa tới server. Báo người dùng, đừng tìm cách khác."}, ensure_ascii=False)
             s.ghi(**d, tham_so=vet.tham_so(tham_so), ket_qua="TỪ CHỐI, chưa gửi tới server", loi=vet.loi(nd)); return True, nd
-        r = await s.c.call_tool(tool, tham_so); nd = r.content[0].text; hong = bool(r.is_error)
+        try: r = await s.c.call_tool(tool, tham_so)
+        except Exception as e: s.ghi(**d, tham_so=vet.tham_so(tham_so), ket_qua=f"KHÔNG RÕ, mất kết nối giữa chừng: {type(e).__name__}"); raise      # lệnh có thể đã tới server, phải có dấu vết
+        nd = r.content[0].text; hong = bool(r.is_error)
         s.ghi(**d, tham_so=vet.tham_so(tham_so, da_chay=not hong), ket_qua="server báo lỗi" if hong else "chạy", **({"loi": vet.loi(nd)} if hong else {}), dai_tra_ve=len(nd)); return hong, nd

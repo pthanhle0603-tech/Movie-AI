@@ -23,9 +23,8 @@ def thu_hoi(so, token):
 
 def quyen_cua(so, token):
     """Quyền của token lúc này. Thiếu token, token lạ, hết hạn, đã thu hồi hay sổ hỏng: không có quyền nào."""
-    try: k = json.loads(Path(so).read_text(encoding="utf-8")).get(bam(token)) if token else None
-    except (OSError, ValueError, TypeError): return frozenset()
-    return frozenset(k["quyen"]) if k and time.time() < k["het_han"] else frozenset()
+    try: k = json.loads(Path(so).read_text(encoding="utf-8")).get(bam(token)) if token else None; return frozenset(k["quyen"]) if k and time.time() < k["het_han"] else frozenset()
+    except (OSError, ValueError, TypeError, AttributeError, KeyError): return frozenset()
 
 
 if __name__ == "__main__": print(cap(sys.argv[1], sys.argv[2:]))

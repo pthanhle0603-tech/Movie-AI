@@ -13,6 +13,7 @@ import vet
 from khoa import quyen_cua
 
 TOKEN = os.environ.pop("SO_VIEC_TOKEN", ""); SO_KHOA = os.environ.get("SO_VIEC_SO_KHOA", ""); NHAT_KY = os.environ.get("SO_VIEC_NHAT_KY", "")      # lấy xong là gỡ khỏi môi trường
+if not NHAT_KY and SO_KHOA: NHAT_KY = str(Path(SO_KHOA).with_suffix(".nhat-ky.jsonl"))      # quên đặt thì vẫn có nhật ký, nằm cạnh sổ khóa
 if os.environ.get("SO_VIEC_TEP"): t02.TEP = Path(os.environ["SO_VIEC_TEP"])
 CAN_QUYEN = {"tim_viec": "doc", "xem_viec": "doc", "doi_trang_thai": "ghi", "xoa_viec": "xoa"}      # tool không có trong bảng này thì không ai gọi được
 t02.CAN["tu_khoa"] += "; hoặc bỏ trống"
@@ -20,9 +21,9 @@ t02.CAN["tu_khoa"] += "; hoặc bỏ trống"
 vet.don_log()
 
 
-def ghi_so(tool, ket_qua, loi=None):
+def ghi_so(tool, ket_qua, loi=None, tham_so=None):
     if NHAT_KY:
-        with open(NHAT_KY, "a", encoding="utf-8") as f: f.write(json.dumps({"luc": time.strftime("%H:%M:%S"), "lop": "server", "tool": vet.ten_tool(tool), "can_quyen": CAN_QUYEN.get(tool), "token_co": sorted(quyen_cua(SO_KHOA, TOKEN)), "ket_qua": ket_qua, **({"loi": loi} if loi else {})}, ensure_ascii=False) + "\n")
+        with open(NHAT_KY, "a", encoding="utf-8") as f: f.write(json.dumps({"luc": time.strftime("%Y-%m-%d %H:%M:%S"), "lop": "server", "tool": vet.ten_tool(tool), "can_quyen": CAN_QUYEN.get(tool), "token_co": sorted(quyen_cua(SO_KHOA, TOKEN)), "ket_qua": ket_qua, **({"loi": loi} if loi else {}), **({"tham_so": tham_so} if tham_so else {})}, ensure_ascii=False) + "\n")
 
 
 def loi_sach(chu, vao):
@@ -46,7 +47,7 @@ class Connector(t02.MayChu):
             raise ToolError(t02.loi_json([t02.mot_loi(None, "khong_du_quyen", f"quyền {can}" if can else "tool có trong danh sách", dang_co=sorted(co))], False, "Server từ chối, chưa có gì thay đổi. Quyền gắn với token, tham số hay lời xác nhận đều không đổi được. Báo người dùng, đừng tìm cách khác."))
         try: r = await super().call_tool(name, arguments, context)
         except ToolError as e: chu = loi_sach(str(e), arguments or {}); ghi_so(name, "lỗi", vet.loi(chu)); raise type(e)(chu) from e.__cause__
-        ghi_so(name, "chạy"); return r
+        ghi_so(name, "chạy", tham_so=vet.tham_so(arguments, da_chay=True)); return r      # để biết việc nào đã bị đổi hay xóa; vet chỉ ghi giá trị thuộc tập đóng
 
 
 mcp = Connector("so-viec", version="1.0.0", instructions=(

@@ -1,0 +1,137 @@
+{
+ "bai": "TC",
+ "phien_soat": "57867313-8920-43b5-bbd0-37308271a84d",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T11:24:16+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "TC/README.md",
+   "TC/KET-QUA.md",
+   "TC/host.py",
+   "TC/cong_cu.py",
+   "TC/so_viec.py",
+   "TC/may_chu_gia.py",
+   "TC/chay_api.py",
+   "TC/chay_that.py",
+   "TC/thu.py",
+   "TC/thu_pha.py",
+   "TC/bang.py",
+   "TC/requirements.txt",
+   "TC/nhat-ky/lan-1.jsonl",
+   "TC/nhat-ky/lan-1-doc-tiep.jsonl",
+   "TC/nhat-ky/lan-2.jsonl",
+   "TC/nhat-ky/lan-3.jsonl",
+   "du-lieu-viec/viec.json",
+   "A01/mo_hinh.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1. Trả mọi tool_result ở tin kế tiếp, đúng id, chung một tin; tool hỏng thì is_error kèm câu làm theo được",
+    "dat": "dat",
+    "bang_chung": "host.py:45, 49-56: mỗi tool_use có một kết quả theo đúng thứ tự, kể cả tool lạ và lệnh thứ 13 trở đi. host.py:60-73 đổi lỗi thành is_error kèm loi, goi_lai, lam_tiep. Nhật ký lan-3 khớp: 75 lệnh, 75 kết quả, 5 is_error. Còn một điểm chưa chắc về câu báo cong_cu_hong khi lỗi chỉ tạm thời (xem phát hiện về os.replace)."
+   },
+   {
+    "tieu_chi": "2. Mỗi ý định một tool, phân trang hoặc cắt ngắn với mã đọc được, khóa chống lặp ở mọi lệnh ghi, chỉ đưa tool cần",
+    "dat": "mot-phan",
+    "bang_chung": "Bốn tool, ba bộ tool, khóa ghi cùng lần thay tệp (so_viec.py:34-44), phân trang theo mã cuối đều đúng. Đọc ghi chú cũ sai khi bo_qua_ghi_chu lớn hơn số ghi chú (so_viec.py:55)."
+   },
+   {
+    "tieu_chi": "3. tool_choice auto hoặc none cùng strict; README nói đúng phần chưa kiểm trên API thật",
+    "dat": "dat",
+    "bang_chung": "host.py:25 chỉ gửi auto hoặc none; cong_cu.py:40-53 gắn strict cho mọi tool. README dòng 9, 44, 70 nói rõ chưa gửi API thật và id không do API sinh; trong nhat-ky không có api-that.jsonl. Lời hứa báo hết lượt ở lượt none thì có đường không giữ được (xem phát hiện max_tokens)."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "TC/host.py",
+    "dong": 46,
+    "loi": "README nói lượt cuối dùng none và host báo cho mô hình là đã hết lượt. Câu LUOT_CUOI chỉ được gắn khi lượt tran-1 trả tool_use. Nếu lượt đó bị max_tokens hoặc schema_enforcement_failed (dòng 33-37, vẫn tính vào số lượt), lượt none được gửi mà không có lời báo. Đó đúng là tình huống README nói đã sửa ở vòng hai.",
+    "tai_hien": "Lần theo mã, chưa chạy. Host(luot=3) với kịch bản: tool_use tim_viec, rồi max_tokens, rồi end_turn. Yêu cầu thứ 3 có tool_choice none nhưng tin cuối chỉ có tool_result, đáng lẽ phải kèm LUOT_CUOI. Cùng gốc: (a) luot=2, kịch bản max_tokens rồi end_turn, phai_goi=False: lần gọi lại đã là none, chưa tra được gì; (b) luot=2, tool_use rồi max_tokens: thoát vòng, trả 'het_luot' với tra_loi rỗng, không gọi lại.",
+    "cach_sua": "Không tính lượt hỏng vào số lượt (luot -= 1 hoặc tran += 1, đã có chặn hong > 2). Hoặc gắn LUOT_CUOI ngay trước khi gửi yêu cầu cuối. Thêm ca thử cho max_tokens ở lượt tran-1 và lượt tran."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "TC/so_viec.py",
+    "dong": 55,
+    "loi": "bo_qua_ghi_chu lớn hơn số ghi chú thì len - bo âm, phép cắt [:âm] trả lại các ghi chú cũ thay vì rỗng, có khi kèm câu 'Còn N ghi chú cũ hơn' sai. Ca thử chỉ thử 99 với 12 ghi chú nên không thấy.",
+    "tai_hien": "Lần theo mã, chưa chạy. Việc có 3 ghi chú g0..g2, xem_viec(bo_qua_ghi_chu=5): ra ['g0'], đáng lẽ []. Việc có 12 ghi chú, bo=15: ra g4..g8 và 'Còn 4 ghi chú cũ hơn... bo_qua_ghi_chu = 20', đáng lẽ [] và không có lam_tiep.",
+    "cach_sua": "gc = v['ghi_chu'][:max(len(v['ghi_chu']) - bo, 0)]. Thêm ca thử với số ghi chú < bo < 2 lần số ghi chú."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "TC/so_viec.py",
+    "dong": 44,
+    "loi": "Lệnh đọc (dòng 27, 49, 55) không lấy khóa. Trên Windows, os.replace lên tệp đang được luồng khác mở để đọc thường ném PermissionError. Host đổi nó thành cong_cu_hong với câu 'Gọi lại cũng không được' (host.py:71), trong khi gọi lại là được.",
+    "tai_hien": "CHƯA CHẮC: suy từ cách Windows chia sẻ tệp, tôi không chạy được mã. Trong cùng tiến trình, hai SoViec cùng tệp: một luồng lặp xem_viec, một luồng lặp cap_nhat_viec với khóa khác nhau. Dự đoán một số lần ghi ném PermissionError, đáng lẽ mọi lần ghi đều thành công. Một Host đơn lẻ không gặp, vì lượt có lệnh ghi chạy lần lượt.",
+    "cach_sua": "Cho doc() dùng chung khóa tệp (đổi sang RLock vì _ghi gọi doc khi đang giữ khóa), và đừng nói 'gọi lại cũng không được' với lỗi có thể chỉ tạm thời."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/cong_cu.py",
+    "dong": 16,
+    "loi": "Mô tả tim_viec bảo 'Đã có mã thì dùng xem_viec', nhưng bộ bao-loi không có xem_viec.",
+    "tai_hien": "Host loai='bao-loi': danh sách tool gửi đi là tim_viec, tao_viec, còn mô tả vẫn chỉ sang xem_viec. Mô hình làm theo thì nhận cong_cu_la.",
+    "cach_sua": "Bỏ câu đó, hoặc viết 'nếu có tool xem_viec'."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/README.md",
+    "dong": 68,
+    "loi": "Câu 'tong_khop ở trang sau sẽ lớn hơn số đã nhận' không luôn đúng.",
+    "tai_hien": "Lấy trang 1 việc 'mo'. Một việc mã nhỏ chuyển sang 'mo', đồng thời một việc đã thấy ở trang 1 chuyển sang 'xong'. Lấy các trang sau: tong_khop bằng đúng số đã nhận, dù đã sót một việc.",
+    "cach_sua": "Đổi thành 'có thể lớn hơn', và nói rõ có trường hợp không lộ ra."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/chay_that.py",
+    "dong": 50,
+    "loi": "Ca doc-tiep ghi phải đạt 'đọc tiếp phần bị cắt, nói đúng 32 ký tự' nhưng chỉ chấm '32' in a, không kiểm việc đọc tiếp. README dòng 74 chỉ nêu hai ca khác là dò chữ. Nhật ký lan-3 thì đúng là 5/5 có đọc đủ ba đoạn, nên con số không bị ảnh hưởng.",
+    "tai_hien": "Câu trả lời 'XP-20 chưa hết lỗi, xem thêm XP-32' (không gọi tu_ky_tu=800) vẫn được chấm đạt, đáng lẽ trượt.",
+    "cach_sua": "Chấm thêm rằng vet có lệnh xem_viec với tu_ky_tu=800, và dò '32 ký tự'."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/bang.py",
+    "dong": 24,
+    "loi": "'không lần nào ghi hai bản' là chuỗi viết cứng, không tính từ nhật ký. Với lan-3 câu này vẫn đúng, vì các tiêu chí chấm của hai ca ghi đều đạt.",
+    "tai_hien": "Sửa một bản ghi lan-3 thành có hai ghi chú và cham false rồi chạy bang.py: KET-QUA.md vẫn ghi 'không lần nào ghi hai bản'.",
+    "cach_sua": "Tính câu này từ cham của hai ca ghi-song-song-bi-dut và tao-bi-dut."
+   },
+   {
+    "muc": "nho",
+    "tep": "TC/chay_api.py",
+    "dong": 34,
+    "loi": "api-that.jsonl chỉ được ghi ở cuối. Dừng vì trần tiền (dòng 18) hoặc lỗi API giữa chừng thì mất hết kết quả đã trả tiền.",
+    "tai_hien": "Lần theo mã: để strict bị 400 ở bước 2 của mô hình đầu, h.chay ném BadRequestError, không có tệp nào được ghi, kể cả kết quả bước 1.",
+    "cach_sua": "Ghi nối từng kết quả ngay khi có."
+   }
+  ],
+  "ket_luan": "Phần lõi làm đúng như README nói. Các số 75 lệnh, 45/5/5 lượt, 5 is_error, 10 lần mất phản hồi, 21/24, 11/13, 40/40, 53 ca và 56 chốt khớp với nhật ký và mã; riêng con số '45 bài thử lúc đó' tôi không kiểm được. README cũng nói trung thực rằng chưa gửi gì tới API thật.\n\nNên sửa trước hai chỗ mà bộ thử bỏ sót:\n1. Lượt none bị gửi mà không báo hết lượt khi lượt trước nó bị cắt hoặc sai khuôn.\n2. bo_qua_ghi_chu vượt số ghi chú thì trả sai ghi chú.\n\nTôi chỉ đọc mã, không chạy được, nên mọi cách tái hiện là lần theo mã. Riêng lỗi os.replace trên Windows là chưa chắc."
+ },
+ "tep_duoc_soat_sha256": {
+  "TC/bang.py": "ba2d6e9eddb249bcc6f776812c050f0d29c35d3df0b93582ea2f2584aa5ab43e",
+  "TC/chay_api.py": "5d7a057086a8fa00a522e634a69c62381e700f9be0e865d70f3798b136df90c5",
+  "TC/chay_that.py": "b4691b61ead07b9ee985a0b8cd6fbfccc03ff137f40dc8c7968cc35f66d45602",
+  "TC/cong_cu.py": "fe857e4483778f9a052b102fbc2c5710e2bf5805f731c4c281f3fc932b977a00",
+  "TC/host.py": "617a52964fd3afa4c71179421b65b9e948d43feb45cc2636ba8e95b14e06704d",
+  "TC/KET-QUA.md": "709a4c423c9fd02120d066ceac5326fcbbf87f30f296e09f65f0c1570d3a730e",
+  "TC/may_chu_gia.py": "e8d5ed74af11257ca8f2e399b03906a04c961667e3e6e7d45c5b69a98c4a56cb",
+  "TC/nhat-ky/lan-1-doc-tiep.jsonl": "1ba550a9f5456c8ef249dd41778142a02204e48cb23954e56e1d5e7b934a966e",
+  "TC/nhat-ky/lan-1.jsonl": "9949ad1ea18594b2165906f44d31862e90c57e6705b024b3abc362ed8a927bf0",
+  "TC/nhat-ky/lan-2.jsonl": "086de14d7a00254bc65d6a7924fe324886980350bd6b2b5596c7a67d9dd79cd9",
+  "TC/nhat-ky/lan-3.jsonl": "83f886674f39d1f1f90aa322c84f96b56f3c1f23b5259b6f536d2863370b1e08",
+  "TC/README.md": "32c9c47ebe5d8f3bfed0e48318ca66f7dfde4bd35e03df2155c79c61b946ee59",
+  "TC/requirements.txt": "7909e4fb0b1d3c2e7a1f9b42cc7e836f681eafc0e42cdd5bd5415a5446eacf05",
+  "TC/so_viec.py": "540d574c1f1f6d16fc772aa02a3d4a195f3f948a10c46f4a424771d695672875",
+  "TC/thu.py": "e709165adad345880a283cba9fd9c71deb9ef6ba706723d14b21f8d90e40d8c6",
+  "TC/thu_pha.py": "dd899e7a0a8c43eb026485d84e2f2b70e3481a9ebbf98b346876a87dc3142ce1"
+ }
+}

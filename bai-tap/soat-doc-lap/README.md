@@ -1,4 +1,4 @@
-# Soát độc lập A01 đến A08, M01 đến M03, O01 đến O03
+# Soát độc lập T03, TC, A01 đến A08, M01 đến M03, O01 đến O03
 
 Phiên viết mã không tự chấm mình. [soat.py](soat.py) mở một phiên Claude Code mới cho từng bài:
 
@@ -80,6 +80,19 @@ O02 có ba tiêu chí. Cột thứ ba của O03 là cổng qua module.
 | O03 | [2](vong-2/O03.json) | Một phần | Đạt | Một phần | 4 | 4 | 2 | Mã cắt mất ý duy nhất đỡ nguyên nhân gốc |
 
 Các lỗi trên đã sửa, lỗi về mã có ca thử trong `thu.py` của từng bài. Bản vá sau vòng cuối của mỗi bài chưa có phiên nào soát lại.
+
+## T03 và TC
+
+Hai mục này làm bằng chứng cho phiếu tự chấm module Tool Calling, MCP. T03 chỉ soát phần mối đe dọa và lần gọi bị từ chối. TC có ba tiêu chí, là mục 5, 6, 7 của phiếu.
+
+| Bài | Vòng | Tiêu chí 1 | Tiêu chí 2 | Tiêu chí 3 | Nặng | Nên sửa | Nhỏ | Lỗi đáng kể nhất |
+|---|---|---|---|---|---|---|---|---|
+| T03 | [1](vong-1/T03.json) | Một phần | Đạt | | 2 | 4 | 3 | Mô hình sửa thẳng tệp sổ việc, không cần qua connector |
+| T03 | [2](vong-2/T03.json) | Một phần | Đạt | | 1 | 3 | 2 | Token đã thu hồi mà mô hình vẫn đọc được tệp sổ việc |
+| TC | [1](vong-1/TC.json) | Một phần | Một phần | Đạt | 2 | 6 | 6 | Câu báo lỗi không nói giá trị nào được nhận |
+| TC | [2](vong-2/TC.json) | Đạt | Một phần | Đạt | 1 | 2 | 5 | Phản hồi bị cắt làm mất lời báo hết lượt |
+
+Các lỗi trên đã sửa. Bản vá sau vòng 2 chưa có phiên nào soát lại.
 
 ```
 python thu_vong_1.py b78218f          # trên mã lúc đưa đi soát

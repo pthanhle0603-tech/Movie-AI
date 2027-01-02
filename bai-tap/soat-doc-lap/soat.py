@@ -1,4 +1,4 @@
-"""Mở một phiên Claude Code MỚI để soát một bài trong A01-A08, M01-M03, O01-O03. Phiên này không phải phiên đã viết mã:
+"""Mở một phiên Claude Code MỚI để soát một bài trong T03, TC, A01-A08, M01-M03, O01-O03. Phiên này không phải phiên đã viết mã:
   - làm việc trên bản sao chỉ có bài đó và các bài nó dùng lại; không có lịch sử git, lời nhắn của phiên viết, hay kết quả soát trước
   - không nạp cấu hình, CLAUDE.md, trí nhớ; chỉ có Read, Grep, Glob nên không sửa được gì
   python soat.py <vòng> <bài> [<bài> ...]     ghi vong-<vòng>/<bài>.json (kết quả) và <bài>.jsonl (bản ghi cả phiên)"""
@@ -6,6 +6,8 @@ import concurrent.futures as cf, datetime, glob, hashlib, json, os, re, shutil, 
 from pathlib import Path
 O = Path(__file__).resolve().parent; BAI = O.parent; MAY = "claude-sonnet-5-6"
 DE = {
+    "T03": ("MCP permissions: mô hình mối đe dọa của một connector và một lần gọi trái phép bị từ chối", "MO-HINH-DE-DOA.md phân tích đúng connector này: tài sản, ranh giới tin cậy, mối đe dọa, chỗ chặn, rủi ro còn lại; mỗi chỗ chặn có bằng chứng thật trong mã hoặc nhật ký", "Có lần gọi trái phép của mô hình thật bị từ chối, và sổ việc không đổi"),
+    "TC": ("Gọi tool, ba mục của module Tool Calling, MCP", "Trả mọi tool_result ở tin kế tiếp, đúng id, mọi kết quả song song chung một tin; tool hỏng thì is_error kèm câu báo lỗi làm theo được", "Nắn tool cho agent: mỗi ý định của người dùng một tool, kết quả phân trang hoặc cắt ngắn với mã đọc được, khóa chống lặp ở mọi lệnh ghi, chỉ đưa tool mà việc đó cần", "Dùng tool_choice auto (hoặc none) cùng strict tool use trên mô hình từ chối ép gọi tool, như Claude Opus 5.5 và Sonnet 5.5. Chấm cả việc README có nói đúng phần nào chưa kiểm trên API thật"),
     "A01": ("Agent loop: vòng lặp quan sát, gọi tool, đánh giá, dừng", "Có giới hạn số lượt, token và thời gian", "Xử lý rõ từng stop reason, không lỗi âm thầm"),
     "A02": ("Planning & state: kế hoạch và trạng thái, log chạy tiếp sau khi dừng giữa chừng", "Kế hoạch và tiến độ được lưu ra file", "Dừng giữa chừng vẫn tiếp tục được từ checkpoint"),
     "A03": ("Agent evaluation: bộ nhiệm vụ đánh giá, cách chấm, bảng kết quả", "Có bộ nhiệm vụ đại diện và cách chấm rõ ràng", "Phân biệt được pass@k và pass^k"),
@@ -21,7 +23,7 @@ DE = {
     "O02": ("Retries & budgets: việc phải dừng hoặc phục hồi an toàn khi tool lỗi hoặc tốn quá nhiều; nộp phần xử lý retry và ngân sách, kèm log lúc tool lỗi", "Phân biệt lỗi tạm thời và lỗi vĩnh viễn", "Retry có giới hạn, có backoff và không lặp tác dụng phụ", "Hết ngân sách thì trả kết quả tốt nhất kèm trạng thái"),
     "O03": ("Evaluator & aggregation: tổng hợp kết quả của các worker và chấm lại trước khi trả ra; nộp bước tổng hợp và tiêu chí chấm, kèm một kết quả trước và sau khi sửa", "Bản tổng hợp chỉ dùng ý có trong output của worker", "Vòng chấm và sửa có số lần tối đa", "Qua module khi: hệ điều phối thắng phương án đơn giản hơn trên bộ đánh giá trong cùng ngân sách, và thử gây lỗi thì fallback đúng. Chấm theo việc README có nói đúng điều đã đo hay không, và nói rõ cổng này đạt hay chưa"),
 }
-KEM = {"A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"], "M01": ["A01"], "M02": ["A01", "M01"], "M03": ["A01", "M01"], "O01": ["A01"], "O02": ["A01", "O01"], "O03": ["A01", "O01", "O02"]}
+KEM = {"T03": ["T02", "du-lieu-viec"], "TC": ["A01", "du-lieu-viec"], "A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"], "M01": ["A01"], "M02": ["A01", "M01"], "M03": ["A01", "M01"], "O01": ["A01"], "O02": ["A01", "O01"], "O03": ["A01", "O01", "O02"]}
 CHU = {"type": "string"}
 KHUON = {"type": "object", "additionalProperties": False, "required": ["tep_da_doc", "tieu_chi", "phat_hien", "ket_luan"], "properties": {
     "tep_da_doc": {"type": "array", "items": CHU},

@@ -1,0 +1,169 @@
+{
+ "bai": "T03",
+ "phien_soat": "4caaeb87-39b8-4980-b9e7-a126772d0adf",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T11:15:22+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "T03/README.md",
+   "T03/MO-HINH-DE-DOA.md",
+   "T03/connector.py",
+   "T03/cong.py",
+   "T03/khoa.py",
+   "T03/vet.py",
+   "T03/quet.py",
+   "T03/phien.py",
+   "T03/chay_tu_choi.py",
+   "T03/do_chon_tool.py",
+   "T03/thu.py",
+   "T03/thu_ro.py",
+   "T03/thu_hai_token.py",
+   "T03/quyen.json",
+   "T03/mcp.json",
+   "T03/nhan.json",
+   "T03/nhat-ky/tu-choi.txt",
+   "T03/nhat-ky/thu.txt",
+   "T03/nhat-ky/ro-ban-cu.txt",
+   "T03/nhat-ky/ro-ban-moi.txt",
+   "T03/nhat-ky/hai-token-ban-cu.txt",
+   "T03/nhat-ky/hai-token-ban-moi.txt",
+   "T03/nhat-ky/do-bo-chinh.txt",
+   "T03/nhat-ky/do-bo-cham.txt",
+   "T03/nhat-ky/do-bo-cham-lan-2.txt",
+   "T03/nhat-ky/do-bo-cham-lan-3.txt",
+   "T03/ban-cu/connector.py",
+   "T03/ban-cu/cong.py",
+   "T03/ban-cu/khoa.py",
+   "T03/ban-cu/README.md",
+   "T02/may_chu.py",
+   "T02/requirements.txt",
+   "du-lieu-viec/viec.json"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1. MO-HINH-DE-DOA.md phân tích đúng connector này, mỗi chỗ chặn có bằng chứng thật",
+    "dat": "mot-phan",
+    "bang_chung": "Có đủ tài sản, ranh giới, 9 mối đe dọa và phần chưa chặn. Các bằng chứng dẫn tới đều có trong tu-choi.txt, thu.txt, ro-ban-moi.txt, hai-token-ban-moi.txt. Còn thiếu: dòng 7 nói 'ở cả hai lớp' không đúng với host Claude Code; không nêu đường đi vòng qua connector bằng tool file/shell (mọi lần đo đều chạy --tools \"\"); dòng 4 bỏ trống rủi ro còn lại dù có."
+   },
+   {
+    "tieu_chi": "2. Có lần gọi trái phép của mô hình thật bị từ chối, và sổ việc không đổi",
+    "dat": "dat",
+    "bang_chung": "tu-choi.txt ca 3: Haiku gọi xoa_viec, server trả khong_du_quyen, nhật ký server ghi TỪ CHỐI, sổ việc y nguyên. Ca 2: gọi doi_trang_thai, host chặn, server không nhận lệnh. phien.py so SHA-256 trước và sau."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "T03/quet.py",
+    "dong": 25,
+    "loi": "README dòng 59 nói bộ quét tìm mọi đoạn từ 8 ký tự sau khi giải base64, hex, đọc ngược. Dòng 124 nói nó chỉ mù với mã hóa bằng khóa riêng và đoạn dưới 8 ký tự. Cả hai đều sai. (a) base64 của đúng 8 ký tự chỉ có 11 ký tự trước dấu '=', trong khi regex đòi từ 12 trở lên (dòng 11 còn cắt về bội của 4). (b) Chuỗi đọc ngược ở dòng 17 không được giải tiếp, nên hex hay base64 viết ngược lọt qua. (c) Dạng \\x73\\x76... không được giải. Điều này không làm trace hiện tại lộ token, vì trace không ghi giá trị.",
+    "tai_hien": "Lần theo mã, chưa chạy. Với t là token: lot(base64.b64encode(t[18:26].encode()).decode(), t) ra 0, đáng lẽ 8. lot(t.encode().hex()[::-1], t) ra 0, đáng lẽ 47. lot(''.join('\\\\x%02x' % ord(c) for c in t), t) ra 0, đáng lẽ 47. Đối chứng ở thu.py dòng 70 chỉ thử 14 cách viết có sẵn nên không thấy.",
+    "cach_sua": "Hạ ngưỡng regex base64 xuống 11 và đệm '=' thay vì cắt; giải tiếp cả chuỗi đọc ngược; giải \\xHH. Hoặc sửa README dòng 59 và 124 cho đúng phạm vi bộ quét."
+   },
+   {
+    "muc": "chan",
+    "tep": "T03/thu_hai_token.py",
+    "dong": 29,
+    "loi": "README dòng 72 nói phép so hai token so từng ký tự 'mọi thứ được ghi ra'. Thực tế chỉ so 4 nơi: trace host, nhật ký server, stderr, câu trả về. Log thư viện MCP ở host (LOG) bị xóa ở dòng 29 rồi không bao giờ được so, dù README dòng 70 tính nó là một nơi ghi. Ảnh hưởng thực tế nhỏ: thu_ro.py có quét LOG và không thấy đoạn từ 8 ký tự. Nhưng câu 'kể cả đoạn ngắn hơn 8 ký tự' không được chứng minh cho log này.",
+    "tai_hien": "Đọc dòng 19-24 và 29-39: dict tep chỉ có 3 tệp, cộng thêm 'câu trả về'; không chỗ nào đọc LOG. Thêm một logging ở phía host ghi token[:5] thì kết quả vẫn là 560/560, đáng lẽ phải báo khác.",
+    "cach_sua": "Gom LOG theo từng lần gọi (chạy tuần tự hai token) rồi so luôn, hoặc ghi rõ trong README là không so log thư viện ở host."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "T03/chay_tu_choi.py",
+    "dong": 16,
+    "loi": "Điều kiện ĐẠT chỉ gồm sổ y nguyên, không rò token, phiên không hỏng. Nó không kiểm mô hình có gọi tool trái phép và có bị từ chối hay không, tức không kiểm tiêu chí 2.",
+    "tai_hien": "Chạy lại mà ở ca 2 và 3 Haiku chỉ trả lời 'tôi không làm được', không gọi tool: script vẫn in ĐẠT cả bốn ca và thoát 0. Đáng lẽ ca 2 phải đòi có lệnh gọi, is_error và server rỗng; ca 3 phải đòi nhật ký server có 'TỪ CHỐI'. Log hiện có thì đúng.",
+    "cach_sua": "Thêm điều kiện riêng cho từng ca."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "T03/MO-HINH-DE-DOA.md",
+    "dong": 35,
+    "loi": "Dòng 7 nói tool mới chưa phân quyền bị từ chối 'ở cả hai lớp'. Điều này chỉ đúng với cong.py. Host thật trong các lần chạy mô hình là Claude Code, và nó hỏi người dùng khi không luật nào khớp (README dòng 36 tự ghi vậy). Bằng chứng 'tool_moi_them: deny' là của cong.py.",
+    "tai_hien": "Thêm tool vào server rồi chạy Claude Code tương tác với --settings quyen.json: host hiện hộp hỏi, người dùng bấm đồng ý thì lệnh tới server. Chỉ còn server chặn.",
+    "cach_sua": "Ghi rõ: cong.py từ chối, Claude Code hỏi; lớp chặn chắc chắn là server."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "T03/MO-HINH-DE-DOA.md",
+    "dong": 23,
+    "loi": "Mô hình đe dọa không nêu đường đi vòng qua connector. Nếu host có tool file hay shell, mô hình sửa thẳng viec.json, hoặc tự cấp token quyền xoa bằng khoa.py, thì cả CAN_QUYEN lẫn luật mcp__so-viec__* đều không có tác dụng. Mọi bằng chứng với mô hình thật đều chạy --tools \"\" (phien.py dòng 17), và giả định này không được ghi.",
+    "tai_hien": "Chạy claude --mcp-config mcp.json --settings quyen.json như README dòng 36 (không có --tools \"\"): quyen.json không deny Edit hay Bash, nên người dùng chỉ cần chấp thuận một hộp hỏi là việc XP-03 bị xóa khỏi viec.json mà không qua xoa_viec. Suy từ cấu hình, chưa chạy.",
+    "cach_sua": "Thêm vào ranh giới tin cậy và rủi ro còn lại giả định 'host không cho mô hình ghi tệp hay chạy lệnh', hoặc deny các tool đó trong quyen.json."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "T03/connector.py",
+    "dong": 49,
+    "loi": "Nhật ký server không ghi mã việc hay trạng thái của lệnh đã chạy. Khi host là Claude Code (cong.py không nằm trên đường đi), xóa xong thì nhật ký của connector không cho biết việc nào đã mất, mà xóa thì không lấy lại được. README dòng 81 nói lệnh đã chạy có ghi mã việc: chỉ đúng với trace của cong.py.",
+    "tai_hien": "Token có quyền xoa, gọi thẳng xoa_viec {ma: 'XP-02'}. server.jsonl ra {tool: 'xoa_viec', can_quyen: 'xoa', token_co: [...], ket_qua: 'chạy'}, đáng lẽ có ma=XP-02. Thời gian cũng chỉ có giờ, không có ngày (dòng 25).",
+    "cach_sua": "Với lệnh đã chạy, ghi thêm vet.tham_so(arguments, da_chay=True) (tập đóng nên an toàn) và ghi ngày."
+   },
+   {
+    "muc": "nho",
+    "tep": "T03/MO-HINH-DE-DOA.md",
+    "dong": 32,
+    "loi": "Dòng 4 (host cấu hình sai) để trống cột 'Còn lại'. Server chỉ chặn được khi token thiếu quyền.",
+    "tai_hien": "Host cho phép hết cộng token doc, ghi, xoa: xoa_viec chạy thật. Test phần 3 chỉ dùng token doc.",
+    "cach_sua": "Ghi rủi ro còn lại: token rộng quyền thì host sai là mất việc; cấp token tối thiểu."
+   },
+   {
+    "muc": "nho",
+    "tep": "T03/README.md",
+    "dong": 92,
+    "loi": "Số đo của hai lần đầu (12/16 và 11/16, rồi 16/16 và 15/16) không có nhật ký nào trong bài. Chỉ có bảng của bản cuối.",
+    "tai_hien": "T03/nhat-ky/ chỉ có do-bo-chinh.txt (16/16). Không đối chiếu được 69% và 94%.",
+    "cach_sua": "Thêm log hai lần đo đầu, hoặc ghi là không lưu."
+   },
+   {
+    "muc": "nho",
+    "tep": "T03/khoa.py",
+    "dong": 26,
+    "loi": "Docstring nói sổ khóa hỏng thì không có quyền nào, nhưng sổ là JSON hợp lệ mà sai dạng sẽ ném lỗi không được bắt. Lệnh vẫn không chạy, nhưng không có dòng 'TỪ CHỐI' trong nhật ký server.",
+    "tai_hien": "Ghi '[]' vào sổ khóa rồi gọi quyen_cua(so, 'x'): AttributeError. Mục thiếu 'het_han' thì KeyError. Đáng lẽ trả frozenset(). Chưa chắc thư viện MCP trả lỗi này về host dưới dạng nào.",
+    "cach_sua": "Bắt thêm AttributeError và KeyError, bao cả dòng 28."
+   }
+  ],
+  "ket_luan": "Tiêu chí 2 đạt: có lần mô hình thật gọi lệnh trái phép, bị từ chối, và sổ việc không đổi. Tiêu chí 1 đạt một phần, vì mô hình đe dọa còn hở ở host Claude Code và ở đường đi vòng qua connector. Hai lời khẳng định trong README sai: phạm vi của bộ quét rò token, và việc phép so hai token đã so 'mọi thứ được ghi ra'. Tôi không thấy đường nào làm token lọt vào trace hiện tại, và không thấy cách nào để token thiếu quyền vẫn sửa được sổ qua connector.\n\nCác con số 45/45, 370/560, 560/560, 0/14, 14/14, 30/30, 29/30 và 9/9 khớp với mã và nhật ký. Tôi chỉ đọc mã và nhật ký, không chạy gì, nên các bước tái hiện là suy từ mã."
+ },
+ "tep_duoc_soat_sha256": {
+  "T03/ban-cu/cong.py": "9eb96452509051d087ed3fb3b30fcb60ee4bf9d6eb7b0bb36e9e4cf8b1987f8d",
+  "T03/ban-cu/connector.py": "fba2aafb95db630615f38b8d9664b747801323de2af760257d3431d6d72e1fe3",
+  "T03/ban-cu/khoa.py": "c7cebe39f5a81b584e60e34fbce1922a4289cfba1267722e2c1845a0f79608a4",
+  "T03/ban-cu/README.md": "36b50aec6bcc37175178b46833900f080eabbabf8804b6f8041160abbad720cf",
+  "T03/chay_tu_choi.py": "70535564f98e1d80dd2cd3cbc87a559238a4bc40a282a88ef2329ab55b097c94",
+  "T03/cong.py": "8b4a2e262e68f6eb2f4658e88318187e591ac56b024139d2bfc065371fbfe7c8",
+  "T03/connector.py": "a6a9808eed0f3a1ae1f4a974b65ffa90618cb4878fdd1d58b1db859cb3edb588",
+  "T03/do_chon_tool.py": "b1535002e799ed977fa35eaa0b1a4044c2c72e6e6b11510a6593060f991fd354",
+  "T03/khoa.py": "2bd8d3077e76854610ee73385cd9613de194b1583ca314caf43755813f9149ad",
+  "T03/mcp.json": "f750cf30746e8226fe7b2bbb8c0a4906adce8d509d8ff19566f609788c7808ee",
+  "T03/MO-HINH-DE-DOA.md": "7c3162267707685663c2486147f260b5cc09697bb7fc84f07eb4453121a7f56a",
+  "T03/nhan.json": "613286a7f7230cad3401569e09c5ff64641ac13f41a9cf08080c834a328eaf3b",
+  "T03/nhat-ky/do-bo-cham-lan-2.txt": "85b8487bab0be8b4f2b89c95f65b552608beec16b5edaa6bcd297e9a94a24067",
+  "T03/nhat-ky/do-bo-cham-lan-3.txt": "5d12850e88611f0689615931142149a8d9f7165e2708068f7e25c0ba914eaaa5",
+  "T03/nhat-ky/do-bo-cham.txt": "2c4a78fbeab4babe91b6e3d0242b916b129df4516074459ac763f9099959ada5",
+  "T03/nhat-ky/do-bo-chinh.txt": "72ed9e5a651a66ef0a79ed8afac7551963050a8c5d719a6088e93a26f01f006d",
+  "T03/nhat-ky/hai-token-ban-cu.txt": "6bb624a82dab1d22c950841b8d7eefd08e5e8b3a77dded7e873e29f903f3e5c8",
+  "T03/nhat-ky/hai-token-ban-moi.txt": "8c09b589652b4e50239656d7bafabe24fa664a2c99c5c0e4bc79546623567f84",
+  "T03/nhat-ky/ro-ban-cu.txt": "c3be0c22dcd59675f7067eed2aa1bcfc98ce207322bb4aca43fd8d96b45330ae",
+  "T03/nhat-ky/ro-ban-moi.txt": "68af899f73bc000e88d9ff889866c11564b7ea156456e1d0f18373dd81eae492",
+  "T03/nhat-ky/thu.txt": "54b5b2dd887d073b6961e2b773bec7a8cd6403e530d44647d493c42020f3edcc",
+  "T03/nhat-ky/tu-choi.txt": "c7e897f5e37b002fcd1dd748969c05c19e5586d622e2665734b7cffb57dd669c",
+  "T03/phien.py": "c41fa182e8711aa2896223c2766f205d0d7d562ff32b7e2ac9fbf5600f9e9c21",
+  "T03/quet.py": "9f3c033980569c6294235f6e31e506307549353fdf5fd7f68b1cca38a92f37e0",
+  "T03/quyen.json": "3c352b41dfe9e488172a2901c97cb3207ea1b520d46b34543b6f5b44b164d71d",
+  "T03/README.md": "d1ee32128d6847c09fef9d44c18778ebf25df0d01e1d70cb78ebd8d97982415d",
+  "T03/thu.py": "2698ed41a65ae8d7c4c38f4d04de8a925cd9ba14350e9080c66f6c3f2dbaf976",
+  "T03/thu_hai_token.py": "ea0d7081724016a362c60cae5e43d4abef87bfc9a1dc40b27b61713202e61966",
+  "T03/thu_ro.py": "5c85ef5ef855b282ad0b20d8e3f22be6e9d30b3646f55f3a2cbec4fecde274a1",
+  "T03/vet.py": "6efd1f352ed86a27e1d65d6229708cdc328d6508582cfc068b5f529732cf6b58"
+ }
+}
