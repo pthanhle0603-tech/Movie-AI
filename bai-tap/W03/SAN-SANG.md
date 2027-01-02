@@ -14,4 +14,6 @@ Ngày xét: 2027-01-02. Phiên bản 1.6.0, model `claude-haiku-5-5`.
 
 **Diễn tập:** [nhật ký](nhat-ky/dien-tap/2027-01-02.txt). Kill switch, đổi bản và quay lui làm trên ghi chú thật. Tắt từ GitHub làm bằng cách đẩy thật lên main, máy kia chưa kéo về. Mô hình hỏng, rút cả bản và sửa tay làm trên bản chép riêng.
 
-**Kết luận của người phụ trách:** chờ xác nhận.
+**Người phụ trách:** pthanhle0603-tech, đã nhận ngày 2027-01-02, nguyên lời trong [RUNBOOK.md](RUNBOOK.md). Lời nhận đó là nhận việc, không phải kết luận rằng bảng trên đã đạt.
+
+**Kết luận xét:** chờ mentor.

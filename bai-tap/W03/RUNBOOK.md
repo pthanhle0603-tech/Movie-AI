@@ -1,6 +1,11 @@
 # Runbook
 
-**Người phụ trách:** pthanhle0603-tech (đề xuất, chờ xác nhận)
+**Người phụ trách:** pthanhle0603-tech, chủ kho. Việc phải làm: chạy lệnh viết ghi chú, nhận thư báo lỗi của GitHub, tắt hoặc lùi bản khi có chuyện.
+
+> "đồng ý, tôi nhận là người phụ trách, ghi vào đi"
+>
+> Chủ kho trả lời trong phiên làm việc với Claude Code, khoảng 17:15 ngày 2027-01-02 (giờ Việt Nam). Claude chép nguyên lời vào đây.
+
 **Người thay khi vắng:** chưa có. Lúc đó bất kỳ ai cũng đọc được nguyên lời commit trong git.
 
 Mọi lệnh chạy trong `bai-tap/W03`. Lệnh chỉ sửa tệp, **commit và đẩy lên nhánh main thì mới có hiệu lực**. Máy đang đặt phiên bản khác với GitHub thì `ghi_chu.py` dừng và bảo kéo về, nên không ai lỡ dùng bản đã bị lùi.

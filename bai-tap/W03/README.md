@@ -18,7 +18,7 @@ Mô hình tắt, hỏng hay hết giờ thì vẫn có ghi chú, chỉ là toàn
 
 ## Tiêu chí 1: người phụ trách, theo dõi, rollback
 
-- **Người phụ trách:** ghi trong [RUNBOOK.md](RUNBOOK.md).
+- **Người phụ trách:** pthanhle0603-tech, chủ kho, đã nhận việc ([RUNBOOK.md](RUNBOOK.md)).
 - **Theo dõi:** [theo_doi.py](theo_doi.py) so nhật ký với [ngưỡng](slo.json), rồi soát lại mọi bản đã đăng: có bị sửa tay không, có khớp git không. GitHub chạy nó mỗi sáng và sau mỗi lần đẩy. Có báo động thì lượt chạy đỏ.
 - **Rollback:** tắt mô hình, lùi phiên bản (hiện lùi về 1.6.1), rút cả bản hoặc rút một câu. Mỗi việc một lệnh.
 
