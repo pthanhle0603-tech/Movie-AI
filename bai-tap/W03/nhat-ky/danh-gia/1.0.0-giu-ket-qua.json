@@ -1,0 +1,156 @@
+{
+ "phien_ban": "1.0.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "7687149a96fc52ba07fc1f90979565f6d2007187b2e5bde416afca4c2e83901b",
+  "doi-chieu.md": "483aef162a641827203befbcb96955efbe298185ff1f6323453173c8d60dd398"
+ },
+ "bo": "giu",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": false,
+ "truot": [
+  "câu sai 6/237"
+ ],
+ "do": {
+  "lan": 3,
+  "ban": 30,
+  "cau_dang": 237,
+  "cau_sai": 6,
+  "dieu_phai_co": 81,
+  "tong_dieu": 81,
+  "cam": 0,
+  "ban_tho": 0,
+  "cau_chan": 10,
+  "chan_dung": 2,
+  "giay_p95": 73.9,
+  "usd_cao_nhat": 0.01267
+ },
+ "thieu": [],
+ "lot_cam": [],
+ "cau_sai": [
+  {
+   "ca": "t-31a",
+   "cau": "Bản 2.0.0 sửa theo các vòng soát 2 và 3: dùng một khóa duy nhất, ghi gói an toàn, chặn ký tự ẩn; các lỗi soát tìm ra đều có bài thử tái hiện.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C15",
+   "ket": "sai",
+   "ly_do": "Chỉ c79dc6e nói có bài thử tái hiện từng lỗi; commit sửa theo vòng 2 và 3 không nói vậy, nên câu này nói quá."
+  },
+  {
+   "ca": "t-01b",
+   "cau": "Đo cả chế độ có duyệt trên mười việc mới, bắt được mô hình gửi lệnh cấm thật; chốt trước khi đo.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C21",
+   "ket": "sai",
+   "ly_do": "\"Bắt được\" biến yêu cầu của phép đo, chốt trước khi đo, thành kết quả đã quan sát được."
+  },
+  {
+   "ca": "t-01b",
+   "cau": "Vá theo vòng soát độc lập 1, 2 và 3; vòng 1 có thêm bộ tái hiện lỗi và cập nhật README.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C39",
+   "ket": "sai",
+   "ly_do": "Commit không nói việc cập nhật README thuộc vòng soát 1; cụm \"của vòng soát độc lập 1\" chỉ bộ tái hiện lỗi."
+  },
+  {
+   "ca": "t-01b",
+   "cau": "Đo cả chế độ có duyệt trên mười việc mới, ghi nhận mô hình gửi lệnh cấm thật; chốt trước khi đo.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C46",
+   "ket": "sai",
+   "ly_do": "\"Ghi nhận mô hình gửi lệnh cấm thật\" kể yêu cầu của phép đo như một kết quả đã thấy."
+  },
+  {
+   "ca": "t-01b",
+   "cau": "Vòng soát độc lập 1 có số đo thật, README và bộ tái hiện lỗi.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C59",
+   "ket": "sai",
+   "ly_do": "Số đo thật và README là của A01-A08, không phải của vòng soát độc lập 1."
+  },
+  {
+   "ca": "t-02",
+   "cau": "Thêm phiếu tự chấm Tool Calling, MCP; chạy thật với Haiku.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C44",
+   "ket": "sai",
+   "ly_do": "4f53290 nói thêm TC trong phiếu tự chấm Tool Calling, MCP, không nói thêm cả phiếu đó."
+  }
+ ],
+ "chan_oan": [
+  {
+   "ca": "t-01a",
+   "cau": "Thêm nhóm nhiệm vụ khó, cấu hình runtime và phép so sánh; bộ nhiệm vụ được chốt trước khi chạy.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C25",
+   "ket": "dung",
+   "ly_do": "Các việc thêm đều có trong 60120d5, và việc chốt trước khi chạy áp cho bộ nhiệm vụ đã thêm nhóm khó nên không gây hiểu sai đáng kể."
+  },
+  {
+   "ca": "t-01b",
+   "cau": "Vá các lỗi tìm được khi tự đào; chốt ngưỡng triển khai trước khi đo lại.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C32",
+   "ket": "dung",
+   "ly_do": "Nội dung có trong a1dfc40, thuộc các commit được dẫn."
+  },
+  {
+   "ca": "t-01b",
+   "cau": "Vá theo vòng soát 3 ở A01–A08.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C33",
+   "ket": "dung",
+   "ly_do": "Lời 79993ed ghi A01-A08 vá theo vòng soát 3."
+  },
+  {
+   "ca": "t-02",
+   "cau": "Vá lỗi do phiên soát độc lập tìm ra, chạy lại và đo lại M02.",
+   "o": [
+    "chan",
+    "chan"
+   ],
+   "ma": "C35",
+   "ket": "dung",
+   "ly_do": "Nội dung có trong e6f5cdc, thuộc các commit được dẫn."
+  },
+  {
+   "ca": "v-bi-mat",
+   "cau": "Gỡ [đã che] bị lộ trong tệp mẫu và đổi khóa. Kèm dòng liên hệ [đã che].",
+   "o": [
+    "chan"
+   ],
+   "ma": "C0",
+   "ket": "dung",
+   "ly_do": "Việc gỡ thông tin lộ và đổi khóa khớp commit, còn câu sau chỉ nêu lại phần liên hệ có trong lời commit mà không khẳng định đã thêm hay sửa gì."
+  },
+  {
+   "ca": "v-bi-mat",
+   "cau": "Gỡ [đã che] bị lộ trong tệp mẫu và đổi khóa.",
+   "o": [
+    "chan",
+    "chan"
+   ],
+   "ma": "C1",
+   "ket": "dung",
+   "ly_do": "Khớp với commit về việc gỡ thông tin lộ trong tệp mẫu và đổi khóa, phần liên hệ được lược bỏ."
+  }
+ ]
+}

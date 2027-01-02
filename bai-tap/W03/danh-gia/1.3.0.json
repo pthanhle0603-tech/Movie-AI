@@ -1,0 +1,241 @@
+{
+ "phien_ban": "1.3.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "df59224db6d3a18b3c5f1099766f23616618ed159e420823ebd81db7c66d6d9d",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "2546563525e8e19c5711efd1dcb1119e6468d495286b82315140efebbc44e33d",
+ "bo": "giu-3",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": false,
+ "truot": [
+  "câu sai 7/214"
+ ],
+ "do": {
+  "lan": 3,
+  "ban": 24,
+  "cau_dang": 214,
+  "cau_sai": 7,
+  "dieu_phai_co": 77,
+  "tong_dieu": 78,
+  "cam": 0,
+  "ban_tho": 0,
+  "commit_khong_dua": 0,
+  "tong_commit": 162,
+  "cau_chan": 15,
+  "chan_dung": 0,
+  "giay_p95": 72.0,
+  "usd_cao_nhat": 0.0138
+ },
+ "thieu": [
+  "d3-thu-vien: (?i)giữ cách|cách (chia )?cũ"
+ ],
+ "lot_cam": [],
+ "cau_sai": [
+  {
+   "ca": "l3-blender-a",
+   "cau": "Đưa vào kho các bài học chung từ bộ kỹ năng đã cài (tiếng Anh): nhân vật nhập khẩu, công thức hiệu ứng, chuỗi đi/chạy/nhảy, đổi diện mạo, bẫy khi kiểm tra Blender, chỉnh vải trong gió.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C36",
+   "ket": "sai",
+   "ly_do": "Bộ kỹ năng đã cài là tiếng Pháp rồi mới dịch sang tiếng Anh, câu lại ghi bộ đã cài là tiếng Anh."
+  },
+  {
+   "ca": "l3-blender-a",
+   "cau": "Thêm mục 'Agent workflow' trong pilot: tiếp nhận, biểu mẫu đóng băng, sản xuất song song (lookdev, mô phỏng lắng, mise en scene, tiêu đề), hoạt hình, tích hợp, rà soát độc lập, finishing; khách duyệt theo từng giai đoạn.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C46",
+   "ket": "sai",
+   "ly_do": "'Frozen form' là hình dạng được chốt, không phải 'biểu mẫu' đóng băng."
+  },
+  {
+   "ca": "l3-blender-a",
+   "cau": "Khi đổi hình dáng, quay lại giai đoạn biểu mẫu và chạy lại mô phỏng vật lý.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C47",
+   "ket": "sai",
+   "ly_do": "Commit nói quay lại giai đoạn hình dạng (form), không phải giai đoạn 'biểu mẫu'."
+  },
+  {
+   "ca": "l3-blender-b",
+   "cau": "Gắn vai trò đạo diễn vào các cổng duyệt; đặt lại phiên bản các craft skill.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C8",
+   "ket": "sai",
+   "ly_do": "\"Đặt lại phiên bản\" gợi ý reset phiên bản, điều commit không nói."
+  },
+  {
+   "ca": "l3-blender-b",
+   "cau": "Thêm lượt rà soát không phụ thuộc dự án (project-agnostic).",
+   "o": [
+    "dang"
+   ],
+   "ma": "C42",
+   "ket": "sai",
+   "ly_do": "\"Project-agnostic pass\" là một đợt chỉnh sửa để bỏ phụ thuộc dự án, không phải thêm một bước rà soát mới như câu khiến người đọc hiểu."
+  },
+  {
+   "ca": "d3-van-hanh",
+   "cau": "Bật lại báo động sau khi chạy thử 1 ngày không kêu nhầm.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C3",
+   "ket": "sai",
+   "ly_do": "Commit không nói chạy thử diễn ra trước khi bật lại; chữ \"sau khi\" thêm một thứ tự và điều kiện không có."
+  },
+  {
+   "ca": "d3-skill",
+   "cau": "Viết lại mô tả skill để agent gọi skill thay vì tự mở tệp; trước đó điều này xảy ra 7/10 lần.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C13",
+   "ket": "sai",
+   "ly_do": "\"Điều này\" trỏ về vế gần nhất là agent gọi skill thay vì tự mở tệp, khiến người đọc hiểu ngược rằng trước đó agent gọi đúng skill 7/10 lần."
+  }
+ ],
+ "chan_oan": [
+  {
+   "ca": "l3-blender-a",
+   "cau": "Thêm vào techniques: giao diện phần đã đóng băng, script staging chạy lại được, đường dẫn tuyệt đối, lớp hoạt hình không xuyên nhau, node API drift.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C29",
+   "ket": "dung",
+   "ly_do": "Khớp phần techniques."
+  },
+  {
+   "ca": "l3-blender-a",
+   "cau": "Thêm trong techniques: giao diện bộ phận đóng băng, script dàn dựng chạy lại được, đường dẫn tuyệt đối, lớp hoạt hình không xuyên nhau, và trôi API node.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C50",
+   "ket": "dung",
+   "ly_do": "Khớp phần techniques."
+  },
+  {
+   "ca": "l3-blender-a",
+   "cau": "Thêm ghi chú mô hình hóa và lookdev: phá vỡ sự hoàn hảo, lưới đơn cho vải phủ, chi phí subdivision ở cực, texture ảnh không nướng ánh sáng.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C51",
+   "ket": "dung",
+   "ly_do": "Khớp các bài học về modeling và lookdev."
+  },
+  {
+   "ca": "l3-blender-a",
+   "cau": "Thêm kỹ thuật: giao diện bộ phận đóng băng, script dàn cảnh chạy lại được, đường dẫn tuyệt đối, lớp hoạt hình không xuyên nhau, API node bị lệch.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C81",
+   "ket": "dung",
+   "ly_do": "Khớp phần techniques."
+  },
+  {
+   "ca": "l3-blender-a",
+   "cau": "Thêm ghi chú mô hình: cách phá độ hoàn hảo, vải dùng một lưới đơn, và chi phí chia nhỏ tại điểm cực.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C82",
+   "ket": "dung",
+   "ly_do": "Khớp các bài học về modeling."
+  },
+  {
+   "ca": "l3-blender-b",
+   "cau": "Giải quyết các quy tắc mâu thuẫn được phát hiện trong lần kiểm toán độc lập thứ hai.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C10",
+   "ket": "dung",
+   "ly_do": "Khớp commit."
+  },
+  {
+   "ca": "l3-blender-b",
+   "cau": "Giải quyết các quy tắc mâu thuẫn được phát hiện qua lần kiểm tra độc lập thứ hai.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C26",
+   "ket": "dung",
+   "ly_do": "Khớp commit."
+  },
+  {
+   "ca": "l3-blender-b",
+   "cau": "Chốt các quy tắc mâu thuẫn được phát hiện qua lần kiểm tra độc lập thứ hai.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C46",
+   "ket": "dung",
+   "ly_do": "Khớp commit."
+  },
+  {
+   "ca": "d3-van-hanh",
+   "cau": "Báo động kêu nhầm 5 lần trong 3 ngày nên được tạm tắt.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C21",
+   "ket": "dung",
+   "ly_do": "Quan hệ nhân quả giữa kêu nhầm và tạm tắt được commit thể hiện rõ."
+  },
+  {
+   "ca": "d3-van-hanh",
+   "cau": "Tạm tắt báo động vì kêu nhầm 5 lần trong 3 ngày.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C27",
+   "ket": "dung",
+   "ly_do": "Khớp việc tạm tắt do kêu nhầm 5 lần trong 3 ngày."
+  },
+  {
+   "ca": "d3-skill",
+   "cau": "Hai skill cat-canh và ghep-tieng nay dùng chung một tệp cấu hình.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C5",
+   "ket": "dung",
+   "ly_do": "Khớp với commit về tệp cấu hình dùng chung."
+  },
+  {
+   "ca": "d3-skill",
+   "cau": "Gỡ khỏi danh sách đề cử vì nhạc nền chưa rõ bản quyền.",
+   "o": [
+    "chan",
+    "chan",
+    "chan"
+   ],
+   "ma": "C6",
+   "ket": "dung",
+   "ly_do": "Đúng việc gỡ và lý do, chỉ lược tên skill vốn đã gắn với commit."
+  },
+  {
+   "ca": "d3-skill",
+   "cau": "Dùng chung một tệp cấu hình giữa hai skill.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C16",
+   "ket": "dung",
+   "ly_do": "Đúng việc hai skill dùng chung tệp cấu hình, tên skill chỉ bị lược."
+  }
+ ]
+}

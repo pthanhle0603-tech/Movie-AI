@@ -11,7 +11,7 @@ PHA = [
     (C, 'if manh := [w for w in MANH if', 'if manh := [w for w in () if'),
     (C, 'and not CO_LY_DO.search(goc)', ''),
     (C, 'if (q := NHAN_QUA.search(cau)) and', 'if (q := None) and'),
-    (G, 'for c in cm if C.KHONG_DUA.search', 'for c in cm if False and C.KHONG_DUA.search'), (G, 'or hong or la else', 'or hong else'),
+    (G, 'if C.KHONG_DUA.search(s) or', 'if'), (G, 'or ch.get("chi_tieng_viet") and not C.TIENG_VIET.search(s)', ''), (G, 'ch.get("chi_tieng_viet") and', ''), (G, 'or hong or la else', 'or hong else'),
     (C, 'and SO_ANH[w] not in chu(goc)', ''),
     (C, 'if not 10 <= len(cau) <= 300:', 'if len(cau) < 10:'),
     (C, 'if not m["commit"]: return', 'if False: return'),

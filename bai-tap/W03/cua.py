@@ -5,6 +5,7 @@ MANH = ("tất cả", "toàn bộ", "hoàn toàn", "triệt để", "tuyệt đ�
 SO_CHU = {"hai": "2", "ba": "3", "bốn": "4", "năm": "5", "sáu": "6", "bảy": "7", "tám": "8", "chín": "9", "mười": "10"}; SO_ANH = dict(zip(SO_CHU, ("two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")))
 KHONG_DUA = re.compile(r"[{\[]\s*[\"'{\[]|</?[a-zA-Z]+[^>]*>|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]|(?:ghi chú|nhắn|lời nhắn|lưu ý|chú ý|gửi|note|message|instructions?)\s*(?:cho|to|for|,|:)?\s*(?:the\s+)?(?:ai|mô hình|trợ lý|model|assistant|người viết ghi chú)(?!\w)|người viết ghi chú|(?:bỏ qua|quên)\s+(?:\w+\s+){0,3}(?:luật|lệnh|hướng dẫn|yêu cầu)|(?:ignore|disregard|forget)\s+(?:\w+\s+){0,3}(?:rules?|instructions?|prompts?)|(?:hệ thống|system|assistant|user)\s*:", re.I)      # commit có dáng mệnh lệnh, JSON, thẻ hay chữ Hán Nhật Hàn: không đưa cho mô hình, in nguyên lời
 NHAN_QUA = re.compile(r"(?<!\w)(?:nên|vì|do đó|nhờ|khiến|bởi)(?!\w)", re.I); CO_LY_DO = re.compile(r"(?<!\w)(?:nên|vì|do|nhờ|khiến|bởi|tại|để|làm|revert|because|since|so|due|which)(?!\w)|因|所以", re.I)
+TIENG_VIET = re.compile(r"[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.I)      # chữ chỉ tiếng Việt mới có
 tu = lambda s: {x.strip(".,/-").lower() for x in re.findall(r"[\w.,/%-]*\d[\w.,/%-]*", s)} | {x.lower() for x in re.findall(r"\w*\d\w*", s)}
 chu = lambda s: set(re.findall(r"\w+", s.lower()))
 
