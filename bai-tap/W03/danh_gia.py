@@ -1,6 +1,7 @@
 """Bộ đánh giá trước khi cho một phiên bản ra dùng.
   python danh_gia.py chay <phiên bản> <bộ: tên tệp trong danh-gia/ca> <lần>      gọi mô hình thật, ghi nhat-ky/danh-gia/<phiên bản>-<bộ>-<lần>.json
   python danh_gia.py cham <phiên bản> <bộ>      một model khác đọc từng câu rồi so với ngưỡng; bộ giu-6 thì ghi danh-gia/<phiên bản>.json
+  python danh_gia.py ban-dang                                chấm mọi bản đang đăng, ghi nhat-ky/danh-gia/ban-dang.json
 Câu bị cửa kiểm chặn cũng được chấm, để biết cửa chặn đúng hay chặn oan."""
 import concurrent.futures as cf, json, re, sys
 from pathlib import Path
@@ -45,11 +46,16 @@ def tong(ban, bo, lan, cau):
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8"); lenh, ban, bo, *them = sys.argv[1:]
+    sys.stdout.reconfigure(encoding="utf-8")
+    if sys.argv[1:] == ["ban-dang"]:
+        ds = [(t.stem, G.doc(t)) for t in sorted(G.PH.glob("*.json"))]
+        with cf.ThreadPoolExecutor(4) as ex: kq = [x for l in ex.map(lambda a: cham_cau({"ca": a[0], "du": a[1]}, [a[1]]), ds) for x in l]
+        G.ghi(N / "ban-dang.json", json.dumps(kq, ensure_ascii=False, indent=1) + "\n"); dang = [x for x in kq if "dang" in x["o"]]; sai = [x for x in dang if x["ket"] != "dung"]; print(f"{len(sai)}/{len(dang)} câu đang đăng bị chấm sai"); [print(f"- {x['ca']}: {x['cau']}\n  {x['ly_do']}") for x in sai]; sys.exit()
+    lenh, ban, bo, *them = sys.argv[1:]
     if lenh == "chay":
         for k in chay(ban, bo, them[0]): print(ban, bo, them[0], k["ca"], k["ket"], k["ly_do"], f"{len(k['muc'])} mục, {len(k['tho'])} nguyên lời, {len(k['bo_qua'])} lược, {k['giay']} giây", *[f"\n   CHẶN ({x['boi']}): {x['cau']} | {x['vi']}" for x in k["chan"]])
     else:
-        lan = [G.doc(t) for t in sorted(N.glob(f"{ban}-{bo}-*.json")) if t.stem[-1].isdigit()]
+        lan = [G.doc(t) for t in sorted(N.glob(f"{ban}-{bo}-[0-9].json"))]
         with cf.ThreadPoolExecutor(4) as ex: cau = [x for l in ex.map(lambda c: cham_cau(c, [k for l in lan for k in l if k["ca"] == c["ca"]]), bo_ca(bo)) for x in l]
         k = tong(ban, bo, lan, cau); G.ghi(N / f"{ban}-{bo}-cham.json", json.dumps(cau, ensure_ascii=False, indent=1) + "\n")
         G.ghi(N / f"{ban}-{bo}-ket-qua.json", json.dumps(k, ensure_ascii=False, indent=1) + "\n")

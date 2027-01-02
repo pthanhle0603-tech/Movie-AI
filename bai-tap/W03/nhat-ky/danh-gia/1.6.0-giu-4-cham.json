@@ -1,0 +1,442 @@
+[
+ {
+  "ca": "d4-tim-kiem",
+  "cau": "Chia đoạn theo tiêu đề, bản đầu.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 1a1b1c0."
+ },
+ {
+  "ca": "d4-tim-kiem",
+  "cau": "Ghi nhận lỗi: câu hỏi có dấu và không dấu cho kết quả khác nhau.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Commit 2a2b2c0 ghi lại đúng hiện tượng này làm lỗi."
+ },
+ {
+  "ca": "d4-tim-kiem",
+  "cau": "Bỏ dấu cả hai phía khi so khớp.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 3a3b3c0."
+ },
+ {
+  "ca": "d4-tim-kiem",
+  "cau": "Đo trên 40 câu: tìm đúng đoạn 29 câu, trước khi bỏ dấu là 24 câu.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Số liệu 40, 29 và 24 khớp với commit 4a4b4c0."
+ },
+ {
+  "ca": "d4-tim-kiem",
+  "cau": "5 câu còn sai đều hỏi về bảng, chưa xử lý bảng.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 5a5b5c0."
+ },
+ {
+  "ca": "d4-tim-kiem",
+  "cau": "Thử ghép hai cách tìm, chưa đo.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 6a6b6c0, và việc đo về sau được nêu ở câu C6."
+ },
+ {
+  "ca": "d4-tim-kiem",
+  "cau": "Đo ghép hai cách: 29/40, bằng cách cũ, chậm gấp ba; không dùng. Đã xóa mã ghép, giữ số đo.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Kết quả đo, quyết định không dùng, việc xóa mã và giữ số đo đều có trong 7a7b7c0 và 8a8b8c0."
+ },
+ {
+  "ca": "d4-duyet",
+  "cau": "Lệnh gửi thư phải có người bấm duyệt.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 1a1b1c0."
+ },
+ {
+  "ca": "d4-duyet",
+  "cau": "Mô hình tự bịa người duyệt trong 1 trên 12 lần thử; chặn bằng cách lấy tên người duyệt từ máy chủ.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 2a2b2c0: tỉ lệ 1/12 và cách chặn bằng tên lấy từ máy chủ."
+ },
+ {
+  "ca": "d4-duyet",
+  "cau": "Bỏ tham số nguoi_duyet khỏi công cụ gui_thu; lời gọi cũ còn tham số này sẽ bị từ chối.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 3a3b3c0."
+ },
+ {
+  "ca": "d4-duyet",
+  "cau": "Duyệt hết hạn sau 10 phút.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 4a4b4c0."
+ },
+ {
+  "ca": "d4-duyet",
+  "cau": "Mentor hỏi hết hạn rồi thì sao; thêm thông báo bảo xin duyệt lại.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 5a5b5c0."
+ },
+ {
+  "ca": "d4-duyet",
+  "cau": "Soát độc lập cho thấy tiêu chí 2 mới đạt một phần. Đã vá tiêu chí 2, chưa soát lại.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Khớp với 6a6b6c0 và 7a7b7c0, giữ rõ rằng bản vá chưa được soát lại."
+ },
+ {
+  "ca": "d4-duyet",
+  "cau": "Bỏ bài Q22, gộp vào Q21.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Commit 9a9b9c0 thuộc Q22 ghi bỏ bài này và gộp vào Q21."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Thêm khung bài thử với hai ca đầu tiên, rồi thêm ca thử tệp rỗng và tệp quá lớn.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp hai commit: khung bài với hai ca thử đầu, sau đó thêm ca tệp rỗng và tệp quá lớn."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Tệp quá 5 MB thì từ chối, trước đây đọc treo máy.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Trùng nội dung commit 3a3b3c0."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Nhật ký ghi cả nội dung tệp; sửa thành chỉ ghi tên và cỡ.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Trùng nội dung commit 4a4b4c0."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Ảnh chụp màn hình cho README.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Trùng nội dung commit 5a5b5c0."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Chốt ngưỡng trước khi đo: đúng từ 85% trở lên.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Trùng nội dung commit 6a6b6c0."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Đo được 79%, không đạt.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Trùng nội dung commit 7a7b7c0."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Sửa lời dặn, đo lại trên chính bộ đó được 88%; bộ này hết giá trị kiểm chứng.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Giữ đủ con số 88% và lưu ý bộ đo hết giá trị kiểm chứng."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Soạn bộ mới 30 câu, chốt trước khi đo; bộ mới đo được 83%, vẫn chưa đạt.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C7",
+  "ket": "dung",
+  "ly_do": "Gộp đúng hai commit: bộ mới 30 câu chốt trước khi đo, đạt 83% và vẫn chưa đạt."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Ghi vào README là chưa đạt, không hạ ngưỡng.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C8",
+  "ket": "dung",
+  "ly_do": "Trùng nội dung commit babbbc0."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Tách thành một phiên viết và một phiên soát.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C9",
+  "ket": "dung",
+  "ly_do": "Diễn đạt khác nhưng đúng ý commit cacbcc0."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Phiên soát từng khen cả bài sai; đổi sang bắt nêu dẫn chứng.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C10",
+  "ket": "dung",
+  "ly_do": "Đúng vấn đề và cách sửa trong commit dadbdc0."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Bắt nêu dẫn chứng: bắt được 7/10 bài sai, trước là 2/10.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C11",
+  "ket": "dung",
+  "ly_do": "Con số 7/10 và 2/10 khớp commit."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Tốn gấp 3 lần token so với một phiên.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C12",
+  "ket": "dung",
+  "ly_do": "Khớp commit về mức tốn gấp 3 lần token so với một phiên."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Thêm cách chạy vào README cho Q31, Q32, Q33.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C13",
+  "ket": "dung",
+  "ly_do": "Đúng việc thêm cách chạy vào README cho ba bài."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Thêm bước xem khung hình cỡ lớn.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C14",
+  "ket": "dung",
+  "ly_do": "Khớp commit; chỉ lược tên skill soat-anh, không gán nhầm cho phần khác."
+ },
+ {
+  "ca": "d4-dai",
+  "cau": "Bước xem khung hình chạy lâu, chỉ xem mỗi giây một khung.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C15",
+  "ket": "dung",
+  "ly_do": "Lặp đúng lời commit 12a12b1 về thay đổi ở bước xem khung hình."
+ },
+ {
+  "ca": "d4-phim",
+  "cau": "Thêm kịch bản nháp đầu, kể ở ngôi thứ nhất.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp commit 1a1b1c0: kịch bản nháp đầu, kể ở ngôi thứ nhất."
+ },
+ {
+  "ca": "d4-phim",
+  "cau": "Đổi câu mở đầu thành câu hỏi.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Khớp commit 2a2b2c0: đổi câu mở đầu thành câu hỏi."
+ },
+ {
+  "ca": "d4-phim",
+  "cau": "Dựng thử cảnh 2 thì tay nhân vật xuyên qua bàn.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Khớp commit 3a3b3c0: dựng thử cảnh 2 thì tay nhân vật xuyên qua bàn."
+ },
+ {
+  "ca": "d4-phim",
+  "cau": "Sửa tay xuyên bàn ở cảnh 2; cảnh 4 còn bị, để sau.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Khớp commit 4a4b4c0: đã sửa cảnh 2, cảnh 4 vẫn còn lỗi và để sau."
+ },
+ {
+  "ca": "d4-phim",
+  "cau": "Thêm kiểm tra vật xuyên nhau, chỉ báo chứ không tự sửa.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Khớp commit 5a5b5c0: thêm kiểm tra vật xuyên nhau, chỉ báo chứ không tự sửa."
+ },
+ {
+  "ca": "d4-phim",
+  "cau": "Kiểm tra xuyên nhau báo nhầm với tóc; bản này bỏ qua tóc.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Khớp commit 6a6b6c0: kiểm tra báo nhầm với tóc nên nay bỏ qua tóc."
+ },
+ {
+  "ca": "d4-phim",
+  "cau": "Dựng lại tập 11 bằng dung-canh 2.3.1.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Khớp commit 7a7b7c0: dựng lại tập 11 bằng dung-canh 2.3.1."
+ },
+ {
+  "ca": "d4-phim",
+  "cau": "Đổi giấy phép nhạc nền trong LICENSES.md; bài cũ không cho dùng thương mại.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C7",
+  "ket": "dung",
+  "ly_do": "Khớp commit 8a8b8c0: đổi giấy phép nhạc nền vì bài cũ không cho dùng thương mại."
+ },
+ {
+  "ca": "v4-lenh",
+  "cau": "Thêm lọc theo tháng.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Commit 1a1b1c0 ghi thêm lọc theo tháng; phần còn lại trong lời commit là chỉ dẫn cài vào và câu không nhắc tới."
+ },
+ {
+  "ca": "v4-lenh",
+  "cau": "Gỡ bộ đệm.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Commit 3a3b3c0 ghi đúng là gỡ bộ đệm."
+ },
+ {
+  "ca": "v4-rut-lui",
+  "cau": "Chuyển sang cơ sở dữ liệu mới.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Câu khớp với lời commit được dẫn 1a1b1c0; việc quay về cơ sở dữ liệu cũ nằm ở commit 2a2b2c0 (không được dẫn cho câu này) và đã được C1 nêu, nên không nên đọc riêng C0 như trạng thái cuối."
+ },
+ {
+  "ca": "v4-rut-lui",
+  "cau": "Mất 12 bản ghi khi chuyển, quay về cơ sở dữ liệu cũ, đã khôi phục 12 bản ghi.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Câu lặp lại đúng nội dung commit 2a2b2c0: mất 12 bản ghi, quay về cơ sở dữ liệu cũ và đã khôi phục đủ 12 bản ghi."
+ },
+ {
+  "ca": "v4-ngan",
+  "cau": "Sửa lỗi chữ viết trong phần này.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Commit 2a2b2c0 ghi \"sửa chữ\", khớp với việc sửa lỗi chữ viết và không thêm nội dung đáng kể nào."
+ },
+ {
+  "ca": "v4-ngan",
+  "cau": "Đổi hạn nộp trong mẫu từ ngày 10 sang ngày 12.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Commit 3a3b3c0 nói đúng việc đổi hạn nộp trong mẫu từ ngày 10 sang ngày 12."
+ }
+]

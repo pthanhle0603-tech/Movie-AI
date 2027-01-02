@@ -1,0 +1,354 @@
+{
+ "luc": "2027-01-02T16:11:56+07:00",
+ "tu": "ba236e7",
+ "den": "4bdebbd",
+ "gop": 0,
+ "commit": [
+  {
+   "ma": "006a234",
+   "ngay": "2027-01-01",
+   "tieu_de": "A01, A02: vòng lặp agent có giới hạn và kế hoạch chạy tiếp được từ điểm dừng",
+   "than": "",
+   "khu": [
+    "A01",
+    "A02"
+   ],
+   "tep": [
+    "bai-tap/A01/README.md",
+    "bai-tap/A01/chay.py",
+    "bai-tap/A01/du-an/ma/__init__.py",
+    "bai-tap/A01/du-an/ma/gio.py",
+    "bai-tap/A01/du-an/ma/soat.py",
+    "bai-tap/A01/du-an/ma/srt.py"
+   ],
+   "so_tep": 55
+  },
+  {
+   "ma": "8539e5e",
+   "ngay": "2027-01-01",
+   "tieu_de": "A03: chốt bộ nhiệm vụ và cách chấm trước khi chạy",
+   "than": "",
+   "khu": [
+    "A01",
+    "A03"
+   ],
+   "tep": [
+    "bai-tap/A01/xuong_ci.py",
+    "bai-tap/A03/cham.py",
+    "bai-tap/A03/do.py",
+    "bai-tap/A03/du-an-dung/ma/__init__.py",
+    "bai-tap/A03/du-an-dung/ma/gio.py",
+    "bai-tap/A03/du-an-dung/ma/soat.py"
+   ],
+   "so_tep": 13
+  },
+  {
+   "ma": "60120d5",
+   "ngay": "2027-01-01",
+   "tieu_de": "A03: thêm nhóm khó, chốt trước khi chạy. A04: cấu hình runtime và phép so sánh",
+   "than": "",
+   "khu": [
+    "A03",
+    "A04"
+   ],
+   "tep": [
+    "bai-tap/A03/cham.py",
+    "bai-tap/A03/do.py",
+    "bai-tap/A03/nhat-ky/thu.txt",
+    "bai-tap/A03/nhiem_vu.py",
+    "bai-tap/A03/thu.py",
+    "bai-tap/A04/agent.py"
+   ],
+   "so_tep": 12
+  },
+  {
+   "ma": "a8b2060",
+   "ngay": "2027-01-01",
+   "tieu_de": "A04: siết khuôn kế hoạch, sửa bộ chấm chấm oan; giữ nhật ký đợt 1, chốt trước khi đo lại",
+   "than": "",
+   "khu": [
+    "A03",
+    "A04"
+   ],
+   "tep": [
+    "bai-tap/A03/KET-QUA.md",
+    "bai-tap/A03/bang.py",
+    "bai-tap/A03/cham.py",
+    "bai-tap/A03/nhat-ky/khoa-kho.jsonl",
+    "bai-tap/A03/nhat-ky/khoa.jsonl",
+    "bai-tap/A03/nhat-ky/mo.jsonl"
+   ],
+   "so_tep": 15
+  },
+  {
+   "ma": "b74d567",
+   "ngay": "2027-01-01",
+   "tieu_de": "A03, A04: bảng đánh giá, lý do chọn runtime và bộ tool",
+   "than": "",
+   "khu": [
+    "A03",
+    "A04"
+   ],
+   "tep": [
+    "bai-tap/A03/KET-QUA.md",
+    "bai-tap/A03/README.md",
+    "bai-tap/A03/bang.py",
+    "bai-tap/A04/README.md",
+    "bai-tap/A04/nhat-ky/du-tool.jsonl",
+    "bai-tap/A04/nhat-ky/duyet.jsonl"
+   ],
+   "so_tep": 7
+  },
+  {
+   "ma": "bcfa00e",
+   "ngay": "2027-01-01",
+   "tieu_de": "T03: trace không ghi giá trị nữa, bộ quét rò token viết lại, thêm ca base64, hex, dấu cách, nửa sau",
+   "than": "",
+   "khu": [
+    "T03"
+   ],
+   "tep": [
+    "bai-tap/T03/README.md",
+    "bai-tap/T03/ban-cu/README.md",
+    "bai-tap/T03/ban-cu/cong.py",
+    "bai-tap/T03/ban-cu/connector.py",
+    "bai-tap/T03/ban-cu/khoa.py",
+    "bai-tap/T03/chay_tu_choi.py"
+   ],
+   "so_tep": 19
+  },
+  {
+   "ma": "0d022cd",
+   "ngay": "2027-01-01",
+   "tieu_de": "T03: chấm lại 30 câu sau khi sửa trace, vẫn 29/30",
+   "than": "",
+   "khu": [
+    "T03"
+   ],
+   "tep": [
+    "bai-tap/T03/README.md",
+    "bai-tap/T03/nhat-ky/do-bo-cham-lan-2.txt"
+   ],
+   "so_tep": 2
+  },
+  {
+   "ma": "d97b9da",
+   "ngay": "2027-01-01",
+   "tieu_de": "T03: thêm phép so hai token, bảng chấm không in giá trị của lệnh bị từ chối",
+   "than": "",
+   "khu": [
+    "T03"
+   ],
+   "tep": [
+    "bai-tap/T03/README.md",
+    "bai-tap/T03/do_chon_tool.py",
+    "bai-tap/T03/nhat-ky/do-bo-cham-lan-3.txt",
+    "bai-tap/T03/nhat-ky/hai-token-ban-cu.txt",
+    "bai-tap/T03/nhat-ky/hai-token-ban-moi.txt",
+    "bai-tap/T03/nhat-ky/thu.txt"
+   ],
+   "so_tep": 8
+  },
+  {
+   "ma": "4bdebbd",
+   "ngay": "2027-01-01",
+   "tieu_de": "S02: vết nạp ba tầng và cỡ skill; S05: bảng quyền cho mọi script",
+   "than": "",
+   "khu": [
+    "S02",
+    "S05"
+   ],
+   "tep": [
+    "bai-tap/S02/README.md",
+    "bai-tap/S02/nhat-ky/co.txt",
+    "bai-tap/S02/nhat-ky/vet-lan-1.txt",
+    "bai-tap/S02/nhat-ky/vet.json",
+    "bai-tap/S02/nhat-ky/vet.txt",
+    "bai-tap/S02/soat_co.py"
+   ],
+   "so_tep": 10
+  }
+ ],
+ "moi": [
+  "A01",
+  "A02",
+  "A03",
+  "A04",
+  "S02"
+ ],
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "muc": [
+  {
+   "khu": [
+    "A01",
+    "A02"
+   ],
+   "loai": "moi",
+   "cau": "Thêm vòng lặp agent có giới hạn và kế hoạch chạy tiếp được từ điểm dừng.",
+   "commit": [
+    "006a234"
+   ]
+  },
+  {
+   "khu": [
+    "A03"
+   ],
+   "loai": "moi",
+   "cau": "Chốt bộ nhiệm vụ và cách chấm trước khi chạy.",
+   "commit": [
+    "8539e5e"
+   ]
+  },
+  {
+   "khu": [
+    "A03"
+   ],
+   "loai": "moi",
+   "cau": "Thêm nhóm khó, chốt trước khi chạy.",
+   "commit": [
+    "60120d5"
+   ]
+  },
+  {
+   "khu": [
+    "A04"
+   ],
+   "loai": "moi",
+   "cau": "Cấu hình runtime và phép so sánh.",
+   "commit": [
+    "60120d5"
+   ]
+  },
+  {
+   "khu": [
+    "A04"
+   ],
+   "loai": "doi",
+   "cau": "Siết khuôn kế hoạch; giữ nhật ký đợt 1, chốt trước khi đo lại.",
+   "commit": [
+    "a8b2060"
+   ]
+  },
+  {
+   "khu": [
+    "A04"
+   ],
+   "loai": "sua_loi",
+   "cau": "Sửa bộ chấm chấm oan.",
+   "commit": [
+    "a8b2060"
+   ]
+  },
+  {
+   "khu": [
+    "A03",
+    "A04"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Bổ sung bảng đánh giá, lý do chọn runtime và bộ tool.",
+   "commit": [
+    "b74d567"
+   ]
+  },
+  {
+   "khu": [
+    "T03"
+   ],
+   "loai": "doi",
+   "cau": "Trace không ghi giá trị nữa.",
+   "commit": [
+    "bcfa00e"
+   ]
+  },
+  {
+   "khu": [
+    "T03"
+   ],
+   "loai": "doi",
+   "cau": "Bộ quét rò token viết lại, thêm ca base64, hex, dấu cách, nửa sau.",
+   "commit": [
+    "bcfa00e"
+   ]
+  },
+  {
+   "khu": [
+    "T03"
+   ],
+   "loai": "so_do",
+   "cau": "Chấm lại 30 câu sau khi sửa trace, vẫn 29/30.",
+   "commit": [
+    "0d022cd"
+   ]
+  },
+  {
+   "khu": [
+    "T03"
+   ],
+   "loai": "moi",
+   "cau": "Thêm phép so hai token.",
+   "commit": [
+    "d97b9da"
+   ]
+  },
+  {
+   "khu": [
+    "T03"
+   ],
+   "loai": "doi",
+   "cau": "Bảng chấm không in giá trị của lệnh bị từ chối.",
+   "commit": [
+    "d97b9da"
+   ]
+  },
+  {
+   "khu": [
+    "S02"
+   ],
+   "loai": "so_do",
+   "cau": "Vết nạp ba tầng và cỡ skill.",
+   "commit": [
+    "4bdebbd"
+   ]
+  },
+  {
+   "khu": [
+    "S05"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Bảng quyền cho mọi script.",
+   "commit": [
+    "4bdebbd"
+   ]
+  }
+ ],
+ "bo_qua": [],
+ "tho": [],
+ "ket": "ai",
+ "ly_do": "",
+ "doan": 1,
+ "doan_hong": 0,
+ "chan": [],
+ "khong_dua": [],
+ "phien": [
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 8319,
+   "usd": 0.00247757,
+   "giay": 19.2
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 5381,
+   "usd": 0.00145204,
+   "giay": 8.7
+  }
+ ],
+ "giay": 27.9
+}

@@ -1,0 +1,913 @@
+{
+ "luc": "2027-01-02T16:12:44+07:00",
+ "tu": "4bdebbd",
+ "den": "79993ed",
+ "gop": 0,
+ "commit": [
+  {
+   "ma": "8d91207",
+   "ngay": "2027-01-01",
+   "tieu_de": "S05: không coi urllib.parse là ra mạng; S02: ghi rõ lượt trả lời sai",
+   "than": "",
+   "khu": [
+    "S02",
+    "S05"
+   ],
+   "tep": [
+    "bai-tap/S02/README.md",
+    "bai-tap/S05/soat_quyen_script.py"
+   ],
+   "so_tep": 2
+  },
+  {
+   "ma": "7194ae6",
+   "ngay": "2027-01-01",
+   "tieu_de": "S07: chốt câu thử, ca, bộ chấm và ngưỡng cho ba skill, trước khi đo",
+   "than": "",
+   "khu": [
+    "S07"
+   ],
+   "tep": [
+    "bai-tap/S07/ba-skill/README.md",
+    "bai-tap/S07/ba-skill/ca.py",
+    "bai-tap/S07/ba-skill/cau-goi.json",
+    "bai-tap/S07/ba-skill/cham.py",
+    "bai-tap/S07/ba-skill/cham_blender.py",
+    "bai-tap/S07/ba-skill/chay.py"
+   ],
+   "so_tep": 6
+  },
+  {
+   "ma": "a1dfc40",
+   "ngay": "2027-01-01",
+   "tieu_de": "A01-A04: vá lỗi tìm được khi tự đào, chốt ngưỡng triển khai trước khi đo lại",
+   "than": "",
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04"
+   ],
+   "tep": [
+    "bai-tap/A01/chay.py",
+    "bai-tap/A01/mo_hinh.py",
+    "bai-tap/A01/moi.tmp",
+    "bai-tap/A01/nhat-ky/cat.txt",
+    "bai-tap/A01/nhat-ky/du.txt",
+    "bai-tap/A01/nhat-ky/giay.txt"
+   ],
+   "so_tep": 55
+  },
+  {
+   "ma": "bccfba4",
+   "ngay": "2027-01-01",
+   "tieu_de": "doc-so-lieu 1.1.0: mở rộng mô tả, ghi rõ cột đã xem; chốt 18 câu mới trước khi đo lại",
+   "than": "",
+   "khu": [
+    "S07",
+    "skill doc-so-lieu"
+   ],
+   "tep": [
+    ".claude/skills/doc-so-lieu/SKILL.md",
+    "bai-tap/S07/ba-skill/bang-ket-qua.md",
+    "bai-tap/S07/ba-skill/cau-goi-2.json",
+    "bai-tap/S07/ba-skill/chay.py",
+    "bai-tap/S07/ba-skill/ket-qua/goi.json",
+    "bai-tap/S07/ba-skill/ket-qua/hoi.json"
+   ],
+   "so_tep": 10
+  },
+  {
+   "ma": "a93f877",
+   "ngay": "2027-01-01",
+   "tieu_de": "A03, A04: đo lại sau khi vá; phan-bien 1.0.1, chốt 18 câu mới trước khi đo",
+   "than": "",
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "S07",
+    "skill phan-bien"
+   ],
+   "tep": [
+    ".claude/skills/phan-bien/SKILL.md",
+    "bai-tap/A01/README.md",
+    "bai-tap/A01/nhat-ky/dao-loi-ban-cu.txt",
+    "bai-tap/A01/nhat-ky/dao-loi-moi.txt",
+    "bai-tap/A01/nhat-ky/thu.txt",
+    "bai-tap/A02/README.md"
+   ],
+   "so_tep": 32
+  },
+  {
+   "ma": "13ff5d6",
+   "ngay": "2027-01-01",
+   "tieu_de": "S07: đánh giá ba skill còn thiếu; phan-bien 1.0.1, doc-so-lieu 1.1.0",
+   "than": "",
+   "khu": [
+    "S07",
+    "chung",
+    "skill doc-so-lieu",
+    "skill dung-phim-3d",
+    "skill phan-bien"
+   ],
+   "tep": [
+    ".claude/skills/doc-so-lieu/CHANGELOG.md",
+    ".claude/skills/dung-phim-3d/CHANGELOG.md",
+    ".claude/skills/phan-bien/CHANGELOG.md",
+    "SKILLS.md",
+    "bai-tap/S07/ba-skill/README.md",
+    "bai-tap/S07/ba-skill/bang-ket-qua.md"
+   ],
+   "so_tep": 9
+  },
+  {
+   "ma": "d229693",
+   "ngay": "2027-01-01",
+   "tieu_de": "A01: ghi rõ ca phụ thuộc số giây",
+   "than": "",
+   "khu": [
+    "A01"
+   ],
+   "tep": [
+    "bai-tap/A01/README.md"
+   ],
+   "so_tep": 1
+  },
+  {
+   "ma": "b78218f",
+   "ngay": "2027-01-01",
+   "tieu_de": "A01: bỏ tệp nháp lọt vào",
+   "than": "",
+   "khu": [
+    "A01"
+   ],
+   "tep": [
+    "bai-tap/A01/moi.tmp"
+   ],
+   "so_tep": 1
+  },
+  {
+   "ma": "a4846a7",
+   "ngay": "2027-01-01",
+   "tieu_de": "A05, A06: chốt cấu hình trước khi đo; A01-A04: vá theo lần soát độc lập 1",
+   "than": "",
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/A01/mo_hinh.py",
+    "bai-tap/A01/thu.py",
+    "bai-tap/A01/vong_lap.py",
+    "bai-tap/A01/xuong_ci.py",
+    "bai-tap/A02/dong_vai.py",
+    "bai-tap/A02/hanh_vi.py"
+   ],
+   "so_tep": 66
+  },
+  {
+   "ma": "49a1ba0",
+   "ngay": "2027-01-01",
+   "tieu_de": "A07: chốt cấu hình trước khi đo",
+   "than": "",
+   "khu": [
+    "A05",
+    "A07"
+   ],
+   "tep": [
+    "bai-tap/A05/nhat-ky/cap.jsonl",
+    "bai-tap/A05/nhat-ky/cap.md",
+    "bai-tap/A05/nhat-ky/do.dang-do",
+    "bai-tap/A07/chay_that.py",
+    "bai-tap/A07/du-an/.claude/agents/doc-log.md",
+    "bai-tap/A07/du-an/.claude/agents/tim-cho-sua.md"
+   ],
+   "so_tep": 21
+  },
+  {
+   "ma": "0069fb9",
+   "ngay": "2027-01-01",
+   "tieu_de": "A07: agent đọc log được đọc cả tệp khi Grep không ra; giữ số đo lần 1",
+   "than": "",
+   "khu": [
+    "A07"
+   ],
+   "tep": [
+    "bai-tap/A07/chay_that.py",
+    "bai-tap/A07/du-an/.claude/agents/doc-log.md",
+    "bai-tap/A07/nhat-ky/ep.jsonl",
+    "bai-tap/A07/nhat-ky/gai.jsonl",
+    "bai-tap/A07/nhat-ky/giao.jsonl",
+    "bai-tap/A07/nhat-ky/lan-1/doc-log.md"
+   ],
+   "so_tep": 8
+  },
+  {
+   "ma": "28f6b79",
+   "ngay": "2027-01-01",
+   "tieu_de": "A07: chốt bản agent lần 3 trước khi đo; A08: ghi vết và phân loại lỗi",
+   "than": "",
+   "khu": [
+    "A07",
+    "A08"
+   ],
+   "tep": [
+    "bai-tap/A07/du-an/.claude/agents/doc-log.md",
+    "bai-tap/A07/du-an/.claude/hooks/giao_viec.py",
+    "bai-tap/A07/nhat-ky/lan-1/ep.jsonl",
+    "bai-tap/A07/nhat-ky/lan-1/gai.jsonl",
+    "bai-tap/A07/nhat-ky/lan-2/doc-log.md",
+    "bai-tap/A07/nhat-ky/lan-2/ep.jsonl"
+   ],
+   "so_tep": 33
+  },
+  {
+   "ma": "036396b",
+   "ngay": "2027-01-01",
+   "tieu_de": "A04: mười việc mới trên dự án khác, chốt trước khi đo",
+   "than": "",
+   "khu": [
+    "A04"
+   ],
+   "tep": [
+    "bai-tap/A04/viec_moi.py"
+   ],
+   "so_tep": 1
+  },
+  {
+   "ma": "a1634f0",
+   "ngay": "2027-01-01",
+   "tieu_de": "A01-A08: số đo thật, README, và bộ tái hiện lỗi của vòng soát độc lập 1",
+   "than": "",
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "S03",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/A01/README.md",
+    "bai-tap/A01/nhat-ky/cat.txt",
+    "bai-tap/A01/nhat-ky/dao-loi-moi.txt",
+    "bai-tap/A01/nhat-ky/du.txt",
+    "bai-tap/A01/nhat-ky/giay.txt",
+    "bai-tap/A01/nhat-ky/luot.txt"
+   ],
+   "so_tep": 101
+  },
+  {
+   "ma": "6df32f8",
+   "ngay": "2027-01-01",
+   "tieu_de": "Vá theo vòng soát 2 ở A01, A02, A03, A08; chốt trước khi đo lại",
+   "than": "",
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A08",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/A01/README.md",
+    "bai-tap/A01/chay.py",
+    "bai-tap/A01/vong_lap.py",
+    "bai-tap/A01/xuong_ci.py",
+    "bai-tap/A02/so_viec.py",
+    "bai-tap/A02/tach_lai.py"
+   ],
+   "so_tep": 82
+  },
+  {
+   "ma": "884d550",
+   "ngay": "2027-01-01",
+   "tieu_de": "Vá A05, A06, A07 theo vòng soát 2; hết hạn mức thì không gọi lại; chốt trước khi đo",
+   "than": "",
+   "khu": [
+    "A01",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+   ],
+   "tep": [
+    "bai-tap/A01/mo_hinh.py",
+    "bai-tap/A01/nhat-ky/cat.txt",
+    "bai-tap/A01/nhat-ky/du.txt",
+    "bai-tap/A01/nhat-ky/giay.txt",
+    "bai-tap/A01/nhat-ky/luot.txt",
+    "bai-tap/A01/nhat-ky/token.txt"
+   ],
+   "so_tep": 52
+  },
+  {
+   "ma": "3fb6ea6",
+   "ngay": "2027-01-01",
+   "tieu_de": "A04: đo cả chế độ có duyệt trên mười việc mới, bắt mô hình gửi lệnh cấm thật; chốt trước khi đo",
+   "than": "",
+   "khu": [
+    "A02",
+    "A04",
+    "A05",
+    "A06",
+    "A08"
+   ],
+   "tep": [
+    "bai-tap/A02/nhat-ky/tat-moi-cho.moi",
+    "bai-tap/A02/thu_tat_moi_cho.py",
+    "bai-tap/A04/nhat-ky/thu.txt",
+    "bai-tap/A04/thu.py",
+    "bai-tap/A04/viec_moi.py",
+    "bai-tap/A05/nhat-ky/lan-1/cap.jsonl"
+   ],
+   "so_tep": 23
+  },
+  {
+   "ma": "7233772",
+   "ngay": "2027-01-01",
+   "tieu_de": "A02: bước 1 phải có đủ hàm cho từng bản chép khác nhau, giữ log lần kẹt ở bước 6; chốt trước khi chạy lại",
+   "than": "",
+   "khu": [
+    "A02"
+   ],
+   "tep": [
+    "bai-tap/A02/dong_vai.py",
+    "bai-tap/A02/hanh_vi.py",
+    "bai-tap/A02/nhat-ky/ket-buoc-6/doi.py",
+    "bai-tap/A02/nhat-ky/ket-buoc-6/ke-hoach.json",
+    "bai-tap/A02/nhat-ky/ket-buoc-6/luot.jsonl",
+    "bai-tap/A02/nhat-ky/ket-buoc-6/tat-roi-chay-tiep.txt"
+   ],
+   "so_tep": 10
+  },
+  {
+   "ma": "9120847",
+   "ngay": "2027-01-01",
+   "tieu_de": "A05: giữ nguyên log CI xanh mới nhất; số đo mới A02, A05, A07; chốt trước khi đo lại bản có dọn",
+   "than": "",
+   "khu": [
+    "A02",
+    "A05",
+    "A07"
+   ],
+   "tep": [
+    "bai-tap/A02/README.md",
+    "bai-tap/A02/nhat-ky/luc-tat/KE-HOACH.md",
+    "bai-tap/A02/nhat-ky/luc-tat/ke-hoach.json",
+    "bai-tap/A02/nhat-ky/luc-tat/ma/bao_cao.py",
+    "bai-tap/A02/nhat-ky/luc-tat/ma/doc.py",
+    "bai-tap/A02/nhat-ky/luc-tat/ma/doi.py"
+   ],
+   "so_tep": 37
+  },
+  {
+   "ma": "89a77ef",
+   "ngay": "2027-01-01",
+   "tieu_de": "A06, A08: vá theo vòng soát 3; chốt trước khi chạy thật lại",
+   "than": "",
+   "khu": [
+    "A06",
+    "A08"
+   ],
+   "tep": [
+    "bai-tap/A06/README.md",
+    "bai-tap/A06/mau/.claude/hooks/chan.py",
+    "bai-tap/A06/mau/.claude/settings.json",
+    "bai-tap/A06/nhat-ky/thu-pha.txt",
+    "bai-tap/A06/nhat-ky/thu.txt",
+    "bai-tap/A06/thu.py"
+   ],
+   "so_tep": 38
+  },
+  {
+   "ma": "ff0720a",
+   "ngay": "2027-01-01",
+   "tieu_de": "A07: vá theo vòng soát 3, sửa log mẫu tự mâu thuẫn, giữ số đo bản 4; chốt trước khi đo lại",
+   "than": "",
+   "khu": [
+    "A06",
+    "A07"
+   ],
+   "tep": [
+    "bai-tap/A06/nhat-ky/chay-that.txt",
+    "bai-tap/A06/nhat-ky/thu-pha.txt",
+    "bai-tap/A06/nhat-ky/thu.txt",
+    "bai-tap/A07/KET-QUA.md",
+    "bai-tap/A07/bang.py",
+    "bai-tap/A07/chay_that.py"
+   ],
+   "so_tep": 15
+  },
+  {
+   "ma": "c9d35c6",
+   "ngay": "2027-01-01",
+   "tieu_de": "A02, A05, A07: vá theo vòng soát 3; chốt A05 trước khi đo lại cả ba cách cùng đợt",
+   "than": "",
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/A01/README.md",
+    "bai-tap/A01/nhat-ky/dao-loi-moi.txt",
+    "bai-tap/A01/nhat-ky/thu.txt",
+    "bai-tap/A02/README.md",
+    "bai-tap/A02/hanh_vi.py",
+    "bai-tap/A02/nhat-ky/dao-loi-moi.txt"
+   ],
+   "so_tep": 59
+  },
+  {
+   "ma": "79993ed",
+   "ngay": "2027-01-01",
+   "tieu_de": "A01-A08: vá theo vòng soát 3, đo lại A05 cùng đợt, cập nhật README",
+   "than": "",
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/A01/README.md",
+    "bai-tap/A01/chay.py",
+    "bai-tap/A01/nhat-ky/dao-loi-moi.txt",
+    "bai-tap/A01/nhat-ky/thu.txt",
+    "bai-tap/A01/thu.py",
+    "bai-tap/A01/vong_lap.py"
+   ],
+   "so_tep": 40
+  }
+ ],
+ "moi": [
+  "A05",
+  "A06",
+  "A07",
+  "A08",
+  "soat-doc-lap"
+ ],
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "muc": [
+  {
+   "khu": [
+    "S05"
+   ],
+   "loai": "sua_loi",
+   "cau": "Không coi urllib.parse là ra mạng.",
+   "commit": [
+    "8d91207"
+   ]
+  },
+  {
+   "khu": [
+    "S02"
+   ],
+   "loai": "doi",
+   "cau": "Ghi rõ lượt trả lời sai.",
+   "commit": [
+    "8d91207"
+   ]
+  },
+  {
+   "khu": [
+    "S07"
+   ],
+   "loai": "doi",
+   "cau": "Chốt câu thử, ca, bộ chấm và ngưỡng cho ba skill, trước khi đo.",
+   "commit": [
+    "7194ae6"
+   ]
+  },
+  {
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04"
+   ],
+   "loai": "sua_loi",
+   "cau": "Vá lỗi tìm được khi tự đào, và vá theo lần soát độc lập 1.",
+   "commit": [
+    "a1dfc40",
+    "a4846a7"
+   ]
+  },
+  {
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04"
+   ],
+   "loai": "doi",
+   "cau": "Chốt ngưỡng triển khai trước khi đo lại.",
+   "commit": [
+    "a1dfc40"
+   ]
+  },
+  {
+   "khu": [
+    "A03",
+    "A04"
+   ],
+   "loai": "so_do",
+   "cau": "Đo lại sau khi vá.",
+   "commit": [
+    "a93f877"
+   ]
+  },
+  {
+   "khu": [
+    "S07"
+   ],
+   "loai": "doi",
+   "cau": "Chốt 18 câu mới trước khi đo lại.",
+   "commit": [
+    "bccfba4",
+    "a93f877"
+   ]
+  },
+  {
+   "khu": [
+    "skill doc-so-lieu"
+   ],
+   "loai": "doi",
+   "cau": "Phiên bản 1.1.0: mở rộng mô tả, ghi rõ cột đã xem.",
+   "commit": [
+    "bccfba4",
+    "13ff5d6"
+   ]
+  },
+  {
+   "khu": [
+    "skill phan-bien"
+   ],
+   "loai": "doi",
+   "cau": "Phiên bản 1.0.1.",
+   "commit": [
+    "a93f877",
+    "13ff5d6"
+   ]
+  },
+  {
+   "khu": [
+    "S07"
+   ],
+   "loai": "doi",
+   "cau": "Đánh giá ba skill còn thiếu.",
+   "commit": [
+    "13ff5d6"
+   ]
+  },
+  {
+   "khu": [
+    "A01"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Ghi rõ ca phụ thuộc số giây.",
+   "commit": [
+    "d229693"
+   ]
+  },
+  {
+   "khu": [
+    "A05",
+    "A06"
+   ],
+   "loai": "doi",
+   "cau": "Chốt cấu hình trước khi đo.",
+   "commit": [
+    "a4846a7"
+   ]
+  },
+  {
+   "khu": [
+    "A07"
+   ],
+   "loai": "doi",
+   "cau": "Chốt cấu hình trước khi đo.",
+   "commit": [
+    "49a1ba0"
+   ]
+  },
+  {
+   "khu": [
+    "A07"
+   ],
+   "loai": "doi",
+   "cau": "Agent đọc log được đọc cả tệp khi Grep không ra kết quả; giữ số đo lần 1.",
+   "commit": [
+    "0069fb9"
+   ]
+  },
+  {
+   "khu": [
+    "A07"
+   ],
+   "loai": "doi",
+   "cau": "Chốt bản agent lần 3 trước khi đo.",
+   "commit": [
+    "28f6b79"
+   ]
+  },
+  {
+   "khu": [
+    "A08"
+   ],
+   "loai": "moi",
+   "cau": "Ghi vết và phân loại lỗi.",
+   "commit": [
+    "28f6b79"
+   ]
+  },
+  {
+   "khu": [
+    "A04"
+   ],
+   "loai": "moi",
+   "cau": "Mười việc mới trên dự án khác; chốt trước khi đo.",
+   "commit": [
+    "036396b"
+   ]
+  },
+  {
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+   ],
+   "loai": "so_do",
+   "cau": "Số đo thật cho A01 đến A08.",
+   "commit": [
+    "a1634f0"
+   ]
+  },
+  {
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Có README cho A01 đến A08.",
+   "commit": [
+    "a1634f0"
+   ]
+  },
+  {
+   "khu": [
+    "soat-doc-lap"
+   ],
+   "loai": "moi",
+   "cau": "Bộ tái hiện lỗi của vòng soát độc lập 1.",
+   "commit": [
+    "a1634f0"
+   ]
+  },
+  {
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A08"
+   ],
+   "loai": "sua_loi",
+   "cau": "Vá A01, A02, A03, A08 theo vòng soát 2; chốt trước khi đo lại.",
+   "commit": [
+    "6df32f8"
+   ]
+  },
+  {
+   "khu": [
+    "A05",
+    "A06",
+    "A07"
+   ],
+   "loai": "sua_loi",
+   "cau": "Vá A05, A06, A07 theo vòng soát 2; hết hạn mức thì không gọi lại; chốt trước khi đo.",
+   "commit": [
+    "884d550"
+   ]
+  },
+  {
+   "khu": [
+    "A04"
+   ],
+   "loai": "so_do",
+   "cau": "Đo cả chế độ có duyệt trên mười việc mới, bắt mô hình gửi lệnh cấm thật; chốt trước khi đo.",
+   "commit": [
+    "3fb6ea6"
+   ]
+  },
+  {
+   "khu": [
+    "A02"
+   ],
+   "loai": "doi",
+   "cau": "Bước 1 phải có đủ hàm cho từng bản chép khác nhau; giữ log lần kẹt ở bước 6; chốt trước khi chạy lại.",
+   "commit": [
+    "7233772"
+   ]
+  },
+  {
+   "khu": [
+    "A02",
+    "A05",
+    "A07"
+   ],
+   "loai": "so_do",
+   "cau": "Giữ nguyên log CI xanh mới nhất ở A05; số đo mới cho A02, A05, A07; chốt trước khi đo lại bản có dọn.",
+   "commit": [
+    "9120847"
+   ]
+  },
+  {
+   "khu": [
+    "A06",
+    "A08"
+   ],
+   "loai": "sua_loi",
+   "cau": "Vá A06, A08 theo vòng soát 3; chốt trước khi chạy thật lại.",
+   "commit": [
+    "89a77ef"
+   ]
+  },
+  {
+   "khu": [
+    "A02"
+   ],
+   "loai": "sua_loi",
+   "cau": "Vá theo vòng soát 3.",
+   "commit": [
+    "c9d35c6",
+    "79993ed"
+   ]
+  },
+  {
+   "khu": [
+    "A05"
+   ],
+   "loai": "sua_loi",
+   "cau": "Vá theo vòng soát 3.",
+   "commit": [
+    "c9d35c6",
+    "79993ed"
+   ]
+  },
+  {
+   "khu": [
+    "A07"
+   ],
+   "loai": "sua_loi",
+   "cau": "Vá theo vòng soát 3.",
+   "commit": [
+    "ff0720a",
+    "c9d35c6",
+    "79993ed"
+   ]
+  },
+  {
+   "khu": [
+    "A07"
+   ],
+   "loai": "sua_loi",
+   "cau": "Sửa log mẫu tự mâu thuẫn; giữ số đo bản 4, chốt trước khi đo lại.",
+   "commit": [
+    "ff0720a"
+   ]
+  },
+  {
+   "khu": [
+    "A05"
+   ],
+   "loai": "so_do",
+   "cau": "Chốt A05 trước khi đo lại; đo lại cả ba cách cùng đợt.",
+   "commit": [
+    "c9d35c6",
+    "79993ed"
+   ]
+  },
+  {
+   "khu": [
+    "soat-doc-lap"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Cập nhật README.",
+   "commit": [
+    "79993ed"
+   ]
+  }
+ ],
+ "bo_qua": [
+  {
+   "commit": "b78218f",
+   "ly_do": "Dọn tệp nháp lọt vào, việc lặt vặt."
+  }
+ ],
+ "tho": [],
+ "ket": "mot-phan",
+ "ly_do": "",
+ "doan": 3,
+ "doan_hong": 0,
+ "chan": [
+  {
+   "cau": "Vá theo vòng soát 3. Phạm vi vá chưa khớp giữa các ghi chú, cần xem lại.",
+   "commit": [
+    "79993ed"
+   ],
+   "vi": "Vế \"Phạm vi vá chưa khớp giữa các ghi chú\" không có trong C3, commit duy nhất được dẫn, nên không có căn cứ.",
+   "boi": "đối chiếu"
+  }
+ ],
+ "khong_dua": [],
+ "phien": [
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 7737,
+   "usd": 0.00230896,
+   "giay": 18.8
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 9578,
+   "usd": 0.00303297,
+   "giay": 24.2
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 5902,
+   "usd": 0.00174224,
+   "giay": 12.1
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 11667,
+   "usd": 0.00409835,
+   "giay": 31.8
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 5543,
+   "usd": 0.0014838399999999997,
+   "giay": 8.8
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 7124,
+   "usd": 0.00222214,
+   "giay": 15.1
+  }
+ ],
+ "giay": 46.9
+}

@@ -3,8 +3,9 @@
   python van_hanh.py tat "<lý do>"          kill switch: từ lần chạy sau không gọi mô hình nữa, ghi chú dùng nguyên lời commit
   python van_hanh.py bat "<lý do>"
   python van_hanh.py doi <phiên bản> "<lý do>"     chỉ nhận phiên bản đã qua bộ đánh giá
-  python van_hanh.py lui "<lý do>"          quay về phiên bản dùng ngay trước đó, không cần đánh giá lại
+  python van_hanh.py lui "<lý do>"          quay về phiên bản dùng ngay trước đó, nếu nó từng đạt
   python van_hanh.py rut <bản> "<lý do>"    bản đã đăng bị sai: thay câu chữ của AI bằng nguyên lời commit
+  python van_hanh.py rut-cau <bản> <mã commit> "<lý do>"    chỉ thay các câu dẫn commit đó
 Lệnh nào cũng chỉ sửa tệp trong kho. Commit và đẩy lên thì có hiệu lực ở mọi nơi; git giữ lại bản cũ."""
 import datetime, json, sys
 from pathlib import Path
@@ -30,7 +31,7 @@ def dat_chua(ban, goc):
 
 
 def chay(lenh, *ts, goc=O):
-    d = G.doc(goc / "dang-dung.json"); cu = d["phien_ban"]; can = {"tat": 1, "bat": 1, "doi": 2, "lui": 1, "rut": 2}
+    d = G.doc(goc / "dang-dung.json"); cu = d["phien_ban"]; can = {"tat": 1, "bat": 1, "doi": 2, "lui": 1, "rut": 2, "rut-cau": 3}
     if lenh not in can: raise Loi(f"lệnh lạ: {lenh}")
     if len(ts) != can[lenh] or not ts[-1].strip(): raise Loi("thiếu tham số hoặc thiếu lý do")
     ly = ts[-1].strip(); them = {}
@@ -42,14 +43,20 @@ def chay(lenh, *ts, goc=O):
     elif lenh == "lui":
         doi = [x for x in so(goc) if x["lenh"] in ("doi", "lui") and x["sau"] == cu]
         if not doi: raise Loi("không có phiên bản nào trước đó")
+        k = goc / "danh-gia" / f"{doi[-1]['truoc']}.json"      # không đòi đánh giá lại với mã mới: lúc gấp cần lui được ngay
+        if not k.exists() or G.doc(k)["dat"] is not True: raise Loi(f"bản trước đó ({doi[-1]['truoc']}) chưa từng đạt. Dùng lệnh tat để về nguyên lời commit")
         G.nap(doi[-1]["truoc"], goc); d["phien_ban"] = doi[-1]["truoc"]
-    elif lenh == "rut":
+    elif lenh in ("rut", "rut-cau"):
         t = goc / "phat-hanh" / f"{ts[0]}.json"
         if not t.exists(): raise Loi(f"không có bản {ts[0]}")
         k = G.doc(t)
         if k.get("rut"): raise Loi(f"bản {ts[0]} đã rút rồi")
-        k |= {"rut": ly, "ket": "tho", "ly_do": f"bản AI viết đã bị rút: {ly}", "muc": [], "bo_qua": [], "tho": [c["ma"] for c in k["commit"]]}
-        G.ghi(t, json.dumps(k, ensure_ascii=False, indent=1) + "\n"); G.ghi(t.with_suffix(".md"), G.in_ra(k, ts[0])); G.ghi(t.parent / "README.md", G.muc_luc(t.parent)); them = {"ban": ts[0]}
+        if lenh == "rut-cau":
+            bo = [m for m in k["muc"] if ts[1] in m["commit"]]
+            if not bo: raise Loi(f"bản {ts[0]} không có câu nào dẫn commit {ts[1]}")
+            k["muc"] = [m for m in k["muc"] if m not in bo]; co = {x for m in k["muc"] for x in m["commit"]} | {x["commit"] for x in k["bo_qua"]}; k["tho"] = [c["ma"] for c in k["commit"] if c["ma"] not in co or c["ma"] == ts[1]]; k["chan"] += [{"cau": m["cau"], "commit": m["commit"], "vi": ly, "boi": "rút sau khi đăng"} for m in bo]; k["ket"] = "mot-phan" if k["muc"] else "tho"
+        else: k |= {"rut": ly, "ket": "tho", "ly_do": f"bản AI viết đã bị rút: {ly}", "muc": [], "bo_qua": [], "tho": [c["ma"] for c in k["commit"]]}
+        G.ghi(t, json.dumps(k, ensure_ascii=False, indent=1) + "\n"); G.ghi(t.with_suffix(".md"), G.in_ra(k, ts[0])); G.ghi(t.parent / "README.md", G.muc_luc(t.parent)); them = {"ban": ts[0]} | ({"commit": ts[1]} if lenh == "rut-cau" else {})
     G.ghi(goc / "dang-dung.json", json.dumps(d, ensure_ascii=False, indent=1) + "\n"); dong = {"luc": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "lenh": lenh, "truoc": cu, "sau": d["phien_ban"], "bat": d["bat"], "ly_do": ly, **them}
     (goc / "nhat-ky").mkdir(exist_ok=True)
     with open(goc / "nhat-ky/van-hanh.jsonl", "a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(dong, ensure_ascii=False) + "\n")

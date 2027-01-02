@@ -1,0 +1,21 @@
+name: Góp ý ghi chú phát hành
+description: Ghi chú sai, khó hiểu hay thiếu điều bạn cần biết
+title: "[ghi-chu] "
+body:
+  - type: markdown
+    attributes:
+      value: Góp ý ở đây là công khai. Đừng dán khóa, mật khẩu hay thông tin riêng.
+  - type: input
+    id: ban
+    attributes: {label: Bản nào, placeholder: "2027-01-02"}
+    validations: {required: true}
+  - type: dropdown
+    id: loai
+    attributes:
+      label: Chuyện gì
+      options: [Câu sai so với commit, Thiếu điều cần biết, Khó hiểu, Lộ thông tin riêng, Khác]
+    validations: {required: true}
+  - type: textarea
+    id: cau
+    attributes: {label: Câu nào và nên là gì}
+    validations: {required: true}

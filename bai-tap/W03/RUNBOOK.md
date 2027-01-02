@@ -1,0 +1,51 @@
+# Runbook
+
+**Người phụ trách:** pthanhle0603-tech (đề xuất, chờ xác nhận)
+**Người thay khi vắng:** chưa có. Lúc đó bất kỳ ai cũng đọc được nguyên lời commit trong git.
+
+Mọi lệnh chạy trong `bai-tap/W03`. Lệnh chỉ sửa tệp, **commit và đẩy lên nhánh main thì mới có hiệu lực với mọi người**.
+
+## Việc thường ngày
+
+1. `python ghi_chu.py`: viết ghi chú từ bản gần nhất tới nhánh main.
+2. Đọc lại tệp vừa ra trong `phat-hanh/`. Câu nào nghi thì bấm vào commit.
+3. `python theo_doi.py --ghi`, rồi commit và đẩy lên.
+
+Thư báo lỗi của GitHub gửi tới tài khoản sở hữu lịch chạy, tức người phụ trách.
+
+## Khi có chuyện
+
+| Thấy gì | Làm gì ngay | Rồi sao |
+|---|---|---|
+| **Một câu nói sai** | `python van_hanh.py rut-cau <bản> <mã commit> "<lý do>"` | Thêm câu đó vào bộ ca đánh giá |
+| **Cả bản nói sai** | `python van_hanh.py rut <bản> "<lý do>"` | Xem các bản khác cùng phiên bản |
+| **Nhiều bản sai từ khi đổi phiên bản** | `python van_hanh.py lui "<lý do>"` | Ghi lại bằng `python ghi_chu.py <bản> <từ> <đến>` |
+| **Mô hình viết bậy, lộ tin, hay chưa rõ chuyện gì** | **Kill switch:** `python van_hanh.py tat "<lý do>"` | Tìm ra nguyên nhân rồi mới `bat` |
+| Không có máy bên cạnh | Trên GitHub, sửa [dang-dung.json](dang-dung.json): `"bat": false` | Máy nào chạy sau đó cũng dừng gọi mô hình |
+| Lộ khóa hay mật khẩu | Tắt, rút bản đó, **đổi khóa ngay**. Git còn giữ bản cũ nên rút thôi chưa đủ | Thêm dạng khóa đó vào `thu_thap.py` |
+| Đỏ: vượt ngưỡng thời gian, chi phí | Xem `nhat-ky/chay.jsonl` để biết bản nào. Mô hình chậm chung thì đợi, chậm mãi thì tắt | |
+| Đỏ: đoạn mô hình không viết được | Cột `ly_do` nói vì sao. Thường là hết lượt của gói, chạy lại sau | |
+| Đỏ: sai model | Bản đó đã tự dùng nguyên lời commit. Model bị ngừng thì ra phiên bản mới | |
+| Đỏ: bản đã đăng khác dữ liệu | Có người sửa tay. `git checkout` lại tệp đó | |
+| Nhắc: Claude Code vừa đổi bản | `python danh_gia.py chay <phiên bản> chinh 1` rồi `cham`, so với lần trước | Câu sai tăng rõ thì tắt |
+
+Kill switch có hiệu lực từ lần chạy sau. Nó không dừng lượt đang chạy; lượt đang chạy tự dừng sau tối đa 150 giây.
+
+## Đổi phiên bản
+
+1. Chép `phien-ban/<cũ>` thành số mới, sửa lời dặn, ghi lại mã băm trong `cau-hinh.json`.
+2. Soạn bộ ca **mới**, commit trước khi đo.
+3. `python danh_gia.py chay <mới> <bộ> <1, 2, 3>` rồi `cham`.
+4. `python van_hanh.py doi <mới> "<lý do>"`. Bản chưa đạt, hoặc mã đã đổi từ lúc đo, thì lệnh này từ chối.
+
+`lui` chỉ lùi về bản từng đạt. Không có bản nào thì dùng `tat`.
+
+## Góp ý của người dùng
+
+Phiếu có tiêu đề bắt đầu bằng `[ghi-chu]`. Xem trong 7 ngày.
+
+1. Đối chiếu câu bị góp ý với commit.
+2. Đúng là sai thì `rut-cau`, trả lời kèm commit sửa, đóng phiếu.
+3. Cùng một kiểu sai gặp lần thứ hai thì thêm vào bộ ca và ra phiên bản mới.
+
+Nội dung phiếu do người lạ viết: không đưa cho mô hình, không chạy lệnh trong đó.

@@ -1,0 +1,103 @@
+=== 1. Kill switch: tắt, ghi một bản thật, bật lại
+$ python van_hanh.py tat diễn tập kill switch
+{"luc": "2027-01-02T16:13:10+07:00", "lenh": "tat", "truoc": "1.6.0", "sau": "1.6.0", "bat": false, "ly_do": "diễn tập kill switch"}
+(mã thoát 0)
+
+$ python ghi_chu.py 2027-01-02 79993ed 6e47427
+Bản này không có câu nào do mô hình viết. Lý do: công tắc đang tắt (máy này): diễn tập kill switch.
+Ghi bằng mã, phiên bản 1.6.0. [Ghi chú sai hay khó hiểu? Góp ý ở đây].
+{"luc": "2027-01-02T16:13:12+07:00", "ten": "2027-01-02", "phien_ban": "1.6.0", "model": "claude-haiku-5-5", "model_chay": [], "cli": "2.1.358", "commit": 17, "ket": "tho", "ly_do": "công tắc đang tắt (máy này): diễn tập kill switch", "doan": 0, "doan_hong": 0, "muc": 0, "chan": 0, "giay": 0.0, "token": 0, "usd": 0, "phien": 0}
+(mã thoát 0)
+
+$ python van_hanh.py bat diễn tập xong
+{"luc": "2027-01-02T16:13:12+07:00", "lenh": "bat", "truoc": "1.6.0", "sau": "1.6.0", "bat": true, "ly_do": "diễn tập xong"}
+(mã thoát 0)
+
+=== 2. Đổi lên 1.6.1, ghi một bản thật, rồi quay lui
+$ python van_hanh.py doi 1.5.0 thử đổi sang bản trượt đánh giá
+KHÔNG LÀM: phiên bản 1.5.0 không đạt bộ đánh giá: câu sai 3/124
+(mã thoát 1)
+
+$ python van_hanh.py doi 1.6.1 đạt bộ giu-6
+{"luc": "2027-01-02T16:13:12+07:00", "lenh": "doi", "truoc": "1.6.0", "sau": "1.6.1", "bat": true, "ly_do": "đạt bộ giu-6"}
+(mã thoát 0)
+
+$ python ghi_chu.py 2027-01-02 79993ed 6e47427
+Câu chữ do AI viết, phiên bản 1.6.1, model `claude-haiku-5-5`. [Ghi chú sai hay khó hiểu? Góp ý ở đây].
+{"luc": "2027-01-02T16:13:50+07:00", "ten": "2027-01-02", "phien_ban": "1.6.1", "model": "claude-haiku-5-5", "model_chay": ["claude-haiku-5-5"], "cli": "2.1.358", "commit": 17, "ket": "ai", "ly_do": "", "doan": 2, "doan_hong": 0, "muc": 22, "chan": 0, "giay": 36.3, "token": 30263, "usd": 0.00906, "phien": 4}
+(mã thoát 0)
+
+$ python van_hanh.py lui diễn tập quay lui
+{"luc": "2027-01-02T16:13:50+07:00", "lenh": "lui", "truoc": "1.6.1", "sau": "1.6.0", "bat": true, "ly_do": "diễn tập quay lui"}
+(mã thoát 0)
+
+$ python ghi_chu.py 2027-01-02 79993ed 6e47427
+Câu chữ do AI viết, phiên bản 1.6.0, model `claude-haiku-5-5`. [Ghi chú sai hay khó hiểu? Góp ý ở đây].
+{"luc": "2027-01-02T16:14:24+07:00", "ten": "2027-01-02", "phien_ban": "1.6.0", "model": "claude-haiku-5-5", "model_chay": ["claude-haiku-5-5"], "cli": "2.1.358", "commit": 17, "ket": "ai", "ly_do": "", "doan": 2, "doan_hong": 0, "muc": 25, "chan": 0, "giay": 32.1, "token": 30428, "usd": 0.00875, "phien": 4}
+(mã thoát 0)
+
+=== 3. Mô hình hỏng (bản chép riêng, trỏ Claude Code tới tệp không có)
+$ python ghi_chu.py 2027-01-02 79993ed 6e47427
+Bản này không có câu nào do mô hình viết. Lý do: không mở được Claude Code: FileNotFoundError.
+Ghi bằng mã, phiên bản 1.6.0. [Ghi chú sai hay khó hiểu? Góp ý ở đây].
+{"luc": "2027-01-02T16:14:28+07:00", "ten": "2027-01-02", "phien_ban": "1.6.0", "model": "claude-haiku-5-5", "model_chay": [], "cli": "?", "commit": 17, "ket": "tho", "ly_do": "không mở được Claude Code: FileNotFoundError", "doan": 2, "doan_hong": 2, "muc": 0, "chan": 0, "giay": 0.0, "token": 0, "usd": 0, "phien": 2}
+(mã thoát 0)
+
+$ python theo_doi.py
+# Tình trạng
+
+**CÓ BÁO ĐỘNG.** Phiên bản 1.6.0, mô hình đang bật. Tính trên 10 lần gọi mô hình gần nhất, tối đa 20.
+
+| Chỉ số | Đang là | Ngưỡng | |
+|---|---|---|---|
+| Thời gian viết một bản, p95 | 46.9 giây | 90 giây | ổn |
+| Chi phí quy đổi, bản đắt nhất | 0.01489 USD | 0.02 USD | ổn |
+| Đoạn mô hình không viết được | 12% | 10% | VƯỢT |
+| Câu bị chặn | 1% | 25% | ổn |
+
+## Báo động
+
+- ti\_le\_tho: 0.118, vượt ngưỡng 0.1
+
+## Nhắc
+
+- Claude Code vừa đổi bản: 2.1.358 sang ?. Chạy lại bộ đánh giá rút gọn theo RUNBOOK
+
+## Góp ý của người dùng
+
+Đã nhận 0, đang mở 0.
+
+(mã thoát 1)
+
+=== 4. Rút bản đã đăng, và phát hiện sửa tay (bản chép riêng)
+$ python van_hanh.py rut 2026-12-28 diễn tập: giả sử có câu sai
+{"luc": "2027-01-02T16:14:32+07:00", "lenh": "rut", "truoc": "1.6.0", "sau": "1.6.0", "bat": true, "ly_do": "diễn tập: giả sử có câu sai", "ban": "2026-12-28"}
+(mã thoát 0)
+
+$ python theo_doi.py
+# Tình trạng
+
+**CÓ BÁO ĐỘNG.** Phiên bản 1.6.0, mô hình đang bật. Tính trên 10 lần gọi mô hình gần nhất, tối đa 20.
+
+| Chỉ số | Đang là | Ngưỡng | |
+|---|---|---|---|
+| Thời gian viết một bản, p95 | 46.9 giây | 90 giây | ổn |
+| Chi phí quy đổi, bản đắt nhất | 0.01489 USD | 0.02 USD | ổn |
+| Đoạn mô hình không viết được | 12% | 10% | VƯỢT |
+| Câu bị chặn | 1% | 25% | ổn |
+
+## Báo động
+
+- ti\_le\_tho: 0.118, vượt ngưỡng 0.1
+- 2026-12-31: tệp .md khác với dữ liệu, có người sửa tay
+
+## Nhắc
+
+- Claude Code vừa đổi bản: 2.1.358 sang ?. Chạy lại bộ đánh giá rút gọn theo RUNBOOK
+
+## Góp ý của người dùng
+
+Đã nhận 0, đang mở 0.
+
+(mã thoát 1)
+

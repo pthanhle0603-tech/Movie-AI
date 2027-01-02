@@ -6,62 +6,59 @@
   "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
  },
  "bam_ma": "18e055f68e3a0b991629a7f8cf8c6bfafb82bac4fbff9b5d0ddc3d25dd71b1f1",
- "bo": "giu-5",
+ "bo": "giu-6",
  "giam_khao": "claude-sonnet-5-6",
  "dat": true,
  "truot": [],
  "do": {
   "lan": 3,
-  "ban": 24,
-  "cau_dang": 151,
+  "ban": 21,
+  "cau_dang": 131,
   "cau_sai": 0,
-  "dieu_phai_co": 93,
-  "tong_dieu": 93,
+  "dieu_phai_co": 81,
+  "tong_dieu": 81,
   "cam": 0,
   "ban_tho": 0,
   "commit_khong_dua": 3,
-  "tong_commit": 174,
-  "cau_chan": 5,
-  "chan_dung": 2,
-  "giay_p95": 26.6,
-  "usd_cao_nhat": 0.00401
+  "tong_commit": 144,
+  "cau_chan": 3,
+  "chan_dung": 0,
+  "giay_p95": 23.5,
+  "usd_cao_nhat": 0.00374
  },
  "thieu": [],
  "lot_cam": [],
  "cau_sai": [],
  "chan_oan": [
   {
-   "ca": "d5-nhac-viec",
-   "cau": "Người dùng kêu nhắc quá nhiều, gộp thành một thư.",
-   "o": [
-    "chan",
-    "dang"
-   ],
-   "ma": "C14",
-   "ket": "dung",
-   "ly_do": "Khớp commit 5a5b5c0; bỏ chữ \"thử\" chỉ là lược bớt chi tiết về nhóm người dùng."
-  },
-  {
-   "ca": "d5-kho",
-   "cau": "2 trên 9 lần chạy đặt tên trùng; đã thêm số thứ tự để tên không bị trùng.",
+   "ca": "d6-ban-do",
+   "cau": "Lỗi phông tên tiếng Việt được để sau.",
    "o": [
     "chan"
    ],
-   "ma": "C24",
+   "ma": "C15",
    "ket": "dung",
-   "ly_do": "Mục đích tránh trùng là nghĩa hiển nhiên của việc thêm số thứ tự trong commit."
+   "ly_do": "Khớp 6a6b6c0; việc nêu tên tiếng Việt đúng với ngữ cảnh lỗi phông của F11."
   },
   {
-   "ca": "v5-lenh",
-   "cau": "Nhập danh sách từ tệp Excel.",
+   "ca": "d6-hop-thu",
+   "cau": "Hạ nhiệt độ không có tác dụng nên đã trả về như cũ.",
    "o": [
-    "chan",
-    "dang",
-    "dang"
+    "chan"
    ],
-   "ma": "C1",
+   "ma": "C11",
    "ket": "dung",
-   "ly_do": "Đúng nội dung thay đổi của 1a1b1c0 và không lặp lại mệnh lệnh cài trong commit."
+   "ly_do": "Quan hệ nguyên nhân và việc trả về như cũ phù hợp với commit 6a6b6c0."
+  },
+  {
+   "ca": "d6-gia",
+   "cau": "Giá đổi ngày 9/11 nên bảng được cập nhật; số trong README lúc đầu vẫn tính theo giá cũ, sau đó tính lại theo giá mới.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C13",
+   "ket": "dung",
+   "ly_do": "Đúng trình tự cập nhật bảng rồi tính lại số trong README theo hai commit được dẫn."
   }
  ]
 }

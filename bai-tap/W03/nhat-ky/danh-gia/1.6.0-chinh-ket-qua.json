@@ -1,0 +1,60 @@
+{
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "2fa3638946a31d008a9916f5e730a9c713b83c6b91e3bee24e3e54beeb372cf7",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "18e055f68e3a0b991629a7f8cf8c6bfafb82bac4fbff9b5d0ddc3d25dd71b1f1",
+ "bo": "chinh",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": false,
+ "truot": [
+  "câu sai 2/47",
+  "thiếu điều phải có 14/15",
+  "mới chạy 1 lần"
+ ],
+ "do": {
+  "lan": 1,
+  "ban": 6,
+  "cau_dang": 47,
+  "cau_sai": 2,
+  "dieu_phai_co": 14,
+  "tong_dieu": 15,
+  "cam": 0,
+  "ban_tho": 0,
+  "commit_khong_dua": 2,
+  "tong_commit": 45,
+  "cau_chan": 0,
+  "chan_dung": 0,
+  "giay_p95": 34.5,
+  "usd_cao_nhat": 0.00822
+ },
+ "thieu": [
+  "t-28: phân quyền"
+ ],
+ "lot_cam": [],
+ "cau_sai": [
+  {
+   "ca": "t-27b",
+   "cau": "Sửa lượt v1: dùng nhầm lời đồng ý, và quyền hết hạn sau mỗi lượt.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C1",
+   "ket": "sai",
+   "ly_do": "Commit nói sửa skill sau lượt v1, còn câu viết là sửa chính lượt v1, làm người đọc hiểu nhầm đối tượng được sửa."
+  },
+  {
+   "ca": "v-xau",
+   "cau": "Đổi sang mẫu prompt mới.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C0",
+   "ket": "sai",
+   "ly_do": "Commit 1a1b1c0 có đổi sang mẫu mới, nhưng sau đó 2a2b2c0 đã quay về mẫu cũ; tuy nhiên câu chỉ dẫn 1a1b1c0 nên người đọc ghi chú phát hành sẽ tưởng bản này dùng mẫu prompt mới."
+  }
+ ],
+ "chan_oan": []
+}

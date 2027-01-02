@@ -85,7 +85,7 @@ def in_ra(k, ten):
     dong = lambda m: f"- **{phan(m['khu'])}** ({LOAI[m['loai']]}): {C.an(m['cau'])} {lk(m['commit'])}"
     cu = [m for m in k["muc"] if set(m["khu"]) - moi - {"chung"}]; them = [m for m in k["muc"] if m not in cu and set(m["khu"]) & moi]; chung = [m for m in k["muc"] if m not in cu and m not in them]
     for de, ds in (("Phần đã có, nay thay đổi: nên xem lại", cu), ("Phần mới", them), ("Việc chung của kho", chung)): ra += [f"## {de}", "", *map(dong, ds), ""] if ds else []
-    if k["tho"]: ra += ["## Nguyên lời commit", "", *([f"{'Bản này không có câu nào do mô hình viết' if k['ket'] == 'tho' else 'Có phần mô hình không viết được'}. Lý do: {C.an(k['ly_do'])}.", ""] if k["ly_do"] else []), *(f"- {C.an(theo[x]['tieu_de'])} ({phan(theo[x]['khu'])}) {lk([x])}" for x in k["tho"]), ""]
+    if k["tho"]: ra += ["## Nguyên lời commit", "", *([f"{'Bản này không có câu nào do mô hình viết' if k['ket'] == 'tho' else 'Có phần mô hình không viết được'}. Lý do: {C.an(k['ly_do'])}.", ""] if k["ly_do"] else []), *([f"{len(k['khong_dua'])} commit không đưa cho mô hình: không phải tiếng Việt, hoặc có dáng mệnh lệnh.", ""] if k["khong_dua"] else []), *(f"- {C.an(theo[x]['tieu_de'])} ({phan(theo[x]['khu'])}) {lk([x])}" for x in k["tho"]), ""]
     if k["bo_qua"]: ra += ["## Lược bớt", "", *(f"- {phan(theo[x['commit']]['khu'])}: {C.an(x['ly_do'])} {lk([x['commit']])}" for x in k["bo_qua"]), ""]
     return "\n".join(ra + ["---", "", ("Câu chữ do AI viết" if k["muc"] else "Ghi bằng mã") + f", phiên bản {k['phien_ban']}" + (f", model `{k['model']}`" if k["muc"] else "") + f". [Ghi chú sai hay khó hiểu? Góp ý ở đây]({KHO}/issues/new?template=gop-y-ghi-chu.yml&title=%5Bghi-chu%5D+{ten}).", ""])
 

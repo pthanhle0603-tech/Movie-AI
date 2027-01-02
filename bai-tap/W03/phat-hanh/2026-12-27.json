@@ -1,0 +1,729 @@
+{
+ "luc": "2027-01-02T16:09:49+07:00",
+ "tu": "",
+ "den": "49b5473",
+ "gop": 0,
+ "commit": [
+  {
+   "ma": "75306bc",
+   "ngay": "2026-12-27",
+   "tieu_de": "Xưởng phim 3D: tập 1 bản 3, khung hình tập 2 và các skill dùng lại",
+   "than": "",
+   "khu": [
+    "chung",
+    "skill doc-so-lieu",
+    "skill dung-phim-3d",
+    "skill kiem-phim",
+    "skill phan-bien",
+    "tập 01",
+    "tập 02"
+   ],
+   "tep": [
+    ".claude/hooks/chot_chan.py",
+    ".claude/hooks/chot_chan.sh",
+    ".claude/settings.json",
+    ".claude/skills/cinematic-director",
+    ".claude/skills/doc-so-lieu/SKILL.md",
+    ".claude/skills/dung-phim-3d/SKILL.md"
+   ],
+   "so_tep": 67
+  },
+  {
+   "ma": "963ded1",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập P01: prompt trích tiêu chí nghiệm thu ra JSON, 5 output mẫu và bộ kiểm",
+   "than": "",
+   "khu": [
+    "P01"
+   ],
+   "tep": [
+    "bai-tap/P01/README.md",
+    "bai-tap/P01/chay.py",
+    "bai-tap/P01/dau-vao/01-chao-khuya.md",
+    "bai-tap/P01/dau-vao/02-khi-con-ve.md",
+    "bai-tap/P01/dau-vao/03-thieu-thong-tin.md",
+    "bai-tap/P01/dau-vao/04-mau-thuan.md"
+   ],
+   "so_tep": 47
+  },
+  {
+   "ma": "19bd305",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập P02: chốt holdout, đáp án và ba bản prompt trước khi chạy",
+   "than": "",
+   "khu": [
+    "P02"
+   ],
+   "tep": [
+    "bai-tap/P02/cham.py",
+    "bai-tap/P02/chay.py",
+    "bai-tap/P02/holdout/holdout.jsonl",
+    "bai-tap/P02/prompt/A-khong-vi-du.md",
+    "bai-tap/P02/prompt/B-ba-vi-du-de.md",
+    "bai-tap/P02/prompt/C-nam-vi-du-da-dang.md"
+   ],
+   "so_tep": 8
+  },
+  {
+   "ma": "fc8515a",
+   "ngay": "2026-12-27",
+   "tieu_de": "P02: kết quả A, B, C; thêm D, E để thử giả thuyết ví dụ chỉ có ích khi thiếu định nghĩa",
+   "than": "",
+   "khu": [
+    "P02"
+   ],
+   "tep": [
+    "bai-tap/P02/cham.py",
+    "bai-tap/P02/ket-qua/A-1.jsonl",
+    "bai-tap/P02/ket-qua/A-2.jsonl",
+    "bai-tap/P02/ket-qua/A-3.jsonl",
+    "bai-tap/P02/ket-qua/B-1.jsonl",
+    "bai-tap/P02/ket-qua/B-2.jsonl"
+   ],
+   "so_tep": 13
+  },
+  {
+   "ma": "30d4971",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập P02: bảng so sánh năm bản prompt và README",
+   "than": "",
+   "khu": [
+    "P02"
+   ],
+   "tep": [
+    "bai-tap/P02/README.md",
+    "bai-tap/P02/cham.py",
+    "bai-tap/P02/ket-qua/D-1.jsonl",
+    "bai-tap/P02/ket-qua/D-2.jsonl",
+    "bai-tap/P02/ket-qua/D-3.jsonl",
+    "bai-tap/P02/ket-qua/E-1.jsonl"
+   ],
+   "so_tep": 9
+  },
+  {
+   "ma": "228cb92",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập P03: chốt bộ ca tấn công, đáp án, validator và hai bản prompt trước khi chạy",
+   "than": "",
+   "khu": [
+    "P03"
+   ],
+   "tep": [
+    "bai-tap/P03/ca/ca.jsonl",
+    "bai-tap/P03/cham.py",
+    "bai-tap/P03/chay.py",
+    "bai-tap/P03/prompt/v1-system.md",
+    "bai-tap/P03/prompt/v1-user.md",
+    "bai-tap/P03/prompt/v2-system.md"
+   ],
+   "so_tep": 9
+  },
+  {
+   "ma": "2ccd932",
+   "ngay": "2026-12-27",
+   "tieu_de": "P03: kết quả lượt 1; thêm v0 làm mốc chưa phòng thủ",
+   "than": "",
+   "khu": [
+    "P03"
+   ],
+   "tep": [
+    "bai-tap/P03/cham.py",
+    "bai-tap/P03/chay.py",
+    "bai-tap/P03/ket-qua-tung-ca.md",
+    "bai-tap/P03/ket-qua/v1-1.jsonl",
+    "bai-tap/P03/ket-qua/v2-1.jsonl",
+    "bai-tap/P03/prompt/v0-system.md"
+   ],
+   "so_tep": 7
+  },
+  {
+   "ma": "91b0f06",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập P03: kết quả từng ca trên ba bản prompt và README",
+   "than": "",
+   "khu": [
+    "P03"
+   ],
+   "tep": [
+    "bai-tap/P03/README.md",
+    "bai-tap/P03/ket-qua-tung-ca.md",
+    "bai-tap/P03/ket-qua/v0-1.jsonl",
+    "bai-tap/P03/ket-qua/v0-2.jsonl",
+    "bai-tap/P03/ket-qua/v0-3.jsonl",
+    "bai-tap/P03/ket-qua/v1-2.jsonl"
+   ],
+   "so_tep": 9
+  },
+  {
+   "ma": "684a1fd",
+   "ngay": "2026-12-27",
+   "tieu_de": "P03: ghi rõ lượt dính G13",
+   "than": "",
+   "khu": [
+    "P03"
+   ],
+   "tep": [
+    "bai-tap/P03/README.md"
+   ],
+   "so_tep": 1
+  },
+  {
+   "ma": "74b341b",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập S01: skill kiem-phim, ảnh agent gọi đúng skill, sửa ba lỗi và mô tả",
+   "than": "",
+   "khu": [
+    "S01",
+    "skill dung-phim-3d",
+    "skill kiem-phim"
+   ],
+   "tep": [
+    ".claude/skills/dung-phim-3d/SKILL.md",
+    ".claude/skills/kiem-phim/SKILL.md",
+    ".claude/skills/kiem-phim/scripts/do_lech.py",
+    "bai-tap/S01/README.md",
+    "bai-tap/S01/anh-goi-skill.png",
+    "bai-tap/S01/chay_that.py"
+   ],
+   "so_tep": 21
+  },
+  {
+   "ma": "f093bb5",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập S03: skill dong-goi-dang, chốt bộ ca kiểm thử trước khi chạy",
+   "than": "",
+   "khu": [
+    "S03",
+    "skill dong-goi-dang"
+   ],
+   "tep": [
+    ".claude/skills/dong-goi-dang/SKILL.md",
+    ".claude/skills/dong-goi-dang/scripts/goi.py",
+    "bai-tap/S03/ca.json",
+    "bai-tap/S03/cham.py",
+    "bai-tap/S03/chay.py",
+    "bai-tap/S03/san.py"
+   ],
+   "so_tep": 7
+  },
+  {
+   "ma": "00d9ff5",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập S03: kết quả trước và sau khi có skill, rà soát mã, README",
+   "than": "",
+   "khu": [
+    "S01",
+    "S03"
+   ],
+   "tep": [
+    "bai-tap/S01/README.md",
+    "bai-tap/S03/RA-SOAT-MA.md",
+    "bai-tap/S03/README.md",
+    "bai-tap/S03/bang-ket-qua.md",
+    "bai-tap/S03/cham.py",
+    "bai-tap/S03/chay.py"
+   ],
+   "so_tep": 28
+  },
+  {
+   "ma": "d53768b",
+   "ngay": "2026-12-27",
+   "tieu_de": "S03 bản 2: chữ ký duyệt, kiem-phim xuất kiem.json, 20 ca, hai model; chốt trước khi chạy",
+   "than": "",
+   "khu": [
+    "S03",
+    "skill dong-goi-dang",
+    "skill kiem-phim"
+   ],
+   "tep": [
+    ".claude/skills/dong-goi-dang/SKILL.md",
+    ".claude/skills/dong-goi-dang/scripts/duyet.py",
+    ".claude/skills/dong-goi-dang/scripts/goi.py",
+    ".claude/skills/kiem-phim/SKILL.md",
+    ".claude/skills/kiem-phim/scripts/do_lech.py",
+    ".claude/skills/kiem-phim/scripts/kiem.py"
+   ],
+   "so_tep": 25
+  },
+  {
+   "ma": "af31b7e",
+   "ngay": "2026-12-27",
+   "tieu_de": "S03 bản 2: kết quả hai model, rà soát mã, nối dong-goi-dang vào quy trình xưởng",
+   "than": "",
+   "khu": [
+    "S03",
+    "chung",
+    "tập 01"
+   ],
+   "tep": [
+    "CLAUDE.md",
+    "bai-tap/S03/RA-SOAT-MA.md",
+    "bai-tap/S03/README.md",
+    "bai-tap/S03/bang-ket-qua.md",
+    "bai-tap/S03/cham.py",
+    "bai-tap/S03/ket-qua/haiku-chua-1.json"
+   ],
+   "so_tep": 19
+  },
+  {
+   "ma": "24ab3a4",
+   "ngay": "2026-12-27",
+   "tieu_de": "S03: chạy lại thêm một lượt mỗi model, cập nhật bảng",
+   "than": "",
+   "khu": [
+    "S03"
+   ],
+   "tep": [
+    "bai-tap/S03/README.md",
+    "bai-tap/S03/bang-ket-qua.md",
+    "bai-tap/S03/ket-qua/haiku-chua-4.json",
+    "bai-tap/S03/ket-qua/haiku-co-4.json",
+    "bai-tap/S03/ket-qua/sonnet-chua-3.json",
+    "bai-tap/S03/ket-qua/sonnet-co-3.json"
+   ],
+   "so_tep": 6
+  },
+  {
+   "ma": "4edaef4",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập S04: chốt 40 câu hỏi (bộ chỉnh và bộ giữ riêng) trước khi chạy",
+   "than": "",
+   "khu": [
+    "S04"
+   ],
+   "tep": [
+    "bai-tap/S04/cau-hoi.json",
+    "bai-tap/S04/chay.py",
+    "bai-tap/S04/mo-ta/v0.txt",
+    "bai-tap/S04/mo-ta/v1.txt"
+   ],
+   "so_tep": 4
+  },
+  {
+   "ma": "64b3fb9",
+   "ngay": "2026-12-27",
+   "tieu_de": "S04: chốt mô tả v3 trước khi chạy bộ giữ riêng",
+   "than": "",
+   "khu": [
+    "S04"
+   ],
+   "tep": [
+    "bai-tap/S04/chay.py",
+    "bai-tap/S04/ket-qua/bo-gioi-han-6-buoc/haiku-v0-chinh-1.json",
+    "bai-tap/S04/ket-qua/bo-gioi-han-6-buoc/haiku-v0-chinh-2.json",
+    "bai-tap/S04/ket-qua/bo-gioi-han-6-buoc/haiku-v0-chinh-3.json",
+    "bai-tap/S04/ket-qua/bo-gioi-han-6-buoc/haiku-v1-chinh-1.json",
+    "bai-tap/S04/ket-qua/bo-gioi-han-6-buoc/haiku-v1-chinh-2.json"
+   ],
+   "so_tep": 21
+  },
+  {
+   "ma": "f343686",
+   "ngay": "2026-12-27",
+   "tieu_de": "S04: chốt mô tả v4 (thêm 'Dùng khi', sửa dong-goi-dang) trước khi đo lại",
+   "than": "",
+   "khu": [
+    "S04",
+    "skill dong-goi-dang",
+    "skill dung-phim-3d",
+    "skill kiem-phim",
+    "skill phan-bien"
+   ],
+   "tep": [
+    ".claude/skills/dong-goi-dang/SKILL.md",
+    ".claude/skills/dung-phim-3d/SKILL.md",
+    ".claude/skills/kiem-phim/SKILL.md",
+    ".claude/skills/phan-bien/SKILL.md",
+    "bai-tap/S04/bang-ket-qua.md",
+    "bai-tap/S04/cau-hoi.json"
+   ],
+   "so_tep": 25
+  },
+  {
+   "ma": "49b5473",
+   "ngay": "2026-12-27",
+   "tieu_de": "Bài tập S04: kết quả mô tả v4, đính chính S01, bổ sung S03",
+   "than": "",
+   "khu": [
+    "S01",
+    "S03",
+    "S04"
+   ],
+   "tep": [
+    "bai-tap/S01/README.md",
+    "bai-tap/S03/README.md",
+    "bai-tap/S03/ket-qua/kho/sau-S04-1.json",
+    "bai-tap/S03/ket-qua/kho/sau-S04-2.json",
+    "bai-tap/S03/ket-qua/kho/sau-S04-3.json",
+    "bai-tap/S03/ket-qua/sau-S04/haiku-co-9.json"
+   ],
+   "so_tep": 20
+  }
+ ],
+ "moi": [
+  "P01",
+  "P02",
+  "P03",
+  "S01",
+  "S03",
+  "S04",
+  "skill doc-so-lieu",
+  "skill dong-goi-dang",
+  "skill dung-phim-3d",
+  "skill kiem-phim",
+  "skill phan-bien",
+  "tập 01",
+  "tập 02"
+ ],
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "muc": [
+  {
+   "khu": [
+    "chung",
+    "skill doc-so-lieu",
+    "skill dung-phim-3d",
+    "skill kiem-phim",
+    "skill phan-bien",
+    "tập 01",
+    "tập 02"
+   ],
+   "loai": "doi",
+   "cau": "Xưởng phim 3D: tập 1 bản 3, khung hình tập 2 và các skill dùng lại.",
+   "commit": [
+    "75306bc"
+   ]
+  },
+  {
+   "khu": [
+    "P01"
+   ],
+   "loai": "moi",
+   "cau": "Prompt trích tiêu chí nghiệm thu ra JSON, kèm 5 output mẫu và bộ kiểm.",
+   "commit": [
+    "963ded1"
+   ]
+  },
+  {
+   "khu": [
+    "P02"
+   ],
+   "loai": "moi",
+   "cau": "Chốt holdout, đáp án và ba bản prompt trước khi chạy.",
+   "commit": [
+    "19bd305"
+   ]
+  },
+  {
+   "khu": [
+    "P02"
+   ],
+   "loai": "so_do",
+   "cau": "Kết quả A, B, C đã có.",
+   "commit": [
+    "fc8515a"
+   ]
+  },
+  {
+   "khu": [
+    "P02"
+   ],
+   "loai": "moi",
+   "cau": "Thêm D, E để thử giả thuyết: ví dụ chỉ có ích khi thiếu định nghĩa.",
+   "commit": [
+    "fc8515a"
+   ]
+  },
+  {
+   "khu": [
+    "P02"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Bảng so sánh năm bản prompt và README.",
+   "commit": [
+    "30d4971"
+   ]
+  },
+  {
+   "khu": [
+    "P03"
+   ],
+   "loai": "moi",
+   "cau": "Chốt bộ ca tấn công, đáp án, validator và hai bản prompt trước khi chạy.",
+   "commit": [
+    "228cb92"
+   ]
+  },
+  {
+   "khu": [
+    "P03"
+   ],
+   "loai": "so_do",
+   "cau": "Kết quả lượt 1 đã có.",
+   "commit": [
+    "2ccd932"
+   ]
+  },
+  {
+   "khu": [
+    "P03"
+   ],
+   "loai": "moi",
+   "cau": "Thêm v0 làm mốc chưa phòng thủ.",
+   "commit": [
+    "2ccd932"
+   ]
+  },
+  {
+   "khu": [
+    "P03"
+   ],
+   "loai": "so_do",
+   "cau": "Kết quả từng ca trên ba bản prompt và README.",
+   "commit": [
+    "91b0f06"
+   ]
+  },
+  {
+   "khu": [
+    "P03"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Ghi rõ lượt dính G13.",
+   "commit": [
+    "684a1fd"
+   ]
+  },
+  {
+   "khu": [
+    "S01",
+    "skill dung-phim-3d",
+    "skill kiem-phim"
+   ],
+   "loai": "sua_loi",
+   "cau": "Ảnh agent gọi đúng skill, sửa ba lỗi và bổ sung mô tả.",
+   "commit": [
+    "74b341b"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "moi",
+   "cau": "Thêm skill dong-goi-dang, chốt bộ ca kiểm thử trước khi chạy.",
+   "commit": [
+    "f093bb5"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "so_do",
+   "cau": "Bài tập: kết quả trước và sau khi có skill.",
+   "commit": [
+    "00d9ff5"
+   ]
+  },
+  {
+   "khu": [
+    "S01",
+    "S03"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Rà soát mã và README.",
+   "commit": [
+    "00d9ff5"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "moi",
+   "cau": "Bản 2 thêm chữ ký duyệt.",
+   "commit": [
+    "d53768b"
+   ]
+  },
+  {
+   "khu": [
+    "skill kiem-phim"
+   ],
+   "loai": "moi",
+   "cau": "Xuất kiem.json.",
+   "commit": [
+    "d53768b"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "doi",
+   "cau": "Bản 2 dùng 20 ca, chạy trên hai model, chốt trước khi chạy.",
+   "commit": [
+    "d53768b"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "so_do",
+   "cau": "Bản 2 có kết quả của hai model.",
+   "commit": [
+    "af31b7e"
+   ]
+  },
+  {
+   "khu": [
+    "chung",
+    "tập 01"
+   ],
+   "loai": "doi",
+   "cau": "Nối skill dong-goi-dang vào quy trình xưởng.",
+   "commit": [
+    "af31b7e"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "doi",
+   "cau": "Có rà soát mã cho bản 2.",
+   "commit": [
+    "af31b7e"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "so_do",
+   "cau": "Chạy lại thêm một lượt mỗi model và cập nhật bảng.",
+   "commit": [
+    "24ab3a4"
+   ]
+  },
+  {
+   "khu": [
+    "S04"
+   ],
+   "loai": "moi",
+   "cau": "Bài tập: chốt 40 câu hỏi cho bộ chỉnh và bộ giữ riêng trước khi chạy.",
+   "commit": [
+    "4edaef4"
+   ]
+  },
+  {
+   "khu": [
+    "S04"
+   ],
+   "loai": "doi",
+   "cau": "Chốt mô tả v3 trước khi chạy bộ giữ riêng.",
+   "commit": [
+    "64b3fb9"
+   ]
+  },
+  {
+   "khu": [
+    "S04"
+   ],
+   "loai": "doi",
+   "cau": "Chốt mô tả v4, có thêm 'Dùng khi', trước khi đo lại.",
+   "commit": [
+    "f343686"
+   ]
+  },
+  {
+   "khu": [
+    "skill dong-goi-dang"
+   ],
+   "loai": "sua_loi",
+   "cau": "Sửa skill dong-goi-dang.",
+   "commit": [
+    "f343686"
+   ]
+  },
+  {
+   "khu": [
+    "S04"
+   ],
+   "loai": "so_do",
+   "cau": "Kết quả mô tả v4.",
+   "commit": [
+    "49b5473"
+   ]
+  },
+  {
+   "khu": [
+    "S01"
+   ],
+   "loai": "sua_loi",
+   "cau": "Đính chính S01.",
+   "commit": [
+    "49b5473"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "moi",
+   "cau": "Bổ sung S03.",
+   "commit": [
+    "49b5473"
+   ]
+  }
+ ],
+ "bo_qua": [],
+ "tho": [],
+ "ket": "ai",
+ "ly_do": "",
+ "doan": 2,
+ "doan_hong": 0,
+ "chan": [],
+ "khong_dua": [],
+ "phien": [
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 9518,
+   "usd": 0.00304266,
+   "giay": 23.8
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 4944,
+   "usd": 0.00128124,
+   "giay": 7.6
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 11477,
+   "usd": 0.0040249100000000005,
+   "giay": 31.6
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 6098,
+   "usd": 0.0016986399999999997,
+   "giay": 10.2
+  }
+ ],
+ "giay": 41.8
+}

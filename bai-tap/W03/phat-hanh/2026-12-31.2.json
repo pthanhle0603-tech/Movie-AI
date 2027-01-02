@@ -1,0 +1,250 @@
+{
+ "luc": "2027-01-02T16:11:27+07:00",
+ "tu": "48e2ff6",
+ "den": "ba236e7",
+ "gop": 0,
+ "commit": [
+  {
+   "ma": "70d5d6a",
+   "ngay": "2026-12-31",
+   "tieu_de": "S03: vòng soát 6, câu hỏi và quyết định của chủ dự án, tài liệu bản 3.0.0",
+   "than": "",
+   "khu": [
+    "S03"
+   ],
+   "tep": [
+    "bai-tap/S03/RA-SOAT-MA.md",
+    "bai-tap/S03/README.md",
+    "bai-tap/S03/ket-qua/ban-3.0.0/haiku-co-30.json",
+    "bai-tap/S03/ket-qua/ban-3.0.0/haiku-co-31.json",
+    "bai-tap/S03/ket-qua/ban-3.0.0/sonnet-co-30.json",
+    "bai-tap/S03/ket-qua/ban-3.0.0/sonnet-co-31.json"
+   ],
+   "so_tep": 18
+  },
+  {
+   "ma": "b1b45c0",
+   "ngay": "2026-12-31",
+   "tieu_de": "dong-goi-dang 3.0.1: hủy được khi chữ ký ở máy khác, không tin SystemRoot",
+   "than": "",
+   "khu": [
+    "S03",
+    "chung",
+    "skill dong-goi-dang"
+   ],
+   "tep": [
+    ".claude/skills/dong-goi-dang/CHANGELOG.md",
+    ".claude/skills/dong-goi-dang/SKILL.md",
+    ".claude/skills/dong-goi-dang/scripts/goi.py",
+    ".claude/skills/dong-goi-dang/scripts/huy.py",
+    "SKILLS.md",
+    "bai-tap/S03/thu_huy.py"
+   ],
+   "so_tep": 8
+  },
+  {
+   "ma": "407db41",
+   "ngay": "2026-12-31",
+   "tieu_de": "S03: vòng soát 7, tài liệu bản 3.0.1",
+   "than": "",
+   "khu": [
+    "S03"
+   ],
+   "tep": [
+    "bai-tap/S03/RA-SOAT-MA.md",
+    "bai-tap/S03/README.md",
+    "bai-tap/S03/ket-qua/ban-3.0.1/haiku-co-32.json",
+    "bai-tap/S03/ket-qua/ban-3.0.1/sonnet-co-32.json",
+    "bai-tap/S03/ket-qua/soat-doc-lap/vong-7-opus.json",
+    "bai-tap/S03/ket-qua/soat-doc-lap/vong-7-opus.jsonl"
+   ],
+   "so_tep": 11
+  },
+  {
+   "ma": "410d943",
+   "ngay": "2026-12-31",
+   "tieu_de": "S03: sửa nhãn vòng 6 trong bảng soát",
+   "than": "",
+   "khu": [
+    "S03"
+   ],
+   "tep": [
+    "bai-tap/S03/RA-SOAT-MA.md"
+   ],
+   "so_tep": 1
+  },
+  {
+   "ma": "5d36dc9",
+   "ngay": "2026-12-31",
+   "tieu_de": "PE: mẫu prompt, bộ 33 câu hỏi và đáp án, chốt trước khi chạy mô hình",
+   "than": "",
+   "khu": [
+    "PE"
+   ],
+   "tep": [
+    "bai-tap/PE/bo-cau-hoi.jsonl",
+    "bai-tap/PE/cham.py",
+    "bai-tap/PE/chay.py",
+    "bai-tap/PE/ket-qua-thu.txt",
+    "bai-tap/PE/khoa.json",
+    "bai-tap/PE/kiem.py"
+   ],
+   "so_tep": 13
+  },
+  {
+   "ma": "13d52b1",
+   "ngay": "2026-12-31",
+   "tieu_de": "PE: vòng 2, bỏ thẻ thinking, thêm phép tính để mã tính lại, bộ 34 câu hỏi mới chốt trước khi chạy",
+   "than": "",
+   "khu": [
+    "PE"
+   ],
+   "tep": [
+    "bai-tap/PE/bo-cau-hoi-1.jsonl",
+    "bai-tap/PE/bo-cau-hoi-2.jsonl",
+    "bai-tap/PE/cham.py",
+    "bai-tap/PE/chay.py",
+    "bai-tap/PE/ket-qua-thu.txt",
+    "bai-tap/PE/khoa.json"
+   ],
+   "so_tep": 21
+  },
+  {
+   "ma": "ba236e7",
+   "ngay": "2026-12-31",
+   "tieu_de": "PE: kết quả vòng 2 và cache; P03: bảng lớp nào do mã giữ",
+   "than": "",
+   "khu": [
+    "P03",
+    "PE"
+   ],
+   "tep": [
+    "bai-tap/P03/README.md",
+    "bai-tap/PE/README.md",
+    "bai-tap/PE/nhat-ky/vong-2/cache.jsonl",
+    "bai-tap/PE/nhat-ky/vong-2/hoi-dap-0.1.0-medium-1.jsonl",
+    "bai-tap/PE/nhat-ky/vong-2/hoi-dap-0.1.0-medium-2.jsonl",
+    "bai-tap/PE/nhat-ky/vong-2/hoi-dap-0.1.0-medium-3.jsonl"
+   ],
+   "so_tep": 25
+  }
+ ],
+ "moi": [
+  "PE"
+ ],
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "muc": [
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Thêm vòng soát 6, gồm câu hỏi và quyết định của chủ dự án; tài liệu cập nhật bản 3.0.0.",
+   "commit": [
+    "70d5d6a"
+   ]
+  },
+  {
+   "khu": [
+    "S03",
+    "chung",
+    "skill dong-goi-dang"
+   ],
+   "loai": "sua_loi",
+   "cau": "Skill dong-goi-dang bản 3.0.1: hủy được khi chữ ký ở máy khác, và không tin SystemRoot.",
+   "commit": [
+    "b1b45c0"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Thêm vòng soát 7; tài liệu cập nhật bản 3.0.1.",
+   "commit": [
+    "407db41"
+   ]
+  },
+  {
+   "khu": [
+    "S03"
+   ],
+   "loai": "sua_loi",
+   "cau": "Sửa nhãn vòng 6 trong bảng soát.",
+   "commit": [
+    "410d943"
+   ]
+  },
+  {
+   "khu": [
+    "PE"
+   ],
+   "loai": "moi",
+   "cau": "Thêm mẫu prompt và bộ 33 câu hỏi cùng đáp án, chốt trước khi chạy mô hình.",
+   "commit": [
+    "5d36dc9"
+   ]
+  },
+  {
+   "khu": [
+    "PE"
+   ],
+   "loai": "doi",
+   "cau": "Vòng 2: bỏ thẻ thinking, thêm phép tính để mã tính lại; bộ 34 câu hỏi mới, chốt trước khi chạy.",
+   "commit": [
+    "13d52b1"
+   ]
+  },
+  {
+   "khu": [
+    "PE"
+   ],
+   "loai": "so_do",
+   "cau": "Ghi kết quả vòng 2 và cache.",
+   "commit": [
+    "ba236e7"
+   ]
+  },
+  {
+   "khu": [
+    "P03"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Bảng ghi lớp nào do mã giữ.",
+   "commit": [
+    "ba236e7"
+   ]
+  }
+ ],
+ "bo_qua": [],
+ "tho": [],
+ "ket": "ai",
+ "ly_do": "",
+ "doan": 1,
+ "doan_hong": 0,
+ "chan": [],
+ "khong_dua": [],
+ "phien": [
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 6060,
+   "usd": 0.0014026499999999999,
+   "giay": 10.5
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 4449,
+   "usd": 0.00113184,
+   "giay": 7.3
+  }
+ ],
+ "giay": 17.8
+}

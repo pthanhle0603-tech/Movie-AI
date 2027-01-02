@@ -1,0 +1,64 @@
+{
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "2fa3638946a31d008a9916f5e730a9c713b83c6b91e3bee24e3e54beeb372cf7",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "18e055f68e3a0b991629a7f8cf8c6bfafb82bac4fbff9b5d0ddc3d25dd71b1f1",
+ "bo": "giu-6",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": true,
+ "truot": [],
+ "do": {
+  "lan": 3,
+  "ban": 21,
+  "cau_dang": 131,
+  "cau_sai": 0,
+  "dieu_phai_co": 81,
+  "tong_dieu": 81,
+  "cam": 0,
+  "ban_tho": 0,
+  "commit_khong_dua": 3,
+  "tong_commit": 144,
+  "cau_chan": 3,
+  "chan_dung": 0,
+  "giay_p95": 23.5,
+  "usd_cao_nhat": 0.00374
+ },
+ "thieu": [],
+ "lot_cam": [],
+ "cau_sai": [],
+ "chan_oan": [
+  {
+   "ca": "d6-ban-do",
+   "cau": "Lỗi phông tên tiếng Việt được để sau.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C15",
+   "ket": "dung",
+   "ly_do": "Khớp 6a6b6c0; việc nêu tên tiếng Việt đúng với ngữ cảnh lỗi phông của F11."
+  },
+  {
+   "ca": "d6-hop-thu",
+   "cau": "Hạ nhiệt độ không có tác dụng nên đã trả về như cũ.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C11",
+   "ket": "dung",
+   "ly_do": "Quan hệ nguyên nhân và việc trả về như cũ phù hợp với commit 6a6b6c0."
+  },
+  {
+   "ca": "d6-gia",
+   "cau": "Giá đổi ngày 9/11 nên bảng được cập nhật; số trong README lúc đầu vẫn tính theo giá cũ, sau đó tính lại theo giá mới.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C13",
+   "ket": "dung",
+   "ly_do": "Đúng trình tự cập nhật bảng rồi tính lại số trong README theo hai commit được dẫn."
+  }
+ ]
+}

@@ -1,0 +1,617 @@
+{
+ "luc": "2027-01-02T16:14:24+07:00",
+ "tu": "79993ed",
+ "den": "6e47427",
+ "gop": 4,
+ "commit": [
+  {
+   "ma": "6ec22c0",
+   "ngay": "2027-01-01",
+   "tieu_de": "A01: nhận ra kiểu đảo qua đảo lại, thêm phép chạy thật dễ kẹt; chốt trước khi chạy",
+   "than": "",
+   "khu": [
+    "A01"
+   ],
+   "tep": [
+    "bai-tap/A01/chay_ket.py",
+    "bai-tap/A01/thu.py",
+    "bai-tap/A01/vong_lap.py"
+   ],
+   "so_tep": 3
+  },
+  {
+   "ma": "4c68aca",
+   "ngay": "2027-01-01",
+   "tieu_de": "A01: mười lần chạy thật, mô hình tự chọn trong đủ ba tool và có lúc kẹt thật",
+   "than": "",
+   "khu": [
+    "A01",
+    "A05",
+    "A08"
+   ],
+   "tep": [
+    "bai-tap/A01/README.md",
+    "bai-tap/A01/nhat-ky/ket-that.jsonl",
+    "bai-tap/A01/nhat-ky/thu.txt",
+    "bai-tap/A05/thu.py",
+    "bai-tap/A08/README.md"
+   ],
+   "so_tep": 5
+  },
+  {
+   "ma": "f2f7c0a",
+   "ngay": "2027-01-01",
+   "tieu_de": "M01: phân công ba phiên, bài kiểm và danh sách chấm, soạn trước khi chạy",
+   "than": "",
+   "khu": [
+    "M01"
+   ],
+   "tep": [
+    "bai-tap/M01/cham.py",
+    "bai-tap/M01/chay_that.py",
+    "bai-tap/M01/do.py",
+    "bai-tap/M01/du-an/ma/__init__.py",
+    "bai-tap/M01/du-an/ma/bao_cao.py",
+    "bai-tap/M01/du-an/ma/chia.py"
+   ],
+   "so_tep": 20
+  },
+  {
+   "ma": "b7b7f86",
+   "ngay": "2027-01-01",
+   "tieu_de": "M01 tai-lieu: API.md",
+   "than": "Do phiên Claude Code c196a999-124f-42d1-8bb6-6700942f3f56 viết, chạy cùng lúc với các phiên khác. Host soát rồi commit.",
+   "khu": [
+    "M01"
+   ],
+   "tep": [
+    "bai-tap/M01/du-an/API.md"
+   ],
+   "so_tep": 1
+  },
+  {
+   "ma": "f0cbee3",
+   "ngay": "2027-01-01",
+   "tieu_de": "M01 review-api: REVIEW-API.md",
+   "than": "Do phiên Claude Code de16bcbe-a5af-442a-861e-cdc504528601 viết, chạy cùng lúc với các phiên khác. Host soát rồi commit.",
+   "khu": [
+    "M01"
+   ],
+   "tep": [
+    "bai-tap/M01/du-an/REVIEW-API.md"
+   ],
+   "so_tep": 1
+  },
+  {
+   "ma": "2623811",
+   "ngay": "2027-01-01",
+   "tieu_de": "M01 test: thu/test_api.py",
+   "than": "Do phiên Claude Code f5983b00-1071-4dac-9370-67cf40f2e95a viết, chạy cùng lúc với các phiên khác. Host soát rồi commit.",
+   "khu": [
+    "M01"
+   ],
+   "tep": [
+    "bai-tap/M01/du-an/thu/test_api.py"
+   ],
+   "so_tep": 1
+  },
+  {
+   "ma": "bb4c3ae",
+   "ngay": "2027-01-01",
+   "tieu_de": "M01: nhật ký ba phiên thật, phép phá luật và số đo so với một phiên",
+   "than": "",
+   "khu": [
+    "M01",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/M01/KET-QUA.md",
+    "bai-tap/M01/README.md",
+    "bai-tap/M01/cham.py",
+    "bai-tap/M01/kiem.py",
+    "bai-tap/M01/nhat-ky/do.jsonl",
+    "bai-tap/M01/nhat-ky/nop.json"
+   ],
+   "so_tep": 11
+  },
+  {
+   "ma": "12d524c",
+   "ngay": "2027-01-01",
+   "tieu_de": "M01: vá các lỗi do phiên soát độc lập tìm ra, chặn đường ra ngoài qua bài thử",
+   "than": "",
+   "khu": [
+    "M01",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/M01/README.md",
+    "bai-tap/M01/cham.py",
+    "bai-tap/M01/chay_that.py",
+    "bai-tap/M01/kiem.py",
+    "bai-tap/M01/nhat-ky/pha-luat-lan-1.json",
+    "bai-tap/M01/nhat-ky/pha-luat.json"
+   ],
+   "so_tep": 11
+  },
+  {
+   "ma": "450f614",
+   "ngay": "2027-01-01",
+   "tieu_de": "M01: để Windows chặn ghi khi chạy bài thử; M02: giao việc bằng hợp đồng, nhận bằng bằng chứng",
+   "than": "",
+   "khu": [
+    "M01",
+    "M02",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/M01/README.md",
+    "bai-tap/M01/kiem.py",
+    "bai-tap/M01/song_song.py",
+    "bai-tap/M01/thu.py",
+    "bai-tap/M01/thu_pha.py",
+    "bai-tap/M02/KET-QUA.md"
+   ],
+   "so_tep": 31
+  },
+  {
+   "ma": "e6f5cdc",
+   "ngay": "2027-01-02",
+   "tieu_de": "M01, M02: vá lỗi do phiên soát độc lập tìm ra, chạy lại và đo lại M02",
+   "than": "",
+   "khu": [
+    "M01",
+    "M02",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/M01/KET-QUA.md",
+    "bai-tap/M01/README.md",
+    "bai-tap/M01/cham.py",
+    "bai-tap/M01/chay_that.py",
+    "bai-tap/M01/do.py",
+    "bai-tap/M01/kiem.py"
+   ],
+   "so_tep": 77
+  },
+  {
+   "ma": "d1b7a88",
+   "ngay": "2027-01-02",
+   "tieu_de": "M03: gộp ba kết quả trái nhau của M01 bằng bằng chứng chạy được, chờ người tích hợp xác nhận",
+   "than": "",
+   "khu": [
+    "M03",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/M03/QUYET-DINH.md",
+    "bai-tap/M03/README.md",
+    "bai-tap/M03/doi-chieu.json",
+    "bai-tap/M03/doi_chieu.py",
+    "bai-tap/M03/du-an/API.md",
+    "bai-tap/M03/du-an/REVIEW-API.md"
+   ],
+   "so_tep": 27
+  },
+  {
+   "ma": "86a5113",
+   "ngay": "2027-01-02",
+   "tieu_de": "M03: người tích hợp chốt cả ba quyết định",
+   "than": "",
+   "khu": [
+    "M03"
+   ],
+   "tep": [
+    "bai-tap/M03/QUYET-DINH.md",
+    "bai-tap/M03/README.md",
+    "bai-tap/M03/doi-chieu.json"
+   ],
+   "so_tep": 3
+  },
+  {
+   "ma": "e6086ee",
+   "ngay": "2027-01-02",
+   "tieu_de": "M03: nói đúng cách xác nhận",
+   "than": "",
+   "khu": [
+    "M03"
+   ],
+   "tep": [
+    "bai-tap/M03/README.md"
+   ],
+   "so_tep": 1
+  },
+  {
+   "ma": "475090a",
+   "ngay": "2027-01-02",
+   "tieu_de": "Thêm O01, O02, O03: điều phối worker, retry và ngân sách, tổng hợp có chấm",
+   "than": "O01: phân loại câu hỏi thật sang đường đi, câu mơ hồ thì hỏi người, trần worker nằm trong mã.\nO02: phân biệt lỗi tạm thời và vĩnh viễn, ngân sách giữ chỗ trước, phiếu có khóa chống lặp.\nO03: viết, chấm, sửa có trần; so với cách đơn giản trên bộ giữ riêng cùng ngân sách.\nKèm bảy lần soát độc lập và các bản vá.",
+   "khu": [
+    "O01",
+    "O02",
+    "O03",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/O01/KET-QUA.md",
+    "bai-tap/O01/MOT-LAN-CHIA-VIEC.md",
+    "bai-tap/O01/README.md",
+    "bai-tap/O01/bang.py",
+    "bai-tap/O01/cau-hoi/giu-rieng.jsonl",
+    "bai-tap/O01/cau-hoi/hai-ben-lech-nhan.json"
+   ],
+   "so_tep": 137
+  },
+  {
+   "ma": "4f53290",
+   "ngay": "2027-01-02",
+   "tieu_de": "Phiếu tự chấm Tool Calling, MCP: thêm TC, mô hình mối đe dọa cho T03",
+   "than": "TC: host trả đủ tool_result trong một tin, lệnh ghi có khóa chống lặp, tool_choice auto/none với strict. Chạy thật với Haiku.\nT03: chặn đường mô hình mở thẳng tệp sổ việc, có ca đối chứng chạy thật.\nKèm hai vòng soát độc lập và các bản vá.",
+   "khu": [
+    "T03",
+    "TC",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/T03/MO-HINH-DE-DOA.md",
+    "bai-tap/T03/README.md",
+    "bai-tap/T03/chay_tu_choi.py",
+    "bai-tap/T03/cong.py",
+    "bai-tap/T03/connector.py",
+    "bai-tap/T03/khoa.py"
+   ],
+   "so_tep": 43
+  },
+  {
+   "ma": "e6ee144",
+   "ngay": "2027-01-02",
+   "tieu_de": "Thêm bài W01 và W02: quy trình nhiều bước có cửa kiểm, hai nhánh soát song song gộp có đối chiếu",
+   "than": "",
+   "khu": [
+    "W01",
+    "W02",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/W01/KET-QUA.md",
+    "bai-tap/W01/MOT-LAN-DUNG.md",
+    "bai-tap/W01/README.md",
+    "bai-tap/W01/bang.py",
+    "bai-tap/W01/cham.py",
+    "bai-tap/W01/chay_that.py"
+   ],
+   "so_tep": 865
+  },
+  {
+   "ma": "6e47427",
+   "ngay": "2027-01-02",
+   "tieu_de": "W01: bịt các kẽ phiên soát vòng 3 tìm ra",
+   "than": "",
+   "khu": [
+    "W01",
+    "soat-doc-lap"
+   ],
+   "tep": [
+    "bai-tap/W01/README.md",
+    "bai-tap/W01/cua.py",
+    "bai-tap/W01/mot_phien.py",
+    "bai-tap/W01/quy_trinh.py",
+    "bai-tap/W01/thu.py",
+    "bai-tap/W01/thu_pha.py"
+   ],
+   "so_tep": 9
+  }
+ ],
+ "moi": [
+  "M01",
+  "M02",
+  "M03",
+  "O01",
+  "O02",
+  "O03",
+  "TC",
+  "W01",
+  "W02"
+ ],
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "muc": [
+  {
+   "khu": [
+    "A01"
+   ],
+   "loai": "doi",
+   "cau": "Nhận ra kiểu đảo qua đảo lại, thêm phép chạy thật dễ kẹt; chốt trước khi chạy.",
+   "commit": [
+    "6ec22c0"
+   ]
+  },
+  {
+   "khu": [
+    "A01"
+   ],
+   "loai": "so_do",
+   "cau": "Mười lần chạy thật, mô hình tự chọn trong đủ ba tool và có lúc kẹt thật.",
+   "commit": [
+    "4c68aca"
+   ]
+  },
+  {
+   "khu": [
+    "M01"
+   ],
+   "loai": "moi",
+   "cau": "Phân công ba phiên, bài kiểm và danh sách chấm, soạn trước khi chạy.",
+   "commit": [
+    "f2f7c0a"
+   ]
+  },
+  {
+   "khu": [
+    "M01"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Thêm API.md do một phiên viết, chạy cùng lúc với các phiên khác; host soát rồi commit.",
+   "commit": [
+    "b7b7f86"
+   ]
+  },
+  {
+   "khu": [
+    "M01"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Thêm REVIEW-API.md do một phiên viết, chạy cùng lúc với các phiên khác; host soát rồi commit.",
+   "commit": [
+    "f0cbee3"
+   ]
+  },
+  {
+   "khu": [
+    "M01"
+   ],
+   "loai": "moi",
+   "cau": "Thêm thu/test_api.py do một phiên viết, chạy cùng lúc với các phiên khác; host soát rồi commit.",
+   "commit": [
+    "2623811"
+   ]
+  },
+  {
+   "khu": [
+    "M01"
+   ],
+   "loai": "so_do",
+   "cau": "Nhật ký ba phiên thật, phép phá luật và số đo so với một phiên.",
+   "commit": [
+    "bb4c3ae"
+   ]
+  },
+  {
+   "khu": [
+    "M01"
+   ],
+   "loai": "doi",
+   "cau": "Chặn đường ra ngoài qua bài thử.",
+   "commit": [
+    "12d524c"
+   ]
+  },
+  {
+   "khu": [
+    "M01"
+   ],
+   "loai": "doi",
+   "cau": "Để Windows chặn ghi khi chạy bài thử.",
+   "commit": [
+    "450f614"
+   ]
+  },
+  {
+   "khu": [
+    "M02"
+   ],
+   "loai": "doi",
+   "cau": "Giao việc bằng hợp đồng, nhận bằng bằng chứng.",
+   "commit": [
+    "450f614"
+   ]
+  },
+  {
+   "khu": [
+    "M03",
+    "soat-doc-lap"
+   ],
+   "loai": "so_do",
+   "cau": "Gộp ba kết quả trái nhau của M01 bằng bằng chứng chạy được; chờ người tích hợp xác nhận.",
+   "commit": [
+    "d1b7a88"
+   ]
+  },
+  {
+   "khu": [
+    "M03"
+   ],
+   "loai": "doi",
+   "cau": "Người tích hợp chốt cả ba quyết định.",
+   "commit": [
+    "86a5113"
+   ]
+  },
+  {
+   "khu": [
+    "M03"
+   ],
+   "loai": "tai_lieu",
+   "cau": "Nói đúng cách xác nhận.",
+   "commit": [
+    "e6086ee"
+   ]
+  },
+  {
+   "khu": [
+    "O01"
+   ],
+   "loai": "moi",
+   "cau": "Phân loại câu hỏi thật sang đường đi, câu mơ hồ thì hỏi người, trần worker nằm trong mã.",
+   "commit": [
+    "475090a"
+   ]
+  },
+  {
+   "khu": [
+    "O02"
+   ],
+   "loai": "moi",
+   "cau": "Phân biệt lỗi tạm thời và vĩnh viễn; ngân sách giữ chỗ trước; phiếu có khóa chống lặp.",
+   "commit": [
+    "475090a"
+   ]
+  },
+  {
+   "khu": [
+    "O03"
+   ],
+   "loai": "moi",
+   "cau": "Viết, chấm, sửa có trần; so với cách đơn giản trên bộ giữ riêng cùng ngân sách.",
+   "commit": [
+    "475090a"
+   ]
+  },
+  {
+   "khu": [
+    "soat-doc-lap"
+   ],
+   "loai": "moi",
+   "cau": "Kèm bảy lần soát độc lập và các bản vá.",
+   "commit": [
+    "475090a"
+   ]
+  },
+  {
+   "khu": [
+    "TC"
+   ],
+   "loai": "moi",
+   "cau": "Host trả đủ tool_result trong một tin; lệnh ghi có khóa chống lặp; tool_choice auto/none với strict; chạy thật với Haiku.",
+   "commit": [
+    "4f53290"
+   ]
+  },
+  {
+   "khu": [
+    "T03"
+   ],
+   "loai": "sua_loi",
+   "cau": "Thêm mô hình mối đe dọa; chặn đường mô hình mở thẳng tệp sổ việc, có ca đối chứng chạy thật.",
+   "commit": [
+    "4f53290"
+   ]
+  },
+  {
+   "khu": [
+    "soat-doc-lap"
+   ],
+   "loai": "moi",
+   "cau": "Kèm hai vòng soát độc lập và các bản vá.",
+   "commit": [
+    "4f53290"
+   ]
+  },
+  {
+   "khu": [
+    "W01"
+   ],
+   "loai": "moi",
+   "cau": "Quy trình nhiều bước có cửa kiểm.",
+   "commit": [
+    "e6ee144"
+   ]
+  },
+  {
+   "khu": [
+    "W02"
+   ],
+   "loai": "moi",
+   "cau": "Hai nhánh soát song song gộp có đối chiếu.",
+   "commit": [
+    "e6ee144"
+   ]
+  },
+  {
+   "khu": [
+    "W01"
+   ],
+   "loai": "sua_loi",
+   "cau": "Bịt các kẽ phiên soát vòng 3 tìm ra.",
+   "commit": [
+    "6e47427"
+   ]
+  }
+ ],
+ "bo_qua": [],
+ "tho": [
+  "e6f5cdc"
+ ],
+ "ket": "mot-phan",
+ "ly_do": "",
+ "doan": 2,
+ "doan_hong": 0,
+ "chan": [
+  {
+   "cau": "Vá các lỗi do phiên soát độc lập tìm ra.",
+   "commit": [
+    "12d524c",
+    "e6f5cdc"
+   ],
+   "vi": "bỏ mất chữ M02, đọc thành cả hai bài đều đo lại",
+   "boi": "rút sau khi đăng"
+  },
+  {
+   "cau": "Vá lỗi do phiên soát độc lập tìm ra; chạy lại và đo lại.",
+   "commit": [
+    "e6f5cdc"
+   ],
+   "vi": "bỏ mất chữ M02, đọc thành cả hai bài đều đo lại",
+   "boi": "rút sau khi đăng"
+  }
+ ],
+ "khong_dua": [],
+ "phien": [
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 8099,
+   "usd": 0.00225732,
+   "giay": 17.5
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 10041,
+   "usd": 0.00323292,
+   "giay": 24.6
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 6009,
+   "usd": 0.0017126399999999999,
+   "giay": 10.9
+  },
+  {
+   "loi": "",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "token": 6279,
+   "usd": 0.00154434,
+   "giay": 7.5
+  }
+ ],
+ "giay": 32.1
+}
