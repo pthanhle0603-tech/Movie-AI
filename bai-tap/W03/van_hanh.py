@@ -23,8 +23,10 @@ def dat_chua(ban, goc):
     p = goc / "danh-gia" / f"{ban}.json"
     if not p.exists(): return f"phiên bản {ban} chưa được đánh giá"
     k = G.doc(p)
+    if k["dat"] is not True: return f"phiên bản {ban} không đạt bộ đánh giá: {'; '.join(k['truot'])}"
     if k["bam"] != G.nap(ban, goc)["bam"] or k["model"] != G.nap(ban, goc)["model"]: return f"kết quả đánh giá của {ban} không khớp với tệp đang có"
-    return "" if k["dat"] is True else f"phiên bản {ban} không đạt bộ đánh giá: {'; '.join(k['truot'])}"
+    if k.get("bam_ma") != G.bam_ma(G.nap(ban, goc)): return f"cấu hình hay mã viết câu đã đổi từ lần đánh giá {ban}, phải đánh giá lại"
+    return ""
 
 
 def chay(lenh, *ts, goc=O):

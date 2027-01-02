@@ -5,7 +5,7 @@ Ghi phat-hanh/<tên>.json, <tên>.md, mục lục phat-hanh/README.md và một 
 
 git -> che bí mật -> mô hình viết -> cửa kiểm bằng mã -> phiên khác đối chiếu -> in ra
 Câu nào không qua thì thay bằng nguyên lời commit. Mô hình tắt, hỏng hay quá hạn thì cả bản dùng nguyên lời commit: lúc nào cũng có ghi chú."""
-import datetime, hashlib, json, re, sys, time
+import concurrent.futures as cf, datetime, hashlib, inspect, json, re, sys, time
 from pathlib import Path
 import cua as C, thu_thap as T
 from mo_hinh import ban_cli, goi as goi_that
@@ -14,7 +14,7 @@ CHU = {"type": "string"}; DS = lambda x: {"type": "array", "items": x}
 def K(**p): return {"type": "object", "additionalProperties": False, "required": list(p), "properties": p}
 LOAI = {"moi": "Mới", "sua_loi": "Sửa lỗi", "doi": "Thay đổi", "so_do": "Kết quả đo", "tai_lieu": "Tài liệu"}
 KHUON_VIET = K(muc=DS(K(khu=DS(CHU), loai={"enum": list(LOAI)}, cau=CHU, commit=DS(CHU))), bo_qua=DS(K(commit=CHU, ly_do=CHU)))
-KHUON_SO = K(ket_qua=DS(K(ma=CHU, ket={"enum": ["dung", "qua_loi", "khong_co"]}, ly_do=CHU)))
+KHUON_SO = K(ket_qua=DS(K(ma=CHU, ly_do=CHU, ket={"enum": ["dung", "qua_loi", "khong_co"]})))      # lý do đứng trước: bắt chọn trước thì có lúc nó lập luận là đúng mà ô chọn lại ghi sai
 doc = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
 def ghi(p, c): Path(p).parent.mkdir(parents=True, exist_ok=True); Path(p).write_text(c, encoding="utf-8", newline="\n")
 bam = lambda p: hashlib.sha256(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
@@ -38,31 +38,41 @@ def cong_tac(goc=O):
     return o[0][1]["phien_ban"], tat[0] if tat else ""
 
 
+def lam_doan(ds, hoi, ch):
+    """Một đoạn commit: viết, kiểm bằng mã, đối chiếu. -> (mục được đăng, lược bớt, câu bị chặn, lý do hỏng cả đoạn)"""
+    theo = {c["ma"]: c for c in ds}; nhan = {x: f"C{i}" for i, x in enumerate(theo, 1)}; nguoc = {b: a for a, b in nhan.items()}; chan = []; xet = []      # mô hình chép sai mã commit, nên chỉ cho nó thấy nhãn ngắn
+    n, loi = hoi(ch["viet"], "<commit>\n" + C.rao("\n".join(f"{nhan[c['ma']]} | phần: {', '.join(c['khu'])}" + (f" | {c['so_tep']} tệp, ví dụ: {', '.join(c['tep'][:4])}" if ch["xem_ten_tep"] else "") + f"\n  {c['tieu_de']}" + "".join(f"\n  {d}" for d in c["than"].splitlines()) for c in ds)) + "\n</commit>", KHUON_VIET, ch["muc"])
+    if n is None: return [], {}, [], loi
+    for m in n["muc"]:
+        m["cau"] = m["cau"].replace("[đã che]", "(đã che)"); m["commit"] = list(dict.fromkeys(nguoc.get(x.strip(), x[:20]) for x in m["commit"])); m["khu"] = C.khu_that(m, theo); v = C.kiem_muc(m, theo); (chan.append({"cau": m["cau"], "commit": m["commit"], "vi": v, "boi": "mã"}) if v else xet.append(m))
+    qua = {nguoc[x["commit"].strip()]: x["ly_do"] for x in n["bo_qua"] if x["commit"].strip() in nguoc and not C.kiem_cau(x["ly_do"].ljust(10), ds)}
+    if not xet: return [], qua, chan, ""
+    r, loi = hoi(ch["doi_chieu"], "<muc>\n" + C.rao("\n".join(f"M{i}. Câu: {m['cau']}\n" + "".join(f"  commit {nhan[x]} (chạm tới: {', '.join(theo[x]['khu'])}): {theo[x]['tieu_de']} {theo[x]['than']}\n" for x in m["commit"]) for i, m in enumerate(xet, 1))) + "</muc>", KHUON_SO, ch["muc_doi_chieu"])
+    if r is None: return [], {}, chan, "phiên đối chiếu: " + loi
+    ket = {x["ma"]: x for x in r["ket_qua"]}; giu = []
+    for i, m in enumerate(xet, 1):
+        x = ket.get(f"M{i}") or {"ket": "", "ly_do": "không có kết quả đối chiếu"}; (giu.append(m) if x["ket"] == "dung" else chan.append({"cau": m["cau"], "commit": m["commit"], "vi": x["ly_do"], "boi": "đối chiếu"}))
+    return giu, qua, chan, ""
+
+
 def lam(du, ch, goi=goi_that, tat=""):
-    """Từ dữ liệu commit ra bản ghi chú (dict). Không đọc ghi tệp nào."""
-    theo = {c["ma"]: c for c in du["commit"]}; dau = time.monotonic(); phien = []; chan = []; muc = []; qua = {}; ly = tat or ("" if theo else "không có commit nào")
+    """Từ dữ liệu commit ra bản ghi chú (dict). Không đọc ghi tệp nào. Nhiều commit thì chia đoạn, làm song song: thời gian không tăng theo số commit."""
+    cm = du["commit"]; dau = time.monotonic(); phien = []; n = ch["commit_moi_doan"]; doan = [cm[i:i + n] for i in range(0, len(cm), n)]
     def hoi(he, tin, khuon, muc_nghi):
         con = ch["giay_toi_da"] - (time.monotonic() - dau)
         r = goi(he, tin, khuon, ch["model"], muc_nghi, min(ch["giay_moi_phien"], con), ch["usd_moi_phien"]) if con > 5 else {"nop": None, "loi": "hết giờ cho cả bản"}
-        phien.append({x: r.get(x) for x in ("loi", "model", "token", "usd", "giay")}); return r["nop"]
-    if not ly and len(theo) > ch["commit_toi_da"]: ly = f"{len(theo)} commit, quá trần {ch['commit_toi_da']} của một bản"
+        phien.append({x: r.get(x) for x in ("loi", "model", "token", "usd", "giay")}); return r["nop"], r["loi"]
+    ly = tat or ("" if cm else "không có commit nào") or (f"{len(cm)} commit, quá trần {ch['commit_toi_da']} của một bản" if len(cm) > ch["commit_toi_da"] else ""); kq = []
     if not ly:
-        n = hoi(ch["viet"], "<commit>\n" + C.rao( "\n".join(f"{c['ma']} | phần: {', '.join(c['khu'])}" + (f" | {c['so_tep']} tệp, ví dụ: {', '.join(c['tep'][:4])}" if ch["xem_ten_tep"] else "") + f"\n  {c['tieu_de']}" + "".join(f"\n  {d}" for d in c["than"].splitlines()) for c in theo.values())) + "\n</commit>", KHUON_VIET, ch["muc"])
-        if n is None: ly = phien[-1]["loi"]
-        else:
-            xet = []
-            for m in n["muc"]:
-                m["commit"] = list(dict.fromkeys(x[:7] for x in m["commit"])); m["khu"] = C.khu_that(m, theo); v = C.kiem_muc(m, theo); (chan.append({"cau": m["cau"], "commit": m["commit"], "vi": v, "boi": "mã"}) if v else xet.append(m))
-            qua = {x["commit"][:7]: x["ly_do"] for x in n["bo_qua"] if x["commit"][:7] in theo and not C.kiem_cau(x["ly_do"].ljust(10), list(theo.values()))}
-            so = [(f"M{i}", m["cau"], m["commit"]) for i, m in enumerate(xet, 1)]
-            if so:
-                r = hoi(ch["doi_chieu"], "<muc>\n" + C.rao("\n".join(f"{a}. Câu: {b}\n" + "".join(f"  commit {x} (chạm tới: {', '.join(theo[x]['khu'])}): {theo[x]['tieu_de']}" + (f" {theo[x]['than']}" if theo[x]["than"] else "") + "\n" for x in c) for a, b, c in so)) + "</muc>", KHUON_SO, ch["muc_doi_chieu"])
-                if r is None: ly, xet, qua = "phiên đối chiếu: " + phien[-1]["loi"], [], {}
-                else:
-                    ket = {x["ma"]: x for x in r["ket_qua"]}; hong = {a: (ket.get(a) or {"ket": "", "ly_do": "không có kết quả đối chiếu"}) for a, _, _ in so}; hong = {a: x for a, x in hong.items() if x["ket"] != "dung"}
-                    chan += [{"cau": b, "commit": c, "vi": hong[a]["ly_do"], "boi": "đối chiếu"} for a, b, c in so if a in hong]; muc = [m for i, m in enumerate(xet, 1) if f"M{i}" not in hong]
-    co = {x for m in muc for x in m["commit"]}; qua = {x: l for x, l in qua.items() if x not in co}
-    return {**du, "phien_ban": ch["phien_ban"], "model": ch["model"], "muc": muc, "bo_qua": [{"commit": x, "ly_do": l} for x, l in qua.items()], "tho": [x for x in theo if x not in co and x not in qua], "ket": "tho" if ly else "mot-phan" if chan else "ai", "ly_do": ly, "chan": chan, "phien": phien, "giay": round(time.monotonic() - dau, 1)}
+        with cf.ThreadPoolExecutor(ch["song_song"]) as ex: kq = list(ex.map(lambda d: lam_doan(d, hoi, ch), doan))
+    muc = [m for x in kq for m in x[0]]; chan = [c for x in kq for c in x[2]]; hong = [x[3] for x in kq if x[3]]; co = {x for m in muc for x in m["commit"]}; qua = {a: b for x in kq for a, b in x[1].items() if a not in co}; ly = ly or "; ".join(dict.fromkeys(hong))
+    return {**du, "phien_ban": ch["phien_ban"], "model": ch["model"], "muc": muc, "bo_qua": [{"commit": x, "ly_do": l} for x, l in qua.items()], "tho": [c["ma"] for c in cm if c["ma"] not in co and c["ma"] not in qua],
+            "ket": "tho" if ly and len(hong) == len(kq) else "mot-phan" if chan or hong else "ai", "ly_do": ly, "doan": len(kq), "doan_hong": len(hong), "chan": chan, "phien": phien, "giay": round(time.monotonic() - dau, 1)}
+
+
+def bam_ma(ch):
+    """Băm cấu hình và những đoạn mã quyết định câu chữ. Đổi một trong số này thì kết quả đánh giá cũ hết hiệu lực."""
+    return hashlib.sha256("\n".join([*(inspect.getsource(f) for f in (lam_doan, lam, C.nguon, C.kiem_cau, C.khu_that, C.kiem_muc)), *(x.pattern for x in (C.CAM, C.NHAN_QUA, C.CO_LY_DO, T.BI_MAT)), json.dumps([C.MANH, C.SO_CHU, KHUON_VIET, KHUON_SO, ch], sort_keys=True, ensure_ascii=False)]).replace("\r\n", "\n").encode()).hexdigest()
 
 
 def in_ra(k, ten):
@@ -75,7 +85,7 @@ def in_ra(k, ten):
     dong = lambda m: f"- **{phan(m['khu'])}** ({LOAI[m['loai']]}): {C.an(m['cau'])} {lk(m['commit'])}"
     cu = [m for m in k["muc"] if set(m["khu"]) - moi - {"chung"}]; them = [m for m in k["muc"] if m not in cu and set(m["khu"]) & moi]; chung = [m for m in k["muc"] if m not in cu and m not in them]
     for de, ds in (("Phần đã có, nay thay đổi: nên xem lại", cu), ("Phần mới", them), ("Việc chung của kho", chung)): ra += [f"## {de}", "", *map(dong, ds), ""] if ds else []
-    if k["tho"]: ra += ["## Nguyên lời commit", "", *([f"Bản này không có câu nào do mô hình viết. Lý do: {C.an(k['ly_do'])}.", ""] if k["ket"] == "tho" else []), *(f"- {C.an(theo[x]['tieu_de'])} ({phan(theo[x]['khu'])}) {lk([x])}" for x in k["tho"]), ""]
+    if k["tho"]: ra += ["## Nguyên lời commit", "", *([f"{'Bản này không có câu nào do mô hình viết' if k['ket'] == 'tho' else 'Có phần mô hình không viết được'}. Lý do: {C.an(k['ly_do'])}.", ""] if k["ly_do"] else []), *(f"- {C.an(theo[x]['tieu_de'])} ({phan(theo[x]['khu'])}) {lk([x])}" for x in k["tho"]), ""]
     if k["bo_qua"]: ra += ["## Lược bớt", "", *(f"- {phan(theo[x['commit']]['khu'])}: {C.an(x['ly_do'])} {lk([x['commit']])}" for x in k["bo_qua"]), ""]
     return "\n".join(ra + ["---", "", ("Câu chữ do AI viết" if k["muc"] else "Ghi bằng mã") + f", phiên bản {k['phien_ban']}" + (f", model `{k['model']}`" if k["muc"] else "") + f". [Ghi chú sai hay khó hiểu? Góp ý ở đây]({KHO}/issues/new?template=gop-y-ghi-chu.yml&title=%5Bghi-chu%5D+{ten}).", ""])
 
@@ -91,7 +101,7 @@ def dang(ten, k, goc=O):
 
 
 def nhat_ky(ten, k, cli, goc=O):
-    d = {"luc": k["luc"], "ten": ten, "phien_ban": k["phien_ban"], "model": k["model"], "model_chay": sorted({m for p in k["phien"] for m in p["model"] or []}), "cli": cli, "commit": len(k["commit"]), "ket": k["ket"], "ly_do": k["ly_do"], "muc": len(k["muc"]), "chan": len(k["chan"]), "giay": k["giay"], "token": sum(p["token"] or 0 for p in k["phien"]), "usd": round(sum(p["usd"] or 0 for p in k["phien"]), 5), "phien": len(k["phien"])}
+    d = {"luc": k["luc"], "ten": ten, "phien_ban": k["phien_ban"], "model": k["model"], "model_chay": sorted({m for p in k["phien"] for m in p["model"] or []}), "cli": cli, "commit": len(k["commit"]), "ket": k["ket"], "ly_do": k["ly_do"], "doan": k["doan"], "doan_hong": k["doan_hong"], "muc": len(k["muc"]), "chan": len(k["chan"]), "giay": k["giay"], "token": sum(p["token"] or 0 for p in k["phien"]), "usd": round(sum(p["usd"] or 0 for p in k["phien"]), 5), "phien": len(k["phien"])}
     (goc / "nhat-ky").mkdir(exist_ok=True)
     with open(goc / "nhat-ky/chay.jsonl", "a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(d, ensure_ascii=False) + "\n")
     return d

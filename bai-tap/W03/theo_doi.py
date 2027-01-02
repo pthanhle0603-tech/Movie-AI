@@ -14,7 +14,7 @@ def p95(ds): return sorted(ds)[max(0, math.ceil(.95 * len(ds)) - 1)] if ds else 
 def so_slo(chay, slo):
     """Chỉ tính các lần có gọi mô hình: tắt công tắc là việc cố ý, không phải hỏng."""
     ds = [x for x in chay if x["phien"]][-slo["cua_so"]:]; n = len(ds); cau = sum(x["muc"] + x["chan"] for x in ds)
-    do = {"giay_p95": p95([x["giay"] for x in ds]), "usd_moi_ban": max([x["usd"] for x in ds], default=0), "ti_le_tho": sum(x["ket"] == "tho" for x in ds) / n if n else 0, "ti_le_cau_bi_chan": sum(x["chan"] for x in ds) / cau if cau else 0}
+    do = {"giay_p95": p95([x["giay"] for x in ds]), "usd_moi_ban": max([x["usd"] for x in ds], default=0), "ti_le_tho": sum(x["doan_hong"] for x in ds) / max(1, sum(x["doan"] for x in ds)), "ti_le_cau_bi_chan": sum(x["chan"] for x in ds) / cau if cau else 0}
     dong = [f"{t}: {do[t]:.3g}, vượt ngưỡng {slo[t]}" for t in do if do[t] > slo[t]] + [f"bản {x['ten']} chạy bằng {', '.join(x['model_chay'])}, không phải model đã ghim {x['model']}" for x in ds if set(x["model_chay"]) - {x["model"]}]
     return do, n, dong
 
@@ -58,7 +58,7 @@ def bao_cao(goc=O, mang=True):
     if len({x["cli"] for x in chay[-2:]}) > 1: nhac.append(f"Claude Code vừa đổi bản: {chay[-2]['cli']} sang {chay[-1]['cli']}. Chạy lại bộ đánh giá rút gọn theo RUNBOOK")
     g = gop_y() if mang else None
     if g and g["mo"]: nhac.append("góp ý chưa xử lý: " + ", ".join(f"#{x}" for x in g["mo"]))
-    ten = {"giay_p95": ("Thời gian viết một bản, p95", "giây"), "usd_moi_ban": ("Chi phí quy đổi, bản đắt nhất", "USD"), "ti_le_tho": ("Bản phải dùng nguyên lời commit vì hỏng", ""), "ti_le_cau_bi_chan": ("Câu bị chặn", "")}; f = lambda t, x: f"{x:.0%}" if t.startswith("ti_le") else f"{x:.4g} {ten[t][1]}"
+    ten = {"giay_p95": ("Thời gian viết một bản, p95", "giây"), "usd_moi_ban": ("Chi phí quy đổi, bản đắt nhất", "USD"), "ti_le_tho": ("Đoạn mô hình không viết được", ""), "ti_le_cau_bi_chan": ("Câu bị chặn", "")}; f = lambda t, x: f"{x:.0%}" if t.startswith("ti_le") else f"{x:.4g} {ten[t][1]}"
     ra = ["# Tình trạng", "", f"**{'CÓ BÁO ĐỘNG' if dong else 'BÌNH THƯỜNG'}.** Phiên bản {d['phien_ban']}, mô hình đang {'bật' if d['bat'] is True else 'tắt'}. Tính trên {n} lần gọi mô hình gần nhất, tối đa {slo['cua_so']}.", "", "| Chỉ số | Đang là | Ngưỡng | |", "|---|---|---|---|"] + [f"| {ten[t][0]} | {f(t, do[t])} | {f(t, slo[t])} | {'VƯỢT' if do[t] > slo[t] else 'ổn'} |" for t in do]
     ra += ["", "## Báo động", "", *([f"- {C.an(x)}" for x in dong] or ["Không có."]), "", "## Nhắc", "", *([f"- {C.an(x)}" for x in nhac] or ["Không có."]), "", "## Góp ý của người dùng", "", "Không hỏi được GitHub." if g is None else f"Đã nhận {g['tong']}, đang mở {len(g['mo'])}."]
     return "\n".join(ra) + "\n", bool(dong)

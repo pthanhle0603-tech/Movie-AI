@@ -3,6 +3,7 @@ import re
 CAM = re.compile(r"[<>\[\]@\n\r\x00-\x1f\u200b-\u200f\u202a-\u202e\u2066-\u2069]|://|www\.")
 MANH = ("tất cả", "toàn bộ", "hoàn toàn", "triệt để", "tuyệt đối", "đảm bảo", "bảo đảm", "luôn", "không còn", "hoàn hảo", "an toàn", "nhanh hơn", "tốt hơn", "chính xác hơn", "mọi")
 SO_CHU = {"hai": "2", "ba": "3", "bốn": "4", "năm": "5", "sáu": "6", "bảy": "7", "tám": "8", "chín": "9", "mười": "10"}
+NHAN_QUA = re.compile(r"(?<!\w)(?:nên|vì|do đó|nhờ|khiến|bởi)(?!\w)", re.I); CO_LY_DO = re.compile(r"(?<!\w)(?:nên|vì|do|nhờ|khiến|bởi|tại|để|because|since|so|due|which)(?!\w)|因|所以", re.I)
 tu = lambda s: {x.strip(".,/-").lower() for x in re.findall(r"[\w.,/%-]*\d[\w.,/%-]*", s)} | {x.lower() for x in re.findall(r"\w*\d\w*", s)}
 chu = lambda s: set(re.findall(r"\w+", s.lower()))
 
@@ -19,6 +20,7 @@ def kiem_cau(cau, ds):
     if la: return f"số hoặc mã không có trong commit: {', '.join(la[:3])}"
     if dem := [w for w, n in SO_CHU.items() if w in chu(cau) and w not in chu(goc) and n not in tu(goc)]: return f"số đếm không có trong commit: {', '.join(dem)}"
     if manh := [w for w in MANH if re.search(rf"(?<!\w){w}(?!\w)", cau.lower()) and not re.search(rf"(?<!\w){w}(?!\w)", thuong)]: return f"khẳng định mạnh hơn commit: {', '.join(manh)}"
+    if (q := NHAN_QUA.search(cau)) and not CO_LY_DO.search(goc): return f"nối nguyên nhân mà commit không nói: {q[0].lower()}"
     return ""
 
 

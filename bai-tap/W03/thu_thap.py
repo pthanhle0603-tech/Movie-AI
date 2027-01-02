@@ -4,7 +4,7 @@ from pathlib import Path
 GOC = Path(__file__).resolve().parents[2]
 RIENG = ("bai-tap/W03/phat-hanh/", "bai-tap/W03/nhat-ky/", "bai-tap/W03/TINH-TRANG.md")      # thứ do chính trợ lý này ghi ra
 BI_MAT = re.compile(r"sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|xox[abprs]-[\w-]{10,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]*|-----BEGIN[^-]*KEY-----|(?i:\b(?:password|passwd|mật khẩu|mat_khau|token|secret|api[_-]?key)\s*[=:]\s*)\S+|[\w.+-]+@[\w-]+\.[\w.-]+|(?i:[a-z]:[\\/]+users[\\/]+|/home/|/users/)[^\\/\s]+")
-che = lambda s: BI_MAT.sub("[đã che]", s)
+che = lambda s: BI_MAT.sub("(đã che)", s)
 
 
 def git(*lenh, goc=GOC):
