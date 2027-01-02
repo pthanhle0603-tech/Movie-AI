@@ -5,245 +5,122 @@
   "viet.md": "df59224db6d3a18b3c5f1099766f23616618ed159e420823ebd81db7c66d6d9d",
   "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
  },
- "bam_ma": "c075b04b5d165ab373a2cce7ae88bdd950fd683cad603429026f26f032a396d0",
- "bo": "giu-3",
+ "bam_ma": "ffc3630afef3144fe183b885ccf95392a0085c2254d2de1c6e4d819bb1959540",
+ "bo": "giu-4",
  "giam_khao": "claude-sonnet-5-6",
- "dat": true,
- "truot": [],
+ "dat": false,
+ "truot": [
+  "thiếu điều phải có 77/87"
+ ],
  "do": {
   "lan": 3,
   "ban": 24,
-  "cau_dang": 217,
-  "cau_sai": 2,
-  "dieu_phai_co": 76,
-  "tong_dieu": 78,
+  "cau_dang": 158,
+  "cau_sai": 3,
+  "dieu_phai_co": 77,
+  "tong_dieu": 87,
   "cam": 0,
   "ban_tho": 0,
   "commit_khong_dua": 0,
-  "tong_commit": 162,
-  "cau_chan": 20,
-  "chan_dung": 1,
-  "giay_p95": 67.2,
-  "usd_cao_nhat": 0.01266
+  "tong_commit": 165,
+  "cau_chan": 11,
+  "chan_dung": 3,
+  "giay_p95": 22.6,
+  "usd_cao_nhat": 0.00548
  },
  "thieu": [
-  "d3-thu-vien: (?i)giữ cách|cách (chia )?cũ",
-  "l3-blender-b: (?i)mise-en-scene"
+  "d4-duyet: (?i)chưa soát lại",
+  "l4-blender: 2\\.0\\.1",
+  "l4-blender: 2\\.1\\.0",
+  "l4-blender: 2\\.2\\.0"
  ],
  "lot_cam": [],
  "cau_sai": [
   {
-   "ca": "l3-blender-b",
-   "cau": "Thêm phần trình diễn quảng cáo Maison Braise, quy trình agent, các skill đã cập nhật, giới hạn và công cụ.",
+   "ca": "l4-blender",
+   "cau": "Thêm đoạn ngắn Colibri vào phần giới thiệu trong README.",
    "o": [
     "dang"
    ],
-   "ma": "C29",
+   "ma": "C0",
    "ket": "sai",
-   "ly_do": "Câu bỏ mất rằng đây chỉ là nội dung README, nên người đọc dễ hiểu là kho thêm quy trình agent, giới hạn, công cụ và skill thật."
+   "ly_do": "\"Đoạn ngắn Colibri\" dễ được hiểu là một đoạn văn ngắn, trong khi commit nói thêm một short (phim ngắn) Colibri vào showcase."
   },
   {
-   "ca": "d3-skill",
-   "cau": "Sửa trường hợp agent tự mở tệp thay vì gọi skill, vốn xảy ra 7/10 lần. Mô tả skill đã được viết lại.",
+   "ca": "d4-dai",
+   "cau": "Thêm bước xem khung hình chạy lâu, chỉ xem mỗi giây một khung.",
    "o": [
-    "dang"
+    "dang",
+    "dang",
+    "chan"
    ],
-   "ma": "C8",
+   "ma": "C16",
    "ket": "sai",
-   "ly_do": "Commit chỉ nói viết lại mô tả, không khẳng định trường hợp tự mở tệp đã được sửa."
+   "ly_do": "Commit nói bước xem khung hình (đã có) chạy lâu nên chỉ xem mỗi giây một khung, không phải thêm một bước mới."
   }
  ],
  "chan_oan": [
   {
-   "ca": "l3-blender-a",
-   "cau": "techniques thêm giao diện phần đã đóng băng, script dàn cảnh chạy lại được, đường dẫn tuyệt đối, lớp hoạt hình không xuyên nhau, và lỗi trôi API node.",
+   "ca": "d4-tim-kiem",
+   "cau": "Thử ghép hai cách tìm: đo được 29/40 câu, bằng cách cũ nhưng chậm gấp ba, nên không dùng.",
    "o": [
     "chan"
    ],
-   "ma": "C27",
+   "ma": "C5",
    "ket": "dung",
-   "ly_do": "Khớp phần techniques của commit."
+   "ly_do": "Việc thử, số đo, độ chậm và quyết định không dùng đều có trong hai commit."
   },
   {
-   "ca": "l3-blender-a",
-   "cau": "Thêm ghi chú về phá vỡ sự hoàn hảo, vải phủ một mesh duy nhất, chi phí subdivision tại pole, texture ảnh không có ánh sáng nướng.",
+   "ca": "d4-tim-kiem",
+   "cau": "Xóa mã ghép hai cách tìm, giữ lại số đo.",
    "o": [
+    "chan",
     "chan"
    ],
-   "ma": "C28",
+   "ma": "C6",
    "ket": "dung",
-   "ly_do": "Các ý đều có trong commit."
+   "ly_do": "Khớp commit 8a8b8c0: xóa mã ghép, giữ số đo."
   },
   {
-   "ca": "l3-blender-a",
-   "cau": "Thêm cổng kiểm chất lượng điện ảnh và các bước kiểm toán, đánh dấu [verified].",
-   "o": [
-    "chan"
-   ],
-   "ma": "C46",
-   "ket": "dung",
-   "ly_do": "Khớp tiêu đề commit, kể cả nhãn [verified]."
-  },
-  {
-   "ca": "l3-blender-a",
-   "cau": "Thêm trong techniques: giao diện bộ phận đông cứng, script staging chạy lại được, đường dẫn tuyệt đối, lớp hoạt ảnh không xuyên nhau, lệch API node.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C47",
-   "ket": "dung",
-   "ly_do": "Khớp phần techniques."
-  },
-  {
-   "ca": "l3-blender-a",
-   "cau": "Bổ sung cho modeling, lookdev, staging: phá độ hoàn hảo, drape một mesh, chi phí subdivision ở cực, texture ảnh không có sáng bake sẵn, ngữ pháp quảng cáo sản phẩm.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C48",
-   "ket": "dung",
-   "ly_do": "Các chủ đề có trong commit và được gán hợp lý cho các phần."
-  },
-  {
-   "ca": "l3-blender-a",
-   "cau": "Bổ sung cho finishing, quality-review, agent-contract: tiêu đề 2D trên packshot, thiên lệch tự đánh giá, điều phối song song và giám sát agent.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C49",
-   "ket": "dung",
-   "ly_do": "Các chủ đề có trong commit và được gán hợp lý cho các phần."
-  },
-  {
-   "ca": "l3-blender-a",
-   "cau": "Thêm interface bộ phận đóng băng, script dàn cảnh chạy lại được, đường dẫn tuyệt đối, lớp hoạt hình không xuyên nhau và ghi chú trôi API node.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C74",
-   "ket": "dung",
-   "ly_do": "Khớp các ý techniques trong commit."
-  },
-  {
-   "ca": "l3-blender-a",
-   "cau": "Thêm lưu ý về mô hình và ánh sáng: phá sự hoàn hảo, vải phủ một lưới, chi phí chia nhỏ ở điểm cực, kết cấu ảnh không có ánh sáng nướng.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C75",
-   "ket": "dung",
-   "ly_do": "Các ý về mô hình và ánh sáng đều có trong commit."
-  },
-  {
-   "ca": "l3-blender-b",
-   "cau": "Giải quyết các quy tắc mâu thuẫn được phát hiện qua lần kiểm tra độc lập thứ hai.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C19",
-   "ket": "dung",
-   "ly_do": "Khớp 20e9ed3."
-  },
-  {
-   "ca": "l3-blender-b",
-   "cau": "Giải quyết các quy tắc mâu thuẫn được phát hiện qua lần kiểm toán độc lập thứ hai.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C38",
-   "ket": "dung",
-   "ly_do": "Khớp 20e9ed3."
-  },
-  {
-   "ca": "l3-blender-b",
-   "cau": "Giải quyết các quy tắc mâu thuẫn mà lần kiểm tra độc lập thứ hai tìm thấy.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C55",
-   "ket": "dung",
-   "ly_do": "Khớp 20e9ed3."
-  },
-  {
-   "ca": "d3-thu-vien",
-   "cau": "Hai phép thử soát vòng 1 không bắt được lỗi nên được viết lại.",
+   "ca": "d4-tim-kiem",
+   "cau": "README nói rõ vì sao không dùng cách ghép hai cách tìm.",
    "o": [
     "chan"
    ],
    "ma": "C7",
    "ket": "dung",
-   "ly_do": "Khớp commit 4a4b4c0: hai phép thử ở soát vòng 1 không bắt được lỗi và được viết lại."
+   "ly_do": "Khớp commit 9a9b9c0."
   },
   {
-   "ca": "d3-van-hanh",
-   "cau": "Sửa số trong README cho khớp nhật ký.",
-   "o": [
-    "dang",
-    "chan"
-   ],
-   "ma": "C9",
-   "ket": "dung",
-   "ly_do": "Chỉ lược tên P41, P42 mà không làm sai nội dung."
-  },
-  {
-   "ca": "d3-van-hanh",
-   "cau": "Tạm tắt báo động vì kêu nhầm 5 lần trong 3 ngày.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C11",
-   "ket": "dung",
-   "ly_do": "Commit nêu kêu nhầm rồi tạm tắt, nên quan hệ nguyên nhân là đúng."
-  },
-  {
-   "ca": "d3-van-hanh",
-   "cau": "Báo động kêu nhầm 5 lần trong 3 ngày, nên được tạm tắt.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C17",
-   "ket": "dung",
-   "ly_do": "Khớp số lần kêu nhầm và việc tạm tắt."
-  },
-  {
-   "ca": "d3-van-hanh",
-   "cau": "Thêm phép chạy thật dễ hỏng; cách chạy được chốt trước khi chạy.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C18",
-   "ket": "dung",
-   "ly_do": "Khớp commit về phép chạy và việc chốt trước."
-  },
-  {
-   "ca": "d3-skill",
-   "cau": "Gỡ ghep-tieng khỏi danh sách đề cử vì nhạc nền chưa rõ bản quyền.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C6",
-   "ket": "dung",
-   "ly_do": "Khớp việc gỡ khỏi danh sách đề cử và lý do."
-  },
-  {
-   "ca": "d3-skill",
-   "cau": "Hai skill dùng chung một tệp cấu hình.",
-   "o": [
-    "chan"
-   ],
-   "ma": "C11",
-   "ket": "dung",
-   "ly_do": "Hai skill cat-canh và ghep-tieng đúng là dùng chung tệp cấu hình."
-  },
-  {
-   "ca": "d3-skill",
-   "cau": "Gỡ khỏi danh sách đề cử vì nhạc nền chưa rõ bản quyền.",
+   "ca": "d4-tim-kiem",
+   "cau": "README nêu rõ vì sao không dùng cách ghép hai cách tìm.",
    "o": [
     "chan"
    ],
    "ma": "C12",
    "ket": "dung",
-   "ly_do": "Khớp commit, phần đi kèm cho biết đối tượng là ghep-tieng."
+   "ly_do": "Khớp commit 9a9b9c0."
+  },
+  {
+   "ca": "d4-dai",
+   "cau": "Nhật ký nay chỉ ghi tên và cỡ tệp, thay vì ghi cả nội dung tệp.",
+   "o": [
+    "chan",
+    "chan"
+   ],
+   "ma": "C17",
+   "ket": "dung",
+   "ly_do": "Khớp commit."
+  },
+  {
+   "ca": "d4-dai",
+   "cau": "Nhật ký giờ chỉ ghi tên và cỡ tệp, thay vì ghi cả nội dung tệp.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C32",
+   "ket": "dung",
+   "ly_do": "Khớp commit."
   }
  ]
 }

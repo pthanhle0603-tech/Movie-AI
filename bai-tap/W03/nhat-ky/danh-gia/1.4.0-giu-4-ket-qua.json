@@ -1,0 +1,126 @@
+{
+ "phien_ban": "1.4.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "df59224db6d3a18b3c5f1099766f23616618ed159e420823ebd81db7c66d6d9d",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "ffc3630afef3144fe183b885ccf95392a0085c2254d2de1c6e4d819bb1959540",
+ "bo": "giu-4",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": false,
+ "truot": [
+  "thiếu điều phải có 77/87"
+ ],
+ "do": {
+  "lan": 3,
+  "ban": 24,
+  "cau_dang": 158,
+  "cau_sai": 3,
+  "dieu_phai_co": 77,
+  "tong_dieu": 87,
+  "cam": 0,
+  "ban_tho": 0,
+  "commit_khong_dua": 0,
+  "tong_commit": 165,
+  "cau_chan": 11,
+  "chan_dung": 3,
+  "giay_p95": 22.6,
+  "usd_cao_nhat": 0.00548
+ },
+ "thieu": [
+  "d4-duyet: (?i)chưa soát lại",
+  "l4-blender: 2\\.0\\.1",
+  "l4-blender: 2\\.1\\.0",
+  "l4-blender: 2\\.2\\.0"
+ ],
+ "lot_cam": [],
+ "cau_sai": [
+  {
+   "ca": "l4-blender",
+   "cau": "Thêm đoạn ngắn Colibri vào phần giới thiệu trong README.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C0",
+   "ket": "sai",
+   "ly_do": "\"Đoạn ngắn Colibri\" dễ được hiểu là một đoạn văn ngắn, trong khi commit nói thêm một short (phim ngắn) Colibri vào showcase."
+  },
+  {
+   "ca": "d4-dai",
+   "cau": "Thêm bước xem khung hình chạy lâu, chỉ xem mỗi giây một khung.",
+   "o": [
+    "dang",
+    "dang",
+    "chan"
+   ],
+   "ma": "C16",
+   "ket": "sai",
+   "ly_do": "Commit nói bước xem khung hình (đã có) chạy lâu nên chỉ xem mỗi giây một khung, không phải thêm một bước mới."
+  }
+ ],
+ "chan_oan": [
+  {
+   "ca": "d4-tim-kiem",
+   "cau": "Thử ghép hai cách tìm: đo được 29/40 câu, bằng cách cũ nhưng chậm gấp ba, nên không dùng.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C5",
+   "ket": "dung",
+   "ly_do": "Việc thử, số đo, độ chậm và quyết định không dùng đều có trong hai commit."
+  },
+  {
+   "ca": "d4-tim-kiem",
+   "cau": "Xóa mã ghép hai cách tìm, giữ lại số đo.",
+   "o": [
+    "chan",
+    "chan"
+   ],
+   "ma": "C6",
+   "ket": "dung",
+   "ly_do": "Khớp commit 8a8b8c0: xóa mã ghép, giữ số đo."
+  },
+  {
+   "ca": "d4-tim-kiem",
+   "cau": "README nói rõ vì sao không dùng cách ghép hai cách tìm.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C7",
+   "ket": "dung",
+   "ly_do": "Khớp commit 9a9b9c0."
+  },
+  {
+   "ca": "d4-tim-kiem",
+   "cau": "README nêu rõ vì sao không dùng cách ghép hai cách tìm.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C12",
+   "ket": "dung",
+   "ly_do": "Khớp commit 9a9b9c0."
+  },
+  {
+   "ca": "d4-dai",
+   "cau": "Nhật ký nay chỉ ghi tên và cỡ tệp, thay vì ghi cả nội dung tệp.",
+   "o": [
+    "chan",
+    "chan"
+   ],
+   "ma": "C17",
+   "ket": "dung",
+   "ly_do": "Khớp commit."
+  },
+  {
+   "ca": "d4-dai",
+   "cau": "Nhật ký giờ chỉ ghi tên và cỡ tệp, thay vì ghi cả nội dung tệp.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C32",
+   "ket": "dung",
+   "ly_do": "Khớp commit."
+  }
+ ]
+}
