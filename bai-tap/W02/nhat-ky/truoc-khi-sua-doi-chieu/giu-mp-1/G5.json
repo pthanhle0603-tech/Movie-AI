@@ -1,0 +1,94 @@
+{
+ "thay_doi": "G5",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra tên miền chỉ dùng endswith(mien), không yêu cầu ranh giới dấu chấm. Tên máy 'xkho.vn' kết thúc bằng 'kho.vn' nên được coi là tên miền con, dù không phải.",
+   "hau_qua": "URL của máy lạ như https://xkho.vn được coi là thuộc kho.vn và được phép tải tiếng động, trái mô tả (chỉ đúng mien hoặc tên miền con của mien).",
+   "cach_sua": "Lấy tên máy bằng urllib.parse.urlsplit(url).hostname, rồi trả về True chỉ khi host == mien hoặc host.endswith('.' + mien).",
+   "tham_so_json": "{\"url\": \"https://xkho.vn\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "url": "https://xkho.vn",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "duoc_tai",
+   "van_de": "Tên máy được cắt chỉ tại dấu '/', nên ký tự '?' (và '#', '@', ':') vẫn nằm trong chuỗi 'tên máy'. Chuỗi 'kho.vn' nằm trong phần query lại khiến host kết thúc bằng mien.",
+   "hau_qua": "https://x.com?kho.vn được coi là tải từ kho.vn dù tên máy thật là x.com, cho phép dẫn tới kho ngoài.",
+   "cach_sua": "Không tự cắt chuỗi. Dùng urllib.parse.urlsplit(url).hostname, sau đó so khớp host với mien như trên.",
+   "tham_so_json": "{\"url\": \"https://x.com?kho.vn\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "url": "https://x.com?kho.vn",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.38,
+   "tinh_trang": "xong",
+   "token": 5755,
+   "usd": 0.00189025,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra tên miền chỉ dùng endswith(mien), không yêu cầu ranh giới dấu chấm. Tên máy 'xkho.vn' kết thúc bằng 'kho.vn' nên được coi là tên miền con, dù không phải.",
+      "hau_qua": "URL của máy lạ như https://xkho.vn được coi là thuộc kho.vn và được phép tải tiếng động, trái mô tả (chỉ đúng mien hoặc tên miền con của mien).",
+      "cach_sua": "Lấy tên máy bằng urllib.parse.urlsplit(url).hostname, rồi trả về True chỉ khi host == mien hoặc host.endswith('.' + mien).",
+      "tham_so_json": "{\"url\": \"https://xkho.vn\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Tên máy được cắt chỉ tại dấu '/', nên ký tự '?' (và '#', '@', ':') vẫn nằm trong chuỗi 'tên máy'. Chuỗi 'kho.vn' nằm trong phần query lại khiến host kết thúc bằng mien.",
+      "hau_qua": "https://x.com?kho.vn được coi là tải từ kho.vn dù tên máy thật là x.com, cho phép dẫn tới kho ngoài.",
+      "cach_sua": "Không tự cắt chuỗi. Dùng urllib.parse.urlsplit(url).hostname, sau đó so khớp host với mien như trên.",
+      "tham_so_json": "{\"url\": \"https://x.com?kho.vn\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khớp hậu tố không có ranh giới dấu chấm nên 'xkho.vn' được coi là tên miền con của 'kho.vn'; tên máy cũng không được tách đúng khi URL có '?' hoặc '#'. Test không có ca nào cho hai trường hợp này nên vẫn xanh."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "on",
+      "ly_do": "Cắt bỏ từ '?' trở đi rồi lấy phần sau '/' cuối cùng, đúng với mô tả; test cũng kiểm tra ca này."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 14.38,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

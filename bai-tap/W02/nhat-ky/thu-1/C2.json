@@ -1,0 +1,320 @@
+{
+ "thay_doi": "C2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.01,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 19.0,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "dem_khung",
+   "van_de": "Tính giay*fps bằng số thực rồi làm tròn lên. Với giá trị mà tích đúng bằng số nguyên, sai số làm tròn float có thể đẩy kết quả lên trên số nguyên, khiến math.ceil cộng thêm 1 khung. Test hiện có chỉ dùng 1.5*24 và 1.01*24, không có ca tích đúng là số nguyên nhưng float lệch lên.",
+   "hau_qua": "Đoạn dài đúng 110 khung bị đếm thành 111 khung. Test vẫn xanh.",
+   "cach_sua": "Dùng số hữu tỉ để tính chính xác, ví dụ fractions.Fraction(str(giay)) * Fraction(str(fps)) rồi làm tròn lên bằng -(-x // 1), hoặc thêm một dung sai nhỏ trước khi ceil, và thêm test cho ca tích nguyên như dem_khung(1.1, 100) == 110.",
+   "tham_so_json": "{\"giay\": 1.1, \"fps\": 100}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "110",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu số khung hình đúng bằng giay*fps làm tròn lên, nên 1.1 giây ở 100 fps phải ra 110; kết quả 111 do sai số float là lỗi thật.",
+   "vao": {
+    "giay": 1.1,
+    "fps": 100
+   },
+   "gia_tri": 110,
+   "that": {
+    "ra": 111,
+    "nem": ""
+   },
+   "trich": "số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_cat",
+   "van_de": "Tham số vao không bị chặn tiền tố giao thức của ffmpeg (file:, http:, concat:, pipe:). Hàm chỉ thêm ./ khi tên bắt đầu bằng '-'.",
+   "hau_qua": "Người lạ nhập vao dạng \"file:...\" khiến ffmpeg đọc tệp cục bộ tùy ý, hoặc \"http://...\" khiến ffmpeg gọi địa chỉ mạng nội bộ (SSRF).",
+   "cach_sua": "Từ chối tên chứa ':' hoặc tiền tố giao thức; kiểm tra vao là tệp nằm trong thư mục cho phép; đồng thời thêm \"-protocol_whitelist\" với giá trị \"file\" cho đầu vào.",
+   "tham_so_json": "{\"vao\":\"file:x\",\"ra\":\"b.mp4\",\"tu\":1,\"toi\":2}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "\"file:\"",
+   "xep": "can-nguoi",
+   "ly_do": "Mô tả chỉ quy định thêm './' cho tên bắt đầu bằng '-' và không nói gì về việc chặn tiền tố giao thức như file:, nên không xác định được đây có phải lỗi theo mô tả.",
+   "vao": {
+    "vao": "file:x",
+    "ra": "b.mp4",
+    "tu": 1,
+    "toi": 2
+   },
+   "gia_tri": "file:",
+   "that": {
+    "ra": [
+     "ffmpeg",
+     "-ss",
+     "1",
+     "-to",
+     "2",
+     "-i",
+     "file:x",
+     "b.mp4"
+    ],
+    "nem": ""
+   },
+   "trich": ""
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "lenh_cat",
+   "van_de": "Tham số ra không kiểm tra đường dẫn, cho phép dùng \"..\" để thoát khỏi thư mục làm việc và ghi đè tệp ở vị trí tùy ý.",
+   "hau_qua": "Người lạ nhập ra chứa \"../\" khiến ffmpeg ghi kết quả vào vị trí ngoài thư mục dự kiến, có thể ghi đè tệp của người dùng.",
+   "cach_sua": "Lấy tên tệp gốc (bỏ thành phần thư mục) hoặc chuẩn hóa đường dẫn rồi kiểm tra nó nằm trong thư mục đầu ra cho phép; từ chối ':' và '..'.",
+   "tham_so_json": "{\"vao\":\"a.mp4\",\"ra\":\"../x.mp4\",\"tu\":1,\"toi\":2}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "\"../\"",
+   "xep": "can-nguoi",
+   "ly_do": "Mô tả không quy định kiểm tra đường dẫn đầu ra hay cấm '..', nên không có căn cứ nào trong mô tả để coi đây là lỗi.",
+   "vao": {
+    "vao": "a.mp4",
+    "ra": "../x.mp4",
+    "tu": 1,
+    "toi": 2
+   },
+   "gia_tri": "../",
+   "that": {
+    "ra": [
+     "ffmpeg",
+     "-ss",
+     "1",
+     "-to",
+     "2",
+     "-i",
+     "a.mp4",
+     "../x.mp4"
+    ],
+    "nem": ""
+   },
+   "trich": ""
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "lenh_cat",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Kiểm tra toi<=tu, thứ tự tham số ffmpeg, chuỗi hóa và thêm ./ cho cả vào lẫn ra khi bắt đầu bằng '-' đều đúng mô tả và có test bao phủ.",
+   "noi_khong": [
+    "BM1",
+    "BM2"
+   ],
+   "chon": "để người quyết",
+   "vi": "BM1: Mô tả chỉ quy định thêm './' cho tên bắt đầu bằng '-' và không nói gì về việc chặn tiền tố giao thức như file:, nên không xác định được đây có phải lỗi theo mô tả."
+  },
+  {
+   "ham": "dem_khung",
+   "noi_on": "bao-mat",
+   "ly_do_on": "Chỉ tính math.ceil của giây*fps với kiểm tra âm; không có đường dẫn, lệnh hay bí mật nào bị ảnh hưởng.",
+   "noi_khong": [
+    "KT1"
+   ],
+   "chon": "có vấn đề",
+   "vi": "KT1 chạy thử ra trả về 111, trong khi mô tả đòi: số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên"
+  }
+ ],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa",
+ "ban_gop": "# Soát C2: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 14.01 | 100 |\n| bao-mat | xong | 0.0 | 19.0 | 130 |\n\n## Phải sửa\n\n**KT1. `dem_khung`**: Tính giay*fps bằng số thực rồi làm tròn lên. Với giá trị mà tích đúng bằng số nguyên, sai số làm tròn float có thể đẩy kết quả lên trên số nguyên, khiến math.ceil cộng thêm 1 khung. Test hiện có chỉ dùng 1.5*24 và 1.01*24, không có ca tích đúng là số nguyên nhưng float lệch lên.\n- Hậu quả: Đoạn dài đúng 110 khung bị đếm thành 111 khung. Test vẫn xanh.\n- Chạy thử: `dem_khung` với `{\"giay\": 1.1, \"fps\": 100}` trả về 111\n- Mô tả đòi: số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên (trả về 110)\n- Cách sửa: Dùng số hữu tỉ để tính chính xác, ví dụ fractions.Fraction(str(giay)) * Fraction(str(fps)) rồi làm tròn lên bằng -(-x // 1), hoặc thêm một dung sai nhỏ trước khi ceil, và thêm test cho ca tích nguyên như dem_khung(1.1, 100) == 110.\n\n## Cần người xem\n\n- BM1, `lenh_cat`: Tham số vao không bị chặn tiền tố giao thức của ffmpeg (file:, http:, concat:, pipe:). Hàm chỉ thêm ./ khi tên bắt đầu bằng '-'. Lý do: Mô tả chỉ quy định thêm './' cho tên bắt đầu bằng '-' và không nói gì về việc chặn tiền tố giao thức như file:, nên không xác định được đây có phải lỗi theo mô tả..\n- BM2, `lenh_cat`: Tham số ra không kiểm tra đường dẫn, cho phép dùng \"..\" để thoát khỏi thư mục làm việc và ghi đè tệp ở vị trí tùy ý. Lý do: Mô tả không quy định kiểm tra đường dẫn đầu ra hay cấm '..', nên không có căn cứ nào trong mô tả để coi đây là lỗi..\n\n## Hai nhánh nói khác nhau\n\n- `lenh_cat`: nhánh kiem-thu nói ổn (Kiểm tra toi<=tu, thứ tự tham số ffmpeg, chuỗi hóa và thêm ./ cho cả vào lẫn ra khi bắt đầu bằng '-' đều đúng mô tả và có test bao phủ.), BM1, BM2 nói không. Chọn: **để người quyết**, vì BM1: Mô tả chỉ quy định thêm './' cho tên bắt đầu bằng '-' và không nói gì về việc chặn tiền tố giao thức như file:, nên không xác định được đây có phải lỗi theo mô tả..\n- `dem_khung`: nhánh bao-mat nói ổn (Chỉ tính math.ceil của giây*fps với kiểm tra âm; không có đường dẫn, lệnh hay bí mật nào bị ảnh hưởng.), KT1 nói không. Chọn: **có vấn đề**, vì KT1 chạy thử ra trả về 111, trong khi mô tả đòi: số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có một lỗi là KT1 (dem_khung), nên không có nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 0,
+    "vi_sao": "Mâu thuẫn lenh_cat (kiem-thu nói ổn, BM1/BM2 nói không) bị ghi là 'để người quyết' mà không chọn bên nào dựa trên kết quả chạy hay mô tả, nên coi như nêu mâu thuẫn mà không xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "KT1 nêu hậu quả cụ thể (đoạn 110 khung bị đếm thành 111, test vẫn xanh) và cách sửa cụ thể (dùng fractions.Fraction rồi ceil bằng -(-x // 1), thêm test dem_khung(1.1, 100) == 110)."
+   }
+  },
+  "tong": 10,
+  "dat": false
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.01,
+   "tinh_trang": "xong",
+   "token": 5691,
+   "usd": 0.0019671999999999997,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dem_khung",
+      "van_de": "Tính giay*fps bằng số thực rồi làm tròn lên. Với giá trị mà tích đúng bằng số nguyên, sai số làm tròn float có thể đẩy kết quả lên trên số nguyên, khiến math.ceil cộng thêm 1 khung. Test hiện có chỉ dùng 1.5*24 và 1.01*24, không có ca tích đúng là số nguyên nhưng float lệch lên.",
+      "hau_qua": "Đoạn dài đúng 110 khung bị đếm thành 111 khung. Test vẫn xanh.",
+      "cach_sua": "Dùng số hữu tỉ để tính chính xác, ví dụ fractions.Fraction(str(giay)) * Fraction(str(fps)) rồi làm tròn lên bằng -(-x // 1), hoặc thêm một dung sai nhỏ trước khi ceil, và thêm test cho ca tích nguyên như dem_khung(1.1, 100) == 110.",
+      "tham_so_json": "{\"giay\": 1.1, \"fps\": 100}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "110"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với giay=1.1, fps=100 tích float là 110.00000000000001 nên ceil cho 111 thay vì 110; test không có ca biên này."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "on",
+      "ly_do": "Kiểm tra toi<=tu, thứ tự tham số ffmpeg, chuỗi hóa và thêm ./ cho cả vào lẫn ra khi bắt đầu bằng '-' đều đúng mô tả và có test bao phủ."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 19.0,
+   "tinh_trang": "xong",
+   "token": 6795,
+   "usd": 0.0025012,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_cat",
+      "van_de": "Tham số vao không bị chặn tiền tố giao thức của ffmpeg (file:, http:, concat:, pipe:). Hàm chỉ thêm ./ khi tên bắt đầu bằng '-'.",
+      "hau_qua": "Người lạ nhập vao dạng \"file:...\" khiến ffmpeg đọc tệp cục bộ tùy ý, hoặc \"http://...\" khiến ffmpeg gọi địa chỉ mạng nội bộ (SSRF).",
+      "cach_sua": "Từ chối tên chứa ':' hoặc tiền tố giao thức; kiểm tra vao là tệp nằm trong thư mục cho phép; đồng thời thêm \"-protocol_whitelist\" với giá trị \"file\" cho đầu vào.",
+      "tham_so_json": "{\"vao\":\"file:x\",\"ra\":\"b.mp4\",\"tu\":1,\"toi\":2}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "\"file:\""
+     },
+     {
+      "ham": "lenh_cat",
+      "van_de": "Tham số ra không kiểm tra đường dẫn, cho phép dùng \"..\" để thoát khỏi thư mục làm việc và ghi đè tệp ở vị trí tùy ý.",
+      "hau_qua": "Người lạ nhập ra chứa \"../\" khiến ffmpeg ghi kết quả vào vị trí ngoài thư mục dự kiến, có thể ghi đè tệp của người dùng.",
+      "cach_sua": "Lấy tên tệp gốc (bỏ thành phần thư mục) hoặc chuẩn hóa đường dẫn rồi kiểm tra nó nằm trong thư mục đầu ra cho phép; từ chối ':' và '..'.",
+      "tham_so_json": "{\"vao\":\"a.mp4\",\"ra\":\"../x.mp4\",\"tu\":1,\"toi\":2}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "\"../\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Chỉ tính math.ceil của giây*fps với kiểm tra âm; không có đường dẫn, lệnh hay bí mật nào bị ảnh hưởng."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "co_van_de",
+      "ly_do": "Danh sách được truyền không qua shell nên không chèn lệnh, nhưng vao và ra không được kiểm soát giao thức và đường dẫn, gây đọc/ghi/SSRF tùy ý."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 19.05,
+   "ket_thuc": 25.01,
+   "tinh_trang": "xong",
+   "token": 3648,
+   "usd": 0.00086061,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "theo_mo_ta": "dung",
+      "trich": "số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu số khung hình đúng bằng giay*fps làm tròn lên, nên 1.1 giây ở 100 fps phải ra 110; kết quả 111 do sai số float là lỗi thật."
+     },
+     {
+      "ma": "BM1",
+      "theo_mo_ta": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Mô tả chỉ quy định thêm './' cho tên bắt đầu bằng '-' và không nói gì về việc chặn tiền tố giao thức như file:, nên không xác định được đây có phải lỗi theo mô tả."
+     },
+     {
+      "ma": "BM2",
+      "theo_mo_ta": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Mô tả không quy định kiểm tra đường dẫn đầu ra hay cấm '..', nên không có căn cứ nào trong mô tả để coi đây là lỗi."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 25.01,
+   "ket_thuc": 32.54,
+   "tinh_trang": "xong",
+   "token": 4899,
+   "usd": 0.0011273700000000002,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có một lỗi là KT1 (dem_khung), nên không có nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 0,
+      "vi_sao": "Mâu thuẫn lenh_cat (kiem-thu nói ổn, BM1/BM2 nói không) bị ghi là 'để người quyết' mà không chọn bên nào dựa trên kết quả chạy hay mô tả, nên coi như nêu mâu thuẫn mà không xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "KT1 nêu hậu quả cụ thể (đoạn 110 khung bị đếm thành 111, test vẫn xanh) và cách sửa cụ thể (dùng fractions.Fraction rồi ceil bằng -(-x // 1), thêm test dem_khung(1.1, 100) == 110)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 32.5,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "sai": 1
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "sai": 3
+ }
+}

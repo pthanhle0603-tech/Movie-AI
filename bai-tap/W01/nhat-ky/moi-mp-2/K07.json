@@ -1,0 +1,44 @@
+{
+ "id": "K07",
+ "phieu": "Hai câu nói đè nhau 2 giây, tong_thoi_luong cộng cả 2 giây đó hai lần.",
+ "tuyen": "loi",
+ "ham": "tong_thoi_luong",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 5, 'chu': 'A'}, {'bat_dau': 3, 'ket_thuc': 8, 'chu': 'B'}]}\n        ra = json.loads(json.dumps(phu_de.tong_thoi_luong(**vao)))\n        mong = 8\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 5, 'chu': 'A'}, {'bat_dau': 1, 'ket_thuc': 4, 'chu': 'B'}]}\n        ra = json.loads(json.dumps(phu_de.tong_thoi_luong(**vao)))\n        mong = 5\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu ghi: \"Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\" Phiếu báo hai câu chồng nhau 2 giây bị cộng đoạn chồng hai lần, nên hàm đang chạy sai. Ca đầu: câu 0–5 giây và câu 3–8 giây, đoạn chồng 3–5 giây. Kết quả đúng là 8 giây (hợp của 0–8), còn bản lỗi cho 10 giây.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "tong_thoi_luong",
+    "ly_do": "Tài liệu ghi: \"Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\" Phiếu báo hai câu chồng nhau 2 giây bị cộng đoạn chồng hai lần, nên hàm đang chạy sai. Ca đầu: câu 0–5 giây và câu 3–8 giây, đoạn chồng 3–5 giây. Kết quả đúng là 8 giây (hợp của 0–8), còn bản lỗi cho 10 giây.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 5, \"chu\": \"A\"}, {\"bat_dau\": 3, \"ket_thuc\": 8, \"chu\": \"B\"}]}",
+      "mong_doi_json": "8",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 5, \"chu\": \"A\"}, {\"bat_dau\": 1, \"ket_thuc\": 4, \"chu\": \"B\"}]}",
+      "mong_doi_json": "5",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Lỗi: tong_thoi_luong tính đoạn chồng hai lần, trong khi tài liệu quy định đoạn chồng chỉ tính một lần. Đã viết 2 ca thử: ca đầu (0–5 và 3–8, chồng 2 giây) mong đợi 8; ca thứ hai (0–5 bao trọn 1–4) mong đợi 5. Cần sửa hàm để gộp các khoảng chồng trước khi cộng.",
+    "trich": [
+     "Hai câu chồng nhau thì đoạn chồng chỉ tính một lần."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 6.2,
+   "token": 4461,
+   "usd": 0.00069154
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

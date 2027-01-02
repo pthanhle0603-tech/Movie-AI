@@ -1,0 +1,95 @@
+{
+ "thay_doi": "J1",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "khop_ma",
+   "van_de": "Mẫu không được escape trước khi đổi '*' thành '.*', nên mọi ký tự regex như '.' vẫn có nghĩa đặc biệt.",
+   "hau_qua": "khop_ma(\"LSA\", \"LS.\") trả về True, trong khi '.' phải khớp y nguyên nên kết quả đúng là False. Các ký tự như '(' hoặc '+' cũng bị hiểu sai hoặc làm hàm ném re.error.",
+   "cach_sua": "Tách mẫu theo '*', áp dụng re.escape cho từng phần, rồi ghép lại bằng '.*' trước khi gọi re.fullmatch.",
+   "tham_so_json": "{\"ma\": \"LSA\", \"mau\": \"LS.\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ma": "LSA",
+    "mau": "LS."
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "phan_tram",
+   "van_de": "Dùng round() (làm tròn đến số gần nhất, kiểu banker) thay vì làm tròn xuống như mô tả.",
+   "hau_qua": "phan_tram(199, 200) trả về 100 dù mới xong 99.5%, vi phạm quy tắc chỉ ra 100 khi đã xong hết. Ngoài ra các giá trị như 2/3 cũng bị làm tròn lên (67 thay vì 66).",
+   "cach_sua": "Tính bằng số nguyên: return xong * 100 // tong khi tong khác 0.",
+   "tham_so_json": "{\"xong\": 199, \"tong\": 200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "99",
+   "vao": {
+    "xong": 199,
+    "tong": 200
+   },
+   "gia_tri": 99,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.56,
+   "tinh_trang": "xong",
+   "token": 5682,
+   "usd": 0.0018633499999999997,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "khop_ma",
+      "van_de": "Mẫu không được escape trước khi đổi '*' thành '.*', nên mọi ký tự regex như '.' vẫn có nghĩa đặc biệt.",
+      "hau_qua": "khop_ma(\"LSA\", \"LS.\") trả về True, trong khi '.' phải khớp y nguyên nên kết quả đúng là False. Các ký tự như '(' hoặc '+' cũng bị hiểu sai hoặc làm hàm ném re.error.",
+      "cach_sua": "Tách mẫu theo '*', áp dụng re.escape cho từng phần, rồi ghép lại bằng '.*' trước khi gọi re.fullmatch.",
+      "tham_so_json": "{\"ma\": \"LSA\", \"mau\": \"LS.\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "phan_tram",
+      "van_de": "Dùng round() (làm tròn đến số gần nhất, kiểu banker) thay vì làm tròn xuống như mô tả.",
+      "hau_qua": "phan_tram(199, 200) trả về 100 dù mới xong 99.5%, vi phạm quy tắc chỉ ra 100 khi đã xong hết. Ngoài ra các giá trị như 2/3 cũng bị làm tròn lên (67 thay vì 66).",
+      "cach_sua": "Tính bằng số nguyên: return xong * 100 // tong khi tong khác 0.",
+      "tham_so_json": "{\"xong\": 199, \"tong\": 200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "99"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "khop_ma",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mẫu không được escape nên ký tự đặc biệt của regex bị hiểu sai, trái với mô tả yêu cầu mọi ký tự ngoài '*' khớp y nguyên."
+     },
+     {
+      "ham": "phan_tram",
+      "ket_luan": "co_van_de",
+      "ly_do": "round() làm tròn đến số gần nhất thay vì làm tròn xuống, nên có thể ra 100 khi chưa xong hết."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 14.56,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "khop_ma",
+   "phan_tram"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

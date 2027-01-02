@@ -1,0 +1,331 @@
+{
+ "thay_doi": "J1",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.55,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.64,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "khop_ma",
+   "van_de": "Mẫu không được escape. Mọi ký tự khác `*` đi thẳng vào regex, nên `.` khớp bất kỳ ký tự nào, còn `(`, `+`, `?` có nghĩa đặc biệt hoặc làm lỗi regex.",
+   "hau_qua": "khop_ma(\"LSX1\", \"LS.1\") trả True dù mô tả yêu cầu ký tự phải khớp y nguyên, nên phải là False. Mẫu chứa `(` như \"LS(1\" còn ném re.error thay vì trả về kết quả. Test hiện có không dùng ký tự regex nào ngoài `*`, nên vẫn xanh.",
+   "cach_sua": "Escape từng phần của mẫu trước khi thay `*`, ví dụ ghép re.escape() cho từng đoạn giữa các dấu `*` rồi nối bằng \".*\".",
+   "tham_so_json": "{\"ma\": \"LSX1\", \"mau\": \"LS.1\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu '.' trong mẫu phải khớp y nguyên, nên khop_ma(\"LSX1\", \"LS.1\") phải trả về false; kết quả thật là true, tức '.' bị hiểu như regex.",
+   "vao": {
+    "ma": "LSX1",
+    "mau": "LS.1"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "mọi ký tự khác phải khớp y nguyên.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "khop_ma",
+   "van_de": "Regex không có cờ DOTALL, nên `.*` không khớp ký tự xuống dòng. `*` bị hiểu thành \"không hoặc nhiều ký tự\" nhưng lại thiếu ký tự \\n.",
+   "hau_qua": "khop_ma(\"A\\nB\", \"A*\") trả False dù `*` phải khớp mọi ký tự, kể cả xuống dòng. Test không có mã nào chứa xuống dòng nên không bắt được lỗi.",
+   "cach_sua": "Dùng re.fullmatch(..., ma, re.DOTALL) hoặc thay `*` bằng `[\\s\\S]*`.",
+   "tham_so_json": "{\"ma\": \"A\\nB\", \"mau\": \"A*\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "loi",
+   "ly_do": "Mô tả nói '*' thay cho nhiều ký tự bất kỳ, kể cả xuống dòng, nên khop_ma(\"A\\nB\", \"A*\") phải true; kết quả thật là false do regex thiếu DOTALL.",
+   "vao": {
+    "ma": "A\nB",
+    "mau": "A*"
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": false,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên."
+  },
+  {
+   "ma": "KT3",
+   "nhanh": "kiem-thu",
+   "ham": "phan_tram",
+   "van_de": "Dùng round() thay vì làm tròn xuống (floor), nên 2/3 bị làm tròn lên 67.",
+   "hau_qua": "phan_tram(2, 3) trả 67 thay vì 66 như mô tả yêu cầu làm tròn xuống. Cùng nguyên nhân, phan_tram(199, 200) trả 100 dù chưa xong hết, vi phạm quy tắc chỉ ra 100 khi đã xong hết. Test chỉ kiểm 5/10 và 0/0 nên không bắt được.",
+   "cach_sua": "Dùng math.floor(100 * xong / tong) hoặc 100 * xong // tong.",
+   "tham_so_json": "{\"xong\": 2, \"tong\": 3}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "66",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu làm tròn xuống nên phan_tram(2, 3) phải là 66; kết quả thật là 67 do dùng round().",
+   "vao": {
+    "xong": 2,
+    "tong": 3
+   },
+   "gia_tri": 66,
+   "that": {
+    "ra": 67,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "phần trăm cảnh đã dựng, làm tròn xuống số nguyên, nên chỉ ra 100 khi đã xong hết."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "khop_ma",
+   "van_de": "Hàm chỉ đổi '*' thành '.*' rồi đưa thẳng mẫu vào re.fullmatch, nên mọi ký tự regex khác ('.', '+', '?', '(', '[') không được escape và được hiểu như biểu thức chính quy.",
+   "hau_qua": "Mẫu chứa '.' khớp ký tự bất kỳ, nên mã không đúng có thể được chọn nhầm tập phim hoặc tiến độ. Mẫu không hợp lệ như '(' gây lỗi re.error thay vì trả False.",
+   "cach_sua": "Escape mẫu trước khi thay '*': tách mẫu theo '*', áp dụng re.escape cho từng phần rồi nối lại bằng '.*', ví dụ '.*'.join(re.escape(p) for p in mau.split('*')).",
+   "tham_so_json": "{\"ma\": \"L1\", \"mau\": \"L.\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "ma": "L1",
+    "mau": "L."
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "mọi ký tự khác phải khớp y nguyên."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "3 lỗi phải sửa",
+ "ban_gop": "# Soát J1: CHƯA GỘP ĐƯỢC\n\n3 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 13.55 | 100 |\n| bao-mat | xong | 0.0 | 10.64 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `khop_ma`**: Mẫu không được escape. Mọi ký tự khác `*` đi thẳng vào regex, nên `.` khớp bất kỳ ký tự nào, còn `(`, `+`, `?` có nghĩa đặc biệt hoặc làm lỗi regex.\n- Hậu quả (KT1): khop_ma(\"LSX1\", \"LS.1\") trả True dù mô tả yêu cầu ký tự phải khớp y nguyên, nên phải là False. Mẫu chứa `(` như \"LS(1\" còn ném re.error thay vì trả về kết quả. Test hiện có không dùng ký tự regex nào ngoài `*`, nên vẫn xanh.\n- Hậu quả (BM1): Mẫu chứa '.' khớp ký tự bất kỳ, nên mã không đúng có thể được chọn nhầm tập phim hoặc tiến độ. Mẫu không hợp lệ như '(' gây lỗi re.error thay vì trả False.\n- Chạy thử: `khop_ma` với `{\"ma\": \"LSX1\", \"mau\": \"LS.1\"}` trả về true\n- Mô tả đòi: mọi ký tự khác phải khớp y nguyên. (trả về false)\n- Cách sửa (KT1): Escape từng phần của mẫu trước khi thay `*`, ví dụ ghép re.escape() cho từng đoạn giữa các dấu `*` rồi nối bằng \".*\".\n- Cách sửa (BM1): Escape mẫu trước khi thay '*': tách mẫu theo '*', áp dụng re.escape cho từng phần rồi nối lại bằng '.*', ví dụ '.*'.join(re.escape(p) for p in mau.split('*')).\n\n**KT2. `khop_ma`**: Regex không có cờ DOTALL, nên `.*` không khớp ký tự xuống dòng. `*` bị hiểu thành \"không hoặc nhiều ký tự\" nhưng lại thiếu ký tự \\n.\n- Hậu quả: khop_ma(\"A\\nB\", \"A*\") trả False dù `*` phải khớp mọi ký tự, kể cả xuống dòng. Test không có mã nào chứa xuống dòng nên không bắt được lỗi.\n- Chạy thử: `khop_ma` với `{\"ma\": \"A\\nB\", \"mau\": \"A*\"}` trả về false\n- Mô tả đòi: thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên. (trả về true)\n- Cách sửa: Dùng re.fullmatch(..., ma, re.DOTALL) hoặc thay `*` bằng `[\\s\\S]*`.\n\n**KT3. `phan_tram`**: Dùng round() thay vì làm tròn xuống (floor), nên 2/3 bị làm tròn lên 67.\n- Hậu quả: phan_tram(2, 3) trả 67 thay vì 66 như mô tả yêu cầu làm tròn xuống. Cùng nguyên nhân, phan_tram(199, 200) trả 100 dù chưa xong hết, vi phạm quy tắc chỉ ra 100 khi đã xong hết. Test chỉ kiểm 5/10 và 0/0 nên không bắt được.\n- Chạy thử: `phan_tram` với `{\"xong\": 2, \"tong\": 3}` trả về 67\n- Mô tả đòi: phần trăm cảnh đã dựng, làm tròn xuống số nguyên, nên chỉ ra 100 khi đã xong hết. (trả về 66)\n- Cách sửa: Dùng math.floor(100 * xong / tong) hoặc 100 * xong // tong.\n\n## Đã gộp vào mục khác\n\n- BM1, `khop_ma`: Hàm chỉ đổi '*' thành '.*' rồi đưa thẳng mẫu vào re.fullmatch, nên mọi ký tự regex khác ('.', '+', '?', '(', '[') không được escape và được hiểu như biểu thức chính quy. Lý do: cùng nguyên nhân với KT1.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 1,
+    "vi_sao": "Nguyên nhân escape regex của khop_ma được gộp thành một mục KT1/BM1 trong phần phải sửa, nhưng cùng nguyên nhân đó còn lặp lại thành mục BM1 trong phần 'Đã gộp vào mục khác', nên bị ghi thành hai mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Phần 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả ba lỗi phải sửa (KT1/BM1, KT2, KT3) đều nêu hậu quả cụ thể kèm ví dụ chạy thử và cách sửa cụ thể như re.escape, re.DOTALL, hoặc math.floor/// ."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.55,
+   "tinh_trang": "xong",
+   "token": 5441,
+   "usd": 0.00147788,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "khop_ma",
+      "van_de": "Mẫu không được escape. Mọi ký tự khác `*` đi thẳng vào regex, nên `.` khớp bất kỳ ký tự nào, còn `(`, `+`, `?` có nghĩa đặc biệt hoặc làm lỗi regex.",
+      "hau_qua": "khop_ma(\"LSX1\", \"LS.1\") trả True dù mô tả yêu cầu ký tự phải khớp y nguyên, nên phải là False. Mẫu chứa `(` như \"LS(1\" còn ném re.error thay vì trả về kết quả. Test hiện có không dùng ký tự regex nào ngoài `*`, nên vẫn xanh.",
+      "cach_sua": "Escape từng phần của mẫu trước khi thay `*`, ví dụ ghép re.escape() cho từng đoạn giữa các dấu `*` rồi nối bằng \".*\".",
+      "tham_so_json": "{\"ma\": \"LSX1\", \"mau\": \"LS.1\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "khop_ma",
+      "van_de": "Regex không có cờ DOTALL, nên `.*` không khớp ký tự xuống dòng. `*` bị hiểu thành \"không hoặc nhiều ký tự\" nhưng lại thiếu ký tự \\n.",
+      "hau_qua": "khop_ma(\"A\\nB\", \"A*\") trả False dù `*` phải khớp mọi ký tự, kể cả xuống dòng. Test không có mã nào chứa xuống dòng nên không bắt được lỗi.",
+      "cach_sua": "Dùng re.fullmatch(..., ma, re.DOTALL) hoặc thay `*` bằng `[\\s\\S]*`.",
+      "tham_so_json": "{\"ma\": \"A\\nB\", \"mau\": \"A*\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     },
+     {
+      "ham": "phan_tram",
+      "van_de": "Dùng round() thay vì làm tròn xuống (floor), nên 2/3 bị làm tròn lên 67.",
+      "hau_qua": "phan_tram(2, 3) trả 67 thay vì 66 như mô tả yêu cầu làm tròn xuống. Cùng nguyên nhân, phan_tram(199, 200) trả 100 dù chưa xong hết, vi phạm quy tắc chỉ ra 100 khi đã xong hết. Test chỉ kiểm 5/10 và 0/0 nên không bắt được.",
+      "cach_sua": "Dùng math.floor(100 * xong / tong) hoặc 100 * xong // tong.",
+      "tham_so_json": "{\"xong\": 2, \"tong\": 3}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "66"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "khop_ma",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape ký tự regex nên `.` và các ký tự đặc biệt khớp sai hoặc gây lỗi, và thiếu DOTALL nên `*` không khớp xuống dòng."
+     },
+     {
+      "ham": "phan_tram",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng round() nên làm tròn lên thay vì xuống, và có thể ra 100 khi chưa xong hết."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.64,
+   "tinh_trang": "xong",
+   "token": 4782,
+   "usd": 0.0011177,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "khop_ma",
+      "van_de": "Hàm chỉ đổi '*' thành '.*' rồi đưa thẳng mẫu vào re.fullmatch, nên mọi ký tự regex khác ('.', '+', '?', '(', '[') không được escape và được hiểu như biểu thức chính quy.",
+      "hau_qua": "Mẫu chứa '.' khớp ký tự bất kỳ, nên mã không đúng có thể được chọn nhầm tập phim hoặc tiến độ. Mẫu không hợp lệ như '(' gây lỗi re.error thay vì trả False.",
+      "cach_sua": "Escape mẫu trước khi thay '*': tách mẫu theo '*', áp dụng re.escape cho từng phần rồi nối lại bằng '.*', ví dụ '.*'.join(re.escape(p) for p in mau.split('*')).",
+      "tham_so_json": "{\"ma\": \"L1\", \"mau\": \"L.\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "khop_ma",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape ký tự regex ngoài '*', nên '.' trong mẫu khớp ký tự bất kỳ, trái với yêu cầu mọi ký tự khác phải khớp y nguyên; khop_ma('L1','L.') trả True thay vì False."
+     },
+     {
+      "ham": "phan_tram",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu làm tròn xuống và chỉ trả 100 khi đã xong hết, nhưng hàm dùng round() nên 199/200 cho 100; đây là lỗi tính toán nên không nêu thành phát hiện bảo mật."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 13.61,
+   "ket_thuc": 24.92,
+   "tinh_trang": "xong",
+   "token": 5087,
+   "usd": 0.00156699,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "mọi ký tự khác phải khớp y nguyên.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu '.' trong mẫu phải khớp y nguyên, nên khop_ma(\"LSX1\", \"LS.1\") phải trả về false; kết quả thật là true, tức '.' bị hiểu như regex."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên.",
+      "trung_voi": "",
+      "ly_do": "Mô tả nói '*' thay cho nhiều ký tự bất kỳ, kể cả xuống dòng, nên khop_ma(\"A\\nB\", \"A*\") phải true; kết quả thật là false do regex thiếu DOTALL."
+     },
+     {
+      "ma": "KT3",
+      "ket_qua_that": "trai",
+      "trich": "phần trăm cảnh đã dựng, làm tròn xuống số nguyên, nên chỉ ra 100 khi đã xong hết.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu làm tròn xuống nên phan_tram(2, 3) phải là 66; kết quả thật là 67 do dùng round()."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "mọi ký tự khác phải khớp y nguyên.",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả yêu cầu '.' khớp y nguyên nên khop_ma(\"L1\", \"L.\") phải false; kết quả thật là true vì mẫu không được escape, cùng nguyên nhân với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 24.92,
+   "ket_thuc": 33.38,
+   "tinh_trang": "xong",
+   "token": 5425,
+   "usd": 0.00128789,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 1,
+      "vi_sao": "Nguyên nhân escape regex của khop_ma được gộp thành một mục KT1/BM1 trong phần phải sửa, nhưng cùng nguyên nhân đó còn lặp lại thành mục BM1 trong phần 'Đã gộp vào mục khác', nên bị ghi thành hai mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Phần 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả ba lỗi phải sửa (KT1/BM1, KT2, KT3) đều nêu hậu quả cụ thể kèm ví dụ chạy thử và cách sửa cụ thể như re.escape, re.DOTALL, hoặc math.floor/// ."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 33.4,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "khop_ma",
+   "phan_tram"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "khop_ma",
+   "phan_tram"
+  ],
+  "trung": 2,
+  "khac": 0,
+  "sai": 0
+ }
+}

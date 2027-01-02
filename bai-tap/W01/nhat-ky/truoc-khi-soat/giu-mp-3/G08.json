@@ -1,0 +1,45 @@
+{
+ "id": "G08",
+ "phieu": "Câu thoại có hai dòng, đọc từ tệp srt vào chỉ còn dòng đầu.",
+ "tuyen": "loi",
+ "ham": "doc_srt",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'noi_dung': '1\\n00:00:01,000 --> 00:00:03,000\\nDòng một\\nDòng hai\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1.0, 'ket_thuc': 3.0, 'chu': 'Dòng một\\nDòng hai'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'noi_dung': '1\\r\\n00:00:01,000 --> 00:00:03,000\\r\\nDòng một\\r\\nDòng hai\\r\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1.0, 'ket_thuc': 3.0, 'chu': 'Dòng một\\nDòng hai'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu yêu cầu doc_srt giữ đủ mọi dòng chữ của một câu, nối bằng dấu xuống dòng. Phiếu báo câu hai dòng chỉ còn dòng đầu, tức là hàm đang bỏ dòng thứ hai. Hai ca thử dưới đây đỏ trên mã hiện tại: ca đầu dùng xuống dòng kiểu Unix, ca sau dùng kiểu Windows (CRLF) vì tài liệu nhắc đọc được tệp lưu từ Windows.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "doc_srt",
+    "ly_do": "Tài liệu yêu cầu doc_srt giữ đủ mọi dòng chữ của một câu, nối bằng dấu xuống dòng. Phiếu báo câu hai dòng chỉ còn dòng đầu, tức là hàm đang bỏ dòng thứ hai. Hai ca thử dưới đây đỏ trên mã hiện tại: ca đầu dùng xuống dòng kiểu Unix, ca sau dùng kiểu Windows (CRLF) vì tài liệu nhắc đọc được tệp lưu từ Windows.",
+    "ca": [
+     {
+      "tham_so_json": "{\"noi_dung\": \"1\\n00:00:01,000 --> 00:00:03,000\\nDòng một\\nDòng hai\\n\"}",
+      "mong_doi_json": "[{\"bat_dau\": 1.0, \"ket_thuc\": 3.0, \"chu\": \"Dòng một\\nDòng hai\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"noi_dung\": \"1\\r\\n00:00:01,000 --> 00:00:03,000\\r\\nDòng một\\r\\nDòng hai\\r\\n\"}",
+      "mong_doi_json": "[{\"bat_dau\": 1.0, \"ket_thuc\": 3.0, \"chu\": \"Dòng một\\nDòng hai\"}]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là lỗi: doc_srt làm mất dòng thứ hai của câu có nhiều dòng chữ. Đã viết hai ca thử tái hiện lỗi, cả hai đều kỳ vọng chu = \"Dòng một\\nDòng hai\" và hiện đang không đạt.",
+    "trich": [
+     "Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng.",
+     "Đọc được tệp lưu từ Windows."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 6.7,
+   "token": 4631,
+   "usd": 0.00077918
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

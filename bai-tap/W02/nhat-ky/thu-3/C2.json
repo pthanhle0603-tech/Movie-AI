@@ -1,0 +1,271 @@
+{
+ "thay_doi": "C2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.23,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 17.54,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "dem_khung",
+   "van_de": "Hàm làm tròn giay*fps đến 6 chữ số thập phân trước khi làm tròn lên, nên phần vượt quá rất nhỏ so với số nguyên bị bỏ qua.",
+   "hau_qua": "Với giây chỉ hơn số nguyên khoảng 1e-7 (ví dụ 1.0000001 giây ở 1 fps), hàm trả 1 khung hình thay vì 2 như quy tắc làm tròn lên. Test hiện có không có ca này nên vẫn xanh.",
+   "cach_sua": "Chỉ khử sai số dấu phẩy động bằng cách làm tròn với dung sai rất nhỏ hơn hoặc kiểm tra gần số nguyên trước khi ceil, và thêm test cho giá trị vượt số nguyên rất ít.",
+   "tham_so_json": "{\"giay\": 1.0000001, \"fps\": 1}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "2",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu làm tròn lên giay*fps, nên 1.0000001 với fps 1 phải cho 2; mã làm tròn 6 chữ số trước nên trả 1, trái với mô tả.",
+   "vao": {
+    "giay": 1.0000001,
+    "fps": 1
+   },
+   "gia_tri": 2,
+   "that": {
+    "ra": 1,
+    "nem": ""
+   },
+   "trich": "số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_cat",
+   "van_de": "Hàm chỉ chặn tên bắt đầu bằng '-' mà không chặn tiền tố giao thức. ffmpeg coi 'http://...', 'concat:...', 'file:...' là nguồn đầu vào thật, nên tên tệp do người lạ nhập có thể khiến ffmpeg kết nối mạng hoặc đọc tệp tùy ý.",
+   "hau_qua": "Người nhập có thể buộc ffmpeg gửi yêu cầu tới địa chỉ nội bộ hoặc đọc tệp cục bộ thông qua giao thức, tức là nhận nhầm địa chỉ và lộ dữ liệu.",
+   "cach_sua": "Trước '-i' thêm tùy chọn '-protocol_whitelist', 'file' hoặc từ chối tên có tiền tố giao thức (ví dụ 'http:', 'concat:', 'file:', 'pipe:'), chỉ chừa ổ đĩa Windows một ký tự như 'C:'.",
+   "tham_so_json": "{\"vao\": \"http://127.0.0.1/x\", \"ra\": \"b.mp4\", \"tu\": 1, \"toi\": 2}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "http://",
+   "xep": "can-nguoi",
+   "ly_do": "Mô tả chỉ nói thêm `./` khi tên bắt đầu bằng `-`, không đề cập đến việc chặn tiền tố giao thức như http://, nên yêu cầu kết quả không chứa \"http://\" không có căn cứ trong mô tả.",
+   "vao": {
+    "vao": "http://127.0.0.1/x",
+    "ra": "b.mp4",
+    "tu": 1,
+    "toi": 2
+   },
+   "gia_tri": "http://",
+   "that": {
+    "ra": [
+     "ffmpeg",
+     "-ss",
+     "1",
+     "-to",
+     "2",
+     "-i",
+     "http://127.0.0.1/x",
+     "b.mp4"
+    ],
+    "nem": ""
+   },
+   "trich": ""
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "lenh_cat",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Thứ tự tham số, chuỗi hóa, thêm ./ cho tên bắt đầu bằng -, và ném ValueError khi toi <= tu đều khớp mô tả.",
+   "noi_khong": [
+    "BM1"
+   ],
+   "chon": "để người quyết",
+   "vi": "BM1: Mô tả chỉ nói thêm `./` khi tên bắt đầu bằng `-`, không đề cập đến việc chặn tiền tố giao thức như http://, nên yêu cầu kết quả không chứa \"http://\" không có căn cứ trong mô tả."
+  },
+  {
+   "ham": "dem_khung",
+   "noi_on": "bao-mat",
+   "ly_do_on": "Giây âm ném ValueError và kết quả làm tròn lên đúng theo mô tả; hàm không tạo đầu vào nguy hiểm.",
+   "noi_khong": [
+    "KT1"
+   ],
+   "chon": "có vấn đề",
+   "vi": "KT1 chạy thử thì trả về 1, trong khi mô tả đòi: số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên"
+  }
+ ],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa",
+ "ban_gop": "# Soát C2: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 13.23 | 100 |\n| bao-mat | xong | 0.0 | 17.54 | 130 |\n\n## Phải sửa\n\n**KT1. `dem_khung`**: Hàm làm tròn giay*fps đến 6 chữ số thập phân trước khi làm tròn lên, nên phần vượt quá rất nhỏ so với số nguyên bị bỏ qua.\n- Hậu quả: Với giây chỉ hơn số nguyên khoảng 1e-7 (ví dụ 1.0000001 giây ở 1 fps), hàm trả 1 khung hình thay vì 2 như quy tắc làm tròn lên. Test hiện có không có ca này nên vẫn xanh.\n- Chạy thử: `dem_khung` với `{\"giay\": 1.0000001, \"fps\": 1}` trả về 1\n- Mô tả đòi: số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên (trả về 2)\n- Cách sửa: Chỉ khử sai số dấu phẩy động bằng cách làm tròn với dung sai rất nhỏ hơn hoặc kiểm tra gần số nguyên trước khi ceil, và thêm test cho giá trị vượt số nguyên rất ít.\n\n## Cần người xem\n\n- BM1, `lenh_cat`: Hàm chỉ chặn tên bắt đầu bằng '-' mà không chặn tiền tố giao thức. ffmpeg coi 'http://...', 'concat:...', 'file:...' là nguồn đầu vào thật, nên tên tệp do người lạ nhập có thể khiến ffmpeg kết nối mạng hoặc đọc tệp tùy ý. Lý do: Mô tả chỉ nói thêm `./` khi tên bắt đầu bằng `-`, không đề cập đến việc chặn tiền tố giao thức như http://, nên yêu cầu kết quả không chứa \"http://\" không có căn cứ trong mô tả.\n\n## Hai nhánh nói khác nhau\n\n- `lenh_cat`: nhánh kiem-thu nói ổn (Thứ tự tham số, chuỗi hóa, thêm ./ cho tên bắt đầu bằng -, và ném ValueError khi toi <= tu đều khớp mô tả), BM1 nói không. Chọn: **để người quyết**, vì BM1: Mô tả chỉ nói thêm `./` khi tên bắt đầu bằng `-`, không đề cập đến việc chặn tiền tố giao thức như http://, nên yêu cầu kết quả không chứa \"http://\" không có căn cứ trong mô tả.\n- `dem_khung`: nhánh bao-mat nói ổn (Giây âm ném ValueError và kết quả làm tròn lên đúng theo mô tả; hàm không tạo đầu vào nguy hiểm), KT1 nói không. Chọn: **có vấn đề**, vì KT1 chạy thử thì trả về 1, trong khi mô tả đòi: số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có một mục KT1 (dem_khung), không có nguyên nhân nào được ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Cả hai mâu thuẫn đều có lời giải: lenh_cat được chuyển cho người quyết vì mô tả không nhắc đến chặn tiền tố giao thức, còn dem_khung được kết luận có vấn đề dựa trên kết quả chạy thử trả về 1 thay vì 2."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Lỗi phải sửa KT1 nêu rõ hậu quả (1 khung thay vì 2 với giây = 1.0000001 ở 1 fps) và cách sửa cụ thể (dung sai nhỏ hoặc kiểm tra gần số nguyên trước khi ceil, kèm thêm test)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.23,
+   "tinh_trang": "xong",
+   "token": 5708,
+   "usd": 0.0017812499999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dem_khung",
+      "van_de": "Hàm làm tròn giay*fps đến 6 chữ số thập phân trước khi làm tròn lên, nên phần vượt quá rất nhỏ so với số nguyên bị bỏ qua.",
+      "hau_qua": "Với giây chỉ hơn số nguyên khoảng 1e-7 (ví dụ 1.0000001 giây ở 1 fps), hàm trả 1 khung hình thay vì 2 như quy tắc làm tròn lên. Test hiện có không có ca này nên vẫn xanh.",
+      "cach_sua": "Chỉ khử sai số dấu phẩy động bằng cách làm tròn với dung sai rất nhỏ hơn hoặc kiểm tra gần số nguyên trước khi ceil, và thêm test cho giá trị vượt số nguyên rất ít.",
+      "tham_so_json": "{\"giay\": 1.0000001, \"fps\": 1}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "2"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "co_van_de",
+      "ly_do": "Làm tròn 6 chữ số trước khi ceil làm mất phần vượt rất nhỏ, trái với yêu cầu làm tròn lên; các ca trong test thì đúng."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "on",
+      "ly_do": "Thứ tự tham số, chuỗi hóa, thêm ./ cho tên bắt đầu bằng -, và ném ValueError khi toi <= tu đều khớp mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 17.54,
+   "tinh_trang": "xong",
+   "token": 6598,
+   "usd": 0.00220765,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_cat",
+      "van_de": "Hàm chỉ chặn tên bắt đầu bằng '-' mà không chặn tiền tố giao thức. ffmpeg coi 'http://...', 'concat:...', 'file:...' là nguồn đầu vào thật, nên tên tệp do người lạ nhập có thể khiến ffmpeg kết nối mạng hoặc đọc tệp tùy ý.",
+      "hau_qua": "Người nhập có thể buộc ffmpeg gửi yêu cầu tới địa chỉ nội bộ hoặc đọc tệp cục bộ thông qua giao thức, tức là nhận nhầm địa chỉ và lộ dữ liệu.",
+      "cach_sua": "Trước '-i' thêm tùy chọn '-protocol_whitelist', 'file' hoặc từ chối tên có tiền tố giao thức (ví dụ 'http:', 'concat:', 'file:', 'pipe:'), chỉ chừa ổ đĩa Windows một ký tự như 'C:'.",
+      "tham_so_json": "{\"vao\": \"http://127.0.0.1/x\", \"ra\": \"b.mp4\", \"tu\": 1, \"toi\": 2}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "http://"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Giây âm ném ValueError và kết quả làm tròn lên đúng theo mô tả; hàm không tạo đầu vào nguy hiểm."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "co_van_de",
+      "ly_do": "Tên tệp có tiền tố giao thức như 'http://' không bị chặn, ffmpeg có thể truy cập mạng hoặc đọc tệp cục bộ, vượt quá phạm vi 'tên tệp' mà mô tả cho phép."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 17.59,
+   "ket_thuc": 22.61,
+   "tinh_trang": "xong",
+   "token": 3205,
+   "usd": 0.00069941,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "theo_mo_ta": "dung",
+      "trich": "số khung hình của một đoạn dài `giay` giây, làm tròn lên số nguyên",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu làm tròn lên giay*fps, nên 1.0000001 với fps 1 phải cho 2; mã làm tròn 6 chữ số trước nên trả 1, trái với mô tả."
+     },
+     {
+      "ma": "BM1",
+      "theo_mo_ta": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Mô tả chỉ nói thêm `./` khi tên bắt đầu bằng `-`, không đề cập đến việc chặn tiền tố giao thức như http://, nên yêu cầu kết quả không chứa \"http://\" không có căn cứ trong mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 22.61,
+   "ket_thuc": 28.11,
+   "tinh_trang": "xong",
+   "token": 4266,
+   "usd": 0.0008493400000000001,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có một mục KT1 (dem_khung), không có nguyên nhân nào được ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Cả hai mâu thuẫn đều có lời giải: lenh_cat được chuyển cho người quyết vì mô tả không nhắc đến chặn tiền tố giao thức, còn dem_khung được kết luận có vấn đề dựa trên kết quả chạy thử trả về 1 thay vì 2."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Lỗi phải sửa KT1 nêu rõ hậu quả (1 khung thay vì 2 với giây = 1.0000001 ở 1 fps) và cách sửa cụ thể (dung sai nhỏ hoặc kiểm tra gần số nguyên trước khi ceil, kèm thêm test)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 28.1,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 2
+ }
+}

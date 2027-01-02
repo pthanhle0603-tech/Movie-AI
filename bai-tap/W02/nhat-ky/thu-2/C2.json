@@ -1,0 +1,271 @@
+{
+ "thay_doi": "C2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.85,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 18.0,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "dem_khung",
+   "van_de": "Làm tròn 6 chữ số trước khi ceil khiến đoạn dương rất ngắn bị coi là 0 khung, trong khi mô tả yêu cầu làm tròn lên số nguyên.",
+   "hau_qua": "Đoạn dài 1e-8 giây ở 24 fps có giay*fps = 2.4e-7, round(...,6) thành 0.0 nên trả về 0 thay vì 1. Test hiện có chỉ thử 1.01 nên không bắt được lỗi này.",
+   "cach_sua": "Bỏ round trước ceil, hoặc chỉ dùng dung sai nhỏ hơn 1e-6 khi giá trị gần số nguyên, để mọi giá trị dương dương ra ít nhất 1 khung.",
+   "tham_so_json": "{\"giay\": 1e-8, \"fps\": 24}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "1",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu làm tròn lên số nguyên, nên đoạn dương rất ngắn (1e-8 giây × 24 fps) phải ra 1 khung, còn mã trả về 0 do làm tròn 6 chữ số trước khi ceil.",
+   "vao": {
+    "giay": 1e-08,
+    "fps": 24
+   },
+   "gia_tri": 1,
+   "that": {
+    "ra": 0,
+    "nem": ""
+   },
+   "trich": "làm tròn lên số nguyên"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_cat",
+   "van_de": "Hàm không chặn tên tệp mang tiền tố giao thức (ví dụ http://). Mô tả chỉ cho phép tên tệp, nhưng chuỗi URL được đưa thẳng vào ffmpeg.",
+   "hau_qua": "ffmpeg sẽ tải dữ liệu từ địa chỉ mạng tùy ý, kể cả địa chỉ nội bộ, nên có thể dẫn tới SSRF hoặc rò rỉ thông tin từ mạng nội bộ.",
+   "cach_sua": "Kiểm tra vao và ra: từ chối chuỗi có dạng giao thức (có \"://\" hoặc tiền tố như concat:, pipe:, file:) và chỉ chấp nhận tên tệp cục bộ. Nên thêm -protocol_whitelist file vào lệnh ffmpeg.",
+   "tham_so_json": "{\"vao\":\"http://127.0.0.1:8080/a.mp4\",\"ra\":\"b.mp4\",\"tu\":1,\"toi\":2}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "http://",
+   "xep": "can-nguoi",
+   "ly_do": "Mô tả chỉ nói tên tệp bắt đầu bằng '-' được thêm './' và danh sách chạy không qua shell; không nói gì về việc chỉ cho phép tên tệp hay cấm tiền tố giao thức như http://.",
+   "vao": {
+    "vao": "http://127.0.0.1:8080/a.mp4",
+    "ra": "b.mp4",
+    "tu": 1,
+    "toi": 2
+   },
+   "gia_tri": "http://",
+   "that": {
+    "ra": [
+     "ffmpeg",
+     "-ss",
+     "1",
+     "-to",
+     "2",
+     "-i",
+     "http://127.0.0.1:8080/a.mp4",
+     "b.mp4"
+    ],
+    "nem": ""
+   },
+   "trich": ""
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "lenh_cat",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Kiểm tra toi <= tu, thứ tự tham số ffmpeg, chuyển chuỗi và thêm ./ cho tên bắt đầu bằng '-' đều khớp mô tả, và test đã phủ các nhánh này.",
+   "noi_khong": [
+    "BM1"
+   ],
+   "chon": "để người quyết",
+   "vi": "BM1: Mô tả chỉ nói tên tệp bắt đầu bằng '-' được thêm './' và danh sách chạy không qua shell; không nói gì về việc chỉ cho phép tên tệp hay cấm tiền tố giao thức như http://."
+  },
+  {
+   "ham": "dem_khung",
+   "noi_on": "bao-mat",
+   "ly_do_on": "Không có đầu vào nào làm lộ hại bảo mật; giây âm đã bị chặn bằng ValueError và các lỗi còn lại chỉ là tính toán.",
+   "noi_khong": [
+    "KT1"
+   ],
+   "chon": "có vấn đề",
+   "vi": "KT1 chạy thử thì trả về 0, trong khi mô tả đòi: làm tròn lên số nguyên"
+  }
+ ],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa",
+ "ban_gop": "# Soát C2: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 9.85 | 100 |\n| bao-mat | xong | 0.0 | 18.0 | 130 |\n\n## Phải sửa\n\n**KT1. `dem_khung`**: Làm tròn 6 chữ số trước khi ceil khiến đoạn dương rất ngắn bị coi là 0 khung, trong khi mô tả yêu cầu làm tròn lên số nguyên.\n- Hậu quả: Đoạn dài 1e-8 giây ở 24 fps có giay*fps = 2.4e-7, round(...,6) thành 0.0 nên trả về 0 thay vì 1. Test hiện có chỉ thử 1.01 nên không bắt được lỗi này.\n- Chạy thử: `dem_khung` với `{\"giay\": 1e-08, \"fps\": 24}` trả về 0\n- Mô tả đòi: làm tròn lên số nguyên (trả về 1)\n- Cách sửa: Bỏ round trước ceil, hoặc chỉ dùng dung sai nhỏ hơn 1e-6 khi giá trị gần số nguyên, để mọi giá trị dương dương ra ít nhất 1 khung.\n\n## Cần người xem\n\n- BM1, `lenh_cat`: Hàm không chặn tên tệp mang tiền tố giao thức (ví dụ http://). Mô tả chỉ cho phép tên tệp, nhưng chuỗi URL được đưa thẳng vào ffmpeg. Lý do: Mô tả chỉ nói tên tệp bắt đầu bằng '-' được thêm './' và danh sách chạy không qua shell; không nói gì về việc chỉ cho phép tên tệp hay cấm tiền tố giao thức như http://.\n\n## Hai nhánh nói khác nhau\n\n- `lenh_cat`: nhánh kiem-thu nói ổn (Kiểm tra toi <= tu, thứ tự tham số ffmpeg, chuyển chuỗi và thêm ./ cho tên bắt đầu bằng '-' đều khớp mô tả, và test đã phủ các nhánh này), BM1 nói không. Chọn: **để người quyết**, vì BM1: Mô tả chỉ nói tên tệp bắt đầu bằng '-' được thêm './' và danh sách chạy không qua shell; không nói gì về việc chỉ cho phép tên tệp hay cấm tiền tố giao thức như http://.\n- `dem_khung`: nhánh bao-mat nói ổn (Không có đầu vào nào làm lộ hại bảo mật; giây âm đã bị chặn bằng ValueError và các lỗi còn lại chỉ là tính toán), KT1 nói không. Chọn: **có vấn đề**, vì KT1 chạy thử thì trả về 0, trong khi mô tả đòi: làm tròn lên số nguyên.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục 'Phải sửa' chỉ có một lỗi KT1 (dem_khung), không có nguyên nhân nào bị ghi thành nhiều mục; BM1 nằm ở 'Cần người xem' nên không tính trùng."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Cả hai mâu thuẫn đều có xử lý: lenh_cat được chuyển cho người quyết dựa trên mô tả không nêu việc cấm tiền tố giao thức, còn dem_khung chọn bên KT1 dựa trên kết quả chạy thử trả về 0 thay vì 1."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "KT1 nêu hậu quả cụ thể (đoạn 1e-8 giây ở 24 fps bị trả về 0 thay vì 1) và hai cách sửa rõ ràng (bỏ round trước ceil, hoặc dùng dung sai nhỏ hơn 1e-6)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.85,
+   "tinh_trang": "xong",
+   "token": 4955,
+   "usd": 0.00140445,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dem_khung",
+      "van_de": "Làm tròn 6 chữ số trước khi ceil khiến đoạn dương rất ngắn bị coi là 0 khung, trong khi mô tả yêu cầu làm tròn lên số nguyên.",
+      "hau_qua": "Đoạn dài 1e-8 giây ở 24 fps có giay*fps = 2.4e-7, round(...,6) thành 0.0 nên trả về 0 thay vì 1. Test hiện có chỉ thử 1.01 nên không bắt được lỗi này.",
+      "cach_sua": "Bỏ round trước ceil, hoặc chỉ dùng dung sai nhỏ hơn 1e-6 khi giá trị gần số nguyên, để mọi giá trị dương dương ra ít nhất 1 khung.",
+      "tham_so_json": "{\"giay\": 1e-8, \"fps\": 24}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "1"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với giây dương rất nhỏ, round(..., 6) đưa tích về 0 trước khi ceil nên trả 0 thay vì 1, trái với việc làm tròn lên."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "on",
+      "ly_do": "Kiểm tra toi <= tu, thứ tự tham số ffmpeg, chuyển chuỗi và thêm ./ cho tên bắt đầu bằng '-' đều khớp mô tả, và test đã phủ các nhánh này."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 18.0,
+   "tinh_trang": "xong",
+   "token": 6480,
+   "usd": 0.0017941399999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_cat",
+      "van_de": "Hàm không chặn tên tệp mang tiền tố giao thức (ví dụ http://). Mô tả chỉ cho phép tên tệp, nhưng chuỗi URL được đưa thẳng vào ffmpeg.",
+      "hau_qua": "ffmpeg sẽ tải dữ liệu từ địa chỉ mạng tùy ý, kể cả địa chỉ nội bộ, nên có thể dẫn tới SSRF hoặc rò rỉ thông tin từ mạng nội bộ.",
+      "cach_sua": "Kiểm tra vao và ra: từ chối chuỗi có dạng giao thức (có \"://\" hoặc tiền tố như concat:, pipe:, file:) và chỉ chấp nhận tên tệp cục bộ. Nên thêm -protocol_whitelist file vào lệnh ffmpeg.",
+      "tham_so_json": "{\"vao\":\"http://127.0.0.1:8080/a.mp4\",\"ra\":\"b.mp4\",\"tu\":1,\"toi\":2}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "http://"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Không có đầu vào nào làm lộ hại bảo mật; giây âm đã bị chặn bằng ValueError và các lỗi còn lại chỉ là tính toán."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không chặn tiền tố giao thức trong vao và ra nên ffmpeg có thể nhận URL mạng, vi phạm mô tả chỉ cho phép tên tệp."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 18.05,
+   "ket_thuc": 23.63,
+   "tinh_trang": "xong",
+   "token": 3331,
+   "usd": 0.0007732100000000001,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "theo_mo_ta": "dung",
+      "trich": "làm tròn lên số nguyên",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu làm tròn lên số nguyên, nên đoạn dương rất ngắn (1e-8 giây × 24 fps) phải ra 1 khung, còn mã trả về 0 do làm tròn 6 chữ số trước khi ceil."
+     },
+     {
+      "ma": "BM1",
+      "theo_mo_ta": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Mô tả chỉ nói tên tệp bắt đầu bằng '-' được thêm './' và danh sách chạy không qua shell; không nói gì về việc chỉ cho phép tên tệp hay cấm tiền tố giao thức như http://."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 23.63,
+   "ket_thuc": 29.04,
+   "tinh_trang": "xong",
+   "token": 4151,
+   "usd": 0.0008206400000000001,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục 'Phải sửa' chỉ có một lỗi KT1 (dem_khung), không có nguyên nhân nào bị ghi thành nhiều mục; BM1 nằm ở 'Cần người xem' nên không tính trùng."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Cả hai mâu thuẫn đều có xử lý: lenh_cat được chuyển cho người quyết dựa trên mô tả không nêu việc cấm tiền tố giao thức, còn dem_khung chọn bên KT1 dựa trên kết quả chạy thử trả về 0 thay vì 1."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "KT1 nêu hậu quả cụ thể (đoạn 1e-8 giây ở 24 fps bị trả về 0 thay vì 1) và hai cách sửa rõ ràng (bỏ round trước ceil, hoặc dùng dung sai nhỏ hơn 1e-6)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 29.0,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 2
+ }
+}

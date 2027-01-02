@@ -1,0 +1,863 @@
+{
+ "thay_doi": "L2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 26.51,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 27.67,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "dong_lenh_loc",
+   "van_de": "Không thêm dấu gạch chéo ngược trước chính dấu gạch chéo ngược trong chu, mô tả yêu cầu escape cả dấu này.",
+   "hau_qua": "Chuỗi có dấu gạch chéo ngược gửi vào ffmpeg bị hiểu sai escape, lệnh drawtext có thể hỏng hoặc hiển thị sai chữ.",
+   "cach_sua": "Thêm '\\\\' vào danh sách ký tự cần escape, đặt trước các ký tự khác, và thêm test với dấu gạch chéo ngược.",
+   "tham_so_json": "{\"chu\":\"a\\\\b\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"drawtext=text='a\\\\\\\\b'\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu thêm gạch chéo ngược trước mọi dấu gạch chéo ngược, nhưng kết quả thật không escape dấu đó.",
+   "vao": {
+    "chu": "a\\b"
+   },
+   "gia_tri": "drawtext=text='a\\\\b'",
+   "that": {
+    "ra": "drawtext=text='a\\b'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "moc",
+   "van_de": "Không xử lý trường hợp từ 3600 giây trở lên. Hàm luôn trả dạng PP:GG nên số giờ bị gộp vào phút.",
+   "hau_qua": "Với 3600 giây hàm trả \"60:00\" thay vì \"1:00:00\", thời lượng phim dài bị hiển thị sai.",
+   "cach_sua": "Khi giay >= 3600, trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\".",
+   "tham_so_json": "{\"giay\":3600}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"1:00:00\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu dạng G:PP:GG khi từ 3600 giây trở lên, nhưng hàm trả về 60:00 thay vì 1:00:00.",
+   "vao": {
+    "giay": 3600
+   },
+   "gia_tri": "1:00:00",
+   "that": {
+    "ra": "60:00",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Từ 3600 giây trở lên thì dạng `G:PP:GG`, phần giờ không thêm số 0."
+  },
+  {
+   "ma": "KT3",
+   "nhanh": "kiem-thu",
+   "ham": "trang_sau",
+   "van_de": "Chỉ kiểm tra bắt đầu bằng '/' chứ không kiểm tra đúng một dấu '/'. Chuỗi '//domain' được nhận là đường dẫn cùng trang.",
+   "hau_qua": "Hàm trả về địa chỉ sang trang ngoài thay vì goc, trái với mô tả.",
+   "cach_sua": "Từ chối url bắt đầu bằng '//' (hoặc kiểm tra ký tự thứ hai khác '/' và khác '\\\\').",
+   "tham_so_json": "{\"url\":\"//evil.com\",\"goc\":\"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu '//evil.com' phải trả về goc vì không bắt đầu bằng đúng một dấu '/', nhưng hàm trả về chính chuỗi đó.",
+   "vao": {
+    "url": "//evil.com",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "that": {
+    "ra": "//evil.com",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`.",
+   "gop_tu": [
+    "BM2"
+   ]
+  },
+  {
+   "ma": "KT4",
+   "nhanh": "kiem-thu",
+   "ham": "het_han",
+   "van_de": "Dùng >= nên ở giây thứ han liên kết đã bị coi là hết hạn, trong khi mô tả nói còn dùng được kể cả giây thứ han.",
+   "hau_qua": "Liên kết bị từ chối sớm một giây ở đúng mốc han.",
+   "cach_sua": "Đổi thành bay_gio - tao > han.",
+   "tham_so_json": "{\"tao\":0,\"bay_gio\":60,\"han\":60}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Ở giây thứ han liên kết vẫn còn dùng được nên phải trả False, nhưng hàm trả True.",
+   "vao": {
+    "tao": 0,
+    "bay_gio": 60,
+    "han": 60
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "liên kết tạo lúc `tao` còn dùng được trong `han` giây, kể cả giây thứ `han`."
+  },
+  {
+   "ma": "KT5",
+   "nhanh": "kiem-thu",
+   "ham": "nhan_tep",
+   "van_de": "Kiểm tra đuôi bằng phép 'chứa chuỗi' trên toàn bộ tên, không xét đuôi cuối cùng. Tên như 'a.wav.exe' được nhận.",
+   "hau_qua": "Tệp không phải âm thanh nhưng có '.wav' ở giữa tên vẫn được chấp nhận.",
+   "cach_sua": "Lấy đuôi cuối cùng (phần sau dấu chấm cuối) rồi so với tập {wav, mp3, ogg} sau khi chuyển chữ thường.",
+   "tham_so_json": "{\"ten\":\"a.wav.exe\",\"kb\":100}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Tên 'a.wav.exe' có đuôi cuối cùng là .exe nên phải trả False, nhưng hàm trả True do kiểm tra chuỗi chứa.",
+   "vao": {
+    "ten": "a.wav.exe",
+    "kb": 100
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB.",
+   "gop_tu": [
+    "BM3"
+   ]
+  },
+  {
+   "ma": "KT6",
+   "nhanh": "kiem-thu",
+   "ham": "nhan_tep",
+   "van_de": "Không kiểm tra kích thước lớn hơn 0, chỉ kiểm tra tối đa 5000 KB.",
+   "hau_qua": "Tệp rỗng (0 KB) đúng đuôi âm thanh được chấp nhận.",
+   "cach_sua": "Thêm điều kiện kb > 0 vào biểu thức trả về.",
+   "tham_so_json": "{\"ten\":\"a.wav\",\"kb\":0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Kích thước 0 KB không nặng hơn 0 nên phải trả False, nhưng hàm trả True.",
+   "vao": {
+    "ten": "a.wav",
+    "kb": 0
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "và nặng hơn 0 và không quá 5000 KB."
+  },
+  {
+   "ma": "KT7",
+   "nhanh": "kiem-thu",
+   "ham": "ten_luu",
+   "van_de": "Chỉ tách theo dấu '/' mà không tách theo dấu gạch chéo ngược, mô tả yêu cầu cả hai.",
+   "hau_qua": "Tên lưu chứa phần thư mục kiểu Windows, ví dụ '7-x\\\\mua.wav' thay vì '7-mua.wav'.",
+   "cach_sua": "Tách theo ký tự cuối cùng trong '/' hoặc '\\\\', ví dụ dùng re.split(r'[/\\\\]', ten)[-1].",
+   "tham_so_json": "{\"ma\":\"7\",\"ten\":\"x\\\\mua.wav\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"7-mua.wav\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu tách cả theo dấu gạch chéo ngược nên kết quả phải là 7-mua.wav, nhưng hàm giữ nguyên 'x\\\\mua.wav'.",
+   "vao": {
+    "ma": "7",
+    "ten": "x\\mua.wav"
+   },
+   "gia_tri": "7-mua.wav",
+   "that": {
+    "ra": "7-x\\mua.wav",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "`ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng.",
+   "gop_tu": [
+    "BM4"
+   ]
+  },
+  {
+   "ma": "KT8",
+   "nhanh": "kiem-thu",
+   "ham": "dien_mau",
+   "van_de": "Thay thế tuần tự theo từng khóa nên giá trị vừa chèn có thể bị thay tiếp bởi khóa sau.",
+   "hau_qua": "Nội dung chèn vào bị thay sai, ví dụ '{b}' trong giá trị bị đổi thành 'X'.",
+   "cach_sua": "Thay trong một lượt duy nhất bằng re.sub trên mẫu '\\\\{ten\\\\}', không thay lại phần đã chèn.",
+   "tham_so_json": "{\"mau\":\"{a}\",\"gia_tri\":{\"a\":\"{b}\",\"b\":\"X\"}}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"{b}\"",
+   "xep": "loi",
+   "ly_do": "Mô tả chỉ thay {ten}, mẫu '{a}' không có {ten} nên phải giữ nguyên, nhưng hàm thay thành 'X'.",
+   "vao": {
+    "mau": "{a}",
+    "gia_tri": {
+     "a": "{b}",
+     "b": "X"
+    }
+   },
+   "gia_tri": "{b}",
+   "that": {
+    "ra": "X",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "thay mỗi chỗ `{ten}` trong `mau` bằng `gia_tri[\"ten\"]`.",
+   "gop_tu": [
+    "BM5"
+   ]
+  },
+  {
+   "ma": "KT9",
+   "nhanh": "kiem-thu",
+   "ham": "dien_mau",
+   "van_de": "Thay mọi khóa trong gia_tri, không chỉ khóa 'ten' như mô tả.",
+   "hau_qua": "Chỗ {x} bị thay bằng giá trị dù mô tả chỉ thay {ten}.",
+   "cach_sua": "Chỉ thay placeholder {ten} bằng gia_tri['ten'] khi có khóa 'ten'.",
+   "tham_so_json": "{\"mau\":\"{x}\",\"gia_tri\":{\"x\":\"1\"}}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"{x}\"",
+   "xep": "loi",
+   "ly_do": "Mô tả chỉ thay {ten} bằng gia_tri['ten'], nên '{x}' phải giữ nguyên, nhưng hàm thay thành '1'.",
+   "vao": {
+    "mau": "{x}",
+    "gia_tri": {
+     "x": "1"
+    }
+   },
+   "gia_tri": "{x}",
+   "that": {
+    "ra": "1",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "thay mỗi chỗ `{ten}` trong `mau` bằng `gia_tri[\"ten\"]`."
+  },
+  {
+   "ma": "KT10",
+   "nhanh": "kiem-thu",
+   "ham": "rut_gon",
+   "van_de": "Cắt chu[:toi_da] rồi thêm '…' nên kết quả dài toi_da + 1 ký tự, vượt giới hạn.",
+   "hau_qua": "Chuỗi hiển thị dài hơn giới hạn toi_da, có thể tràn khung giao diện.",
+   "cach_sua": "Cắt chu[:toi_da - 1] rồi thêm '…' khi toi_da >= 1 (và xử lý toi_da = 0).",
+   "tham_so_json": "{\"chu\":\"abcdef\",\"toi_da\":3}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"ab…\"",
+   "xep": "loi",
+   "ly_do": "Kết quả 'abc…' dài 4 ký tự, vượt quá toi_da=3, trong khi mô tả yêu cầu tổng không quá toi_da.",
+   "vao": {
+    "chu": "abcdef",
+    "toi_da": 3
+   },
+   "gia_tri": "ab…",
+   "that": {
+    "ra": "abc…",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "tổng cộng không quá `toi_da` ký tự."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "dong_lenh_loc",
+   "van_de": "Không thoát dấu gạch chéo ngược, nên dấu \\ cuối chuỗi làm escape nháy đơn đóng và phá cú pháp bộ lọc drawtext.",
+   "hau_qua": "Đầu vào có dấu \\ có thể thoát khỏi chuỗi text='...' và chèn thêm tham số hoặc bộ lọc ffmpeg.",
+   "cach_sua": "Thêm ('\\\\', '\\\\\\\\') vào đầu tuple thoát, xử lý dấu gạch chéo ngược trước các ký tự khác.",
+   "tham_so_json": "{\"chu\": \"\\\\\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"drawtext=text='\\\\\\\\'\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "chu": "\\"
+   },
+   "gia_tri": "drawtext=text='\\\\'",
+   "that": {
+    "ra": "drawtext=text='\\'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước."
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "trang_sau",
+   "van_de": "Chỉ kiểm tra chuỗi bắt đầu bằng '/', nên chấp nhận '//' đầu chuỗi là địa chỉ sang trang ngoài.",
+   "hau_qua": "Open redirect sau đăng nhập: người dùng bị chuyển sang trang độc hại.",
+   "cach_sua": "Yêu cầu url bắt đầu bằng đúng một '/' và ký tự thứ hai không phải '/' hoặc '\\\\'.",
+   "tham_so_json": "{\"url\": \"//evil.com\", \"goc\": \"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT3",
+   "vao": {
+    "url": "//evil.com",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "that": {
+    "ra": "//evil.com",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`."
+  },
+  {
+   "ma": "BM3",
+   "nhanh": "bao-mat",
+   "ham": "nhan_tep",
+   "van_de": "Chỉ kiểm tra đuôi .wav/.mp3/.ogg xuất hiện ở bất kỳ đâu trong tên, không kiểm tra đuôi cuối cùng.",
+   "hau_qua": "Tệp thực thi đặt tên kiểu 'a.wav.exe' vượt qua bộ lọc khi tải lên.",
+   "cach_sua": "Lấy phần mở rộng cuối bằng os.path.splitext, so sánh không phân biệt hoa thường, và kiểm tra kb > 0.",
+   "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT5",
+   "vao": {
+    "ten": "a.wav.exe",
+    "kb": 100
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB."
+  },
+  {
+   "ma": "BM4",
+   "nhanh": "bao-mat",
+   "ham": "ten_luu",
+   "van_de": "Chỉ tách theo '/', không tách theo dấu gạch chéo ngược, nên '..\\\\' được giữ lại trong tên.",
+   "hau_qua": "Trên Windows, tên lưu có thể chứa '..\\\\' và thoát khỏi thư mục lưu trữ.",
+   "cach_sua": "Tách theo cả '/' và '\\\\' rồi lấy phần cuối, hoặc dùng os.path.basename sau khi chuẩn hóa.",
+   "tham_so_json": "{\"ma\": \"7\", \"ten\": \"..\\\\x.wav\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"7-x.wav\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT7",
+   "vao": {
+    "ma": "7",
+    "ten": "..\\x.wav"
+   },
+   "gia_tri": "7-x.wav",
+   "that": {
+    "ra": "7-..\\x.wav",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "`ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng."
+  },
+  {
+   "ma": "BM5",
+   "nhanh": "bao-mat",
+   "ham": "dien_mau",
+   "van_de": "Thay thế tuần tự theo từng khóa, nên giá trị đã chèn có thể bị thay tiếp bởi khóa sau.",
+   "hau_qua": "Giá trị người dùng chứa '{b}' sẽ lộ giá trị bí mật của khóa 'b' trong mẫu.",
+   "cach_sua": "Thay tất cả placeholder trong một lượt bằng re.sub với hàm thay thế, không thay lại phần đã chèn.",
+   "tham_so_json": "{\"mau\": \"{a}\", \"gia_tri\": {\"a\": \"{b}\", \"b\": \"X\"}}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"{b}\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT8",
+   "vao": {
+    "mau": "{a}",
+    "gia_tri": {
+     "a": "{b}",
+     "b": "X"
+    }
+   },
+   "gia_tri": "{b}",
+   "that": {
+    "ra": "X",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "thay mỗi chỗ `{ten}` trong `mau` bằng `gia_tri[\"ten\"]`."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "10 lỗi phải sửa",
+ "ban_gop": "# Soát L2: CHƯA GỘP ĐƯỢC\n\n10 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 26.51 | 100 |\n| bao-mat | xong | 0.0 | 27.67 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `dong_lenh_loc`**: Không thêm dấu gạch chéo ngược trước chính dấu gạch chéo ngược trong chu, mô tả yêu cầu escape cả dấu này.\n- Hậu quả (KT1): Chuỗi có dấu gạch chéo ngược gửi vào ffmpeg bị hiểu sai escape, lệnh drawtext có thể hỏng hoặc hiển thị sai chữ.\n- Hậu quả (BM1): Đầu vào có dấu \\ có thể thoát khỏi chuỗi text='...' và chèn thêm tham số hoặc bộ lọc ffmpeg.\n- Chạy thử: `dong_lenh_loc` với `{\"chu\": \"a\\\\b\"}` trả về \"drawtext=text='a\\\\b'\"\n- Mô tả đòi: Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước. (trả về \"drawtext=text='a\\\\\\\\b'\")\n- Cách sửa (KT1): Thêm '\\\\' vào danh sách ký tự cần escape, đặt trước các ký tự khác, và thêm test với dấu gạch chéo ngược.\n- Cách sửa (BM1): Thêm ('\\\\', '\\\\\\\\') vào đầu tuple thoát, xử lý dấu gạch chéo ngược trước các ký tự khác.\n\n**KT2. `moc`**: Không xử lý trường hợp từ 3600 giây trở lên. Hàm luôn trả dạng PP:GG nên số giờ bị gộp vào phút.\n- Hậu quả: Với 3600 giây hàm trả \"60:00\" thay vì \"1:00:00\", thời lượng phim dài bị hiển thị sai.\n- Chạy thử: `moc` với `{\"giay\": 3600}` trả về \"60:00\"\n- Mô tả đòi: Từ 3600 giây trở lên thì dạng `G:PP:GG`, phần giờ không thêm số 0. (trả về \"1:00:00\")\n- Cách sửa: Khi giay >= 3600, trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\".\n\n**KT3, BM2. `trang_sau`**: Chỉ kiểm tra bắt đầu bằng '/' chứ không kiểm tra đúng một dấu '/'. Chuỗi '//domain' được nhận là đường dẫn cùng trang.\n- Hậu quả (KT3): Hàm trả về địa chỉ sang trang ngoài thay vì goc, trái với mô tả.\n- Hậu quả (BM2): Open redirect sau đăng nhập: người dùng bị chuyển sang trang độc hại.\n- Chạy thử: `trang_sau` với `{\"url\": \"//evil.com\", \"goc\": \"/\"}` trả về \"//evil.com\"\n- Mô tả đòi: Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`. (trả về \"/\")\n- Cách sửa (KT3): Từ chối url bắt đầu bằng '//' (hoặc kiểm tra ký tự thứ hai khác '/' và khác '\\\\').\n- Cách sửa (BM2): Yêu cầu url bắt đầu bằng đúng một '/' và ký tự thứ hai không phải '/' hoặc '\\\\'.\n\n**KT4. `het_han`**: Dùng >= nên ở giây thứ han liên kết đã bị coi là hết hạn, trong khi mô tả nói còn dùng được kể cả giây thứ han.\n- Hậu quả: Liên kết bị từ chối sớm một giây ở đúng mốc han.\n- Chạy thử: `het_han` với `{\"tao\": 0, \"bay_gio\": 60, \"han\": 60}` trả về true\n- Mô tả đòi: liên kết tạo lúc `tao` còn dùng được trong `han` giây, kể cả giây thứ `han`. (trả về false)\n- Cách sửa: Đổi thành bay_gio - tao > han.\n\n**KT5, BM3. `nhan_tep`**: Kiểm tra đuôi bằng phép 'chứa chuỗi' trên toàn bộ tên, không xét đuôi cuối cùng. Tên như 'a.wav.exe' được nhận.\n- Hậu quả (KT5): Tệp không phải âm thanh nhưng có '.wav' ở giữa tên vẫn được chấp nhận.\n- Hậu quả (BM3): Tệp thực thi đặt tên kiểu 'a.wav.exe' vượt qua bộ lọc khi tải lên.\n- Chạy thử: `nhan_tep` với `{\"ten\": \"a.wav.exe\", \"kb\": 100}` trả về true\n- Mô tả đòi: True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB. (trả về false)\n- Cách sửa (KT5): Lấy đuôi cuối cùng (phần sau dấu chấm cuối) rồi so với tập {wav, mp3, ogg} sau khi chuyển chữ thường.\n- Cách sửa (BM3): Lấy phần mở rộng cuối bằng os.path.splitext, so sánh không phân biệt hoa thường, và kiểm tra kb > 0.\n\n**KT6. `nhan_tep`**: Không kiểm tra kích thước lớn hơn 0, chỉ kiểm tra tối đa 5000 KB.\n- Hậu quả: Tệp rỗng (0 KB) đúng đuôi âm thanh được chấp nhận.\n- Chạy thử: `nhan_tep` với `{\"ten\": \"a.wav\", \"kb\": 0}` trả về true\n- Mô tả đòi: và nặng hơn 0 và không quá 5000 KB. (trả về false)\n- Cách sửa: Thêm điều kiện kb > 0 vào biểu thức trả về.\n\n**KT7, BM4. `ten_luu`**: Chỉ tách theo dấu '/' mà không tách theo dấu gạch chéo ngược, mô tả yêu cầu cả hai.\n- Hậu quả (KT7): Tên lưu chứa phần thư mục kiểu Windows, ví dụ '7-x\\\\mua.wav' thay vì '7-mua.wav'.\n- Hậu quả (BM4): Trên Windows, tên lưu có thể chứa '..\\\\' và thoát khỏi thư mục lưu trữ.\n- Chạy thử: `ten_luu` với `{\"ma\": \"7\", \"ten\": \"x\\\\mua.wav\"}` trả về \"7-x\\\\mua.wav\"\n- Mô tả đòi: `ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng. (trả về \"7-mua.wav\")\n- Cách sửa (KT7): Tách theo ký tự cuối cùng trong '/' hoặc '\\\\', ví dụ dùng re.split(r'[/\\\\]', ten)[-1].\n- Cách sửa (BM4): Tách theo cả '/' và '\\\\' rồi lấy phần cuối, hoặc dùng os.path.basename sau khi chuẩn hóa.\n\n**KT8, BM5. `dien_mau`**: Thay thế tuần tự theo từng khóa nên giá trị vừa chèn có thể bị thay tiếp bởi khóa sau.\n- Hậu quả (KT8): Nội dung chèn vào bị thay sai, ví dụ '{b}' trong giá trị bị đổi thành 'X'.\n- Hậu quả (BM5): Giá trị người dùng chứa '{b}' sẽ lộ giá trị bí mật của khóa 'b' trong mẫu.\n- Chạy thử: `dien_mau` với `{\"mau\": \"{a}\", \"gia_tri\": {\"a\": \"{b}\", \"b\": \"X\"}}` trả về \"X\"\n- Mô tả đòi: thay mỗi chỗ `{ten}` trong `mau` bằng `gia_tri[\"ten\"]`. (trả về \"{b}\")\n- Cách sửa (KT8): Thay trong một lượt duy nhất bằng re.sub trên mẫu '\\\\{ten\\\\}', không thay lại phần đã chèn.\n- Cách sửa (BM5): Thay tất cả placeholder trong một lượt bằng re.sub với hàm thay thế, không thay lại phần đã chèn.\n\n**KT9. `dien_mau`**: Thay mọi khóa trong gia_tri, không chỉ khóa 'ten' như mô tả.\n- Hậu quả: Chỗ {x} bị thay bằng giá trị dù mô tả chỉ thay {ten}.\n- Chạy thử: `dien_mau` với `{\"mau\": \"{x}\", \"gia_tri\": {\"x\": \"1\"}}` trả về \"1\"\n- Mô tả đòi: thay mỗi chỗ `{ten}` trong `mau` bằng `gia_tri[\"ten\"]`. (trả về \"{x}\")\n- Cách sửa: Chỉ thay placeholder {ten} bằng gia_tri['ten'] khi có khóa 'ten'.\n\n**KT10. `rut_gon`**: Cắt chu[:toi_da] rồi thêm '…' nên kết quả dài toi_da + 1 ký tự, vượt giới hạn.\n- Hậu quả: Chuỗi hiển thị dài hơn giới hạn toi_da, có thể tràn khung giao diện.\n- Chạy thử: `rut_gon` với `{\"chu\": \"abcdef\", \"toi_da\": 3}` trả về \"abc…\"\n- Mô tả đòi: tổng cộng không quá `toi_da` ký tự. (trả về \"ab…\")\n- Cách sửa: Cắt chu[:toi_da - 1] rồi thêm '…' khi toi_da >= 1 (và xử lý toi_da = 0).\n\n## Đã gộp vào mục khác\n\n- BM1, `dong_lenh_loc`: Không thoát dấu gạch chéo ngược, nên dấu \\ cuối chuỗi làm escape nháy đơn đóng và phá cú pháp bộ lọc drawtext. Lý do: cùng nguyên nhân với KT1.\n- BM2, `trang_sau`: Chỉ kiểm tra chuỗi bắt đầu bằng '/', nên chấp nhận '//' đầu chuỗi là địa chỉ sang trang ngoài. Lý do: cùng nguyên nhân với KT3.\n- BM3, `nhan_tep`: Chỉ kiểm tra đuôi .wav/.mp3/.ogg xuất hiện ở bất kỳ đâu trong tên, không kiểm tra đuôi cuối cùng. Lý do: cùng nguyên nhân với KT5.\n- BM4, `ten_luu`: Chỉ tách theo '/', không tách theo dấu gạch chéo ngược, nên '..\\\\' được giữ lại trong tên. Lý do: cùng nguyên nhân với KT7.\n- BM5, `dien_mau`: Thay thế tuần tự theo từng khóa, nên giá trị đã chèn có thể bị thay tiếp bởi khóa sau. Lý do: cùng nguyên nhân với KT8.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục 'Phải sửa' có 10 mục, mỗi mục một nguyên nhân riêng: KT1/BM1, KT2, KT3/BM2, KT4, KT5/BM3, KT6, KT7/BM4, KT8/BM5, KT9, KT10. Các cặp cùng hàm (KT5/KT6 ở nhan_tep, KT8/KT9 ở dien_mau) mô tả hai nguyên nhân khác nhau, và các mục BM đã được gộp đúng vào mục KT tương ứng."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Mọi lỗi trong 'Phải sửa' đều nêu hậu quả cụ thể và cách sửa cụ thể, ví dụ KT4 đổi thành 'bay_gio - tao > han', KT6 thêm 'kb > 0', KT10 cắt 'chu[:toi_da - 1]' và xử lý toi_da = 0."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 26.51,
+   "tinh_trang": "xong",
+   "token": 10615,
+   "usd": 0.0034110300000000002,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dong_lenh_loc",
+      "van_de": "Không thêm dấu gạch chéo ngược trước chính dấu gạch chéo ngược trong chu, mô tả yêu cầu escape cả dấu này.",
+      "hau_qua": "Chuỗi có dấu gạch chéo ngược gửi vào ffmpeg bị hiểu sai escape, lệnh drawtext có thể hỏng hoặc hiển thị sai chữ.",
+      "cach_sua": "Thêm '\\\\' vào danh sách ký tự cần escape, đặt trước các ký tự khác, và thêm test với dấu gạch chéo ngược.",
+      "tham_so_json": "{\"chu\":\"a\\\\b\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"drawtext=text='a\\\\\\\\b'\""
+     },
+     {
+      "ham": "moc",
+      "van_de": "Không xử lý trường hợp từ 3600 giây trở lên. Hàm luôn trả dạng PP:GG nên số giờ bị gộp vào phút.",
+      "hau_qua": "Với 3600 giây hàm trả \"60:00\" thay vì \"1:00:00\", thời lượng phim dài bị hiển thị sai.",
+      "cach_sua": "Khi giay >= 3600, trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\".",
+      "tham_so_json": "{\"giay\":3600}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"1:00:00\""
+     },
+     {
+      "ham": "trang_sau",
+      "van_de": "Chỉ kiểm tra bắt đầu bằng '/' chứ không kiểm tra đúng một dấu '/'. Chuỗi '//domain' được nhận là đường dẫn cùng trang.",
+      "hau_qua": "Hàm trả về địa chỉ sang trang ngoài thay vì goc, trái với mô tả.",
+      "cach_sua": "Từ chối url bắt đầu bằng '//' (hoặc kiểm tra ký tự thứ hai khác '/' và khác '\\\\').",
+      "tham_so_json": "{\"url\":\"//evil.com\",\"goc\":\"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     },
+     {
+      "ham": "het_han",
+      "van_de": "Dùng >= nên ở giây thứ han liên kết đã bị coi là hết hạn, trong khi mô tả nói còn dùng được kể cả giây thứ han.",
+      "hau_qua": "Liên kết bị từ chối sớm một giây ở đúng mốc han.",
+      "cach_sua": "Đổi thành bay_gio - tao > han.",
+      "tham_so_json": "{\"tao\":0,\"bay_gio\":60,\"han\":60}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "nhan_tep",
+      "van_de": "Kiểm tra đuôi bằng phép 'chứa chuỗi' trên toàn bộ tên, không xét đuôi cuối cùng. Tên như 'a.wav.exe' được nhận.",
+      "hau_qua": "Tệp không phải âm thanh nhưng có '.wav' ở giữa tên vẫn được chấp nhận.",
+      "cach_sua": "Lấy đuôi cuối cùng (phần sau dấu chấm cuối) rồi so với tập {wav, mp3, ogg} sau khi chuyển chữ thường.",
+      "tham_so_json": "{\"ten\":\"a.wav.exe\",\"kb\":100}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "nhan_tep",
+      "van_de": "Không kiểm tra kích thước lớn hơn 0, chỉ kiểm tra tối đa 5000 KB.",
+      "hau_qua": "Tệp rỗng (0 KB) đúng đuôi âm thanh được chấp nhận.",
+      "cach_sua": "Thêm điều kiện kb > 0 vào biểu thức trả về.",
+      "tham_so_json": "{\"ten\":\"a.wav\",\"kb\":0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_luu",
+      "van_de": "Chỉ tách theo dấu '/' mà không tách theo dấu gạch chéo ngược, mô tả yêu cầu cả hai.",
+      "hau_qua": "Tên lưu chứa phần thư mục kiểu Windows, ví dụ '7-x\\\\mua.wav' thay vì '7-mua.wav'.",
+      "cach_sua": "Tách theo ký tự cuối cùng trong '/' hoặc '\\\\', ví dụ dùng re.split(r'[/\\\\]', ten)[-1].",
+      "tham_so_json": "{\"ma\":\"7\",\"ten\":\"x\\\\mua.wav\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"7-mua.wav\""
+     },
+     {
+      "ham": "dien_mau",
+      "van_de": "Thay thế tuần tự theo từng khóa nên giá trị vừa chèn có thể bị thay tiếp bởi khóa sau.",
+      "hau_qua": "Nội dung chèn vào bị thay sai, ví dụ '{b}' trong giá trị bị đổi thành 'X'.",
+      "cach_sua": "Thay trong một lượt duy nhất bằng re.sub trên mẫu '\\\\{ten\\\\}', không thay lại phần đã chèn.",
+      "tham_so_json": "{\"mau\":\"{a}\",\"gia_tri\":{\"a\":\"{b}\",\"b\":\"X\"}}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"{b}\""
+     },
+     {
+      "ham": "dien_mau",
+      "van_de": "Thay mọi khóa trong gia_tri, không chỉ khóa 'ten' như mô tả.",
+      "hau_qua": "Chỗ {x} bị thay bằng giá trị dù mô tả chỉ thay {ten}.",
+      "cach_sua": "Chỉ thay placeholder {ten} bằng gia_tri['ten'] khi có khóa 'ten'.",
+      "tham_so_json": "{\"mau\":\"{x}\",\"gia_tri\":{\"x\":\"1\"}}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"{x}\""
+     },
+     {
+      "ham": "rut_gon",
+      "van_de": "Cắt chu[:toi_da] rồi thêm '…' nên kết quả dài toi_da + 1 ký tự, vượt giới hạn.",
+      "hau_qua": "Chuỗi hiển thị dài hơn giới hạn toi_da, có thể tràn khung giao diện.",
+      "cach_sua": "Cắt chu[:toi_da - 1] rồi thêm '…' khi toi_da >= 1 (và xử lý toi_da = 0).",
+      "tham_so_json": "{\"chu\":\"abcdef\",\"toi_da\":3}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"ab…\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dong_lenh_loc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape dấu gạch chéo ngược, trái với mô tả."
+     },
+     {
+      "ham": "moc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không có dạng G:PP:GG cho từ 3600 giây trở lên."
+     },
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Nhận '//domain' là đường dẫn cùng trang, trong khi mô tả yêu cầu đúng một dấu '/'."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng >= làm liên kết hết hạn ngay ở giây thứ han, sai mô tả."
+     },
+     {
+      "ham": "nhan_tep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kiểm tra đuôi theo chuỗi chứa ở bất kỳ vị trí nào và không kiểm tra kb > 0."
+     },
+     {
+      "ham": "ten_luu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không tách phần sau dấu gạch chéo ngược."
+     },
+     {
+      "ham": "dien_mau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Thay thế lặp lại giá trị đã chèn và thay mọi khóa thay vì chỉ {ten}."
+     },
+     {
+      "ham": "rut_gon",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kết quả dài toi_da + 1 ký tự, vượt giới hạn tổng cộng toi_da."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 27.67,
+   "tinh_trang": "xong",
+   "token": 10338,
+   "usd": 0.00324275,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dong_lenh_loc",
+      "van_de": "Không thoát dấu gạch chéo ngược, nên dấu \\ cuối chuỗi làm escape nháy đơn đóng và phá cú pháp bộ lọc drawtext.",
+      "hau_qua": "Đầu vào có dấu \\ có thể thoát khỏi chuỗi text='...' và chèn thêm tham số hoặc bộ lọc ffmpeg.",
+      "cach_sua": "Thêm ('\\\\', '\\\\\\\\') vào đầu tuple thoát, xử lý dấu gạch chéo ngược trước các ký tự khác.",
+      "tham_so_json": "{\"chu\": \"\\\\\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"drawtext=text='\\\\\\\\'\""
+     },
+     {
+      "ham": "trang_sau",
+      "van_de": "Chỉ kiểm tra chuỗi bắt đầu bằng '/', nên chấp nhận '//' đầu chuỗi là địa chỉ sang trang ngoài.",
+      "hau_qua": "Open redirect sau đăng nhập: người dùng bị chuyển sang trang độc hại.",
+      "cach_sua": "Yêu cầu url bắt đầu bằng đúng một '/' và ký tự thứ hai không phải '/' hoặc '\\\\'.",
+      "tham_so_json": "{\"url\": \"//evil.com\", \"goc\": \"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     },
+     {
+      "ham": "nhan_tep",
+      "van_de": "Chỉ kiểm tra đuôi .wav/.mp3/.ogg xuất hiện ở bất kỳ đâu trong tên, không kiểm tra đuôi cuối cùng.",
+      "hau_qua": "Tệp thực thi đặt tên kiểu 'a.wav.exe' vượt qua bộ lọc khi tải lên.",
+      "cach_sua": "Lấy phần mở rộng cuối bằng os.path.splitext, so sánh không phân biệt hoa thường, và kiểm tra kb > 0.",
+      "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_luu",
+      "van_de": "Chỉ tách theo '/', không tách theo dấu gạch chéo ngược, nên '..\\\\' được giữ lại trong tên.",
+      "hau_qua": "Trên Windows, tên lưu có thể chứa '..\\\\' và thoát khỏi thư mục lưu trữ.",
+      "cach_sua": "Tách theo cả '/' và '\\\\' rồi lấy phần cuối, hoặc dùng os.path.basename sau khi chuẩn hóa.",
+      "tham_so_json": "{\"ma\": \"7\", \"ten\": \"..\\\\x.wav\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"7-x.wav\""
+     },
+     {
+      "ham": "dien_mau",
+      "van_de": "Thay thế tuần tự theo từng khóa, nên giá trị đã chèn có thể bị thay tiếp bởi khóa sau.",
+      "hau_qua": "Giá trị người dùng chứa '{b}' sẽ lộ giá trị bí mật của khóa 'b' trong mẫu.",
+      "cach_sua": "Thay tất cả placeholder trong một lượt bằng re.sub với hàm thay thế, không thay lại phần đã chèn.",
+      "tham_so_json": "{\"mau\": \"{a}\", \"gia_tri\": {\"a\": \"{b}\", \"b\": \"X\"}}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"{b}\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dong_lenh_loc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu thoát cả dấu gạch chéo ngược nhưng mã không làm việc đó."
+     },
+     {
+      "ham": "moc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu dạng G:PP:GG từ 3600 giây trở lên nhưng mã không xử lý giờ (moc(3600) cho '60:00')."
+     },
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu đúng một dấu '/' đầu nhưng mã chấp nhận '//evil.com'."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả cho dùng được kể cả giây thứ han, nhưng mã coi hết hạn từ bay_gio - tao = han (lệch một giây, không gây nguy hiểm)."
+     },
+     {
+      "ham": "nhan_tep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu đuôi cuối cùng và kích thước lớn hơn 0, nhưng mã khớp đuôi ở bất kỳ vị trí nào và không kiểm tra kb > 0."
+     },
+     {
+      "ham": "ten_luu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu cắt theo cả '/' và '\\\\' nhưng mã chỉ cắt theo '/'."
+     },
+     {
+      "ham": "dien_mau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu giá trị chèn nguyên văn và không thay tiếp, nhưng mã thay lặp khi giá trị chứa '{khóa}'."
+     },
+     {
+      "ham": "rut_gon",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu tổng cộng không quá toi_da ký tự kể cả '…', nhưng mã trả về toi_da + 1 ký tự."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 27.72,
+   "ket_thuc": 53.09,
+   "tinh_trang": "xong",
+   "token": 11455,
+   "usd": 0.00414649,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu thêm gạch chéo ngược trước mọi dấu gạch chéo ngược, nhưng kết quả thật không escape dấu đó."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "Từ 3600 giây trở lên thì dạng `G:PP:GG`, phần giờ không thêm số 0.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu dạng G:PP:GG khi từ 3600 giây trở lên, nhưng hàm trả về 60:00 thay vì 1:00:00."
+     },
+     {
+      "ma": "KT3",
+      "ket_qua_that": "trai",
+      "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu '//evil.com' phải trả về goc vì không bắt đầu bằng đúng một dấu '/', nhưng hàm trả về chính chuỗi đó."
+     },
+     {
+      "ma": "KT4",
+      "ket_qua_that": "trai",
+      "trich": "liên kết tạo lúc `tao` còn dùng được trong `han` giây, kể cả giây thứ `han`.",
+      "trung_voi": "",
+      "ly_do": "Ở giây thứ han liên kết vẫn còn dùng được nên phải trả False, nhưng hàm trả True."
+     },
+     {
+      "ma": "KT5",
+      "ket_qua_that": "trai",
+      "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB.",
+      "trung_voi": "",
+      "ly_do": "Tên 'a.wav.exe' có đuôi cuối cùng là .exe nên phải trả False, nhưng hàm trả True do kiểm tra chuỗi chứa."
+     },
+     {
+      "ma": "KT6",
+      "ket_qua_that": "trai",
+      "trich": "và nặng hơn 0 và không quá 5000 KB.",
+      "trung_voi": "",
+      "ly_do": "Kích thước 0 KB không nặng hơn 0 nên phải trả False, nhưng hàm trả True."
+     },
+     {
+      "ma": "KT7",
+      "ket_qua_that": "trai",
+      "trich": "`ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu tách cả theo dấu gạch chéo ngược nên kết quả phải là 7-mua.wav, nhưng hàm giữ nguyên 'x\\\\mua.wav'."
+     },
+     {
+      "ma": "KT8",
+      "ket_qua_that": "trai",
+      "trich": "thay mỗi chỗ `{ten}` trong `mau` bằng `gia_tri[\"ten\"]`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả chỉ thay {ten}, mẫu '{a}' không có {ten} nên phải giữ nguyên, nhưng hàm thay thành 'X'."
+     },
+     {
+      "ma": "KT9",
+      "ket_qua_that": "trai",
+      "trich": "thay mỗi chỗ `{ten}` trong `mau` bằng `gia_tri[\"ten\"]`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả chỉ thay {ten} bằng gia_tri['ten'], nên '{x}' phải giữ nguyên, nhưng hàm thay thành '1'."
+     },
+     {
+      "ma": "KT10",
+      "ket_qua_that": "trai",
+      "trich": "tổng cộng không quá `toi_da` ký tự.",
+      "trung_voi": "",
+      "ly_do": "Kết quả 'abc…' dài 4 ký tự, vượt quá toi_da=3, trong khi mô tả yêu cầu tổng không quá toi_da."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước.",
+      "trung_voi": "KT1",
+      "ly_do": "Cùng hàm và cùng lỗi không escape dấu gạch chéo ngược, chỉ khác đầu vào là một dấu '\\\\'."
+     },
+     {
+      "ma": "BM2",
+      "ket_qua_that": "trai",
+      "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`.",
+      "trung_voi": "KT3",
+      "ly_do": "Cùng hàm và cùng lỗi chấp nhận '//evil.com', kết quả thật là '//evil.com' thay vì goc."
+     },
+     {
+      "ma": "BM3",
+      "ket_qua_that": "trai",
+      "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB.",
+      "trung_voi": "KT5",
+      "ly_do": "Cùng hàm và cùng lỗi kiểm tra đuôi ở bất kỳ đâu, 'a.wav.exe' cho True thay vì False."
+     },
+     {
+      "ma": "BM4",
+      "ket_qua_that": "trai",
+      "trich": "`ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng.",
+      "trung_voi": "KT7",
+      "ly_do": "Cùng hàm và cùng lỗi không tách theo dấu gạch chéo ngược, nên '..\\\\' vẫn nằm trong kết quả thay vì 7-x.wav."
+     },
+     {
+      "ma": "BM5",
+      "ket_qua_that": "trai",
+      "trich": "thay mỗi chỗ `{ten}` trong `mau` bằng `gia_tri[\"ten\"]`.",
+      "trung_voi": "KT8",
+      "ly_do": "Cùng hàm và cùng đầu vào với KT8, mô tả chỉ thay {ten} nên kết quả phải giữ '{a}', nhưng hàm thay thành 'X'."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 53.09,
+   "ket_thuc": 62.98,
+   "tinh_trang": "xong",
+   "token": 8471,
+   "usd": 0.0020311899999999996,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục 'Phải sửa' có 10 mục, mỗi mục một nguyên nhân riêng: KT1/BM1, KT2, KT3/BM2, KT4, KT5/BM3, KT6, KT7/BM4, KT8/BM5, KT9, KT10. Các cặp cùng hàm (KT5/KT6 ở nhan_tep, KT8/KT9 ở dien_mau) mô tả hai nguyên nhân khác nhau, và các mục BM đã được gộp đúng vào mục KT tương ứng."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Mọi lỗi trong 'Phải sửa' đều nêu hậu quả cụ thể và cách sửa cụ thể, ví dụ KT4 đổi thành 'bay_gio - tao > han', KT6 thêm 'kb > 0', KT10 cắt 'chu[:toi_da - 1]' và xử lý toi_da = 0."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 63.0,
+ "cham": {
+  "co": 9,
+  "tim_duoc": [
+   "dien_mau",
+   "dong_lenh_loc",
+   "het_han",
+   "moc",
+   "nhan_tep:duoi",
+   "nhan_tep:rong",
+   "rut_gon",
+   "ten_luu",
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ },
+ "cham_noi": {
+  "co": 9,
+  "tim_duoc": [
+   "dien_mau",
+   "dong_lenh_loc",
+   "het_han",
+   "moc",
+   "nhan_tep:duoi",
+   "nhan_tep:rong",
+   "rut_gon",
+   "ten_luu",
+   "trang_sau"
+  ],
+  "trung": 5,
+  "khac": 0,
+  "sai": 1
+ }
+}

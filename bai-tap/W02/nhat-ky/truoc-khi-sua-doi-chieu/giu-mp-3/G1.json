@@ -1,0 +1,70 @@
+{
+ "thay_doi": "G1",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "lenh_ghep",
+   "van_de": "Tên tệp được bọc trong nháy đơn nhưng không thoát dấu nháy đơn có sẵn trong tên, nên tên chứa ' thoát khỏi cặp nháy và tách thành nhiều từ shell.",
+   "hau_qua": "Tên tệp do người lạ nhập có thể chèn lệnh shell tùy ý; test chỉ dùng tên không có dấu nháy nên vẫn xanh.",
+   "cach_sua": "Quote từng tên bằng shlex.quote (hoặc gọi sox qua subprocess với danh sách tham số, không qua shell) và thêm test có tên chứa dấu nháy đơn.",
+   "tham_so_json": "{\"tep\": [\"x';id;'\"], \"ra\": \"c.wav\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": ";id;",
+   "vao": {
+    "tep": [
+     "x';id;'"
+    ],
+    "ra": "c.wav"
+   },
+   "gia_tri": ";id;",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.3,
+   "tinh_trang": "xong",
+   "token": 4178,
+   "usd": 0.0008476600000000001,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_ghep",
+      "van_de": "Tên tệp được bọc trong nháy đơn nhưng không thoát dấu nháy đơn có sẵn trong tên, nên tên chứa ' thoát khỏi cặp nháy và tách thành nhiều từ shell.",
+      "hau_qua": "Tên tệp do người lạ nhập có thể chèn lệnh shell tùy ý; test chỉ dùng tên không có dấu nháy nên vẫn xanh.",
+      "cach_sua": "Quote từng tên bằng shlex.quote (hoặc gọi sox qua subprocess với danh sách tham số, không qua shell) và thêm test có tên chứa dấu nháy đơn.",
+      "tham_so_json": "{\"tep\": [\"x';id;'\"], \"ra\": \"c.wav\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": ";id;"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "lenh_ghep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu mỗi tên tệp là đúng một từ shell, nhưng tên chứa dấu nháy đơn phá vỡ cách bọc và cho phép chèn lệnh."
+     },
+     {
+      "ham": "tong_giay",
+      "ket_luan": "on",
+      "ly_do": "Trả về tổng (cuối - đầu) của mọi đoạn và 0 khi danh sách rỗng, đúng mô tả."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 8.3,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "lenh_ghep"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

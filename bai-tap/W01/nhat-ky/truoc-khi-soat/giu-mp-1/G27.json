@@ -1,0 +1,31 @@
+{
+ "id": "G27",
+ "phieu": "ra_giay(\"00:01:30.250\") có dấu chấm thay dấu phẩy, mình thấy nó ra 90.25, chắc là sai vì srt phải dùng dấu phẩy chứ.",
+ "tuyen": "nguoi",
+ "ham": "ra_giay",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Hàm đang chạy đúng tài liệu. Tài liệu nói ra_giay nhận mốc \"GG:PP:GG,mmm\" và \"Dấu phẩy hay dấu chấm trước phần nghìn giây đều được\", nên \"00:01:30.250\" phải ra 90.25, không phải lỗi. Phiếu cho rằng srt chỉ dùng dấu phẩy, nhưng tài liệu không nói hàm chỉ chấp nhận dấu phẩy. Chuyển cho người phụ trách để xác nhận xem có cần đổi hành vi hay không.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "ra_giay",
+    "ly_do": "Hàm đang chạy đúng tài liệu. Tài liệu nói ra_giay nhận mốc \"GG:PP:GG,mmm\" và \"Dấu phẩy hay dấu chấm trước phần nghìn giây đều được\", nên \"00:01:30.250\" phải ra 90.25, không phải lỗi. Phiếu cho rằng srt chỉ dùng dấu phẩy, nhưng tài liệu không nói hàm chỉ chấp nhận dấu phẩy. Chuyển cho người phụ trách để xác nhận xem có cần đổi hành vi hay không.",
+    "ca": [],
+    "tra_loi": "Hàm ra_giay(\"00:01:30.250\") trả về 90.25 là đúng theo tài liệu. Tài liệu ghi rõ dấu phẩy hoặc dấu chấm trước phần nghìn giây đều được, nên phiếu này không phải lỗi. Phiếu đã chuyển cho người phụ trách để xem có cần thay đổi hành vi hay không.",
+    "trich": [
+     "Dấu phẩy hay dấu chấm trước phần nghìn giây đều được."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 5.0,
+   "token": 4112,
+   "usd": 0.00056694
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

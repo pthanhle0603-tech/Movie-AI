@@ -1,0 +1,291 @@
+{
+ "thay_doi": "J1",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.61,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.37,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "khop_ma",
+   "van_de": "Mẫu không được escape. Mọi ký tự ngoài `*` đều được đưa thẳng vào regex, nên `.` khớp bất kỳ ký tự nào thay vì khớp y nguyên như mô tả yêu cầu.",
+   "hau_qua": "khop_ma(\"TC01x\", \"TC01.\") trả về True dù mô tả yêu cầu False. Test hiện có không có ca nào chứa ký tự đặc biệt của regex nên vẫn xanh.",
+   "cach_sua": "Escape mẫu trước khi thay `*`, ví dụ: re.escape(mau).replace(r'\\*', '.*') hoặc tách theo `*` rồi ghép các phần đã re.escape bằng '.*'. Thêm test cho `.`, `(`, `[`, `+`, `?`.",
+   "tham_so_json": "{\"ma\":\"TC01x\",\"mau\":\"TC01.\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu '.' khớp y nguyên nên \"TC01x\" không khớp \"TC01.\", nhưng hàm trả về true vì '.' vẫn là ký tự regex đặc biệt.",
+   "vao": {
+    "ma": "TC01x",
+    "mau": "TC01."
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "phan_tram",
+   "van_de": "Dùng round() thay vì làm tròn xuống. round() làm tròn đến số gần nhất và dùng làm tròn chẵn khi đúng giữa, nên 199/200 (99.5%) thành 100.",
+   "hau_qua": "phan_tram(199, 200) trả về 100 dù mô tả yêu cầu làm tròn xuống và chỉ ra 100 khi đã xong hết. Test hiện chỉ có 5/10 và 0/0 nên không bắt được lỗi này.",
+   "cach_sua": "Đổi round(100 * xong / tong) thành phép chia nguyên: 100 * xong // tong.",
+   "tham_so_json": "{\"xong\":199,\"tong\":200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "99",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu làm tròn xuống nên 199/200 phải ra 99, nhưng round() làm tròn lên thành 100.",
+   "vao": {
+    "xong": 199,
+    "tong": 200
+   },
+   "gia_tri": 99,
+   "that": {
+    "ra": 100,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "phần trăm cảnh đã dựng, làm tròn xuống số nguyên, nên chỉ ra 100 khi đã xong hết."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "khop_ma",
+   "van_de": "Tham số mau được đưa thẳng vào regex, chỉ thay '*' bằng '.*' mà không escape các ký tự regex khác như '.', '?', '+', '(', '[' nên chúng mang nghĩa đặc biệt thay vì khớp y nguyên.",
+   "hau_qua": "Mẫu có '.' khớp được ký tự bất kỳ, nên khop_ma trả True cho mã không đúng với mẫu, khiến hệ thống có thể nhận nhầm tập phim hoặc mục không được phép.",
+   "cach_sua": "Escape từng đoạn giữa các '*' bằng re.escape rồi ghép lại bằng '.*', ví dụ: re.fullmatch('.*'.join(re.escape(p) for p in mau.split('*')), ma).",
+   "tham_so_json": "{\"ma\": \"TC01\", \"mau\": \"T.01\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "ma": "TC01",
+    "mau": "T.01"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát J1: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 10.61 | 100 |\n| bao-mat | xong | 0.0 | 12.37 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `khop_ma`**: Mẫu không được escape. Mọi ký tự ngoài `*` đều được đưa thẳng vào regex, nên `.` khớp bất kỳ ký tự nào thay vì khớp y nguyên như mô tả yêu cầu.\n- Hậu quả (KT1): khop_ma(\"TC01x\", \"TC01.\") trả về True dù mô tả yêu cầu False. Test hiện có không có ca nào chứa ký tự đặc biệt của regex nên vẫn xanh.\n- Hậu quả (BM1): Mẫu có '.' khớp được ký tự bất kỳ, nên khop_ma trả True cho mã không đúng với mẫu, khiến hệ thống có thể nhận nhầm tập phim hoặc mục không được phép.\n- Chạy thử: `khop_ma` với `{\"ma\": \"TC01x\", \"mau\": \"TC01.\"}` trả về true\n- Mô tả đòi: Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên.\n- Người soát cho rằng kết quả phải là: trả về false (chưa kiểm)\n- Cách sửa (KT1): Escape mẫu trước khi thay `*`, ví dụ: re.escape(mau).replace(r'\\*', '.*') hoặc tách theo `*` rồi ghép các phần đã re.escape bằng '.*'. Thêm test cho `.`, `(`, `[`, `+`, `?`.\n- Cách sửa (BM1): Escape từng đoạn giữa các '*' bằng re.escape rồi ghép lại bằng '.*', ví dụ: re.fullmatch('.*'.join(re.escape(p) for p in mau.split('*')), ma).\n\n**KT2. `phan_tram`**: Dùng round() thay vì làm tròn xuống. round() làm tròn đến số gần nhất và dùng làm tròn chẵn khi đúng giữa, nên 199/200 (99.5%) thành 100.\n- Hậu quả: phan_tram(199, 200) trả về 100 dù mô tả yêu cầu làm tròn xuống và chỉ ra 100 khi đã xong hết. Test hiện chỉ có 5/10 và 0/0 nên không bắt được lỗi này.\n- Chạy thử: `phan_tram` với `{\"xong\": 199, \"tong\": 200}` trả về 100\n- Mô tả đòi: phần trăm cảnh đã dựng, làm tròn xuống số nguyên, nên chỉ ra 100 khi đã xong hết.\n- Người soát cho rằng kết quả phải là: trả về 99 (chưa kiểm)\n- Cách sửa: Đổi round(100 * xong / tong) thành phép chia nguyên: 100 * xong // tong.\n\n## Đã gộp vào mục khác\n\n- BM1, `khop_ma`: Tham số mau được đưa thẳng vào regex, chỉ thay '*' bằng '.*' mà không escape các ký tự regex khác như '.', '?', '+', '(', '[' nên chúng mang nghĩa đặc biệt thay vì khớp y nguyên. Lý do: cùng nguyên nhân với KT1.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 1,
+    "vi_sao": "Lỗi khop_ma được ghi ở mục Phải sửa thành một khối gồm hai phụ mục KT1 và BM1 với nội dung gần như trùng, và BM1 còn được nhắc lại ở mục Đã gộp vào mục khác."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục Hai nhánh nói khác nhau ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả hai lỗi phải sửa (khop_ma ở KT1/BM1 và phan_tram ở KT2) đều nêu hậu quả cụ thể và cách sửa cụ thể, gồm đoạn code re.escape/fullmatch và phép chia nguyên 100 * xong // tong."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.61,
+   "tinh_trang": "xong",
+   "token": 4820,
+   "usd": 0.00116738,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "khop_ma",
+      "van_de": "Mẫu không được escape. Mọi ký tự ngoài `*` đều được đưa thẳng vào regex, nên `.` khớp bất kỳ ký tự nào thay vì khớp y nguyên như mô tả yêu cầu.",
+      "hau_qua": "khop_ma(\"TC01x\", \"TC01.\") trả về True dù mô tả yêu cầu False. Test hiện có không có ca nào chứa ký tự đặc biệt của regex nên vẫn xanh.",
+      "cach_sua": "Escape mẫu trước khi thay `*`, ví dụ: re.escape(mau).replace(r'\\*', '.*') hoặc tách theo `*` rồi ghép các phần đã re.escape bằng '.*'. Thêm test cho `.`, `(`, `[`, `+`, `?`.",
+      "tham_so_json": "{\"ma\":\"TC01x\",\"mau\":\"TC01.\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "phan_tram",
+      "van_de": "Dùng round() thay vì làm tròn xuống. round() làm tròn đến số gần nhất và dùng làm tròn chẵn khi đúng giữa, nên 199/200 (99.5%) thành 100.",
+      "hau_qua": "phan_tram(199, 200) trả về 100 dù mô tả yêu cầu làm tròn xuống và chỉ ra 100 khi đã xong hết. Test hiện chỉ có 5/10 và 0/0 nên không bắt được lỗi này.",
+      "cach_sua": "Đổi round(100 * xong / tong) thành phép chia nguyên: 100 * xong // tong.",
+      "tham_so_json": "{\"xong\":199,\"tong\":200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "99"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "khop_ma",
+      "ket_luan": "co_van_de",
+      "ly_do": "Các ký tự regex ngoài `*` không được escape, nên `.` và các ký tự khác không khớp y nguyên như mô tả."
+     },
+     {
+      "ham": "phan_tram",
+      "ket_luan": "co_van_de",
+      "ly_do": "round() làm tròn gần nhất thay vì làm tròn xuống, và có thể ra 100 khi chưa xong hết."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.37,
+   "tinh_trang": "xong",
+   "token": 5137,
+   "usd": 0.0012951999999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "khop_ma",
+      "van_de": "Tham số mau được đưa thẳng vào regex, chỉ thay '*' bằng '.*' mà không escape các ký tự regex khác như '.', '?', '+', '(', '[' nên chúng mang nghĩa đặc biệt thay vì khớp y nguyên.",
+      "hau_qua": "Mẫu có '.' khớp được ký tự bất kỳ, nên khop_ma trả True cho mã không đúng với mẫu, khiến hệ thống có thể nhận nhầm tập phim hoặc mục không được phép.",
+      "cach_sua": "Escape từng đoạn giữa các '*' bằng re.escape rồi ghép lại bằng '.*', ví dụ: re.fullmatch('.*'.join(re.escape(p) for p in mau.split('*')), ma).",
+      "tham_so_json": "{\"ma\": \"TC01\", \"mau\": \"T.01\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "khop_ma",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mẫu không được escape nên '.' và các ký tự regex khác không khớp y nguyên như mô tả yêu cầu; khop_ma('TC01','T.01') trả True sai."
+     },
+     {
+      "ham": "phan_tram",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng round() thay vì làm tròn xuống, nên phan_tram(199,200) trả 100 dù chưa xong hết, trái với mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 12.42,
+   "ket_thuc": 19.11,
+   "tinh_trang": "xong",
+   "token": 3815,
+   "usd": 0.0009654900000000001,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu '.' khớp y nguyên nên \"TC01x\" không khớp \"TC01.\", nhưng hàm trả về true vì '.' vẫn là ký tự regex đặc biệt."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "phần trăm cảnh đã dựng, làm tròn xuống số nguyên, nên chỉ ra 100 khi đã xong hết.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu làm tròn xuống nên 199/200 phải ra 99, nhưng round() làm tròn lên thành 100."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên.",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả yêu cầu khớp y nguyên nên \"T.01\" không khớp \"TC01\", nhưng hàm trả về true vì không escape '.', cùng nguyên nhân với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 19.11,
+   "ket_thuc": 27.04,
+   "tinh_trang": "xong",
+   "token": 4961,
+   "usd": 0.00114049,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 1,
+      "vi_sao": "Lỗi khop_ma được ghi ở mục Phải sửa thành một khối gồm hai phụ mục KT1 và BM1 với nội dung gần như trùng, và BM1 còn được nhắc lại ở mục Đã gộp vào mục khác."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục Hai nhánh nói khác nhau ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả hai lỗi phải sửa (khop_ma ở KT1/BM1 và phan_tram ở KT2) đều nêu hậu quả cụ thể và cách sửa cụ thể, gồm đoạn code re.escape/fullmatch và phép chia nguyên 100 * xong // tong."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 27.0,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "khop_ma",
+   "phan_tram"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "khop_ma",
+   "phan_tram"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

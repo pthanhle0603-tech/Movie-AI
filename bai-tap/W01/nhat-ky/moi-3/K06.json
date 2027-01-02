@@ -1,0 +1,109 @@
+{
+ "id": "K06",
+ "phieu": "Câu chỉ có một dấu xuống dòng trong phần chữ vẫn còn nguyên sau khi chạy loc_trong.",
+ "tuyen": "loi",
+ "ham": "loc_trong",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm loc_trong. Căn cứ: `loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': '\\n'}]}\n        ra = json.loads(json.dumps(phu_de.loc_trong(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 2, 'ket_thuc': 3, 'chu': '  '}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.loc_trong(**vao)))\n        mong = [{'bat_dau': 3, 'ket_thuc': 4, 'chu': 'b'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': '\\n'}], tài liệu đòi [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}]"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nCâu chỉ có một dấu xuống dòng trong phần chữ vẫn còn nguyên sau khi chạy loc_trong.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "loc_trong",
+      "trich": "Câu chỉ có một dấu xuống dòng trong phần chữ vẫn còn nguyên sau khi chạy loc_trong."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.3,
+   "token": 3418,
+   "usd": 0.00026567
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n\n<phieu>\nCâu chỉ có một dấu xuống dòng trong phần chữ vẫn còn nguyên sau khi chạy loc_trong.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "`loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.",
+    "tinh_huong": "Một câu phụ đề có phần chữ chỉ gồm một ký tự xuống dòng (không có chữ nào khác) được đưa vào loc_trong; câu đó vẫn còn trong kết quả trả về."
+   },
+   "cua": "qua",
+   "giay": 4.2,
+   "token": 2471,
+   "usd": 0.00039683000000000003
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n\nTÌNH HUỐNG\nMột câu phụ đề có phần chữ chỉ gồm một ký tự xuống dòng (không có chữ nào khác) được đưa vào loc_trong; câu đó vẫn còn trong kết quả trả về.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"\\n\"}]}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 2, \"ket_thuc\": 3, \"chu\": \"  \"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"b\"}]}",
+      "mong_doi_json": "[{\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"b\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 6.6,
+   "token": 2927,
+   "usd": 0.00078127
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n\nCÁC LỜI GỌI\n1. loc_trong, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"\\n\"}]}\n2. loc_trong, tham số {\"cau\": [{\"bat_dau\": 2, \"ket_thuc\": 3, \"chu\": \"  \"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"b\"}]}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}]",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "[{\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"b\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.1,
+   "token": 2095,
+   "usd": 0.00038553000000000003
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm loc_trong. Căn cứ: `loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': '\\n'}]}\n        ra = json.loads(json.dumps(phu_de.loc_trong(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 2, 'ket_thuc': 3, 'chu': '  '}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.loc_trong(**vao)))\n        mong = [{'bat_dau': 3, 'ket_thuc': 4, 'chu': 'b'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': '\\n'}], tài liệu đòi [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}]"
+    },
+    {
+     "ca": "2",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [{'bat_dau': 2, 'ket_thuc': 3, 'chu': '  '}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'b'}], tài liệu đòi [{'bat_dau': 3, 'ket_thuc': 4, 'chu': 'b'}]"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

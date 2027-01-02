@@ -1,0 +1,109 @@
+{
+ "id": "C03",
+ "phieu": "Tệp srt xuất từ máy Windows đọc vào không ra câu nào cả, danh sách rỗng. Cùng tệp đó lưu trên máy Mac thì đọc được.",
+ "tuyen": "loi",
+ "ham": "doc_srt",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm doc_srt. Căn cứ: `doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'noi_dung': '\\ufeff1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nXin chào\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,500\\r\\nHẹn gặp lại\\r\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 3, 'ket_thuc': 4.5, 'chu': 'Hẹn gặp lại'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'noi_dung': '1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nDòng một\\r\\nDòng hai\\r\\n\\r\\n9\\r\\nkhông có dòng giờ\\r\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Dòng một\\nDòng hai'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra [{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'Xin chào\\r'}], tài liệu đòi [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 3, 'ket_thuc': 4.5, 'chu': 'Hẹn gặp lại'}]"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nTệp srt xuất từ máy Windows đọc vào không ra câu nào cả, danh sách rỗng. Cùng tệp đó lưu trên máy Mac thì đọc được.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "doc_srt",
+      "trich": "Tệp srt xuất từ máy Windows đọc vào không ra câu nào cả, danh sách rỗng. Cùng tệp đó lưu trên máy Mac thì đọc được."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.5,
+   "token": 3394,
+   "usd": 0.00065563
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n\n<phieu>\nTệp srt xuất từ máy Windows đọc vào không ra câu nào cả, danh sách rỗng. Cùng tệp đó lưu trên máy Mac thì đọc được.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Đọc được tệp lưu từ Windows.",
+    "tinh_huong": "Tệp .srt được lưu trên máy Windows được đưa vào doc_srt, hàm trả về danh sách rỗng dù cùng tệp đó lưu trên máy Mac đọc được đầy đủ câu."
+   },
+   "cua": "qua",
+   "giay": 4.0,
+   "token": 2393,
+   "usd": 0.00042407999999999996
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n\nTÌNH HUỐNG\nTệp .srt được lưu trên máy Windows được đưa vào doc_srt, hàm trả về danh sách rỗng dù cùng tệp đó lưu trên máy Mac đọc được đầy đủ câu.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"noi_dung\": \"\\ufeff1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nXin chào\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,500\\r\\nHẹn gặp lại\\r\\n\"}",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}, {\"bat_dau\": 3, \"ket_thuc\": 4.5, \"chu\": \"Hẹn gặp lại\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"noi_dung\": \"1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nDòng một\\r\\nDòng hai\\r\\n\\r\\n9\\r\\nkhông có dòng giờ\\r\\n\"}",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Dòng một\\nDòng hai\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.9,
+   "token": 3007,
+   "usd": 0.00080207
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n\nCÁC LỜI GỌI\n1. doc_srt, tham số {\"noi_dung\": \"﻿1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nXin chào\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,500\\r\\nHẹn gặp lại\\r\\n\"}\n2. doc_srt, tham số {\"noi_dung\": \"1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nDòng một\\r\\nDòng hai\\r\\n\\r\\n9\\r\\nkhông có dòng giờ\\r\\n\"}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[{\"bat_dau\": 1.0, \"ket_thuc\": 2.0, \"chu\": \"Xin chào\"}, {\"bat_dau\": 3.0, \"ket_thuc\": 4.5, \"chu\": \"Hẹn gặp lại\"}]",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "[{\"bat_dau\": 1.0, \"ket_thuc\": 2.0, \"chu\": \"Dòng một\\nDòng hai\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.0,
+   "token": 2452,
+   "usd": 0.0005358299999999999
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm doc_srt. Căn cứ: `doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'noi_dung': '\\ufeff1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nXin chào\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,500\\r\\nHẹn gặp lại\\r\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 3, 'ket_thuc': 4.5, 'chu': 'Hẹn gặp lại'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'noi_dung': '1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nDòng một\\r\\nDòng hai\\r\\n\\r\\n9\\r\\nkhông có dòng giờ\\r\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Dòng một\\nDòng hai'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'Xin chào\\r'}], tài liệu đòi [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 3, 'ket_thuc': 4.5, 'chu': 'Hẹn gặp lại'}]"
+    },
+    {
+     "ca": "2",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'Dòng một\\r'}], tài liệu đòi [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Dòng một\\nDòng hai'}]"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

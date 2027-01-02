@@ -1,0 +1,37 @@
+{
+ "id": "K05",
+ "phieu": "khoang_lang với toi_thieu là 3, giữa hai câu im đúng 3 giây mà kết quả rỗng.",
+ "tuyen": "loi",
+ "ham": "khoang_lang",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}, {'bat_dau': 4, 'ket_thuc': 5, 'chu': 'b'}], 'toi_thieu': 3}\n        ra = json.loads(json.dumps(phu_de.khoang_lang(**vao)))\n        mong = [[1, 4]]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu ghi khoảng lặng \"dài từ toi_thieu giây trở lên\" và \"Khoảng dài đúng bằng toi_thieu cũng được tính\". Với toi_thieu=3, khoảng im đúng 3 giây phải được trả về. Phiếu báo hàm trả về rỗng, tức là hàm đang loại khoảng bằng đúng ngưỡng, sai với tài liệu.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "khoang_lang",
+    "ly_do": "Tài liệu ghi khoảng lặng \"dài từ toi_thieu giây trở lên\" và \"Khoảng dài đúng bằng toi_thieu cũng được tính\". Với toi_thieu=3, khoảng im đúng 3 giây phải được trả về. Phiếu báo hàm trả về rỗng, tức là hàm đang loại khoảng bằng đúng ngưỡng, sai với tài liệu.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}, {\"bat_dau\": 4, \"ket_thuc\": 5, \"chu\": \"b\"}], \"toi_thieu\": 3}",
+      "mong_doi_json": "[[1, 4]]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 8.1,
+   "token": 9283,
+   "usd": 0.00113604
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

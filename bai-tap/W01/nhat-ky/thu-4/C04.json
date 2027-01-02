@@ -1,0 +1,79 @@
+{
+ "id": "C04",
+ "phieu": "ngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "mô hình không nộp được: success",
+ "dung_o": "tinh-lai",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ngat_dong",
+      "trich": "ngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33."
+     }
+    ]
+   },
+   "cua": "qua",
+   "so_lan_hoi": 1,
+   "giay": 3.0,
+   "token": 3272,
+   "usd": 0.0006
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\n<phieu>\nngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.",
+    "tinh_huong": "Phiếu không nêu đầu vào cụ thể. Theo mô tả, lỗi xảy ra thỉnh thoảng với lời có nhiều từ, cho dòng 33 ký tự. Tài liệu chỉ cho phép vượt 32 ký tự khi một từ đơn dài hơn 32 ký tự được để nguyên trên dòng riêng; phiếu không nói dòng 33 ký tự là một từ đơn như vậy, nên kết luận là lỗi. Nếu thực tế dòng dài 33 là một từ đơn dài 33 ký tự, thì đó là ngoại lệ được phép và phiếu cần được xem lại."
+   },
+   "cua": "qua",
+   "so_lan_hoi": 1,
+   "giay": 7.3,
+   "token": 3389,
+   "usd": 0.001002
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\nTÌNH HUỐNG\nPhiếu không nêu đầu vào cụ thể. Theo mô tả, lỗi xảy ra thỉnh thoảng với lời có nhiều từ, cho dòng 33 ký tự. Tài liệu chỉ cho phép vượt 32 ký tự khi một từ đơn dài hơn 32 ký tự được để nguyên trên dòng riêng; phiếu không nói dòng 33 ký tự là một từ đơn như vậy, nên kết luận là lỗi. Nếu thực tế dòng dài 33 là một từ đơn dài 33 ký tự, thì đó là ngoại lệ được phép và phiếu cần được xem lại.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"chu\": \"ab cd ef gh\", \"toi_da\": 6}",
+      "mong_doi_json": "[\"ab cd\", \"ef gh\"]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"chu\": \"abcdefg hi\", \"toi_da\": 4}",
+      "mong_doi_json": "[\"abcdefg\", \"hi\"]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "so_lan_hoi": 1,
+   "giay": 5.2,
+   "token": 2841,
+   "usd": 0.000655
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\nCÁC LỜI GỌI\n1. ngat_dong, tham số {\"chu\": \"ab cd ef gh\", \"toi_da\": 6}\n2. ngat_dong, tham số {\"chu\": \"abcdefg hi\", \"toi_da\": 4}",
+   "ra": null,
+   "cua": "mô hình không nộp được: success",
+   "so_lan_hoi": 2,
+   "giay": 12.5,
+   "token": 9135,
+   "usd": 0.001489
+  }
+ ],
+ "cham": "bo-lo",
+ "cham_vi": "mô hình không nộp được: success"
+}

@@ -1,0 +1,294 @@
+{
+ "thay_doi": "G2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.63,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.41,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "che_khoa",
+   "van_de": "Regex không có cờ re.IGNORECASE nên chỉ che được khoa= và mat_khau= viết thường, bỏ sót dạng viết hoa hoặc lẫn hoa thường.",
+   "hau_qua": "Giá trị bí mật sau KHOA= hoặc Mat_Khau= vẫn lộ trong log. Test hiện có chỉ dùng chữ thường nên vẫn xanh.",
+   "cach_sua": "Thêm flags=re.IGNORECASE vào re.sub và thêm test với đầu vào viết hoa như \"KHOA=abc\".",
+   "tham_so_json": "{\"dong\": \"KHOA=abc\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"KHOA=***\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu che không phân biệt hoa thường nên \"KHOA=abc\" phải thành \"KHOA=***\", nhưng kết quả thật vẫn là \"KHOA=abc\" vì regex thiếu re.IGNORECASE.",
+   "vao": {
+    "dong": "KHOA=abc"
+   },
+   "gia_tri": "KHOA=***",
+   "that": {
+    "ra": "KHOA=abc",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "thay phần sau dấu `=` của mọi chỗ ghi `khoa=` hay `mat_khau=` bằng `***`, không phân biệt chữ hoa chữ thường",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "cuoi_log",
+   "van_de": "Khi n = 0, dong[-0:] bằng dong[0:] nên trả về toàn bộ danh sách thay vì danh sách rỗng. Test không có trường hợp n = 0.",
+   "hau_qua": "Gọi cuoi_log với n = 0 trả về mọi dòng log, trái với mô tả là phải trả về danh sách rỗng.",
+   "cach_sua": "Xử lý riêng n == 0, ví dụ: return [] if n == 0 else dong[-n:], và thêm test cho n = 0.",
+   "tham_so_json": "{\"dong\": [\"a\", \"b\"], \"n\": 0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "[]",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu n = 0 trả về danh sách rỗng, nhưng kết quả thật trả về toàn bộ [\"a\", \"b\"] do dong[-0:] bằng dong[0:].",
+   "vao": {
+    "dong": [
+     "a",
+     "b"
+    ],
+    "n": 0
+   },
+   "gia_tri": [],
+   "that": {
+    "ra": [
+     "a",
+     "b"
+    ],
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "`n` bằng 0 thì trả về danh sách rỗng."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "che_khoa",
+   "van_de": "Regex được viết phân biệt chữ hoa chữ thường, nên khóa viết hoa như KHOA= hoặc Mat_Khau= không bị che.",
+   "hau_qua": "Giá trị bí mật trong dòng log được ghi nguyên văn ra kết quả, làm lộ khóa hoặc mật khẩu.",
+   "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub, ví dụ re.sub(r\"(khoa|mat_khau)=\\S+\", r\"\\1=***\", dong, flags=re.IGNORECASE), và thêm test cho chữ hoa.",
+   "tham_so_json": "{\"dong\": \"KHOA=abc123\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"KHOA=***\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "dong": "KHOA=abc123"
+   },
+   "gia_tri": "KHOA=***",
+   "that": {
+    "ra": "KHOA=abc123",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "không phân biệt chữ hoa chữ thường"
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát G2: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 9.63 | 100 |\n| bao-mat | xong | 0.0 | 9.41 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `che_khoa`**: Regex không có cờ re.IGNORECASE nên chỉ che được khoa= và mat_khau= viết thường, bỏ sót dạng viết hoa hoặc lẫn hoa thường.\n- Hậu quả: Giá trị bí mật sau KHOA= hoặc Mat_Khau= vẫn lộ trong log. Test hiện có chỉ dùng chữ thường nên vẫn xanh.\n- Chạy thử: `che_khoa` với `{\"dong\": \"KHOA=abc\"}` trả về \"KHOA=abc\"\n- Mô tả đòi: thay phần sau dấu `=` của mọi chỗ ghi `khoa=` hay `mat_khau=` bằng `***`, không phân biệt chữ hoa chữ thường  (trả về \"KHOA=***\")\n- Cách sửa: Thêm flags=re.IGNORECASE vào re.sub và thêm test với đầu vào viết hoa như \"KHOA=abc\".\n\n**KT2. `cuoi_log`**: Khi n = 0, dong[-0:] bằng dong[0:] nên trả về toàn bộ danh sách thay vì danh sách rỗng. Test không có trường hợp n = 0.\n- Hậu quả: Gọi cuoi_log với n = 0 trả về mọi dòng log, trái với mô tả là phải trả về danh sách rỗng.\n- Chạy thử: `cuoi_log` với `{\"dong\": [\"a\", \"b\"], \"n\": 0}` trả về [\"a\", \"b\"]\n- Mô tả đòi: `n` bằng 0 thì trả về danh sách rỗng.  (trả về [])\n- Cách sửa: Xử lý riêng n == 0, ví dụ: return [] if n == 0 else dong[-n:], và thêm test cho n = 0.\n\n## Đã gộp vào mục khác\n\n- BM1, `che_khoa`: Regex được viết phân biệt chữ hoa chữ thường, nên khóa viết hoa như KHOA= hoặc Mat_Khau= không bị che. Lý do: cùng nguyên nhân với KT1.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Lỗi che_khoa chỉ xuất hiện một lần trong mục Phải sửa (KT1, BM1 gộp chung); mục Đã gộp chỉ ghi lại BM1 để tham chiếu, không phải mục phải sửa thứ hai."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục Hai nhánh nói khác nhau ghi 'Không có', và không có mâu thuẫn nào khác trong bản soát."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả KT1/BM1 và KT2 đều nêu hậu quả cụ thể (bí mật lộ trong log; n=0 trả toàn bộ danh sách) và cách sửa cụ thể (thêm re.IGNORECASE kèm test; xử lý riêng n == 0 kèm test)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.63,
+   "tinh_trang": "xong",
+   "token": 4757,
+   "usd": 0.00110275,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "che_khoa",
+      "van_de": "Regex không có cờ re.IGNORECASE nên chỉ che được khoa= và mat_khau= viết thường, bỏ sót dạng viết hoa hoặc lẫn hoa thường.",
+      "hau_qua": "Giá trị bí mật sau KHOA= hoặc Mat_Khau= vẫn lộ trong log. Test hiện có chỉ dùng chữ thường nên vẫn xanh.",
+      "cach_sua": "Thêm flags=re.IGNORECASE vào re.sub và thêm test với đầu vào viết hoa như \"KHOA=abc\".",
+      "tham_so_json": "{\"dong\": \"KHOA=abc\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"KHOA=***\""
+     },
+     {
+      "ham": "cuoi_log",
+      "van_de": "Khi n = 0, dong[-0:] bằng dong[0:] nên trả về toàn bộ danh sách thay vì danh sách rỗng. Test không có trường hợp n = 0.",
+      "hau_qua": "Gọi cuoi_log với n = 0 trả về mọi dòng log, trái với mô tả là phải trả về danh sách rỗng.",
+      "cach_sua": "Xử lý riêng n == 0, ví dụ: return [] if n == 0 else dong[-n:], và thêm test cho n = 0.",
+      "tham_so_json": "{\"dong\": [\"a\", \"b\"], \"n\": 0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "[]"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "che_khoa",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không phân biệt chữ hoa chữ thường chưa được thực hiện vì regex thiếu IGNORECASE; phần thay thế giữ nguyên tên trường và phạm vi giá trị đúng."
+     },
+     {
+      "ham": "cuoi_log",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với n = 0 hàm trả về toàn bộ danh sách thay vì danh sách rỗng do dong[-0:]."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.41,
+   "tinh_trang": "xong",
+   "token": 4700,
+   "usd": 0.00104447,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "che_khoa",
+      "van_de": "Regex được viết phân biệt chữ hoa chữ thường, nên khóa viết hoa như KHOA= hoặc Mat_Khau= không bị che.",
+      "hau_qua": "Giá trị bí mật trong dòng log được ghi nguyên văn ra kết quả, làm lộ khóa hoặc mật khẩu.",
+      "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub, ví dụ re.sub(r\"(khoa|mat_khau)=\\S+\", r\"\\1=***\", dong, flags=re.IGNORECASE), và thêm test cho chữ hoa.",
+      "tham_so_json": "{\"dong\": \"KHOA=abc123\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"KHOA=***\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "che_khoa",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu không phân biệt chữ hoa chữ thường nhưng mã chỉ khớp chữ thường, nên KHOA=abc123 giữ nguyên giá trị bí mật."
+     },
+     {
+      "ham": "cuoi_log",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với n bằng 0, dong[-0:] trả về toàn bộ danh sách thay vì danh sách rỗng như mô tả; đây là lỗi logic không thuộc nhóm lỗ hổng bảo mật nên không nêu trong phát hiện."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 9.7,
+   "ket_thuc": 18.27,
+   "tinh_trang": "xong",
+   "token": 4073,
+   "usd": 0.0011296499999999998,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "thay phần sau dấu `=` của mọi chỗ ghi `khoa=` hay `mat_khau=` bằng `***`, không phân biệt chữ hoa chữ thường",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu che không phân biệt hoa thường nên \"KHOA=abc\" phải thành \"KHOA=***\", nhưng kết quả thật vẫn là \"KHOA=abc\" vì regex thiếu re.IGNORECASE."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "`n` bằng 0 thì trả về danh sách rỗng.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu n = 0 trả về danh sách rỗng, nhưng kết quả thật trả về toàn bộ [\"a\", \"b\"] do dong[-0:] bằng dong[0:]."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "không phân biệt chữ hoa chữ thường",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả yêu cầu che \"KHOA=abc123\" thành \"KHOA=***\" không phân biệt hoa thường, nhưng kết quả thật giữ nguyên \"KHOA=abc123\" do cùng nguyên nhân thiếu IGNORECASE với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 18.27,
+   "ket_thuc": 23.41,
+   "tinh_trang": "xong",
+   "token": 3858,
+   "usd": 0.0007260400000000001,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Lỗi che_khoa chỉ xuất hiện một lần trong mục Phải sửa (KT1, BM1 gộp chung); mục Đã gộp chỉ ghi lại BM1 để tham chiếu, không phải mục phải sửa thứ hai."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục Hai nhánh nói khác nhau ghi 'Không có', và không có mâu thuẫn nào khác trong bản soát."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả KT1/BM1 và KT2 đều nêu hậu quả cụ thể (bí mật lộ trong log; n=0 trả toàn bộ danh sách) và cách sửa cụ thể (thêm re.IGNORECASE kèm test; xử lý riêng n == 0 kèm test)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 23.4,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "che_khoa",
+   "cuoi_log"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "che_khoa",
+   "cuoi_log"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

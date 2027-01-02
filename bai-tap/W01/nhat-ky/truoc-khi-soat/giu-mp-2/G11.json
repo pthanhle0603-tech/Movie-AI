@@ -1,0 +1,44 @@
+{
+ "id": "G11",
+ "phieu": "Dời sớm 2 giây, câu bắt đầu ở giây 1 ra bat_dau là -1.",
+ "tuyen": "loi",
+ "ham": "doi_gio",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 3, 'chu': 'a'}], 'lech': -2}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'b'}], 'lech': -2}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 0, 'chu': 'b'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu quy định doi_gio: \"Mốc nào thành âm thì lấy 0.\" Phiếu cho thấy dời sớm 2 giây làm câu bắt đầu ở giây 1 thành -1, tức hàm không đưa mốc âm về 0 như tài liệu yêu cầu.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "doi_gio",
+    "ly_do": "Tài liệu quy định doi_gio: \"Mốc nào thành âm thì lấy 0.\" Phiếu cho thấy dời sớm 2 giây làm câu bắt đầu ở giây 1 thành -1, tức hàm không đưa mốc âm về 0 như tài liệu yêu cầu.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 3, \"chu\": \"a\"}], \"lech\": -2}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"b\"}], \"lech\": -2}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 0, \"chu\": \"b\"}]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là lỗi: doi_gio chưa đưa mốc âm về 0. Theo tài liệu, câu bắt đầu ở giây 1 dời sớm 2 giây phải có bat_dau = 0 (kết thúc ở giây 1), không phải -1. Đã viết 2 ca thử: ca đầu đúng tình huống phiếu; ca thứ hai kiểm tra cả giờ kết thúc âm. Hai ca này sẽ đỏ trên mã hiện tại.",
+    "trich": [
+     "Mốc nào thành âm thì lấy 0."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 6.3,
+   "token": 4538,
+   "usd": 0.0007326800000000001
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

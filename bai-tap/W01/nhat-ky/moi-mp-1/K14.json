@@ -1,0 +1,31 @@
+{
+ "id": "K14",
+ "phieu": "Đếm tốc độ đọc nên tính theo từ thay vì ký tự.",
+ "tuyen": "nguoi",
+ "ham": "doc_khong_kip",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Phiếu đề nghị đổi cách đếm tốc độ đọc từ ký tự sang từ, nên đây là thay đổi hành vi có quyết định thiết kế, không phải lỗi. Tài liệu hiện nói rõ doc_khong_kip đếm ký tự mỗi giây, dấu cách cũng tính, và ngưỡng mặc định toi_da=20 là theo ký tự. Phiếu chưa nói rõ: (1) ngưỡng 20 có đổi sang từ mỗi giây không, và nếu đổi thì giá trị mặc định nên là bao nhiêu, vì 20 ký tự không tương đương một ngưỡng số từ; (2) thay hẳn hay thêm tham số chọn đơn vị. Chưa đủ thông tin để viết ca thử có kết quả mong đợi chắc chắn, nên chuyển cho người quyết định.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "doc_khong_kip",
+    "ly_do": "Phiếu đề nghị đổi cách đếm tốc độ đọc từ ký tự sang từ, nên đây là thay đổi hành vi có quyết định thiết kế, không phải lỗi. Tài liệu hiện nói rõ doc_khong_kip đếm ký tự mỗi giây, dấu cách cũng tính, và ngưỡng mặc định toi_da=20 là theo ký tự. Phiếu chưa nói rõ: (1) ngưỡng 20 có đổi sang từ mỗi giây không, và nếu đổi thì giá trị mặc định nên là bao nhiêu, vì 20 ký tự không tương đương một ngưỡng số từ; (2) thay hẳn hay thêm tham số chọn đơn vị. Chưa đủ thông tin để viết ca thử có kết quả mong đợi chắc chắn, nên chuyển cho người quyết định.",
+    "ca": [],
+    "tra_loi": "Phiếu này là đề nghị thay đổi hành vi, cần người phụ trách quyết định trước khi làm. Cần xác nhận: ngưỡng toi_da đổi sang đơn vị từ mỗi giây hay giữ nguyên, giá trị mặc định mới là bao nhiêu, và có thay hẳn cách đếm ký tự hay thêm tùy chọn. Sau khi có quyết định, có thể viết ca thử và triển khai.",
+    "trich": [
+     "Cần xác nhận: đơn vị ngưỡng và giá trị mặc định mới; thay thế hay thêm tùy chọn."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 10.2,
+   "token": 5101,
+   "usd": 0.00107404
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

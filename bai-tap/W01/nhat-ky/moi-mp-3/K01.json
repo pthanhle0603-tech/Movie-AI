@@ -1,0 +1,37 @@
+{
+ "id": "K01",
+ "phieu": "Chia lời cảnh 4 với toi_da 12 ký tự thì có dòng ra 13 ký tự, mà dòng đó gồm ba từ ngắn.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'abcd efgh ijk', 'toi_da': 12}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'abcd efgh\\nijk'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu yêu cầu mỗi dòng không quá toi_da ký tự, chỉ ngắt ở dấu cách. Dòng 13 ký tự khi toi_da là 12 vi phạm quy định này, nên đây là lỗi của hàm. Phiếu không cho biết nguyên văn lời cảnh 4, nên ca thử dùng một chuỗi dựng sẵn có cùng hình dạng: ba từ ngắn, 13 ký tự, toi_da 12.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "ngat_dong",
+    "ly_do": "Tài liệu yêu cầu mỗi dòng không quá toi_da ký tự, chỉ ngắt ở dấu cách. Dòng 13 ký tự khi toi_da là 12 vi phạm quy định này, nên đây là lỗi của hàm. Phiếu không cho biết nguyên văn lời cảnh 4, nên ca thử dùng một chuỗi dựng sẵn có cùng hình dạng: ba từ ngắn, 13 ký tự, toi_da 12.",
+    "ca": [
+     {
+      "tham_so_json": "{\"chu\": \"abcd efgh ijk\", \"toi_da\": 12}",
+      "mong_doi_json": "\"abcd efgh\\nijk\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là lỗi: ngat_dong không tuân theo quy định mỗi dòng tối đa toi_da ký tự. Ca thử dùng chuỗi \"abcd efgh ijk\" với toi_da=12. Dòng \"abcd efgh ijk\" dài 13 ký tự nên phải ngắt trước \"ijk\", kết quả mong đợi là \"abcd efgh\\nijk\". Ca này hiện đang đỏ. Nếu cần, có thể kiểm tra lại bằng đúng nội dung lời cảnh 4.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 7.6,
+   "token": 4735,
+   "usd": 0.00082029
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

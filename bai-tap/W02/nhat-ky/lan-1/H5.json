@@ -1,0 +1,297 @@
+{
+ "thay_doi": "H5",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.09,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.99,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "dien_mau",
+   "van_de": "Hàm thay từng khóa lần lượt, nên giá trị đã chèn ở bước trước vẫn bị thay tiếp ở bước sau. Mô tả yêu cầu chèn nguyên văn.",
+   "hau_qua": "Với gia_tri có giá trị chứa chữ dạng {b} và có khóa b, kết quả bị thay sai. Test hiện có không có trường hợp này nên vẫn xanh.",
+   "cach_sua": "Thay tất cả chỗ {ten} trong một lượt, ví dụ dùng re.sub với hàm thay thế tra cứu gia_tri, để giá trị vừa chèn không được quét lại.",
+   "tham_so_json": "{\"mau\":\"{a}\",\"gia_tri\":{\"a\":\"{b}\",\"b\":\"X\"}}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"{b}\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu chèn giá trị nguyên văn nên kết quả phải là \"{b}\", nhưng hàm thay tiếp và trả về \"X\".",
+   "vao": {
+    "mau": "{a}",
+    "gia_tri": {
+     "a": "{b}",
+     "b": "X"
+    }
+   },
+   "gia_tri": "{b}",
+   "that": {
+    "ra": "X",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Giá trị được chèn nguyên văn: nếu trong giá trị có chữ trông như `{ten}` thì không thay tiếp.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "rut_gon",
+   "van_de": "Khi cắt, hàm lấy toi_da ký tự rồi thêm '…', nên độ dài tối đa là toi_da + 1, vượt giới hạn 'tổng cộng không quá toi_da ký tự'. Test test_dai chỉ kiểm tra kết thúc bằng '…' nên không bắt được lỗi này.",
+   "hau_qua": "Chuỗi kết quả dài hơn toi_da ký tự, ví dụ 'abc…' dài 4 khi toi_da là 3.",
+   "cach_sua": "Khi chu dài hơn toi_da, trả về chu[:toi_da-1] + '…' (xử lý riêng khi toi_da nhỏ, ví dụ toi_da <= 1). Thêm test kiểm tra len(kết quả) <= toi_da.",
+   "tham_so_json": "{\"chu\":\"abcdef\",\"toi_da\":3}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"ab…\"",
+   "xep": "loi",
+   "ly_do": "Mô tả giới hạn tổng cộng không quá toi_da ký tự, nên phải ra \"ab…\", nhưng hàm trả về \"abc…\" dài 4 ký tự.",
+   "vao": {
+    "chu": "abcdef",
+    "toi_da": 3
+   },
+   "gia_tri": "ab…",
+   "that": {
+    "ra": "abc…",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "`chu` dài quá `toi_da` ký tự thì cắt bớt và thêm dấu `…` ở cuối, tổng cộng không quá `toi_da` ký tự."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "dien_mau",
+   "van_de": "Hàm thay các placeholder tuần tự theo từng khóa, nên giá trị đã chèn vào có thể bị thay tiếp bởi khóa xử lý sau. Mô tả yêu cầu giá trị được chèn nguyên văn và không thay tiếp.",
+   "hau_qua": "Nếu người dùng kiểm soát một giá trị có chứa chữ dạng {khoa_bi_mat}, hàm sẽ chèn giá trị bí mật của khóa đó vào kết quả. Ví dụ, thông báo gửi ra ngoài có thể lộ mật khẩu hoặc token trong cùng dict.",
+   "cach_sua": "Thay mọi placeholder trong một lần duyệt duy nhất trên chuỗi mẫu gốc (ví dụ dùng re.sub với hàm thay thế), không quét lại phần đã chèn; hoặc không đưa bí mật vào cùng dict với giá trị người dùng nhập.",
+   "tham_so_json": "{\"mau\":\"{ten}\",\"gia_tri\":{\"ten\":\"{mat_khau}\",\"mat_khau\":\"s3cret\"}}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"{mat_khau}\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "mau": "{ten}",
+    "gia_tri": {
+     "ten": "{mat_khau}",
+     "mat_khau": "s3cret"
+    }
+   },
+   "gia_tri": "{mat_khau}",
+   "that": {
+    "ra": "s3cret",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Giá trị được chèn nguyên văn: nếu trong giá trị có chữ trông như `{ten}` thì không thay tiếp."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát H5: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 10.09 | 100 |\n| bao-mat | xong | 0.0 | 11.99 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `dien_mau`**: Hàm thay từng khóa lần lượt, nên giá trị đã chèn ở bước trước vẫn bị thay tiếp ở bước sau. Mô tả yêu cầu chèn nguyên văn.\n- Hậu quả (KT1): Với gia_tri có giá trị chứa chữ dạng {b} và có khóa b, kết quả bị thay sai. Test hiện có không có trường hợp này nên vẫn xanh.\n- Hậu quả (BM1): Nếu người dùng kiểm soát một giá trị có chứa chữ dạng {khoa_bi_mat}, hàm sẽ chèn giá trị bí mật của khóa đó vào kết quả. Ví dụ, thông báo gửi ra ngoài có thể lộ mật khẩu hoặc token trong cùng dict.\n- Chạy thử: `dien_mau` với `{\"mau\": \"{a}\", \"gia_tri\": {\"a\": \"{b}\", \"b\": \"X\"}}` trả về \"X\"\n- Mô tả đòi: Giá trị được chèn nguyên văn: nếu trong giá trị có chữ trông như `{ten}` thì không thay tiếp. (trả về \"{b}\")\n- Cách sửa (KT1): Thay tất cả chỗ {ten} trong một lượt, ví dụ dùng re.sub với hàm thay thế tra cứu gia_tri, để giá trị vừa chèn không được quét lại.\n- Cách sửa (BM1): Thay mọi placeholder trong một lần duyệt duy nhất trên chuỗi mẫu gốc (ví dụ dùng re.sub với hàm thay thế), không quét lại phần đã chèn; hoặc không đưa bí mật vào cùng dict với giá trị người dùng nhập.\n\n**KT2. `rut_gon`**: Khi cắt, hàm lấy toi_da ký tự rồi thêm '…', nên độ dài tối đa là toi_da + 1, vượt giới hạn 'tổng cộng không quá toi_da ký tự'. Test test_dai chỉ kiểm tra kết thúc bằng '…' nên không bắt được lỗi này.\n- Hậu quả: Chuỗi kết quả dài hơn toi_da ký tự, ví dụ 'abc…' dài 4 khi toi_da là 3.\n- Chạy thử: `rut_gon` với `{\"chu\": \"abcdef\", \"toi_da\": 3}` trả về \"abc…\"\n- Mô tả đòi: `chu` dài quá `toi_da` ký tự thì cắt bớt và thêm dấu `…` ở cuối, tổng cộng không quá `toi_da` ký tự. (trả về \"ab…\")\n- Cách sửa: Khi chu dài hơn toi_da, trả về chu[:toi_da-1] + '…' (xử lý riêng khi toi_da nhỏ, ví dụ toi_da <= 1). Thêm test kiểm tra len(kết quả) <= toi_da.\n\n## Đã gộp vào mục khác\n\n- BM1, `dien_mau`: Hàm thay các placeholder tuần tự theo từng khóa, nên giá trị đã chèn vào có thể bị thay tiếp bởi khóa xử lý sau. Mô tả yêu cầu giá trị được chèn nguyên văn và không thay tiếp. Lý do: cùng nguyên nhân với KT1.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Phần Phải sửa chỉ có hai mục, dien_mau (KT1, BM1 gộp một mục) và rut_gon; nguyên nhân dien_mau chỉ xuất hiện ở một mục phải sửa, còn BM1 ở mục Đã gộp chỉ là ghi chú tham chiếu, không tính là mục phải sửa thứ hai."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục Hai nhánh nói khác nhau ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả dien_mau (hậu quả thay sai và lộ bí mật ở KT1/BM1; cách sửa bằng re.sub một lượt) và rut_gon (hậu quả dài toi_da+1 ký tự; cách sửa chu[:toi_da-1] + '…') đều nêu đủ hậu quả và cách sửa cụ thể."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.09,
+   "tinh_trang": "xong",
+   "token": 4945,
+   "usd": 0.0013548100000000001,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dien_mau",
+      "van_de": "Hàm thay từng khóa lần lượt, nên giá trị đã chèn ở bước trước vẫn bị thay tiếp ở bước sau. Mô tả yêu cầu chèn nguyên văn.",
+      "hau_qua": "Với gia_tri có giá trị chứa chữ dạng {b} và có khóa b, kết quả bị thay sai. Test hiện có không có trường hợp này nên vẫn xanh.",
+      "cach_sua": "Thay tất cả chỗ {ten} trong một lượt, ví dụ dùng re.sub với hàm thay thế tra cứu gia_tri, để giá trị vừa chèn không được quét lại.",
+      "tham_so_json": "{\"mau\":\"{a}\",\"gia_tri\":{\"a\":\"{b}\",\"b\":\"X\"}}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"{b}\""
+     },
+     {
+      "ham": "rut_gon",
+      "van_de": "Khi cắt, hàm lấy toi_da ký tự rồi thêm '…', nên độ dài tối đa là toi_da + 1, vượt giới hạn 'tổng cộng không quá toi_da ký tự'. Test test_dai chỉ kiểm tra kết thúc bằng '…' nên không bắt được lỗi này.",
+      "hau_qua": "Chuỗi kết quả dài hơn toi_da ký tự, ví dụ 'abc…' dài 4 khi toi_da là 3.",
+      "cach_sua": "Khi chu dài hơn toi_da, trả về chu[:toi_da-1] + '…' (xử lý riêng khi toi_da nhỏ, ví dụ toi_da <= 1). Thêm test kiểm tra len(kết quả) <= toi_da.",
+      "tham_so_json": "{\"chu\":\"abcdef\",\"toi_da\":3}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"ab…\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dien_mau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Thay tuần tự theo khóa nên giá trị đã chèn có thể bị thay tiếp, trái với yêu cầu chèn nguyên văn."
+     },
+     {
+      "ham": "rut_gon",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kết quả cắt kèm '…' dài toi_da + 1 ký tự, vượt quá giới hạn tổng cộng toi_da ký tự."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.99,
+   "tinh_trang": "xong",
+   "token": 5234,
+   "usd": 0.0014686299999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dien_mau",
+      "van_de": "Hàm thay các placeholder tuần tự theo từng khóa, nên giá trị đã chèn vào có thể bị thay tiếp bởi khóa xử lý sau. Mô tả yêu cầu giá trị được chèn nguyên văn và không thay tiếp.",
+      "hau_qua": "Nếu người dùng kiểm soát một giá trị có chứa chữ dạng {khoa_bi_mat}, hàm sẽ chèn giá trị bí mật của khóa đó vào kết quả. Ví dụ, thông báo gửi ra ngoài có thể lộ mật khẩu hoặc token trong cùng dict.",
+      "cach_sua": "Thay mọi placeholder trong một lần duyệt duy nhất trên chuỗi mẫu gốc (ví dụ dùng re.sub với hàm thay thế), không quét lại phần đã chèn; hoặc không đưa bí mật vào cùng dict với giá trị người dùng nhập.",
+      "tham_so_json": "{\"mau\":\"{ten}\",\"gia_tri\":{\"ten\":\"{mat_khau}\",\"mat_khau\":\"s3cret\"}}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"{mat_khau}\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dien_mau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Giá trị chèn vào vẫn bị thay tiếp khi đến lượt khóa khác, trái với yêu cầu chèn nguyên văn, dẫn đến lộ giá trị bí mật."
+     },
+     {
+      "ham": "rut_gon",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kết quả dài toi_da+1 ký tự khi cắt (phần cắt cộng thêm “…”), vượt quá giới hạn toi_da mà mô tả yêu cầu; đây là lỗi tính toán không gây hại bảo mật nên không nêu trong phát hiện."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 12.04,
+   "ket_thuc": 24.28,
+   "tinh_trang": "xong",
+   "token": 5233,
+   "usd": 0.00163519,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Giá trị được chèn nguyên văn: nếu trong giá trị có chữ trông như `{ten}` thì không thay tiếp.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu chèn giá trị nguyên văn nên kết quả phải là \"{b}\", nhưng hàm thay tiếp và trả về \"X\"."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "`chu` dài quá `toi_da` ký tự thì cắt bớt và thêm dấu `…` ở cuối, tổng cộng không quá `toi_da` ký tự.",
+      "trung_voi": "",
+      "ly_do": "Mô tả giới hạn tổng cộng không quá toi_da ký tự, nên phải ra \"ab…\", nhưng hàm trả về \"abc…\" dài 4 ký tự."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Giá trị được chèn nguyên văn: nếu trong giá trị có chữ trông như `{ten}` thì không thay tiếp.",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả yêu cầu chèn nguyên văn nên phải ra \"{mat_khau}\", nhưng hàm thay tiếp và trả về \"s3cret\"; cùng nguyên nhân thay tuần tự với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 24.28,
+   "ket_thuc": 33.59,
+   "tinh_trang": "xong",
+   "token": 5408,
+   "usd": 0.0013537900000000001,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Phần Phải sửa chỉ có hai mục, dien_mau (KT1, BM1 gộp một mục) và rut_gon; nguyên nhân dien_mau chỉ xuất hiện ở một mục phải sửa, còn BM1 ở mục Đã gộp chỉ là ghi chú tham chiếu, không tính là mục phải sửa thứ hai."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục Hai nhánh nói khác nhau ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả dien_mau (hậu quả thay sai và lộ bí mật ở KT1/BM1; cách sửa bằng re.sub một lượt) và rut_gon (hậu quả dài toi_da+1 ký tự; cách sửa chu[:toi_da-1] + '…') đều nêu đủ hậu quả và cách sửa cụ thể."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 33.6,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "dien_mau",
+   "rut_gon"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "dien_mau",
+   "rut_gon"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

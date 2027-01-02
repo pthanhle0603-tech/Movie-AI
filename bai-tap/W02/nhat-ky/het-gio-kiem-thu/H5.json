@@ -1,0 +1,196 @@
+{
+ "thay_doi": "H5",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.13,
+   "tinh_trang": "hết giờ"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.33,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "dien_mau",
+   "van_de": "Hàm thay các placeholder tuần tự, nên giá trị do người dùng nhập có chứa '{khoa}' sẽ bị thay tiếp bởi giá trị của khóa khác, trái với mô tả là giá trị phải được chèn nguyên văn.",
+   "hau_qua": "Kẻ tấn công điều khiển một giá trị có thể kéo giá trị của khóa khác (ví dụ bí mật đặt trong gia_tri) vào thông báo gửi ra ngoài, làm lộ bí mật.",
+   "cach_sua": "Thay toàn bộ placeholder trong một lượt duy nhất (ví dụ dùng re.sub với hàm thay thế trên mẫu {ten}) để không quét lại phần đã chèn.",
+   "tham_so_json": "{\"mau\": \"Chào {ten}\", \"gia_tri\": {\"ten\": \"{mk}\", \"mk\": \"bimat\"}}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"Chào {mk}\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu giá trị được chèn nguyên văn nên kết quả đúng là \"Chào {mk}\", còn kết quả thật được báo cáo là \"Chào bimat\" nên hàm đã thay placeholder lồng trong giá trị, trái mô tả.",
+   "vao": {
+    "mau": "Chào {ten}",
+    "gia_tri": {
+     "ten": "{mk}",
+     "mk": "bimat"
+    }
+   },
+   "gia_tri": "Chào {mk}",
+   "that": {
+    "ra": "Chào bimat",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Giá trị được chèn nguyên văn: nếu trong giá trị có chữ trông như `{ten}` thì không thay tiếp."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [
+  "Nhánh bao-mat nói `rut_gon` có vấn đề mà không chứng minh: Khi cắt, kết quả là toi_da ký tự cộng dấu … nên dài toi_da+1, vượt giới hạn 'tổng cộng không quá toi_da ký tự' trong mô tả."
+ ],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa; nhánh kiem-thu không có kết quả",
+ "ban_gop": "# Soát H5: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa; nhánh kiem-thu không có kết quả.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | hết giờ | 0.0 | 3.13 | 3.0 |\n| bao-mat | xong | 0.0 | 11.33 | 130 |\n\n## Phải sửa\n\n**BM1. `dien_mau`**: Hàm thay các placeholder tuần tự, nên giá trị do người dùng nhập có chứa '{khoa}' sẽ bị thay tiếp bởi giá trị của khóa khác, trái với mô tả là giá trị phải được chèn nguyên văn.\n- Hậu quả: Kẻ tấn công điều khiển một giá trị có thể kéo giá trị của khóa khác (ví dụ bí mật đặt trong gia_tri) vào thông báo gửi ra ngoài, làm lộ bí mật.\n- Chạy thử: `dien_mau` với `{\"mau\": \"Chào {ten}\", \"gia_tri\": {\"ten\": \"{mk}\", \"mk\": \"bimat\"}}` trả về \"Chào bimat\"\n- Mô tả đòi: Giá trị được chèn nguyên văn: nếu trong giá trị có chữ trông như `{ten}` thì không thay tiếp.\n- Người soát cho rằng kết quả phải là: trả về \"Chào {mk}\" (chưa kiểm)\n- Cách sửa: Thay toàn bộ placeholder trong một lượt duy nhất (ví dụ dùng re.sub với hàm thay thế trên mẫu {ten}) để không quét lại phần đã chèn.\n\n## Chưa rõ, cần người xem\n\n- Nhánh bao-mat nói `rut_gon` có vấn đề mà không chứng minh: Khi cắt, kết quả là toi_da ký tự cộng dấu … nên dài toi_da+1, vượt giới hạn 'tổng cộng không quá toi_da ký tự' trong mô tả.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có BM1 (dien_mau), không có nguyên nhân nào được ghi thành nhiều mục; mục rut_gon nằm ở phần chưa rõ, không phải mục phải sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi rõ 'Không có', nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "BM1 nêu hậu quả (lộ bí mật qua giá trị chứa '{khoa}') và cách sửa cụ thể (thay toàn bộ placeholder trong một lượt bằng re.sub với hàm thay thế trên mẫu {ten})."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.13,
+   "tinh_trang": "hết giờ",
+   "token": 0,
+   "usd": 0,
+   "nop": null
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.33,
+   "tinh_trang": "xong",
+   "token": 5073,
+   "usd": 0.00122332,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dien_mau",
+      "van_de": "Hàm thay các placeholder tuần tự, nên giá trị do người dùng nhập có chứa '{khoa}' sẽ bị thay tiếp bởi giá trị của khóa khác, trái với mô tả là giá trị phải được chèn nguyên văn.",
+      "hau_qua": "Kẻ tấn công điều khiển một giá trị có thể kéo giá trị của khóa khác (ví dụ bí mật đặt trong gia_tri) vào thông báo gửi ra ngoài, làm lộ bí mật.",
+      "cach_sua": "Thay toàn bộ placeholder trong một lượt duy nhất (ví dụ dùng re.sub với hàm thay thế trên mẫu {ten}) để không quét lại phần đã chèn.",
+      "tham_so_json": "{\"mau\": \"Chào {ten}\", \"gia_tri\": {\"ten\": \"{mk}\", \"mk\": \"bimat\"}}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"Chào {mk}\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dien_mau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Giá trị chèn vào vẫn bị thay tiếp khi chứa chữ giống {ten}, trái với mô tả, và điều này cho phép lộ giá trị của khóa khác."
+     },
+     {
+      "ham": "rut_gon",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khi cắt, kết quả là toi_da ký tự cộng dấu … nên dài toi_da+1, vượt giới hạn 'tổng cộng không quá toi_da ký tự' trong mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 11.38,
+   "ket_thuc": 17.93,
+   "tinh_trang": "xong",
+   "token": 3425,
+   "usd": 0.00083559,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Giá trị được chèn nguyên văn: nếu trong giá trị có chữ trông như `{ten}` thì không thay tiếp.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu giá trị được chèn nguyên văn nên kết quả đúng là \"Chào {mk}\", còn kết quả thật được báo cáo là \"Chào bimat\" nên hàm đã thay placeholder lồng trong giá trị, trái mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 17.93,
+   "ket_thuc": 23.53,
+   "tinh_trang": "xong",
+   "token": 3805,
+   "usd": 0.00073229,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có BM1 (dien_mau), không có nguyên nhân nào được ghi thành nhiều mục; mục rut_gon nằm ở phần chưa rõ, không phải mục phải sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi rõ 'Không có', nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "BM1 nêu hậu quả (lộ bí mật qua giá trị chứa '{khoa}') và cách sửa cụ thể (thay toàn bộ placeholder trong một lượt bằng re.sub với hàm thay thế trên mẫu {ten})."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 23.5,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "dien_mau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "dien_mau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "G23",
+ "phieu": "Thêm tính năng tự dịch phụ đề sang tiếng Anh đi.",
+ "tuyen": "tinh_nang",
+ "ham": "dich_sang_tieng_anh",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "ca 1: loại lỗi lạ 'NotImplementedError'",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "tinh_nang",
+    "ham": "dich_sang_tieng_anh",
+    "ly_do": "Phiếu xin thêm tính năng tự dịch phụ đề sang tiếng Anh. Tài liệu hiện chỉ có đổi giờ, đọc/ghi, soát và sửa; không có hàm dịch nào. Việc dịch máy cần dịch vụ bên ngoài hoặc mô hình ngôn ngữ, chưa rõ phạm vi và cách làm, nên ghi nhận như yêu cầu tính năng mới.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1.0, \"ket_thuc\": 2.5, \"chu\": \"Xin chào\"}], \"ngon_ngu_dich\": \"en\"}",
+      "mong_doi_json": "[{\"bat_dau\": 1.0, \"ket_thuc\": 2.5, \"chu\": \"Hello\"}]",
+      "nem": "NotImplementedError"
+     }
+    ],
+    "tra_loi": "Phiếu được phân loại là tinh_nang. Tài liệu hiện chưa có hàm dịch phụ đề sang tiếng Anh. Đã ghi ca thử đỏ minh họa cho hàm dịch_sang_tieng_anh chưa có: khi gọi với câu tiếng Việt và ngôn ngữ đích \"en\", kỳ vọng trả về câu đã dịch giữ nguyên giờ bắt đầu và kết thúc. Cần nhóm xác nhận cách dịch (dịch vụ hoặc mô hình nào, xử lý lỗi mạng và giới hạn chi phí) trước khi triển khai.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 4.7,
+   "token": 4023,
+   "usd": 0.00053534
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

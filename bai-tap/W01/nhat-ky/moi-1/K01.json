@@ -1,0 +1,109 @@
+{
+ "id": "K01",
+ "phieu": "Chia lời cảnh 4 với toi_da 12 ký tự thì có dòng ra 13 ký tự, mà dòng đó gồm ba từ ngắn.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm ngat_dong. Căn cứ: `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'abc defg hijk', 'toi_da': 12}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'abc defg\\nhijk'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'chu': 'ab abcdefghijklmnop cd', 'toi_da': 12}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'ab\\nabcdefghijklmnop\\ncd'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra 'abc defg hijk', tài liệu đòi 'abc defg\\nhijk'"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nChia lời cảnh 4 với toi_da 12 ký tự thì có dòng ra 13 ký tự, mà dòng đó gồm ba từ ngắn.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ngat_dong",
+      "trich": "Chia lời cảnh 4 với toi_da 12 ký tự thì có dòng ra 13 ký tự, mà dòng đó gồm ba từ ngắn."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.6,
+   "token": 3476,
+   "usd": 0.00035133
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\n<phieu>\nChia lời cảnh 4 với toi_da 12 ký tự thì có dòng ra 13 ký tự, mà dòng đó gồm ba từ ngắn.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào.",
+    "tinh_huong": "Gọi ngat_dong với lời cảnh 4 và toi_da=12, lời có các từ ngắn nối nhau bằng dấu cách, và hàm trả về một dòng 13 ký tự gồm ba từ ngắn."
+   },
+   "cua": "qua",
+   "giay": 4.2,
+   "token": 2574,
+   "usd": 0.00050678
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\nTÌNH HUỐNG\nGọi ngat_dong với lời cảnh 4 và toi_da=12, lời có các từ ngắn nối nhau bằng dấu cách, và hàm trả về một dòng 13 ký tự gồm ba từ ngắn.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"chu\": \"abc defg hijk\", \"toi_da\": 12}",
+      "mong_doi_json": "\"abc defg\\nhijk\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"chu\": \"ab abcdefghijklmnop cd\", \"toi_da\": 12}",
+      "mong_doi_json": "\"ab\\nabcdefghijklmnop\\ncd\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 7.0,
+   "token": 3045,
+   "usd": 0.00080937
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\nCÁC LỜI GỌI\n1. ngat_dong, tham số {\"chu\": \"abc defg hijk\", \"toi_da\": 12}\n2. ngat_dong, tham số {\"chu\": \"ab abcdefghijklmnop cd\", \"toi_da\": 12}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "\"abc defg\\nhijk\"",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "\"ab\\nabcdefghijklmnop\\ncd\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.4,
+   "token": 2403,
+   "usd": 0.00053593
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm ngat_dong. Căn cứ: `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'abc defg hijk', 'toi_da': 12}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'abc defg\\nhijk'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'chu': 'ab abcdefghijklmnop cd', 'toi_da': 12}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'ab\\nabcdefghijklmnop\\ncd'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra 'abc defg hijk', tài liệu đòi 'abc defg\\nhijk'"
+    },
+    {
+     "ca": "2",
+     "ket": "dat",
+     "vi": ""
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

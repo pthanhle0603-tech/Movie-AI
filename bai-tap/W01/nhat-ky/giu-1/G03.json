@@ -1,0 +1,109 @@
+{
+ "id": "G03",
+ "phieu": "doc_khong_kip báo câu 0 đọc không kịp. Làm gì có câu 0, mở câu 1 ra xem thì đúng là câu đó dài thật.",
+ "tuyen": "loi",
+ "ham": "doc_khong_kip",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm doc_khong_kip. Căn cứ: `doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'abcdefghijklmnopqrstuvwxyz'}]}\n        ra = json.loads(json.dumps(phu_de.doc_khong_kip(**vao)))\n        mong = [1]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'abcdefghijklmnopqrst'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'abcdefghijklmnopqrstu'}]}\n        ra = json.loads(json.dumps(phu_de.doc_khong_kip(**vao)))\n        mong = [2]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra [0], tài liệu đòi [1]"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\ndoc_khong_kip báo câu 0 đọc không kịp. Làm gì có câu 0, mở câu 1 ra xem thì đúng là câu đó dài thật.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "doc_khong_kip",
+      "trich": "doc_khong_kip báo câu 0 đọc không kịp. Làm gì có câu 0"
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.6,
+   "token": 3498,
+   "usd": 0.00036233
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\n\n<phieu>\ndoc_khong_kip báo câu 0 đọc không kịp. Làm gì có câu 0, mở câu 1 ra xem thì đúng là câu đó dài thật.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "`doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.",
+    "tinh_huong": "Danh sách câu có câu đầu tiên (câu 1) vượt quá 20 ký tự mỗi giây, rồi gọi doc_khong_kip với toi_da mặc định; hàm trả về số 0 thay vì số 1 cho câu đó."
+   },
+   "cua": "qua",
+   "giay": 6.2,
+   "token": 3046,
+   "usd": 0.00076198
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\n\nTÌNH HUỐNG\nDanh sách câu có câu đầu tiên (câu 1) vượt quá 20 ký tự mỗi giây, rồi gọi doc_khong_kip với toi_da mặc định; hàm trả về số 0 thay vì số 1 cho câu đó.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"abcdefghijklmnopqrstuvwxyz\"}]}",
+      "mong_doi_json": "[1]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"abcdefghijklmnopqrst\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"abcdefghijklmnopqrstu\"}]}",
+      "mong_doi_json": "[2]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.9,
+   "token": 2764,
+   "usd": 0.0006856700000000001
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\n\nCÁC LỜI GỌI\n1. doc_khong_kip, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"abcdefghijklmnopqrstuvwxyz\"}]}\n2. doc_khong_kip, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"abcdefghijklmnopqrst\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"abcdefghijklmnopqrstu\"}]}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[1]",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "[2]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.1,
+   "token": 2053,
+   "usd": 0.00034923
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm doc_khong_kip. Căn cứ: `doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'abcdefghijklmnopqrstuvwxyz'}]}\n        ra = json.loads(json.dumps(phu_de.doc_khong_kip(**vao)))\n        mong = [1]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'abcdefghijklmnopqrst'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'abcdefghijklmnopqrstu'}]}\n        ra = json.loads(json.dumps(phu_de.doc_khong_kip(**vao)))\n        mong = [2]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [0], tài liệu đòi [1]"
+    },
+    {
+     "ca": "2",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [1], tài liệu đòi [2]"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

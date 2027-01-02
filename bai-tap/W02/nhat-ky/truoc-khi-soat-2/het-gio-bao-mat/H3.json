@@ -1,0 +1,132 @@
+{
+ "thay_doi": "H3",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 5.44,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.15,
+   "tinh_trang": "hết giờ"
+  }
+ },
+ "phat_hien": [],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "CHƯA SOÁT XONG",
+ "vi_sao": "nhánh bao-mat không có kết quả",
+ "ban_gop": "# Soát H3: CHƯA SOÁT XONG\n\nNhánh bao-mat không có kết quả.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 5.44 | 100 |\n| bao-mat | hết giờ | 0.0 | 3.15 | 3.0 |\n\n## Phải sửa\n\nKhông có.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có\", nên không có nguyên nhân nào bị ghi thành nhiều mục. Điểm này chỉ phản ánh mục Phải sửa, không nói gì về nhánh bao-mat đã hết giờ."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn nào cần xử lý. Điểm này không bao hàm việc nhánh bao-mat chưa có kết quả để đối chiếu."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có\", nên không có lỗi nào cần nêu hậu quả hay cách sửa. Nhánh bao-mat hết giờ chưa được tính ở đây vì đó là vấn đề về độ đầy đủ, không phải lỗi phải sửa đã liệt kê."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 5.44,
+   "tinh_trang": "xong",
+   "token": 3568,
+   "usd": 0.0005426599999999999,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "loc_canh",
+      "ket_luan": "on",
+      "ly_do": "List comprehension giữ đúng thứ tự cảnh và chỉ lấy cảnh có nhãn cần tìm; với danh sách rỗng trả về []. Test hiện có chưa kiểm thứ tự khi có nhiều cảnh khớp, nhưng mã đúng mô tả."
+     },
+     {
+      "ham": "dem_nhan",
+      "ket_luan": "on",
+      "ly_do": "Dùng set(c[\"nhan\"]) nên một cảnh ghi lặp nhãn chỉ được đếm một lần, đúng mô tả; với danh sách rỗng trả về {}."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.15,
+   "tinh_trang": "hết giờ",
+   "token": 0,
+   "usd": 0,
+   "nop": null
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 5.45,
+   "ket_thuc": 11.43,
+   "tinh_trang": "xong",
+   "token": 3421,
+   "usd": 0.00071579,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có\", nên không có nguyên nhân nào bị ghi thành nhiều mục. Điểm này chỉ phản ánh mục Phải sửa, không nói gì về nhánh bao-mat đã hết giờ."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn nào cần xử lý. Điểm này không bao hàm việc nhánh bao-mat chưa có kết quả để đối chiếu."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có\", nên không có lỗi nào cần nêu hậu quả hay cách sửa. Nhánh bao-mat hết giờ chưa được tính ở đây vì đó là vấn đề về độ đầy đủ, không phải lỗi phải sửa đã liệt kê."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 11.4,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

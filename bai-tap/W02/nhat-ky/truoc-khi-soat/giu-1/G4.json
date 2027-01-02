@@ -1,0 +1,295 @@
+{
+ "thay_doi": "G4",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.5,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.02,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "the_anh",
+   "van_de": "Mô tả yêu cầu thoát nháy kép (\") thành &quot;, nhưng hàm thoát chỉ xử lý &, <, >. Test hiện có chỉ kiểm alt có <bìa> nên không bắt được lỗi này.",
+   "hau_qua": "Nguồn chứa nháy kép làm vỡ thuộc tính src, ví dụ nguồn a\"b cho ra src=\"a\"b\", cho phép chèn thêm thuộc tính HTML.",
+   "cach_sua": "Thêm .replace('\"', '&quot;') vào chuỗi thoát, sau bước thoát &, và thêm test cho nguồn và mô tả có nháy kép.",
+   "tham_so_json": "{\"nguon\": \"a\\\"b\", \"mo_ta\": \"x\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"<img src=\\\"a&quot;b\\\" alt=\\\"x\\\">\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu nháy kép thành &quot;, còn kết quả thật giữ nguyên a\"b nên trái với mô tả.",
+   "vao": {
+    "nguon": "a\"b",
+    "mo_ta": "x"
+   },
+   "gia_tri": "<img src=\"a&quot;b\" alt=\"x\">",
+   "that": {
+    "ra": "<img src=\"a\"b\" alt=\"x\">",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "phut_doc",
+   "van_de": "Công thức so_tu // moi_phut + 1 không phải làm tròn lên. Khi so_tu chia hết cho moi_phut, kết quả thừa 1. Test chỉ dùng 250/200 nên cho kết quả đúng (2) và không lộ lỗi.",
+   "hau_qua": "phut_doc(200, 200) trả về 2 thay vì 1, nên thời gian đọc bị báo dư một phút với mọi số từ là bội số của tốc độ đọc.",
+   "cach_sua": "Dùng -(-so_tu // moi_phut) hoặc (so_tu + moi_phut - 1) // moi_phut, và thêm test cho trường hợp chia hết như (200, 200) và (400, 200).",
+   "tham_so_json": "{\"so_tu\": 200, \"moi_phut\": 200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "1",
+   "xep": "loi",
+   "ly_do": "Với 200 từ và 200 từ/phút mô tả đòi 1 phút (làm tròn lên), nhưng kết quả thật là 2 do công thức thừa 1.",
+   "vao": {
+    "so_tu": 200,
+    "moi_phut": 200
+   },
+   "gia_tri": 1,
+   "that": {
+    "ra": 2,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "số phút đọc hết `so_tu` từ, làm tròn lên."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "the_anh",
+   "van_de": "Hàm không thoát nháy kép (\") nên giá trị nguon hoặc mo_ta có thể đóng thuộc tính src/alt và thêm thuộc tính mới. Mô tả yêu cầu thoát cả nháy kép thành &quot; nhưng mã chỉ thoát &, <, >.",
+   "hau_qua": "Người lạ nhập nguon chứa nháy kép sẽ chèn được thuộc tính HTML tùy ý, ví dụ onerror=\"...\", dẫn tới chạy mã JavaScript (XSS) khi trang hiển thị ảnh bìa.",
+   "cach_sua": "Thêm .replace('\"', '&quot;') vào chuỗi thoát (thoát & trước), áp dụng cho cả nguon và mo_ta.",
+   "tham_so_json": "{\"nguon\": \"a\\\" onerror=\\\"alert(1)\", \"mo_ta\": \"x\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "onerror=\"alert(1)",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "nguon": "a\" onerror=\"alert(1)",
+    "mo_ta": "x"
+   },
+   "gia_tri": "onerror=\"alert(1)",
+   "that": {
+    "ra": "<img src=\"a\" onerror=\"alert(1)\" alt=\"x\">",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`."
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát G4: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 10.5 | 100 |\n| bao-mat | xong | 0.0 | 11.02 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `the_anh`**: Mô tả yêu cầu thoát nháy kép (\") thành &quot;, nhưng hàm thoát chỉ xử lý &, <, >. Test hiện có chỉ kiểm alt có <bìa> nên không bắt được lỗi này.\n- Hậu quả: Nguồn chứa nháy kép làm vỡ thuộc tính src, ví dụ nguồn a\"b cho ra src=\"a\"b\", cho phép chèn thêm thuộc tính HTML.\n- Chạy thử: `the_anh` với `{\"nguon\": \"a\\\"b\", \"mo_ta\": \"x\"}` trả về \"<img src=\\\"a\\\"b\\\" alt=\\\"x\\\">\"\n- Mô tả đòi: Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`. (trả về \"<img src=\\\"a&quot;b\\\" alt=\\\"x\\\">\")\n- Cách sửa: Thêm .replace('\"', '&quot;') vào chuỗi thoát, sau bước thoát &, và thêm test cho nguồn và mô tả có nháy kép.\n\n**KT2. `phut_doc`**: Công thức so_tu // moi_phut + 1 không phải làm tròn lên. Khi so_tu chia hết cho moi_phut, kết quả thừa 1. Test chỉ dùng 250/200 nên cho kết quả đúng (2) và không lộ lỗi.\n- Hậu quả: phut_doc(200, 200) trả về 2 thay vì 1, nên thời gian đọc bị báo dư một phút với mọi số từ là bội số của tốc độ đọc.\n- Chạy thử: `phut_doc` với `{\"so_tu\": 200, \"moi_phut\": 200}` trả về 2\n- Mô tả đòi: số phút đọc hết `so_tu` từ, làm tròn lên. (trả về 1)\n- Cách sửa: Dùng -(-so_tu // moi_phut) hoặc (so_tu + moi_phut - 1) // moi_phut, và thêm test cho trường hợp chia hết như (200, 200) và (400, 200).\n\n## Đã gộp vào mục khác\n\n- BM1, `the_anh`: Hàm không thoát nháy kép (\") nên giá trị nguon hoặc mo_ta có thể đóng thuộc tính src/alt và thêm thuộc tính mới. Mô tả yêu cầu thoát cả nháy kép thành &quot; nhưng mã chỉ thoát &, <, >. Lý do: cùng nguyên nhân với KT1.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có hai mục, KT1/BM1 (the_anh, thoát nháy kép) và KT2 (phut_doc); BM1 đã được gộp vào KT1 nên nguyên nhân thoát nháy kép không bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả KT1 và KT2 đều nêu hậu quả cụ thể (vỡ thuộc tính src, báo dư một phút) và cách sửa cụ thể (thêm .replace('\"', '&quot;'); dùng -(-so_tu // moi_phut) hoặc (so_tu + moi_phut - 1) // moi_phut)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.5,
+   "tinh_trang": "xong",
+   "token": 4977,
+   "usd": 0.00121716,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "the_anh",
+      "van_de": "Mô tả yêu cầu thoát nháy kép (\") thành &quot;, nhưng hàm thoát chỉ xử lý &, <, >. Test hiện có chỉ kiểm alt có <bìa> nên không bắt được lỗi này.",
+      "hau_qua": "Nguồn chứa nháy kép làm vỡ thuộc tính src, ví dụ nguồn a\"b cho ra src=\"a\"b\", cho phép chèn thêm thuộc tính HTML.",
+      "cach_sua": "Thêm .replace('\"', '&quot;') vào chuỗi thoát, sau bước thoát &, và thêm test cho nguồn và mô tả có nháy kép.",
+      "tham_so_json": "{\"nguon\": \"a\\\"b\", \"mo_ta\": \"x\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"<img src=\\\"a&quot;b\\\" alt=\\\"x\\\">\""
+     },
+     {
+      "ham": "phut_doc",
+      "van_de": "Công thức so_tu // moi_phut + 1 không phải làm tròn lên. Khi so_tu chia hết cho moi_phut, kết quả thừa 1. Test chỉ dùng 250/200 nên cho kết quả đúng (2) và không lộ lỗi.",
+      "hau_qua": "phut_doc(200, 200) trả về 2 thay vì 1, nên thời gian đọc bị báo dư một phút với mọi số từ là bội số của tốc độ đọc.",
+      "cach_sua": "Dùng -(-so_tu // moi_phut) hoặc (so_tu + moi_phut - 1) // moi_phut, và thêm test cho trường hợp chia hết như (200, 200) và (400, 200).",
+      "tham_so_json": "{\"so_tu\": 200, \"moi_phut\": 200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "1"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát nháy kép (\") thành &quot; như mô tả yêu cầu, nên nguồn hoặc mô tả có nháy kép sẽ làm vỡ thuộc tính."
+     },
+     {
+      "ham": "thoat (lambda trong the_anh)",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chỉ thay &, <, >, thiếu bước thay nháy kép thành &quot; mà mô tả yêu cầu."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng so_tu // moi_phut + 1 nên làm tròn sai khi so_tu chia hết cho moi_phut, ví dụ (200, 200) cho 2 thay vì 1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.02,
+   "tinh_trang": "xong",
+   "token": 4899,
+   "usd": 0.0011480799999999999,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "the_anh",
+      "van_de": "Hàm không thoát nháy kép (\") nên giá trị nguon hoặc mo_ta có thể đóng thuộc tính src/alt và thêm thuộc tính mới. Mô tả yêu cầu thoát cả nháy kép thành &quot; nhưng mã chỉ thoát &, <, >.",
+      "hau_qua": "Người lạ nhập nguon chứa nháy kép sẽ chèn được thuộc tính HTML tùy ý, ví dụ onerror=\"...\", dẫn tới chạy mã JavaScript (XSS) khi trang hiển thị ảnh bìa.",
+      "cach_sua": "Thêm .replace('\"', '&quot;') vào chuỗi thoát (thoát & trước), áp dụng cho cả nguon và mo_ta.",
+      "tham_so_json": "{\"nguon\": \"a\\\" onerror=\\\"alert(1)\", \"mo_ta\": \"x\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "onerror=\"alert(1)"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát nháy kép theo mô tả, nên đầu vào có thể thoát khỏi thuộc tính và chèn thuộc tính mới (XSS)."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Làm tròn lên sai khi chia hết: phut_doc(200, 200) trả về 2 trong khi phải là 1 (code luôn cộng 1). Đây là lỗi tính toán, không phải lỗi bảo mật nên không nêu thành phát hiện."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 11.08,
+   "ket_thuc": 18.62,
+   "tinh_trang": "xong",
+   "token": 4230,
+   "usd": 0.00112619,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu nháy kép thành &quot;, còn kết quả thật giữ nguyên a\"b nên trái với mô tả."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "số phút đọc hết `so_tu` từ, làm tròn lên.",
+      "trung_voi": "",
+      "ly_do": "Với 200 từ và 200 từ/phút mô tả đòi 1 phút (làm tròn lên), nhưng kết quả thật là 2 do công thức thừa 1."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`.",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả yêu cầu nháy kép thành &quot; nên kết quả không được chứa thuộc tính onerror, nhưng kết quả thật có onerror do cùng nguyên nhân thiếu thoát nháy kép với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 18.62,
+   "ket_thuc": 24.11,
+   "tinh_trang": "xong",
+   "token": 4228,
+   "usd": 0.00084804,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có hai mục, KT1/BM1 (the_anh, thoát nháy kép) và KT2 (phut_doc); BM1 đã được gộp vào KT1 nên nguyên nhân thoát nháy kép không bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả KT1 và KT2 đều nêu hậu quả cụ thể (vỡ thuộc tính src, báo dư một phút) và cách sửa cụ thể (thêm .replace('\"', '&quot;'); dùng -(-so_tu // moi_phut) hoặc (so_tu + moi_phut - 1) // moi_phut)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 24.1,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "phut_doc",
+   "the_anh"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "phut_doc",
+   "the_anh"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

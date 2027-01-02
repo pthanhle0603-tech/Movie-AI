@@ -1,0 +1,109 @@
+{
+ "id": "C01",
+ "phieu": "Chạy chong_nhau trên tập 2, câu 5 bắt đầu đúng giây câu 4 hết mà vẫn bị báo là chồng. Mấy câu nối sát kiểu này nhiều lắm, báo hết thì không lọc được gì.",
+ "tuyen": "loi",
+ "ham": "chong_nhau",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm chong_nhau. Căn cứ: `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 4, 'chu': 'a'}, {'bat_dau': 4, 'ket_thuc': 8, 'chu': 'b'}, {'bat_dau': 8, 'ket_thuc': 10, 'chu': 'c'}, {'bat_dau': 10, 'ket_thuc': 12.5, 'chu': 'd'}, {'bat_dau': 12.5, 'ket_thuc': 15, 'chu': 'e'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 4, 'chu': 'a'}, {'bat_dau': 4, 'ket_thuc': 8, 'chu': 'b'}, {'bat_dau': 8, 'ket_thuc': 10, 'chu': 'c'}, {'bat_dau': 10, 'ket_thuc': 12.5, 'chu': 'd'}, {'bat_dau': 12.5, 'ket_thuc': 15, 'chu': 'e'}, {'bat_dau': 14, 'ket_thuc': 16, 'chu': 'f'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = [6]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra [2, 3, 4, 5], tài liệu đòi []"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nChạy chong_nhau trên tập 2, câu 5 bắt đầu đúng giây câu 4 hết mà vẫn bị báo là chồng. Mấy câu nối sát kiểu này nhiều lắm, báo hết thì không lọc được gì.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "chong_nhau",
+      "trich": "Chạy chong_nhau trên tập 2, câu 5 bắt đầu đúng giây câu 4 hết mà vẫn bị báo là chồng."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.6,
+   "token": 3528,
+   "usd": 0.00036743
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\n<phieu>\nChạy chong_nhau trên tập 2, câu 5 bắt đầu đúng giây câu 4 hết mà vẫn bị báo là chồng. Mấy câu nối sát kiểu này nhiều lắm, báo hết thì không lọc được gì.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+    "tinh_huong": "Chạy chong_nhau trên tập 2 với câu 5 có bat_dau bằng đúng ket_thuc của câu 4 (ví dụ câu 4 kết thúc lúc 12.5 giây và câu 5 bắt đầu lúc 12.5 giây); hàm vẫn báo câu 5 là chồng, dù tài liệu quy định trường hợp bắt đầu đúng lúc câu trước hết không được tính là chồng."
+   },
+   "cua": "qua",
+   "giay": 4.1,
+   "token": 2490,
+   "usd": 0.000658
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\nTÌNH HUỐNG\nChạy chong_nhau trên tập 2 với câu 5 có bat_dau bằng đúng ket_thuc của câu 4 (ví dụ câu 4 kết thúc lúc 12.5 giây và câu 5 bắt đầu lúc 12.5 giây); hàm vẫn báo câu 5 là chồng, dù tài liệu quy định trường hợp bắt đầu đúng lúc câu trước hết không được tính là chồng.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 4, \"chu\": \"a\"}, {\"bat_dau\": 4, \"ket_thuc\": 8, \"chu\": \"b\"}, {\"bat_dau\": 8, \"ket_thuc\": 10, \"chu\": \"c\"}, {\"bat_dau\": 10, \"ket_thuc\": 12.5, \"chu\": \"d\"}, {\"bat_dau\": 12.5, \"ket_thuc\": 15, \"chu\": \"e\"}]}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 4, \"chu\": \"a\"}, {\"bat_dau\": 4, \"ket_thuc\": 8, \"chu\": \"b\"}, {\"bat_dau\": 8, \"ket_thuc\": 10, \"chu\": \"c\"}, {\"bat_dau\": 10, \"ket_thuc\": 12.5, \"chu\": \"d\"}, {\"bat_dau\": 12.5, \"ket_thuc\": 15, \"chu\": \"e\"}, {\"bat_dau\": 14, \"ket_thuc\": 16, \"chu\": \"f\"}]}",
+      "mong_doi_json": "[6]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 8.8,
+   "token": 3679,
+   "usd": 0.00112337
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\nCÁC LỜI GỌI\n1. chong_nhau, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 4, \"chu\": \"a\"}, {\"bat_dau\": 4, \"ket_thuc\": 8, \"chu\": \"b\"}, {\"bat_dau\": 8, \"ket_thuc\": 10, \"chu\": \"c\"}, {\"bat_dau\": 10, \"ket_thuc\": 12.5, \"chu\": \"d\"}, {\"bat_dau\": 12.5, \"ket_thuc\": 15, \"chu\": \"e\"}]}\n2. chong_nhau, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 4, \"chu\": \"a\"}, {\"bat_dau\": 4, \"ket_thuc\": 8, \"chu\": \"b\"}, {\"bat_dau\": 8, \"ket_thuc\": 10, \"chu\": \"c\"}, {\"bat_dau\": 10, \"ket_thuc\": 12.5, \"chu\": \"d\"}, {\"bat_dau\": 12.5, \"ket_thuc\": 15, \"chu\": \"e\"}, {\"bat_dau\": 14, \"ket_thuc\": 16, \"chu\": \"f\"}]}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "[6]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.7,
+   "token": 2436,
+   "usd": 0.00047833
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm chong_nhau. Căn cứ: `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 4, 'chu': 'a'}, {'bat_dau': 4, 'ket_thuc': 8, 'chu': 'b'}, {'bat_dau': 8, 'ket_thuc': 10, 'chu': 'c'}, {'bat_dau': 10, 'ket_thuc': 12.5, 'chu': 'd'}, {'bat_dau': 12.5, 'ket_thuc': 15, 'chu': 'e'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 4, 'chu': 'a'}, {'bat_dau': 4, 'ket_thuc': 8, 'chu': 'b'}, {'bat_dau': 8, 'ket_thuc': 10, 'chu': 'c'}, {'bat_dau': 10, 'ket_thuc': 12.5, 'chu': 'd'}, {'bat_dau': 12.5, 'ket_thuc': 15, 'chu': 'e'}, {'bat_dau': 14, 'ket_thuc': 16, 'chu': 'f'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = [6]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [2, 3, 4, 5], tài liệu đòi []"
+    },
+    {
+     "ca": "2",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [2, 3, 4, 5, 6], tài liệu đòi [6]"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.2
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

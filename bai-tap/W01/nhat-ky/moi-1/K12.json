@@ -1,0 +1,44 @@
+{
+ "id": "K12",
+ "phieu": "chong_nhau trả về [3] trong khi câu 2 và câu 3 đè nhau, lẽ ra phải kể cả câu 2 chứ.",
+ "tuyen": "loi",
+ "ham": "chong_nhau",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "hàm đang chạy đúng như tài liệu: `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+ "dung_o": "doi-chieu",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nchong_nhau trả về [3] trong khi câu 2 và câu 3 đè nhau, lẽ ra phải kể cả câu 2 chứ.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "chong_nhau",
+      "trich": "chong_nhau trả về [3] trong khi câu 2 và câu 3 đè nhau, lẽ ra phải kể cả câu 2 chứ."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.8,
+   "token": 3772,
+   "usd": 0.00050053
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\n<phieu>\nchong_nhau trả về [3] trong khi câu 2 và câu 3 đè nhau, lẽ ra phải kể cả câu 2 chứ.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_nhu_tai_lieu",
+    "cau_tai_lieu": "`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+    "tinh_huong": "Danh sách có câu 2 và câu 3 đè nhau (câu 3 bắt đầu khi câu 2 chưa hết), nhưng câu 2 không bắt đầu khi câu 1 còn chưa hết. Khi đó chỉ câu 3 là câu bắt đầu khi câu ngay trước nó chưa hết, nên kết quả [3] đúng với tài liệu. Câu 2 chỉ được tính nếu nó tự bắt đầu trước khi câu 1 kết thúc; phiếu không cho biết câu 1 nên kết luận dựa trên giả định này."
+   },
+   "cua": "hàm đang chạy đúng như tài liệu: `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+   "giay": 7.8,
+   "token": 3327,
+   "usd": 0.00090428
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

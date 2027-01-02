@@ -1,0 +1,46 @@
+{
+ "id": "C07",
+ "phieu": "Câu sau bắt đầu sớm hơn lúc câu trước hết nửa giây thì chong_nhau báo ra. Mình thấy vậy là sai, nửa giây có đáng gì đâu.",
+ "tuyen": "loi",
+ "ham": "chong_nhau",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "hàm đang chạy đúng như tài liệu: `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+ "dung_o": "doi-chieu",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nCâu sau bắt đầu sớm hơn lúc câu trước hết nửa giây thì chong_nhau báo ra. Mình thấy vậy là sai, nửa giây có đáng gì đâu.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "chong_nhau",
+      "trich": "Câu sau bắt đầu sớm hơn lúc câu trước hết nửa giây thì chong_nhau báo ra. Mình thấy vậy là sai, nửa giây có đáng gì đâu."
+     }
+    ]
+   },
+   "cua": "qua",
+   "so_lan_hoi": 1,
+   "giay": 4.4,
+   "token": 3759,
+   "usd": 0.000503
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\n<phieu>\nCâu sau bắt đầu sớm hơn lúc câu trước hết nửa giây thì chong_nhau báo ra. Mình thấy vậy là sai, nửa giây có đáng gì đâu.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_nhu_tai_lieu",
+    "cau_tai_lieu": "`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+    "tinh_huong": "Câu trước kết thúc lúc t, câu sau bắt đầu lúc t - 0,5 giây (sớm hơn nửa giây so với lúc câu trước hết). Khi đó câu sau bắt đầu khi câu trước chưa hết, nên chong_nhau báo câu đó là chồng nhau. Đây là đúng theo tài liệu; phiếu chỉ cho rằng nửa giây là không đáng kể, điều này không phải là lỗi của hàm."
+   },
+   "cua": "hàm đang chạy đúng như tài liệu: `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+   "so_lan_hoi": 1,
+   "giay": 4.3,
+   "token": 2582,
+   "usd": 0.000415
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

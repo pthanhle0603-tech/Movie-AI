@@ -1,0 +1,146 @@
+{
+ "thay_doi": "J2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.64,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.07,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "GỘP ĐƯỢC",
+ "vi_sao": "không còn lỗi nào đứng vững sau khi chạy thử",
+ "ban_gop": "# Soát J2: GỘP ĐƯỢC\n\nKhông còn lỗi nào đứng vững sau khi chạy thử.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 8.64 | 100 |\n| bao-mat | xong | 0.0 | 8.07 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\", nên không có mâu thuẫn nào cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có lỗi nào cần nêu hậu quả hay cách sửa."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.64,
+   "tinh_trang": "xong",
+   "token": 4347,
+   "usd": 0.0008875700000000001,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "gop_khoang",
+      "ket_luan": "on",
+      "ly_do": "Sắp xếp theo đầu, gộp khi dau <= cuối của khoảng trước (kể cả chạm nhau), lấy max cuối, nên khớp mô tả. Trường hợp chạm nhau như [[1,2],[2,3]] và khoảng lồng nhau chưa có test nhưng mã xử lý đúng."
+     },
+     {
+      "ham": "hien_ten",
+      "ket_luan": "on",
+      "ly_do": "Giữ ký tự có ord >= 32, strip hai đầu, rỗng thì trả \"(không tên)\", khớp mô tả. Hai test hiện có đã phủ nhánh chính và nhánh rỗng."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.07,
+   "tinh_trang": "xong",
+   "token": 4246,
+   "usd": 0.00080609,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "gop_khoang",
+      "ket_luan": "on",
+      "ly_do": "Sắp xếp rồi gộp khoảng chồng nhau hoặc chạm nhau (dau <= cuối trước đó), trả về theo đầu tăng dần; các list mới được tạo nên không làm thay đổi đầu vào, và không có đầu vào nào cho kết quả nguy hiểm trong phạm vi bảo mật."
+     },
+     {
+      "ham": "hien_ten",
+      "ket_luan": "on",
+      "ly_do": "Loại đúng mọi ký tự có mã nhỏ hơn 32 rồi strip, trả về \"(không tên)\" khi rỗng, đúng như mô tả; các ký tự mã từ 127 trở lên không nằm trong quy định loại bỏ nên không phải vi phạm mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 8.64,
+   "ket_thuc": 13.97,
+   "tinh_trang": "xong",
+   "token": 3181,
+   "usd": 0.00059489,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\", nên không có mâu thuẫn nào cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có lỗi nào cần nêu hậu quả hay cách sửa."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 14.0,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

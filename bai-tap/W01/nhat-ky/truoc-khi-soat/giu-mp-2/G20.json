@@ -1,0 +1,29 @@
+{
+ "id": "G20",
+ "phieu": "Hàm tong_thoi_luong và khoang_lang cộng lại không bằng độ dài phim, chắc một trong hai cái sai.",
+ "tuyen": "nguoi",
+ "ham": "tong_thoi_luong, khoang_lang",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Theo tài liệu, cả hai hàm đều chạy đúng. tong_thoi_luong chỉ cộng thời gian có lời trên màn hình, đoạn chồng nhau chỉ tính một lần. khoang_lang chỉ trả về khoảng lặng giữa hai câu liền nhau, dài từ toi_thieu giây trở lên (mặc định 2 giây), và không tính khoảng trước câu đầu hoặc sau câu cuối. Vì vậy tổng hai hàm không cần bằng độ dài phim: thiếu các khoảng lặng ngắn hơn toi_thieu, thiếu phần đầu và phần cuối phim. Ngoài ra, hàm không nhận độ dài phim làm tham số và tài liệu không định nghĩa độ dài phim, nên không có cơ sở để so sánh. Cần người kiểm tra lại với dữ liệu cụ thể: độ dài phim thực tế, danh sách câu đầu vào và giá trị toi_thieu đã dùng.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "tong_thoi_luong, khoang_lang",
+    "ly_do": "Theo tài liệu, cả hai hàm đều chạy đúng. tong_thoi_luong chỉ cộng thời gian có lời trên màn hình, đoạn chồng nhau chỉ tính một lần. khoang_lang chỉ trả về khoảng lặng giữa hai câu liền nhau, dài từ toi_thieu giây trở lên (mặc định 2 giây), và không tính khoảng trước câu đầu hoặc sau câu cuối. Vì vậy tổng hai hàm không cần bằng độ dài phim: thiếu các khoảng lặng ngắn hơn toi_thieu, thiếu phần đầu và phần cuối phim. Ngoài ra, hàm không nhận độ dài phim làm tham số và tài liệu không định nghĩa độ dài phim, nên không có cơ sở để so sánh. Cần người kiểm tra lại với dữ liệu cụ thể: độ dài phim thực tế, danh sách câu đầu vào và giá trị toi_thieu đã dùng.",
+    "ca": [],
+    "tra_loi": "Chưa thấy lỗi trong hai hàm. Theo tài liệu, tổng thời lượng có lời và tổng khoảng lặng không phải là độ dài phim. Hàm tong_thoi_luong chỉ tính thời gian có lời (đoạn chồng chỉ tính một lần). Hàm khoang_lang chỉ tính khoảng lặng giữa hai câu liền nhau, dài từ toi_thieu giây (mặc định 2 giây) trở lên, và bỏ qua phần trước câu đầu và sau câu cuối. Khoảng lặng ngắn hơn toi_thieu cũng không được cộng vào. Vì vậy chênh lệch với độ dài phim là điều tài liệu cho phép. Chuyển cho người kiểm tra để xác nhận bằng số liệu cụ thể (độ dài phim, danh sách câu, toi_thieu đã dùng).",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 8.3,
+   "token": 5023,
+   "usd": 0.0009697900000000001
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

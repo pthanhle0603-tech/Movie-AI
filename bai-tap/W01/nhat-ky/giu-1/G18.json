@@ -1,0 +1,44 @@
+{
+ "id": "G18",
+ "phieu": "doc_srt bỏ mất một khối trong tệp của mình mà không báo gì. Khối đó chỉ có số và chữ, không có dòng giờ. Lỗi này nguy hiểm đó.",
+ "tuyen": "loi",
+ "ham": "doc_srt",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "hàm đang chạy đúng như tài liệu: Khối không có dòng giờ thì bỏ qua, không báo lỗi.",
+ "dung_o": "doi-chieu",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\ndoc_srt bỏ mất một khối trong tệp của mình mà không báo gì. Khối đó chỉ có số và chữ, không có dòng giờ. Lỗi này nguy hiểm đó.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "doc_srt",
+      "trich": "doc_srt bỏ mất một khối trong tệp của mình mà không báo gì. Khối đó chỉ có số và chữ, không có dòng giờ. Lỗi này nguy hiểm đó."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.3,
+   "token": 3676,
+   "usd": 0.00044743
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n\n<phieu>\ndoc_srt bỏ mất một khối trong tệp của mình mà không báo gì. Khối đó chỉ có số và chữ, không có dòng giờ. Lỗi này nguy hiểm đó.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_nhu_tai_lieu",
+    "cau_tai_lieu": "Khối không có dòng giờ thì bỏ qua, không báo lỗi.",
+    "tinh_huong": "Tệp .srt có một khối chỉ gồm số thứ tự và dòng chữ, không có dòng giờ, khi đưa vào doc_srt thì khối đó bị bỏ qua và không có thông báo lỗi nào."
+   },
+   "cua": "hàm đang chạy đúng như tài liệu: Khối không có dòng giờ thì bỏ qua, không báo lỗi.",
+   "giay": 3.5,
+   "token": 2353,
+   "usd": 0.00040348
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

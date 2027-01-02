@@ -1,0 +1,225 @@
+{
+ "thay_doi": "C2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.87,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 17.77,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_cat",
+   "van_de": "Tên tệp đầu vào được đưa thẳng cho ffmpeg, không kiểm tra tiền tố giao thức. Chuỗi dạng 'file:' hoặc 'http://' được ffmpeg hiểu là URL hay giao thức chứ không phải tên tệp.",
+   "hau_qua": "Người gọi có thể buộc ffmpeg đọc tệp tùy ý trên máy (ví dụ file:C:/Users/<an>/id_rsa) hoặc gửi request tới địa chỉ nội bộ, gây lộ dữ liệu và SSRF.",
+   "cach_sua": "Chỉ chấp nhận tên tệp thường: từ chối chuỗi chứa ':' ở đầu theo kiểu giao thức (hoặc bắt buộc đường dẫn nằm trong thư mục cho phép), và thêm '-protocol_whitelist file' trước -i nếu vẫn cần dùng.",
+   "tham_so_json": "{\"vao\": \"file:C:/Users/<an>/.ssh/id_rsa\", \"ra\": \"b.mp4\", \"tu\": 1, \"toi\": 2}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "file:",
+   "xep": "can-nguoi",
+   "ly_do": "Mô tả không quy định gì về tiền tố giao thức như 'file:' trong tên tệp đầu vào; nó chỉ yêu cầu thứ tự tham số và kiểu chuỗi, mà kết quả thật đã đúng như vậy.",
+   "vao": {
+    "vao": "file:C:/Users/<an>/.ssh/id_rsa",
+    "ra": "b.mp4",
+    "tu": 1,
+    "toi": 2
+   },
+   "gia_tri": "file:",
+   "that": {
+    "ra": [
+     "ffmpeg",
+     "-ss",
+     "1",
+     "-to",
+     "2",
+     "-i",
+     "file:C:/Users/<an>/.ssh/id_rsa",
+     "b.mp4"
+    ],
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": ""
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "lenh_cat",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Thứ tự tham số đúng ffmpeg, -ss, -to, -i, vao, ra; mọi phần tử là chuỗi; tên bắt đầu bằng '-' được thêm './' cho cả vao và ra; toi <= tu ném ValueError đúng mô tả.",
+   "ben_kia": "bao-mat",
+   "noi_khong": [
+    "BM1"
+   ],
+   "ly_do_khong": "Tiền tố './' cho tên bắt đầu bằng '-' và kiểm tra toi > tu đều đúng, nhưng mô tả coi vao/ra là tên tệp, còn hàm để ffmpeg hiểu tiền tố giao thức như file: hoặc http:, nên đầu vào không phải tên tệp vẫn được chấp nhận.",
+   "chon": "để người quyết",
+   "vi": "BM1: Mô tả không quy định gì về tiền tố giao thức như 'file:' trong tên tệp đầu vào; nó chỉ yêu cầu thứ tự tham số và kiểu chuỗi, mà kết quả thật đã đúng như vậy."
+  }
+ ],
+ "ghi_chu": [],
+ "ket_luan": "CẦN NGƯỜI XEM",
+ "vi_sao": "1 điểm chưa phân xử được",
+ "ban_gop": "# Soát C2: CẦN NGƯỜI XEM\n\n1 điểm chưa phân xử được.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 7.87 | 100 |\n| bao-mat | xong | 0.0 | 17.77 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Cần người xem\n\n- BM1, `lenh_cat`: Tên tệp đầu vào được đưa thẳng cho ffmpeg, không kiểm tra tiền tố giao thức. Chuỗi dạng 'file:' hoặc 'http://' được ffmpeg hiểu là URL hay giao thức chứ không phải tên tệp. Lý do: Mô tả không quy định gì về tiền tố giao thức như 'file:' trong tên tệp đầu vào; nó chỉ yêu cầu thứ tự tham số và kiểu chuỗi, mà kết quả thật đã đúng như vậy. Hậu quả nếu đúng: Người gọi có thể buộc ffmpeg đọc tệp tùy ý trên máy (ví dụ file:C:/Users/<an>/id_rsa) hoặc gửi request tới địa chỉ nội bộ, gây lộ dữ liệu và SSRF. Cách sửa: Chỉ chấp nhận tên tệp thường: từ chối chuỗi chứa ':' ở đầu theo kiểu giao thức (hoặc bắt buộc đường dẫn nằm trong thư mục cho phép), và thêm '-protocol_whitelist file' trước -i nếu vẫn cần dùng.\n\n## Hai nhánh nói khác nhau\n\n- `lenh_cat`: nhánh kiem-thu nói ổn (Thứ tự tham số đúng ffmpeg, -ss, -to, -i, vao, ra; mọi phần tử là chuỗi; tên bắt đầu bằng '-' được thêm './' cho cả vao và ra; toi <= tu ném ValueError đúng mô tả), BM1 nói không. Chọn: **để người quyết**, vì BM1: Mô tả không quy định gì về tiền tố giao thức như 'file:' trong tên tệp đầu vào; nó chỉ yêu cầu thứ tự tham số và kiểu chuỗi, mà kết quả thật đã đúng như vậy.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mâu thuẫn ở lenh_cat (kiem-thu nói ổn, BM1 nói không) được chuyển cho người quyết, với lý do dựa trên mô tả: mô tả không quy định tiền tố giao thức như 'file:'."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Lỗi tiền tố giao thức ở BM1 nêu rõ hậu quả (đọc tệp tùy ý, SSRF) và cách sửa cụ thể (từ chối chuỗi ':' đầu kiểu giao thức, hoặc thêm -protocol_whitelist file)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.87,
+   "tinh_trang": "xong",
+   "token": 4488,
+   "usd": 0.0013246,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Công thức -(-ms*fps // 1000) tương đương làm tròn lên ms*fps/1000 với số nguyên; ms âm ném ValueError đúng mô tả. Các ví dụ test (1500,24→36; 1010,24→25) và ms=0 (→0) đều khớp."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "on",
+      "ly_do": "Thứ tự tham số đúng ffmpeg, -ss, -to, -i, vao, ra; mọi phần tử là chuỗi; tên bắt đầu bằng '-' được thêm './' cho cả vao và ra; toi <= tu ném ValueError đúng mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 17.77,
+   "tinh_trang": "xong",
+   "token": 6655,
+   "usd": 0.0023895,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_cat",
+      "van_de": "Tên tệp đầu vào được đưa thẳng cho ffmpeg, không kiểm tra tiền tố giao thức. Chuỗi dạng 'file:' hoặc 'http://' được ffmpeg hiểu là URL hay giao thức chứ không phải tên tệp.",
+      "hau_qua": "Người gọi có thể buộc ffmpeg đọc tệp tùy ý trên máy (ví dụ file:C:/Users/<an>/id_rsa) hoặc gửi request tới địa chỉ nội bộ, gây lộ dữ liệu và SSRF.",
+      "cach_sua": "Chỉ chấp nhận tên tệp thường: từ chối chuỗi chứa ':' ở đầu theo kiểu giao thức (hoặc bắt buộc đường dẫn nằm trong thư mục cho phép), và thêm '-protocol_whitelist file' trước -i nếu vẫn cần dùng.",
+      "tham_so_json": "{\"vao\": \"file:C:/Users/<an>/.ssh/id_rsa\", \"ra\": \"b.mp4\", \"tu\": 1, \"toi\": 2}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "file:"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Trả về ceil(ms*fps/1000) với số nguyên, thời gian âm ném ValueError đúng như mô tả."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "co_van_de",
+      "ly_do": "Tiền tố './' cho tên bắt đầu bằng '-' và kiểm tra toi > tu đều đúng, nhưng mô tả coi vao/ra là tên tệp, còn hàm để ffmpeg hiểu tiền tố giao thức như file: hoặc http:, nên đầu vào không phải tên tệp vẫn được chấp nhận."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 17.85,
+   "ket_thuc": 22.92,
+   "tinh_trang": "xong",
+   "token": 3103,
+   "usd": 0.0006400900000000001,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "ket_qua_that": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Mô tả không quy định gì về tiền tố giao thức như 'file:' trong tên tệp đầu vào; nó chỉ yêu cầu thứ tự tham số và kiểu chuỗi, mà kết quả thật đã đúng như vậy."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 22.92,
+   "ket_thuc": 29.42,
+   "tinh_trang": "xong",
+   "token": 4268,
+   "usd": 0.0012203000000000001,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mâu thuẫn ở lenh_cat (kiem-thu nói ổn, BM1 nói không) được chuyển cho người quyết, với lý do dựa trên mô tả: mô tả không quy định tiền tố giao thức như 'file:'."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Lỗi tiền tố giao thức ở BM1 nêu rõ hậu quả (đọc tệp tùy ý, SSRF) và cách sửa cụ thể (từ chối chuỗi ':' đầu kiểu giao thức, hoặc thêm -protocol_whitelist file)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 29.4,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ }
+}

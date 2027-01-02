@@ -1,0 +1,75 @@
+{
+ "id": "C01",
+ "phieu": "Chạy chong_nhau trên tập 2, câu 5 bắt đầu đúng giây câu 4 hết mà vẫn bị báo là chồng. Mấy câu nối sát kiểu này nhiều lắm, báo hết thì không lọc được gì.",
+ "tuyen": "loi",
+ "ham": "chong_nhau",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "mô hình không nộp được: success",
+ "dung_o": "tinh-lai",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nChạy chong_nhau trên tập 2, câu 5 bắt đầu đúng giây câu 4 hết mà vẫn bị báo là chồng. Mấy câu nối sát kiểu này nhiều lắm, báo hết thì không lọc được gì.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "chong_nhau",
+      "trich": "Chạy chong_nhau trên tập 2, câu 5 bắt đầu đúng giây câu 4 hết mà vẫn bị báo là chồng."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.1,
+   "token": 3330,
+   "usd": 0.00062453
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\n<phieu>\nChạy chong_nhau trên tập 2, câu 5 bắt đầu đúng giây câu 4 hết mà vẫn bị báo là chồng. Mấy câu nối sát kiểu này nhiều lắm, báo hết thì không lọc được gì.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+    "tinh_huong": "Danh sách phụ đề có câu 4 kết thúc lúc t giây và câu 5 bắt đầu đúng lúc t (ví dụ câu 4 kết thúc ở 12.5 và câu 5 bắt đầu ở 12.5), rồi gọi chong_nhau, hàm báo câu 5 là chồng thay vì không báo."
+   },
+   "cua": "qua",
+   "giay": 4.0,
+   "token": 2441,
+   "usd": 0.00039242000000000004
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\nTÌNH HUỐNG\nDanh sách phụ đề có câu 4 kết thúc lúc t giây và câu 5 bắt đầu đúng lúc t (ví dụ câu 4 kết thúc ở 12.5 và câu 5 bắt đầu ở 12.5), rồi gọi chong_nhau, hàm báo câu 5 là chồng thay vì không báo.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 3, \"ket_thuc\": 5, \"chu\": \"b\"}, {\"bat_dau\": 6, \"ket_thuc\": 8, \"chu\": \"c\"}, {\"bat_dau\": 9, \"ket_thuc\": 12.5, \"chu\": \"d\"}, {\"bat_dau\": 12.5, \"ket_thuc\": 15, \"chu\": \"e\"}]}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 3, \"ket_thuc\": 5, \"chu\": \"b\"}, {\"bat_dau\": 6, \"ket_thuc\": 8, \"chu\": \"c\"}, {\"bat_dau\": 9, \"ket_thuc\": 12.5, \"chu\": \"d\"}, {\"bat_dau\": 12.4, \"ket_thuc\": 15, \"chu\": \"e\"}]}",
+      "mong_doi_json": "[5]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.6,
+   "token": 2898,
+   "usd": 0.00074277
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\nCÁC LỜI GỌI\n1. chong_nhau, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 3, \"ket_thuc\": 5, \"chu\": \"b\"}, {\"bat_dau\": 6, \"ket_thuc\": 8, \"chu\": \"c\"}, {\"bat_dau\": 9, \"ket_thuc\": 12.5, \"chu\": \"d\"}, {\"bat_dau\": 12.5, \"ket_thuc\": 15, \"chu\": \"e\"}]}\n2. chong_nhau, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 3, \"ket_thuc\": 5, \"chu\": \"b\"}, {\"bat_dau\": 6, \"ket_thuc\": 8, \"chu\": \"c\"}, {\"bat_dau\": 9, \"ket_thuc\": 12.5, \"chu\": \"d\"}, {\"bat_dau\": 12.4, \"ket_thuc\": 15, \"chu\": \"e\"}]}",
+   "ra": null,
+   "cua": "mô hình không nộp được: success",
+   "giay": 8.6,
+   "token": 5592,
+   "usd": 0.0012574399999999999
+  }
+ ],
+ "cham": "bo-lo",
+ "cham_vi": "mô hình không nộp được: success"
+}

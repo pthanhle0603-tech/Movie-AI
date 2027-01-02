@@ -1,0 +1,109 @@
+{
+ "id": "G10",
+ "phieu": "chong_nhau liệt kê cả những câu nối liền nhau, câu này hết giây 4 thì câu kia bắt đầu giây 4.",
+ "tuyen": "loi",
+ "ham": "chong_nhau",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm chong_nhau. Căn cứ: `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 2, 'ket_thuc': 4, 'chu': 'a'}, {'bat_dau': 4, 'ket_thuc': 6, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 5, 'chu': 'a'}, {'bat_dau': 3, 'ket_thuc': 6, 'chu': 'b'}, {'bat_dau': 6, 'ket_thuc': 8, 'chu': 'c'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = [2]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra [2], tài liệu đòi []"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nchong_nhau liệt kê cả những câu nối liền nhau, câu này hết giây 4 thì câu kia bắt đầu giây 4.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "chong_nhau",
+      "trich": "chong_nhau liệt kê cả những câu nối liền nhau, câu này hết giây 4 thì câu kia bắt đầu giây 4."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.7,
+   "token": 3686,
+   "usd": 0.0003985
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\n<phieu>\nchong_nhau liệt kê cả những câu nối liền nhau, câu này hết giây 4 thì câu kia bắt đầu giây 4.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+    "tinh_huong": "Câu A có bat_dau = 2 và ket_thuc = 4, câu B kế tiếp có bat_dau = 4. Câu B bắt đầu đúng lúc câu A hết, nhưng chong_nhau vẫn liệt kê B là câu chồng nhau."
+   },
+   "cua": "qua",
+   "giay": 3.6,
+   "token": 2331,
+   "usd": 0.00040658000000000003
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\nTÌNH HUỐNG\nCâu A có bat_dau = 2 và ket_thuc = 4, câu B kế tiếp có bat_dau = 4. Câu B bắt đầu đúng lúc câu A hết, nhưng chong_nhau vẫn liệt kê B là câu chồng nhau.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 2, \"ket_thuc\": 4, \"chu\": \"a\"}, {\"bat_dau\": 4, \"ket_thuc\": 6, \"chu\": \"b\"}]}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 5, \"chu\": \"a\"}, {\"bat_dau\": 3, \"ket_thuc\": 6, \"chu\": \"b\"}, {\"bat_dau\": 6, \"ket_thuc\": 8, \"chu\": \"c\"}]}",
+      "mong_doi_json": "[2]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.2,
+   "token": 2592,
+   "usd": 0.00059847
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n\nCÁC LỜI GỌI\n1. chong_nhau, tham số {\"cau\": [{\"bat_dau\": 2, \"ket_thuc\": 4, \"chu\": \"a\"}, {\"bat_dau\": 4, \"ket_thuc\": 6, \"chu\": \"b\"}]}\n2. chong_nhau, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 5, \"chu\": \"a\"}, {\"bat_dau\": 3, \"ket_thuc\": 6, \"chu\": \"b\"}, {\"bat_dau\": 6, \"ket_thuc\": 8, \"chu\": \"c\"}]}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "[2]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.6,
+   "token": 2207,
+   "usd": 0.00042233000000000006
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm chong_nhau. Căn cứ: `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 2, 'ket_thuc': 4, 'chu': 'a'}, {'bat_dau': 4, 'ket_thuc': 6, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 5, 'chu': 'a'}, {'bat_dau': 3, 'ket_thuc': 6, 'chu': 'b'}, {'bat_dau': 6, 'ket_thuc': 8, 'chu': 'c'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = [2]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [2], tài liệu đòi []"
+    },
+    {
+     "ca": "2",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [2, 3], tài liệu đòi [2]"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

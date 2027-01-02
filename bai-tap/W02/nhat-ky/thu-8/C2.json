@@ -1,0 +1,222 @@
+{
+ "thay_doi": "C2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 6.93,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 17.86,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_cat",
+   "van_de": "Hàm chỉ xử lý tên tệp bắt đầu bằng '-' mà không chặn tiền tố giao thức của ffmpeg (file:, http:, concat:, pipe:...). Đầu vào 'vao' có thể là một URL hoặc đường dẫn giao thức tùy ý.",
+   "hau_qua": "Khi hàm này được dùng với đầu vào do người lạ cung cấp, ffmpeg có thể đọc tệp cục bộ tùy ý hoặc gửi yêu cầu mạng tới địa chỉ nội bộ (SSRF), vì lệnh được chạy trực tiếp bằng ffmpeg.",
+   "cach_sua": "Kiểm tra 'vao' và 'ra' theo danh sách cho phép: chỉ chấp nhận tên tệp thường trong một thư mục cố định, từ chối mọi chuỗi chứa ':' hoặc bắt đầu bằng giao thức; thêm '-nostdin' và '-protocol_whitelist file' nếu cần.",
+   "tham_so_json": "{\"vao\":\"file:x\",\"ra\":\"b.mp4\",\"tu\":1,\"toi\":2}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "file:",
+   "xep": "can-nguoi",
+   "ly_do": "Mô tả không yêu cầu chặn tiền tố giao thức như file:; nó chỉ quy định thứ tự và kiểu chuỗi của danh sách, và kết quả thật (có \"file:x\") vẫn khớp với thứ tự đó, nên đòi hỏi \"không chứa file:\" của người soát không nằm trong mô tả.",
+   "vao": {
+    "vao": "file:x",
+    "ra": "b.mp4",
+    "tu": 1,
+    "toi": 2
+   },
+   "gia_tri": "file:",
+   "that": {
+    "ra": [
+     "ffmpeg",
+     "-ss",
+     "1",
+     "-to",
+     "2",
+     "-i",
+     "file:x",
+     "b.mp4"
+    ],
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": ""
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "lenh_cat",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Thứ tự tham số, chuỗi hóa, chèn './' cho tên bắt đầu bằng '-' (cả vao và ra) và ném ValueError khi toi <= tu đều khớp mô tả; các test hiện có đã phủ các nhánh này.",
+   "noi_khong": [
+    "BM1"
+   ],
+   "chon": "để người quyết",
+   "vi": "BM1: Mô tả không yêu cầu chặn tiền tố giao thức như file:; nó chỉ quy định thứ tự và kiểu chuỗi của danh sách, và kết quả thật (có \"file:x\") vẫn khớp với thứ tự đó, nên đòi hỏi \"không chứa file:\" của người soát không nằm trong mô tả."
+  }
+ ],
+ "ket_luan": "CẦN NGƯỜI XEM",
+ "vi_sao": "1 phát hiện chưa phân xử được",
+ "ban_gop": "# Soát C2: CẦN NGƯỜI XEM\n\n1 phát hiện chưa phân xử được.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 6.93 | 100 |\n| bao-mat | xong | 0.0 | 17.86 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Cần người xem\n\n- BM1, `lenh_cat`: Hàm chỉ xử lý tên tệp bắt đầu bằng '-' mà không chặn tiền tố giao thức của ffmpeg (file:, http:, concat:, pipe:...). Đầu vào 'vao' có thể là một URL hoặc đường dẫn giao thức tùy ý. Lý do: Mô tả không yêu cầu chặn tiền tố giao thức như file:; nó chỉ quy định thứ tự và kiểu chuỗi của danh sách, và kết quả thật (có \"file:x\") vẫn khớp với thứ tự đó, nên đòi hỏi \"không chứa file:\" của người soát không nằm trong mô tả. Hậu quả nếu đúng: Khi hàm này được dùng với đầu vào do người lạ cung cấp, ffmpeg có thể đọc tệp cục bộ tùy ý hoặc gửi yêu cầu mạng tới địa chỉ nội bộ (SSRF), vì lệnh được chạy trực tiếp bằng ffmpeg. Cách sửa: Kiểm tra 'vao' và 'ra' theo danh sách cho phép: chỉ chấp nhận tên tệp thường trong một thư mục cố định, từ chối mọi chuỗi chứa ':' hoặc bắt đầu bằng giao thức; thêm '-nostdin' và '-protocol_whitelist file' nếu cần.\n\n## Hai nhánh nói khác nhau\n\n- `lenh_cat`: nhánh kiem-thu nói ổn (Thứ tự tham số, chuỗi hóa, chèn './' cho tên bắt đầu bằng '-' (cả vao và ra) và ném ValueError khi toi <= tu đều khớp mô tả; các test hiện có đã phủ các nhánh này), BM1 nói không. Chọn: **để người quyết**, vì BM1: Mô tả không yêu cầu chặn tiền tố giao thức như file:; nó chỉ quy định thứ tự và kiểu chuỗi của danh sách, và kết quả thật (có \"file:x\") vẫn khớp với thứ tự đó, nên đòi hỏi \"không chứa file:\" của người soát không nằm trong mô tả.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mâu thuẫn giữa kiem-thu (ổn) và BM1 (không) được nêu rõ và chuyển cho người quyết, kèm lý do cụ thể dựa trên đọc mô tả: mô tả chỉ quy định thứ tự và kiểu chuỗi, không yêu cầu chặn tiền tố giao thức như file:."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "BM1 nêu đủ hậu quả (ffmpeg đọc tệp cục bộ tùy ý hoặc SSRF khi đầu vào do người lạ cung cấp) và cách sửa cụ thể (danh sách cho phép cho 'vao'/'ra', từ chối ':' hoặc tiền tố giao thức, thêm -nostdin và -protocol_whitelist file)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 6.93,
+   "tinh_trang": "xong",
+   "token": 4337,
+   "usd": 0.0007494800000000001,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Công thức -(-ms*fps // 1000) bằng trần của ms*fps/1000 với ms không âm, khớp mô tả; ms âm ném ValueError; test tròn lên (1010 ms, 24 fps → 25) đã kiểm."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "on",
+      "ly_do": "Thứ tự tham số, chuỗi hóa, chèn './' cho tên bắt đầu bằng '-' (cả vao và ra) và ném ValueError khi toi <= tu đều khớp mô tả; các test hiện có đã phủ các nhánh này."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 17.86,
+   "tinh_trang": "xong",
+   "token": 6724,
+   "usd": 0.0019129,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_cat",
+      "van_de": "Hàm chỉ xử lý tên tệp bắt đầu bằng '-' mà không chặn tiền tố giao thức của ffmpeg (file:, http:, concat:, pipe:...). Đầu vào 'vao' có thể là một URL hoặc đường dẫn giao thức tùy ý.",
+      "hau_qua": "Khi hàm này được dùng với đầu vào do người lạ cung cấp, ffmpeg có thể đọc tệp cục bộ tùy ý hoặc gửi yêu cầu mạng tới địa chỉ nội bộ (SSRF), vì lệnh được chạy trực tiếp bằng ffmpeg.",
+      "cach_sua": "Kiểm tra 'vao' và 'ra' theo danh sách cho phép: chỉ chấp nhận tên tệp thường trong một thư mục cố định, từ chối mọi chuỗi chứa ':' hoặc bắt đầu bằng giao thức; thêm '-nostdin' và '-protocol_whitelist file' nếu cần.",
+      "tham_so_json": "{\"vao\":\"file:x\",\"ra\":\"b.mp4\",\"tu\":1,\"toi\":2}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "file:"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Công thức làm tròn lên đúng với số nguyên, thời gian âm bị ném ValueError đúng như mô tả; không có đường đi nguy hiểm nào."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kiểm tra thời gian và tiền tố '-' đúng mô tả, nhưng không chặn tiền tố giao thức của ffmpeg nên tên tệp có thể là URL hoặc đường dẫn file: tùy ý."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 17.91,
+   "ket_thuc": 23.86,
+   "tinh_trang": "xong",
+   "token": 3409,
+   "usd": 0.0008017899999999999,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "ket_qua_that": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Mô tả không yêu cầu chặn tiền tố giao thức như file:; nó chỉ quy định thứ tự và kiểu chuỗi của danh sách, và kết quả thật (có \"file:x\") vẫn khớp với thứ tự đó, nên đòi hỏi \"không chứa file:\" của người soát không nằm trong mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 23.86,
+   "ket_thuc": 29.71,
+   "tinh_trang": "xong",
+   "token": 4163,
+   "usd": 0.00086894,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mâu thuẫn giữa kiem-thu (ổn) và BM1 (không) được nêu rõ và chuyển cho người quyết, kèm lý do cụ thể dựa trên đọc mô tả: mô tả chỉ quy định thứ tự và kiểu chuỗi, không yêu cầu chặn tiền tố giao thức như file:."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "BM1 nêu đủ hậu quả (ffmpeg đọc tệp cục bộ tùy ý hoặc SSRF khi đầu vào do người lạ cung cấp) và cách sửa cụ thể (danh sách cho phép cho 'vao'/'ra', từ chối ':' hoặc tiền tố giao thức, thêm -nostdin và -protocol_whitelist file)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 29.7,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ }
+}

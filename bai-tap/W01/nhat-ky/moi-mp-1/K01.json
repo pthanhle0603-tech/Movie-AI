@@ -1,0 +1,44 @@
+{
+ "id": "K01",
+ "phieu": "Chia lời cảnh 4 với toi_da 12 ký tự thì có dòng ra 13 ký tự, mà dòng đó gồm ba từ ngắn.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'aaaa bbbb ccc', 'toi_da': 12}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'aaaa bbbb\\nccc'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'chu': 'aaa bbb ccc', 'toi_da': 12}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'aaa bbb ccc'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu yêu cầu mỗi dòng không quá toi_da ký tự. Với toi_da=12, hàm trả về dòng 13 ký tự gồm ba từ ngắn, tức là vượt giới hạn và không ngắt ở chỗ cần ngắt. Ca thử dùng chuỗi tổng quát \"aaaa bbbb ccc\" (13 ký tự) thay cho lời cảnh 4 thật, vì phiếu không gửi nguyên văn lời.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "ngat_dong",
+    "ly_do": "Tài liệu yêu cầu mỗi dòng không quá toi_da ký tự. Với toi_da=12, hàm trả về dòng 13 ký tự gồm ba từ ngắn, tức là vượt giới hạn và không ngắt ở chỗ cần ngắt. Ca thử dùng chuỗi tổng quát \"aaaa bbbb ccc\" (13 ký tự) thay cho lời cảnh 4 thật, vì phiếu không gửi nguyên văn lời.",
+    "ca": [
+     {
+      "tham_so_json": "{\"chu\": \"aaaa bbbb ccc\", \"toi_da\": 12}",
+      "mong_doi_json": "\"aaaa bbbb\\nccc\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"chu\": \"aaa bbb ccc\", \"toi_da\": 12}",
+      "mong_doi_json": "\"aaa bbb ccc\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "",
+    "trich": [
+     "ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 9.1,
+   "token": 4836,
+   "usd": 0.00093284
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

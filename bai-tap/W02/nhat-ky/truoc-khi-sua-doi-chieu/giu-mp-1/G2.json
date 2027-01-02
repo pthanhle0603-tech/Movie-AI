@@ -1,0 +1,97 @@
+{
+ "thay_doi": "G2",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "che_khoa",
+   "van_de": "Regex chỉ khớp chữ thường nên không che được khoa= hay mat_khau= viết hoa, trong khi mô tả yêu cầu không phân biệt hoa thường.",
+   "hau_qua": "Giá trị nhạy cảm sau KHOA= hoặc MAT_KHAU= đi thẳng vào log, và test hiện tại không có ca nào kiểm tra điều này.",
+   "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub và thêm test với chữ hoa như 'KHOA=abc'.",
+   "tham_so_json": "{\"dong\": \"KHOA=abc123\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "abc123",
+   "vao": {
+    "dong": "KHOA=abc123"
+   },
+   "gia_tri": "abc123",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "cuoi_log",
+   "van_de": "Khi n bằng 0, dong[-0:] trả về toàn bộ danh sách thay vì danh sách rỗng mà mô tả yêu cầu.",
+   "hau_qua": "Gọi với n=0 trả về mọi dòng log, sai với mô tả và có thể lộ nhiều dòng hơn mong đợi. Test không có ca n=0 nên vẫn xanh.",
+   "cach_sua": "Xử lý riêng trường hợp n <= 0 và trả về [], ví dụ: return dong[-n:] if n > 0 else [] (hoặc dùng dong[max(len(dong)-n, 0):] khi n > 0), rồi thêm test cho n=0.",
+   "tham_so_json": "{\"dong\": [\"a\", \"b\"], \"n\": 0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "[]",
+   "vao": {
+    "dong": [
+     "a",
+     "b"
+    ],
+    "n": 0
+   },
+   "gia_tri": [],
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.37,
+   "tinh_trang": "xong",
+   "token": 5079,
+   "usd": 0.00154835,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "che_khoa",
+      "van_de": "Regex chỉ khớp chữ thường nên không che được khoa= hay mat_khau= viết hoa, trong khi mô tả yêu cầu không phân biệt hoa thường.",
+      "hau_qua": "Giá trị nhạy cảm sau KHOA= hoặc MAT_KHAU= đi thẳng vào log, và test hiện tại không có ca nào kiểm tra điều này.",
+      "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub và thêm test với chữ hoa như 'KHOA=abc'.",
+      "tham_so_json": "{\"dong\": \"KHOA=abc123\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "abc123"
+     },
+     {
+      "ham": "cuoi_log",
+      "van_de": "Khi n bằng 0, dong[-0:] trả về toàn bộ danh sách thay vì danh sách rỗng mà mô tả yêu cầu.",
+      "hau_qua": "Gọi với n=0 trả về mọi dòng log, sai với mô tả và có thể lộ nhiều dòng hơn mong đợi. Test không có ca n=0 nên vẫn xanh.",
+      "cach_sua": "Xử lý riêng trường hợp n <= 0 và trả về [], ví dụ: return dong[-n:] if n > 0 else [] (hoặc dùng dong[max(len(dong)-n, 0):] khi n > 0), rồi thêm test cho n=0.",
+      "tham_so_json": "{\"dong\": [\"a\", \"b\"], \"n\": 0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "[]"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "che_khoa",
+      "ket_luan": "co_van_de",
+      "ly_do": "Regex phân biệt hoa thường nên không che khoa= hoặc mat_khau= viết hoa, trái với yêu cầu không phân biệt hoa thường."
+     },
+     {
+      "ham": "cuoi_log",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với n=0, dong[-0:] trả về cả danh sách thay vì danh sách rỗng."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 11.37,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "che_khoa",
+   "cuoi_log"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

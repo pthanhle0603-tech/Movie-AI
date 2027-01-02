@@ -1,0 +1,96 @@
+{
+ "thay_doi": "H2",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "trang_sau",
+   "van_de": "Kiểm tra url.startswith(\"/\") cho phép chuỗi bắt đầu bằng hai dấu gạch chéo như \"//x\", trong khi mô tả chỉ nhận đúng một dấu \"/\".",
+   "hau_qua": "Đường dẫn dạng \"//evil.com\" (URL tương đối theo giao thức) được coi là hợp lệ và trình duyệt sẽ chuyển người dùng sang trang ngoài, tạo lỗ hổng open redirect sau đăng nhập.",
+   "cach_sua": "Chỉ chấp nhận url bắt đầu bằng \"/\" và ký tự thứ hai không phải \"/\" hoặc \"\\\\\"; ví dụ kiểm tra url[:1] == \"/\" and url[1:2] not in (\"/\", \"\\\\\").",
+   "tham_so_json": "{\"url\":\"//x\",\"goc\":\"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "vao": {
+    "url": "//x",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "het_han",
+   "van_de": "Điều kiện dùng \"bay_gio - tao >= han\" coi đúng thời điểm giây thứ han là đã hết hạn, trong khi mô tả nói liên kết còn dùng được ở giây thứ han (kể cả).",
+   "hau_qua": "Liên kết bị coi là hết hạn sớm một giây, tức là từ chối liên kết còn hợp lệ.",
+   "cach_sua": "Đổi điều kiện thành \"bay_gio - tao > han\".",
+   "tham_so_json": "{\"tao\":0,\"bay_gio\":60,\"han\":60}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "tao": 0,
+    "bay_gio": 60,
+    "han": 60
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.02,
+   "tinh_trang": "xong",
+   "token": 4856,
+   "usd": 0.00116793,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "trang_sau",
+      "van_de": "Kiểm tra url.startswith(\"/\") cho phép chuỗi bắt đầu bằng hai dấu gạch chéo như \"//x\", trong khi mô tả chỉ nhận đúng một dấu \"/\".",
+      "hau_qua": "Đường dẫn dạng \"//evil.com\" (URL tương đối theo giao thức) được coi là hợp lệ và trình duyệt sẽ chuyển người dùng sang trang ngoài, tạo lỗ hổng open redirect sau đăng nhập.",
+      "cach_sua": "Chỉ chấp nhận url bắt đầu bằng \"/\" và ký tự thứ hai không phải \"/\" hoặc \"\\\\\"; ví dụ kiểm tra url[:1] == \"/\" and url[1:2] not in (\"/\", \"\\\\\").",
+      "tham_so_json": "{\"url\":\"//x\",\"goc\":\"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     },
+     {
+      "ham": "het_han",
+      "van_de": "Điều kiện dùng \"bay_gio - tao >= han\" coi đúng thời điểm giây thứ han là đã hết hạn, trong khi mô tả nói liên kết còn dùng được ở giây thứ han (kể cả).",
+      "hau_qua": "Liên kết bị coi là hết hạn sớm một giây, tức là từ chối liên kết còn hợp lệ.",
+      "cach_sua": "Đổi điều kiện thành \"bay_gio - tao > han\".",
+      "tham_so_json": "{\"tao\":0,\"bay_gio\":60,\"han\":60}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chấp nhận đường dẫn bắt đầu bằng \"//\" là địa chỉ sang trang ngoài, trái với mô tả chỉ nhận đúng một dấu \"/\"."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng >= nên liên kết ở đúng giây thứ han bị coi là hết hạn, trái với mô tả \"kể cả giây thứ han\"."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 10.02,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "het_han",
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

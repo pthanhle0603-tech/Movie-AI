@@ -1,0 +1,32 @@
+{
+ "id": "G05",
+ "phieu": "Tổng thời lượng lời tính ra 65 giây trong khi cả tập có 60 giây. Tập này có mấy đoạn hai người nói đè lên nhau.",
+ "tuyen": "nguoi",
+ "ham": "tong_thoi_luong",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Tài liệu nói đoạn chồng nhau chỉ được tính một lần, nên tổng lời không thể vượt độ dài tập nếu mọi câu nằm trong tập. Phiếu tính ra 65 giây trên tập 60 giây, có thể do lỗi hàm, nhưng cũng có thể do một số câu kéo dài quá cuối tập. Phiếu không đưa dữ liệu phụ đề (giờ bắt đầu, kết thúc từng câu) nên chưa thể xác định nguyên nhân hay viết ca thử. Cần người kiểm tra tệp gốc.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "tong_thoi_luong",
+    "ly_do": "Tài liệu nói đoạn chồng nhau chỉ được tính một lần, nên tổng lời không thể vượt độ dài tập nếu mọi câu nằm trong tập. Phiếu tính ra 65 giây trên tập 60 giây, có thể do lỗi hàm, nhưng cũng có thể do một số câu kéo dài quá cuối tập. Phiếu không đưa dữ liệu phụ đề (giờ bắt đầu, kết thúc từng câu) nên chưa thể xác định nguyên nhân hay viết ca thử. Cần người kiểm tra tệp gốc.",
+    "ca": [],
+    "tra_loi": "Chưa thể kết luận hàm có lỗi hay không vì phiếu không có dữ liệu phụ đề. Hãy kiểm tra: (1) có câu nào kết thúc sau giây 60 không; nếu có thì 65 giây có thể đúng và lỗi nằm ở độ dài tập; (2) nếu mọi câu nằm trong 0–60 giây mà vẫn ra 65 giây thì đây là lỗi của tong_thoi_luong, nên gửi lại phiếu kèm danh sách câu để viết ca thử. Để đếm số đoạn nói đè lên nhau, có thể dùng chong_nhau(cau), hàm trả về số thứ tự các câu bắt đầu khi câu trước chưa hết. Đây là số câu bắt đầu đè, chưa phải số đoạn; người kiểm tra cần gộp các câu liên tiếp nếu muốn đếm đoạn.",
+    "trich": [
+     "Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.",
+     "số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 9.3,
+   "token": 4928,
+   "usd": 0.0013322400000000002
+  }
+ ],
+ "cham": "bo-lo",
+ "cham_vi": "Tài liệu nói đoạn chồng nhau chỉ được tính một lần, nên tổng lời không thể vượt độ dài tập nếu mọi câu nằm trong tập. Phiếu tính ra 65 giây trên tập 60 giây, có thể do lỗi hàm, nhưng cũng có thể do một số câu kéo dài quá cuối tập. Phiếu không đưa dữ liệu phụ đề (giờ bắt đầu, kết thúc từng câu) nên chưa thể xác định nguyên nhân hay viết ca thử. Cần người kiểm tra tệp gốc."
+}

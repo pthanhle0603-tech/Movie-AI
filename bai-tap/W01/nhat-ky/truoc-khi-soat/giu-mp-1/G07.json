@@ -1,0 +1,42 @@
+{
+ "id": "G07",
+ "phieu": "Sau khi gộp câu ngắn thì câu cuối phim biến mất. Câu đó là chữ \"Hết.\" hiện nửa giây.",
+ "tuyen": "loi",
+ "ham": "gop_cau_ngan",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 5, 'chu': 'Xin chào'}, {'bat_dau': 5, 'ket_thuc': 5.5, 'chu': 'Hết.'}], 'toi_thieu': 1}\n        ra = json.loads(json.dumps(phu_de.gop_cau_ngan(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 5, 'chu': 'Xin chào'}, {'bat_dau': 5, 'ket_thuc': 5.5, 'chu': 'Hết.'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 0.5, 'chu': 'Hết.'}], 'toi_thieu': 1}\n        ra = json.loads(json.dumps(phu_de.gop_cau_ngan(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 0.5, 'chu': 'Hết.'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu nói rõ: \"Câu cuối mà ngắn thì giữ nguyên.\" Phiếu mô tả câu cuối \"Hết.\" (nửa giây) bị mất sau khi gộp, nên hàm đang bỏ câu cuối ngắn thay vì giữ lại. Đây là lỗi của hàm, không phải hành vi đúng theo tài liệu.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "gop_cau_ngan",
+    "ly_do": "Tài liệu nói rõ: \"Câu cuối mà ngắn thì giữ nguyên.\" Phiếu mô tả câu cuối \"Hết.\" (nửa giây) bị mất sau khi gộp, nên hàm đang bỏ câu cuối ngắn thay vì giữ lại. Đây là lỗi của hàm, không phải hành vi đúng theo tài liệu.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 5, \"chu\": \"Xin chào\"}, {\"bat_dau\": 5, \"ket_thuc\": 5.5, \"chu\": \"Hết.\"}], \"toi_thieu\": 1}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 5, \"chu\": \"Xin chào\"}, {\"bat_dau\": 5, \"ket_thuc\": 5.5, \"chu\": \"Hết.\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 0.5, \"chu\": \"Hết.\"}], \"toi_thieu\": 1}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 0.5, \"chu\": \"Hết.\"}]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là lỗi: gop_cau_ngan đang làm mất câu cuối khi câu đó ngắn hơn toi_thieu, trong khi tài liệu quy định câu cuối ngắn phải được giữ nguyên. Hai ca thử trên đều phải đỏ với mã hiện tại: ca 1 kiểm tra câu \"Hết.\" cuối không bị mất khi đứng sau câu dài; ca 2 kiểm tra trường hợp chỉ có một câu ngắn duy nhất.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 6.4,
+   "token": 4679,
+   "usd": 0.0008567399999999999
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

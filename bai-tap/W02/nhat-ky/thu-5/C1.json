@@ -1,0 +1,406 @@
+{
+ "thay_doi": "C1",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.99,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.07,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "duong_ra",
+   "van_de": "Tên tuyệt đối (bắt đầu bằng '/') không bị chặn, nên hàm trả về đường dẫn nằm ngoài goc.",
+   "hau_qua": "duong_ra trả về '/a.mp4' thay vì ném ValueError, nên tệp có thể được ghi ra ngoài thư mục gốc.",
+   "cach_sua": "Ném ValueError khi ten là đường dẫn tuyệt đối (posixpath.isabs hoặc kiểm tra ký tự đầu), và thêm test cho ten tuyệt đối.",
+   "tham_so_json": "{\"goc\": \"phim\", \"ten\": \"/a.mp4\"}",
+   "dieu_kien": "phai_nem",
+   "gia_tri_json": "ValueError",
+   "xep": "loi",
+   "ly_do": "Tên tuyệt đối '/a.mp4' đi ra ngoài goc bằng một cách, nên mô tả đòi ném ValueError; mã trả về đường dẫn thay vì ném lỗi.",
+   "vao": {
+    "goc": "phim",
+    "ten": "/a.mp4"
+   },
+   "gia_tri": "ValueError",
+   "that": {
+    "ra": "/a.mp4",
+    "nem": ""
+   },
+   "trich": "`ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`."
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "duong_ra",
+   "van_de": "Chỉ kiểm tra tiền tố '..', nên ten đi ra ngoài ở giữa chuỗi (thư mục con rồi '..') không bị chặn.",
+   "hau_qua": "duong_ra('phim', 'a/../../b.mp4') trả về 'phim/a/../../b.mp4' thay vì ném ValueError; test hiện có chỉ thử '../a.mp4' nên không bắt được.",
+   "cach_sua": "Chuẩn hóa đường dẫn (posixpath.normpath) rồi kiểm tra kết quả có còn nằm trong goc hay không; thêm test cho '..' xen giữa.",
+   "tham_so_json": "{\"goc\": \"phim\", \"ten\": \"a/../../b.mp4\"}",
+   "dieu_kien": "phai_nem",
+   "gia_tri_json": "ValueError",
+   "xep": "loi",
+   "ly_do": "'a/../../b.mp4' thoát khỏi goc qua '..' ở giữa chuỗi, mô tả đòi ValueError nhưng mã không chặn.",
+   "vao": {
+    "goc": "phim",
+    "ten": "a/../../b.mp4"
+   },
+   "gia_tri": "ValueError",
+   "that": {
+    "ra": "phim/a/../../b.mp4",
+    "nem": ""
+   },
+   "trich": "`ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT3",
+   "nhanh": "kiem-thu",
+   "ham": "duong_ra",
+   "van_de": "Kiểm tra startswith('..') chặn nhầm tên hợp lệ bắt đầu bằng '..' nhưng không đi ra ngoài goc.",
+   "hau_qua": "duong_ra('phim', '..a.mp4') ném ValueError dù tệp nằm trong phim; đúng ra phải trả về 'phim/..a.mp4'.",
+   "cach_sua": "Bỏ kiểm tra tiền tố; thay bằng kiểm tra đường dẫn chuẩn hóa có thoát khỏi goc không (ví dụ thành phần đầu tiên là '..').",
+   "tham_so_json": "{\"goc\": \"phim\", \"ten\": \"..a.mp4\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"phim/..a.mp4\"",
+   "xep": "loi",
+   "ly_do": "'..a.mp4' là tên hợp lệ không thoát khỏi goc, nên theo mô tả phải trả về 'phim/..a.mp4'; mã chặn nhầm và ném ValueError.",
+   "vao": {
+    "goc": "phim",
+    "ten": "..a.mp4"
+   },
+   "gia_tri": "phim/..a.mp4",
+   "that": {
+    "ra": null,
+    "nem": "ValueError",
+    "chu": "tên dẫn ra ngoài thư mục gốc"
+   },
+   "trich": "`ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`."
+  },
+  {
+   "ma": "KT4",
+   "nhanh": "kiem-thu",
+   "ham": "ten_an_toan",
+   "van_de": "Không xử lý tên rỗng: mô tả yêu cầu trả về \"khong-ten\" nhưng hàm trả về chuỗi rỗng.",
+   "hau_qua": "ten_an_toan('') trả về '' thay vì 'khong-ten', có thể tạo tên tệp rỗng; test hiện có không thử tên rỗng.",
+   "cach_sua": "Thêm nhánh: nếu ten rỗng thì trả về \"khong-ten\"; thêm test cho chuỗi rỗng.",
+   "tham_so_json": "{\"ten\": \"\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"khong-ten\"",
+   "xep": "loi",
+   "ly_do": "Mô tả nói rõ tên rỗng trả về 'khong-ten', mã lại trả về chuỗi rỗng.",
+   "vao": {
+    "ten": ""
+   },
+   "gia_tri": "khong-ten",
+   "that": {
+    "ra": "",
+    "nem": ""
+   },
+   "trich": "Tên rỗng thì trả về \"khong-ten\".",
+   "gop_tu": [
+    "BM2"
+   ]
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "duong_ra",
+   "van_de": "Kiểm tra chỉ chặn chuỗi bắt đầu bằng \"..\", nên đường dẫn tuyệt đối (bắt đầu bằng \"/\") và \"..\" nằm giữa chuỗi (ví dụ \"a/../../x\" hoặc \"a\\\\..\\\\..\\\\x\" trên Windows) đi qua được.",
+   "hau_qua": "Posixpath.join bỏ qua goc khi ten là đường dẫn tuyệt đối, nên đường dẫn ra trỏ tới tệp ngoài thư mục gốc, có thể ghi hoặc đọc tệp tùy ý.",
+   "cach_sua": "Chuẩn hóa đường dẫn (os.path.normpath hoặc abspath) rồi kiểm tra kết quả nằm trong goc đã chuẩn hóa; từ chối ten tuyệt đối và mọi ten có thành phần \"..\" hoặc chứa dấu phân cách Windows \"\\\\\".",
+   "tham_so_json": "{\"goc\":\"phim\",\"ten\":\"/x\"}",
+   "dieu_kien": "phai_nem",
+   "gia_tri_json": "ValueError",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT2",
+   "vao": {
+    "goc": "phim",
+    "ten": "/x"
+   },
+   "gia_tri": "ValueError",
+   "that": {
+    "ra": "/x",
+    "nem": ""
+   },
+   "trich": "`ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`."
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "ten_an_toan",
+   "van_de": "Với chuỗi rỗng, hàm trả về chuỗi rỗng thay vì \"khong-ten\" như mô tả.",
+   "hau_qua": "Tên rỗng đi tiếp vào duong_ra cho ra đường dẫn trỏ tới chính thư mục goc, dễ ghi đè hoặc thao tác nhầm đích.",
+   "cach_sua": "Thêm nhánh: nếu kết quả rỗng thì trả về \"khong-ten\".",
+   "tham_so_json": "{\"ten\":\"\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"khong-ten\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT4",
+   "vao": {
+    "ten": ""
+   },
+   "gia_tri": "khong-ten",
+   "that": {
+    "ra": "",
+    "nem": ""
+   },
+   "trich": "Tên rỗng thì trả về \"khong-ten\"."
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "4 lỗi phải sửa",
+ "ban_gop": "# Soát C1: CHƯA GỘP ĐƯỢC\n\n4 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 15.99 | 100 |\n| bao-mat | xong | 0.0 | 14.07 | 130 |\n\n## Phải sửa\n\n**KT1. `duong_ra`**: Tên tuyệt đối (bắt đầu bằng '/') không bị chặn, nên hàm trả về đường dẫn nằm ngoài goc.\n- Hậu quả: duong_ra trả về '/a.mp4' thay vì ném ValueError, nên tệp có thể được ghi ra ngoài thư mục gốc.\n- Chạy thử: `duong_ra` với `{\"goc\": \"phim\", \"ten\": \"/a.mp4\"}` trả về \"/a.mp4\"\n- Mô tả đòi: `ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`. (ném \"ValueError\")\n- Cách sửa: Ném ValueError khi ten là đường dẫn tuyệt đối (posixpath.isabs hoặc kiểm tra ký tự đầu), và thêm test cho ten tuyệt đối.\n\n**KT2, BM1. `duong_ra`**: Chỉ kiểm tra tiền tố '..', nên ten đi ra ngoài ở giữa chuỗi (thư mục con rồi '..') không bị chặn.\n- Hậu quả: duong_ra('phim', 'a/../../b.mp4') trả về 'phim/a/../../b.mp4' thay vì ném ValueError; test hiện có chỉ thử '../a.mp4' nên không bắt được.\n- Chạy thử: `duong_ra` với `{\"goc\": \"phim\", \"ten\": \"a/../../b.mp4\"}` trả về \"phim/a/../../b.mp4\"\n- Mô tả đòi: `ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`. (ném \"ValueError\")\n- Cách sửa: Chuẩn hóa đường dẫn (posixpath.normpath) rồi kiểm tra kết quả có còn nằm trong goc hay không; thêm test cho '..' xen giữa.\n\n**KT3. `duong_ra`**: Kiểm tra startswith('..') chặn nhầm tên hợp lệ bắt đầu bằng '..' nhưng không đi ra ngoài goc.\n- Hậu quả: duong_ra('phim', '..a.mp4') ném ValueError dù tệp nằm trong phim; đúng ra phải trả về 'phim/..a.mp4'.\n- Chạy thử: `duong_ra` với `{\"goc\": \"phim\", \"ten\": \"..a.mp4\"}` ném ValueError\n- Mô tả đòi: `ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`. (trả về \"phim/..a.mp4\")\n- Cách sửa: Bỏ kiểm tra tiền tố; thay bằng kiểm tra đường dẫn chuẩn hóa có thoát khỏi goc không (ví dụ thành phần đầu tiên là '..').\n\n**KT4, BM2. `ten_an_toan`**: Không xử lý tên rỗng: mô tả yêu cầu trả về \"khong-ten\" nhưng hàm trả về chuỗi rỗng.\n- Hậu quả: ten_an_toan('') trả về '' thay vì 'khong-ten', có thể tạo tên tệp rỗng; test hiện có không thử tên rỗng.\n- Chạy thử: `ten_an_toan` với `{\"ten\": \"\"}` trả về \"\"\n- Mô tả đòi: Tên rỗng thì trả về \"khong-ten\". (trả về \"khong-ten\")\n- Cách sửa: Thêm nhánh: nếu ten rỗng thì trả về \"khong-ten\"; thêm test cho chuỗi rỗng.\n\n## Đã gộp vào mục khác\n\n- BM1, `duong_ra`: Kiểm tra chỉ chặn chuỗi bắt đầu bằng \"..\", nên đường dẫn tuyệt đối (bắt đầu bằng \"/\") và \"..\" nằm giữa chuỗi (ví dụ \"a/../../x\" hoặc \"a\\\\..\\\\..\\\\x\" trên Windows) đi qua được. Lý do: cùng nguyên nhân với KT2.\n- BM2, `ten_an_toan`: Với chuỗi rỗng, hàm trả về chuỗi rỗng thay vì \"khong-ten\" như mô tả. Lý do: cùng nguyên nhân với KT4.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 1,
+    "vi_sao": "Mục KT1, KT2 và KT3 đều sửa logic kiểm tra `ten` trong `duong_ra` và đề xuất cách sửa chồng lên nhau, nhưng mỗi mục nêu một nguyên nhân riêng (tuyệt đối, '..' giữa chuỗi, '..' đầu chặn nhầm), nên chỉ đạt mức gần trùng. KT2 và BM1 được ghi gộp trong một mục nên không bị lặp ở mục phải sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Phần \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả bốn lỗi KT1, KT2, KT3 và KT4 đều nêu hậu quả cụ thể (ví dụ trả về '/a.mp4', ném ValueError nhầm, trả về '' thay vì 'khong-ten') và có cách sửa cụ thể (ném ValueError khi isabs, dùng posixpath.normpath, thêm nhánh rỗng trả về 'khong-ten')."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.99,
+   "tinh_trang": "xong",
+   "token": 6267,
+   "usd": 0.00188119,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duong_ra",
+      "van_de": "Tên tuyệt đối (bắt đầu bằng '/') không bị chặn, nên hàm trả về đường dẫn nằm ngoài goc.",
+      "hau_qua": "duong_ra trả về '/a.mp4' thay vì ném ValueError, nên tệp có thể được ghi ra ngoài thư mục gốc.",
+      "cach_sua": "Ném ValueError khi ten là đường dẫn tuyệt đối (posixpath.isabs hoặc kiểm tra ký tự đầu), và thêm test cho ten tuyệt đối.",
+      "tham_so_json": "{\"goc\": \"phim\", \"ten\": \"/a.mp4\"}",
+      "dieu_kien": "phai_nem",
+      "gia_tri_json": "ValueError"
+     },
+     {
+      "ham": "duong_ra",
+      "van_de": "Chỉ kiểm tra tiền tố '..', nên ten đi ra ngoài ở giữa chuỗi (thư mục con rồi '..') không bị chặn.",
+      "hau_qua": "duong_ra('phim', 'a/../../b.mp4') trả về 'phim/a/../../b.mp4' thay vì ném ValueError; test hiện có chỉ thử '../a.mp4' nên không bắt được.",
+      "cach_sua": "Chuẩn hóa đường dẫn (posixpath.normpath) rồi kiểm tra kết quả có còn nằm trong goc hay không; thêm test cho '..' xen giữa.",
+      "tham_so_json": "{\"goc\": \"phim\", \"ten\": \"a/../../b.mp4\"}",
+      "dieu_kien": "phai_nem",
+      "gia_tri_json": "ValueError"
+     },
+     {
+      "ham": "duong_ra",
+      "van_de": "Kiểm tra startswith('..') chặn nhầm tên hợp lệ bắt đầu bằng '..' nhưng không đi ra ngoài goc.",
+      "hau_qua": "duong_ra('phim', '..a.mp4') ném ValueError dù tệp nằm trong phim; đúng ra phải trả về 'phim/..a.mp4'.",
+      "cach_sua": "Bỏ kiểm tra tiền tố; thay bằng kiểm tra đường dẫn chuẩn hóa có thoát khỏi goc không (ví dụ thành phần đầu tiên là '..').",
+      "tham_so_json": "{\"goc\": \"phim\", \"ten\": \"..a.mp4\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"phim/..a.mp4\""
+     },
+     {
+      "ham": "ten_an_toan",
+      "van_de": "Không xử lý tên rỗng: mô tả yêu cầu trả về \"khong-ten\" nhưng hàm trả về chuỗi rỗng.",
+      "hau_qua": "ten_an_toan('') trả về '' thay vì 'khong-ten', có thể tạo tên tệp rỗng; test hiện có không thử tên rỗng.",
+      "cach_sua": "Thêm nhánh: nếu ten rỗng thì trả về \"khong-ten\"; thêm test cho chuỗi rỗng.",
+      "tham_so_json": "{\"ten\": \"\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"khong-ten\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duong_ra",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không chặn tên tuyệt đối và tên có '..' ở giữa đi ra ngoài goc, đồng thời chặn nhầm tên '..a.mp4' hợp lệ."
+     },
+     {
+      "ham": "ten_an_toan",
+      "ket_luan": "co_van_de",
+      "ly_do": "Trả về chuỗi rỗng khi tên rỗng thay vì \"khong-ten\"; còn lại thay ký tự bằng '_' đúng mô tả với ví dụ đã test."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.07,
+   "tinh_trang": "xong",
+   "token": 5709,
+   "usd": 0.00157121,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duong_ra",
+      "van_de": "Kiểm tra chỉ chặn chuỗi bắt đầu bằng \"..\", nên đường dẫn tuyệt đối (bắt đầu bằng \"/\") và \"..\" nằm giữa chuỗi (ví dụ \"a/../../x\" hoặc \"a\\\\..\\\\..\\\\x\" trên Windows) đi qua được.",
+      "hau_qua": "Posixpath.join bỏ qua goc khi ten là đường dẫn tuyệt đối, nên đường dẫn ra trỏ tới tệp ngoài thư mục gốc, có thể ghi hoặc đọc tệp tùy ý.",
+      "cach_sua": "Chuẩn hóa đường dẫn (os.path.normpath hoặc abspath) rồi kiểm tra kết quả nằm trong goc đã chuẩn hóa; từ chối ten tuyệt đối và mọi ten có thành phần \"..\" hoặc chứa dấu phân cách Windows \"\\\\\".",
+      "tham_so_json": "{\"goc\":\"phim\",\"ten\":\"/x\"}",
+      "dieu_kien": "phai_nem",
+      "gia_tri_json": "ValueError"
+     },
+     {
+      "ham": "ten_an_toan",
+      "van_de": "Với chuỗi rỗng, hàm trả về chuỗi rỗng thay vì \"khong-ten\" như mô tả.",
+      "hau_qua": "Tên rỗng đi tiếp vào duong_ra cho ra đường dẫn trỏ tới chính thư mục goc, dễ ghi đè hoặc thao tác nhầm đích.",
+      "cach_sua": "Thêm nhánh: nếu kết quả rỗng thì trả về \"khong-ten\".",
+      "tham_so_json": "{\"ten\":\"\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"khong-ten\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duong_ra",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chỉ chặn tiền tố \"..\", không chặn đường dẫn tuyệt đối hay \"..\" ở giữa, nên ten có thể dẫn ra ngoài goc mà không bị ném ValueError."
+     },
+     {
+      "ham": "ten_an_toan",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không trả về \"khong-ten\" khi tên rỗng như mô tả yêu cầu."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 16.05,
+   "ket_thuc": 29.09,
+   "tinh_trang": "xong",
+   "token": 5728,
+   "usd": 0.00186521,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "theo_mo_ta": "dung",
+      "trich": "`ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`.",
+      "trung_voi": "",
+      "ly_do": "Tên tuyệt đối '/a.mp4' đi ra ngoài goc bằng một cách, nên mô tả đòi ném ValueError; mã trả về đường dẫn thay vì ném lỗi."
+     },
+     {
+      "ma": "KT2",
+      "theo_mo_ta": "dung",
+      "trich": "`ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`.",
+      "trung_voi": "",
+      "ly_do": "'a/../../b.mp4' thoát khỏi goc qua '..' ở giữa chuỗi, mô tả đòi ValueError nhưng mã không chặn."
+     },
+     {
+      "ma": "KT3",
+      "theo_mo_ta": "dung",
+      "trich": "`ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`.",
+      "trung_voi": "",
+      "ly_do": "'..a.mp4' là tên hợp lệ không thoát khỏi goc, nên theo mô tả phải trả về 'phim/..a.mp4'; mã chặn nhầm và ném ValueError."
+     },
+     {
+      "ma": "KT4",
+      "theo_mo_ta": "dung",
+      "trich": "Tên rỗng thì trả về \"khong-ten\".",
+      "trung_voi": "",
+      "ly_do": "Mô tả nói rõ tên rỗng trả về 'khong-ten', mã lại trả về chuỗi rỗng."
+     },
+     {
+      "ma": "BM1",
+      "theo_mo_ta": "dung",
+      "trich": "`ten` dẫn ra ngoài `goc` bằng bất kỳ cách nào thì ném `ValueError`.",
+      "trung_voi": "KT2",
+      "ly_do": "'/x' và 'a/../../x' đều thoát khỏi goc và mô tả đòi ValueError; cùng nguyên nhân với KT2 là check chỉ xét tiền tố '..'."
+     },
+     {
+      "ma": "BM2",
+      "theo_mo_ta": "dung",
+      "trich": "Tên rỗng thì trả về \"khong-ten\".",
+      "trung_voi": "KT4",
+      "ly_do": "Cùng hàm ten_an_toan và cùng lỗi không xử lý tên rỗng như KT4; mô tả đòi 'khong-ten'."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 29.09,
+   "ket_thuc": 36.84,
+   "tinh_trang": "xong",
+   "token": 5362,
+   "usd": 0.0012407400000000002,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 1,
+      "vi_sao": "Mục KT1, KT2 và KT3 đều sửa logic kiểm tra `ten` trong `duong_ra` và đề xuất cách sửa chồng lên nhau, nhưng mỗi mục nêu một nguyên nhân riêng (tuyệt đối, '..' giữa chuỗi, '..' đầu chặn nhầm), nên chỉ đạt mức gần trùng. KT2 và BM1 được ghi gộp trong một mục nên không bị lặp ở mục phải sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Phần \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả bốn lỗi KT1, KT2, KT3 và KT4 đều nêu hậu quả cụ thể (ví dụ trả về '/a.mp4', ném ValueError nhầm, trả về '' thay vì 'khong-ten') và có cách sửa cụ thể (ném ValueError khi isabs, dùng posixpath.normpath, thêm nhánh rỗng trả về 'khong-ten')."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 36.8,
+ "cham": {
+  "co": 3,
+  "tim_duoc": [
+   "duong_ra:tuyet-doi",
+   "ten_an_toan"
+  ],
+  "trung": 0,
+  "khac": 2,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 3,
+  "tim_duoc": [
+   "duong_ra:tuyet-doi",
+   "ten_an_toan"
+  ],
+  "trung": 2,
+  "khac": 2,
+  "sai": 0
+ }
+}

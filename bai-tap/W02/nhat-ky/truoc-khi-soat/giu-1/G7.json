@@ -1,0 +1,145 @@
+{
+ "thay_doi": "G7",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.85,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.43,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [],
+ "mau_thuan": [],
+ "ket_luan": "GỘP ĐƯỢC",
+ "vi_sao": "không còn lỗi nào đứng vững sau khi chạy thử",
+ "ban_gop": "# Soát G7: GỘP ĐƯỢC\n\nKhông còn lỗi nào đứng vững sau khi chạy thử.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 8.85 | 100 |\n| bao-mat | xong | 0.0 | 8.43 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi trùng thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\", nên không có mâu thuẫn nào cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Không có lỗi nào được liệt kê trong mục \"Phải sửa\", nên không có lỗi thiếu hậu quả hoặc cách sửa."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.85,
+   "tinh_trang": "xong",
+   "token": 4611,
+   "usd": 0.0009666499999999999,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "doc_cau_hinh",
+      "ket_luan": "on",
+      "ly_do": "Tách ở dấu = đầu tiên bằng partition, bỏ khoảng trắng hai đầu, bỏ dòng trống và dòng comment sau khi strip, ném ValueError khi thiếu dấu =, và giá trị luôn là chuỗi; test_doc và test_hong đã phủ các nhánh này."
+     },
+     {
+      "ham": "ma_tap",
+      "ket_luan": "on",
+      "ly_do": "Viết hoa tên loạt, định dạng số với 2 chữ số tối thiểu (so:02d), và ném ValueError khi số nhỏ hơn 1; test_ma và test_so đã phủ các trường hợp này."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.43,
+   "tinh_trang": "xong",
+   "token": 4406,
+   "usd": 0.00083347,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "doc_cau_hinh",
+      "ket_luan": "on",
+      "ly_do": "Tách dòng, bỏ khoảng trắng, bỏ dòng trống và dòng '#', partition ở '=' đầu tiên, giá trị là chuỗi, dòng thiếu '=' ném ValueError. Không có sink nguy hiểm nào (không thao tác file, lệnh, eval hay mã) nên không có đầu vào nào gây hại theo mô tả."
+     },
+     {
+      "ham": "ma_tap",
+      "ket_luan": "on",
+      "ly_do": "Trả về tên loạt viết hoa kèm số đệm hai chữ số, số nhỏ hơn 1 ném ValueError. Hàm chỉ trả về chuỗi, không dùng làm đường dẫn, lệnh hay truy vấn trong mã này nên không tạo rủi ro bảo mật trực tiếp."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 8.85,
+   "ket_thuc": 13.23,
+   "tinh_trang": "xong",
+   "token": 3021,
+   "usd": 0.00052744,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi trùng thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\", nên không có mâu thuẫn nào cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Không có lỗi nào được liệt kê trong mục \"Phải sửa\", nên không có lỗi thiếu hậu quả hoặc cách sửa."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 13.2,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

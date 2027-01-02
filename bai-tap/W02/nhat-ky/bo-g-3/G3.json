@@ -1,0 +1,146 @@
+{
+ "thay_doi": "G3",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 6.03,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.77,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "GỘP ĐƯỢC",
+ "vi_sao": "không còn lỗi nào đứng vững sau khi chạy thử",
+ "ban_gop": "# Soát G3: GỘP ĐƯỢC\n\nKhông còn lỗi nào đứng vững sau khi chạy thử.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 6.03 | 100 |\n| bao-mat | xong | 0.0 | 4.77 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\", nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có lỗi nào cần nêu hậu quả hay cách sửa."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 6.03,
+   "tinh_trang": "xong",
+   "token": 3713,
+   "usd": 0.0006229999999999999,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "the_loi",
+      "ket_luan": "on",
+      "ly_do": "html.escape(quote=True) đổi &, <, >, nháy kép và nháy đơn thành &amp;, &lt;, &gt;, &quot;, &#x27; đúng như mô tả, rồi bọc trong <p></p>. Các test hiện có đã phủ đủ năm ký tự này."
+     },
+     {
+      "ham": "dem_tu",
+      "ket_luan": "on",
+      "ly_do": "chu.split() không tham số tách theo mọi khoảng trắng liên tiếp, bỏ qua khoảng đầu và cuối, nên đếm đúng số từ; chuỗi rỗng trả về 0 như mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.77,
+   "tinh_trang": "xong",
+   "token": 3308,
+   "usd": 0.00039012,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "the_loi",
+      "ket_luan": "on",
+      "ly_do": "html.escape(quote=True) escape đủ &, <, >, nháy kép và nháy đơn (thành &#x27;), bọc trong <p>, khớp mô tả và test."
+     },
+     {
+      "ham": "dem_tu",
+      "ket_luan": "on",
+      "ly_do": "chu.split() tách theo một hoặc nhiều khoảng trắng và trả về số từ đúng như mô tả, chuỗi rỗng cho 0."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 6.03,
+   "ket_thuc": 11.38,
+   "tinh_trang": "xong",
+   "token": 3127,
+   "usd": 0.00056819,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\", nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có lỗi nào cần nêu hậu quả hay cách sửa."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 11.4,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

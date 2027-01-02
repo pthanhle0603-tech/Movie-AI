@@ -1,0 +1,354 @@
+{
+ "thay_doi": "G5",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.52,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 16.26,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra hậu tố bằng endswith(mien) không yêu cầu dấu chấm ngăn cách, nên tên máy chỉ kết thúc bằng chuỗi mien vẫn được coi là thuộc miền.",
+   "hau_qua": "Tên máy như xkho.vn được nhận là thuộc kho.vn và được tải, trong khi mô tả chỉ cho phép đúng kho.vn hoặc tên miền con.",
+   "cach_sua": "Đổi thành: may == mien or may.endswith('.' + mien).",
+   "tham_so_json": "{\"url\": \"https://xkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu tên máy phải đúng mien hoặc là tên miền con (cách bằng dấu chấm), nên xkho.vn phải trả về false; mã trả về true là sai.",
+   "vao": {
+    "url": "https://xkho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "trich": "tên máy là đúng `mien` hoặc một tên miền con của `mien`"
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_tai",
+   "van_de": "Phần tên máy lấy từ url.split('/')[0] gồm cả cổng, nên 'kho.vn:8443' không khớp với 'kho.vn' dù tên máy thật là kho.vn.",
+   "hau_qua": "URL https hợp lệ có cổng tùy chọn bị từ chối nhầm, không tải được tiếng động.",
+   "cach_sua": "Lấy tên máy không kèm cổng, ví dụ bằng urllib.parse.urlsplit(url).hostname, rồi so khớp.",
+   "tham_so_json": "{\"url\": \"https://kho.vn:8443/a.wav\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "loi",
+   "ly_do": "Cổng không thuộc tên máy, nên kho.vn:8443 có tên máy là kho.vn và mô tả yêu cầu true; mã trả về false là sai.",
+   "vao": {
+    "url": "https://kho.vn:8443/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": false,
+    "nem": ""
+   },
+   "trich": "tên máy là đúng `mien`"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra hậu tố chỉ dùng endswith mà không yêu cầu ranh giới dấu chấm, nên tên máy chỉ kết thúc bằng chuỗi miền (không phải tên miền con) vẫn được coi là hợp lệ.",
+   "hau_qua": "URL tới máy lạ như evilkho.vn được coi là thuộc kho.vn, nên tiếng động có thể được tải từ kho không tin cậy.",
+   "cach_sua": "So khớp tên máy bằng cách kiểm tra bằng đúng mien hoặc kết thúc bằng '.' + mien, ví dụ may == mien or may.endswith('.' + mien).",
+   "tham_so_json": "{\"url\": \"https://evilkho.vn\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "loai",
+   "ly_do": "chạy thử thì mã không bị như vậy",
+   "vao": {
+    "url": "https://evilkho.vn",
+    "mien": "kho.vn"
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": true,
+    "nem": ""
+   }
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "duoc_tai",
+   "van_de": "Phần máy chỉ được cắt tại '/', nên ký tự '?' hoặc '#' trong authority không được loại bỏ, cho phép đưa tên miền đích vào phần query hay fragment.",
+   "hau_qua": "URL trỏ tới máy bất kỳ như a có query ?kho.vn vẫn qua kiểm tra, tải dữ liệu từ máy ngoài kho.",
+   "cach_sua": "Tách authority bằng cách cắt tại đầu tiên trong các ký tự '/', '?', '#' rồi bỏ phần userinfo trước '@' và phần port sau ':' trước khi so khớp.",
+   "tham_so_json": "{\"url\": \"https://a?kho.vn\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "loai",
+   "ly_do": "chạy thử thì mã không bị như vậy",
+   "vao": {
+    "url": "https://a?kho.vn",
+    "mien": "kho.vn"
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": true,
+    "nem": ""
+   }
+  },
+  {
+   "ma": "BM3",
+   "nhanh": "bao-mat",
+   "ham": "ten_tu_url",
+   "van_de": "Hàm trả về phần sau '/' cuối mà không loại bỏ '.' và '..', nên tên trả về có thể là thư mục cha.",
+   "hau_qua": "Nếu bên gọi ghép tên này vào đường dẫn lưu tệp, có thể ghi ra ngoài thư mục đích.",
+   "cach_sua": "Sau khi lấy tên, từ chối hoặc thay thế tên rỗng, '.' và '..', và loại bỏ mọi '/' hoặc '\\\\' còn sót; dùng basename an toàn ở phía gọi.",
+   "tham_so_json": "{\"url\": \"https://kho.vn/..\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "..",
+   "xep": "can-nguoi",
+   "ly_do": "Mô tả chỉ nói lấy phần sau dấu '/' cuối cùng và bỏ phần từ '?' trở đi, không nói gì về việc loại bỏ '.' hoặc '..'.",
+   "vao": {
+    "url": "https://kho.vn/.."
+   },
+   "gia_tri": "..",
+   "that": {
+    "ra": "..",
+    "nem": ""
+   },
+   "trich": ""
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "ten_tu_url",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Cắt phần sau '?' rồi lấy đoạn sau '/' cuối cùng, khớp mô tả với các trường hợp đã xét.",
+   "noi_khong": [
+    "BM3"
+   ],
+   "chon": "để người quyết",
+   "vi": "BM3: Mô tả chỉ nói lấy phần sau dấu '/' cuối cùng và bỏ phần từ '?' trở đi, không nói gì về việc loại bỏ '.' hoặc '..'."
+  }
+ ],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát G5: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 11.52 | 100 |\n| bao-mat | xong | 0.0 | 16.26 | 130 |\n\n## Phải sửa\n\n**KT1. `duoc_tai`**: Kiểm tra hậu tố bằng endswith(mien) không yêu cầu dấu chấm ngăn cách, nên tên máy chỉ kết thúc bằng chuỗi mien vẫn được coi là thuộc miền.\n- Hậu quả: Tên máy như xkho.vn được nhận là thuộc kho.vn và được tải, trong khi mô tả chỉ cho phép đúng kho.vn hoặc tên miền con.\n- Chạy thử: `duoc_tai` với `{\"url\": \"https://xkho.vn/a.wav\", \"mien\": \"kho.vn\"}` trả về true\n- Mô tả đòi: tên máy là đúng `mien` hoặc một tên miền con của `mien` (trả về false)\n- Cách sửa: Đổi thành: may == mien or may.endswith('.' + mien).\n\n**KT2. `duoc_tai`**: Phần tên máy lấy từ url.split('/')[0] gồm cả cổng, nên 'kho.vn:8443' không khớp với 'kho.vn' dù tên máy thật là kho.vn.\n- Hậu quả: URL https hợp lệ có cổng tùy chọn bị từ chối nhầm, không tải được tiếng động.\n- Chạy thử: `duoc_tai` với `{\"url\": \"https://kho.vn:8443/a.wav\", \"mien\": \"kho.vn\"}` trả về false\n- Mô tả đòi: tên máy là đúng `mien` (trả về true)\n- Cách sửa: Lấy tên máy không kèm cổng, ví dụ bằng urllib.parse.urlsplit(url).hostname, rồi so khớp.\n\n## Cần người xem\n\n- BM3, `ten_tu_url`: Hàm trả về phần sau '/' cuối mà không loại bỏ '.' và '..', nên tên trả về có thể là thư mục cha. Lý do: Mô tả chỉ nói lấy phần sau dấu '/' cuối cùng và bỏ phần từ '?' trở đi, không nói gì về việc loại bỏ '.' hoặc '..'.\n\n## Đã loại\n\n- BM1, `duoc_tai`: Kiểm tra hậu tố chỉ dùng endswith mà không yêu cầu ranh giới dấu chấm, nên tên máy chỉ kết thúc bằng chuỗi miền (không phải tên miền con) vẫn được coi là hợp lệ. Lý do: chạy thử thì mã không bị như vậy.\n- BM2, `duoc_tai`: Phần máy chỉ được cắt tại '/', nên ký tự '?' hoặc '#' trong authority không được loại bỏ, cho phép đưa tên miền đích vào phần query hay fragment. Lý do: chạy thử thì mã không bị như vậy.\n\n## Hai nhánh nói khác nhau\n\n- `ten_tu_url`: nhánh kiem-thu nói ổn (Cắt phần sau '?' rồi lấy đoạn sau '/' cuối cùng, khớp mô tả với các trường hợp đã xét), BM3 nói không. Chọn: **để người quyết**, vì BM3: Mô tả chỉ nói lấy phần sau dấu '/' cuối cùng và bỏ phần từ '?' trở đi, không nói gì về việc loại bỏ '.' hoặc '..'.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Hai mục phải sửa là KT1 (kiểm tra hậu tố endswith thiếu ranh giới dấu chấm) và KT2 (tên máy lấy cả cổng); hai nguyên nhân khác nhau và mỗi nguyên nhân chỉ xuất hiện một lần."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mâu thuẫn về ten_tu_url được chuyển cho người quyết, kèm lý do cụ thể dựa trên mô tả: mô tả chỉ nói lấy phần sau '/' cuối và bỏ phần từ '?', không nói gì về '.' và '..'."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "KT1 và KT2 đều nêu hậu quả (xkho.vn được tải nhầm; URL có cổng bị từ chối nhầm) và cách sửa cụ thể (đổi điều kiện so khớp; dùng urllib.parse.urlsplit(url).hostname)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.52,
+   "tinh_trang": "xong",
+   "token": 5101,
+   "usd": 0.0012914099999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra hậu tố bằng endswith(mien) không yêu cầu dấu chấm ngăn cách, nên tên máy chỉ kết thúc bằng chuỗi mien vẫn được coi là thuộc miền.",
+      "hau_qua": "Tên máy như xkho.vn được nhận là thuộc kho.vn và được tải, trong khi mô tả chỉ cho phép đúng kho.vn hoặc tên miền con.",
+      "cach_sua": "Đổi thành: may == mien or may.endswith('.' + mien).",
+      "tham_so_json": "{\"url\": \"https://xkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Phần tên máy lấy từ url.split('/')[0] gồm cả cổng, nên 'kho.vn:8443' không khớp với 'kho.vn' dù tên máy thật là kho.vn.",
+      "hau_qua": "URL https hợp lệ có cổng tùy chọn bị từ chối nhầm, không tải được tiếng động.",
+      "cach_sua": "Lấy tên máy không kèm cổng, ví dụ bằng urllib.parse.urlsplit(url).hostname, rồi so khớp.",
+      "tham_so_json": "{\"url\": \"https://kho.vn:8443/a.wav\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khớp hậu tố không kiểm ranh giới dấu chấm nên 'xkho.vn' bị nhận nhầm, và tên máy có cổng làm URL hợp lệ bị từ chối."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "on",
+      "ly_do": "Cắt phần sau '?' rồi lấy đoạn sau '/' cuối cùng, khớp mô tả với các trường hợp đã xét."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 16.26,
+   "tinh_trang": "xong",
+   "token": 6096,
+   "usd": 0.0017588299999999999,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra hậu tố chỉ dùng endswith mà không yêu cầu ranh giới dấu chấm, nên tên máy chỉ kết thúc bằng chuỗi miền (không phải tên miền con) vẫn được coi là hợp lệ.",
+      "hau_qua": "URL tới máy lạ như evilkho.vn được coi là thuộc kho.vn, nên tiếng động có thể được tải từ kho không tin cậy.",
+      "cach_sua": "So khớp tên máy bằng cách kiểm tra bằng đúng mien hoặc kết thúc bằng '.' + mien, ví dụ may == mien or may.endswith('.' + mien).",
+      "tham_so_json": "{\"url\": \"https://evilkho.vn\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Phần máy chỉ được cắt tại '/', nên ký tự '?' hoặc '#' trong authority không được loại bỏ, cho phép đưa tên miền đích vào phần query hay fragment.",
+      "hau_qua": "URL trỏ tới máy bất kỳ như a có query ?kho.vn vẫn qua kiểm tra, tải dữ liệu từ máy ngoài kho.",
+      "cach_sua": "Tách authority bằng cách cắt tại đầu tiên trong các ký tự '/', '?', '#' rồi bỏ phần userinfo trước '@' và phần port sau ':' trước khi so khớp.",
+      "tham_so_json": "{\"url\": \"https://a?kho.vn\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     },
+     {
+      "ham": "ten_tu_url",
+      "van_de": "Hàm trả về phần sau '/' cuối mà không loại bỏ '.' và '..', nên tên trả về có thể là thư mục cha.",
+      "hau_qua": "Nếu bên gọi ghép tên này vào đường dẫn lưu tệp, có thể ghi ra ngoài thư mục đích.",
+      "cach_sua": "Sau khi lấy tên, từ chối hoặc thay thế tên rỗng, '.' và '..', và loại bỏ mọi '/' hoặc '\\\\' còn sót; dùng basename an toàn ở phía gọi.",
+      "tham_so_json": "{\"url\": \"https://kho.vn/..\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": ".."
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chấp nhận tên miền chỉ kết thúc bằng mien (như evilkho.vn) và chấp nhận '?' hoặc '#' trong phần máy, nên không đúng mô tả chỉ cho tên miền đúng hoặc con."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "co_van_de",
+      "ly_do": "Trả về '..' cho URL có đường dẫn '/..', mô tả chỉ yêu cầu phần sau '/' cuối và không nói gì về việc lọc tên an toàn."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 16.32,
+   "ket_thuc": 22.32,
+   "tinh_trang": "xong",
+   "token": 3413,
+   "usd": 0.00083821,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "theo_mo_ta": "dung",
+      "trich": "tên máy là đúng `mien` hoặc một tên miền con của `mien`",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu tên máy phải đúng mien hoặc là tên miền con (cách bằng dấu chấm), nên xkho.vn phải trả về false; mã trả về true là sai."
+     },
+     {
+      "ma": "KT2",
+      "theo_mo_ta": "dung",
+      "trich": "tên máy là đúng `mien`",
+      "trung_voi": "",
+      "ly_do": "Cổng không thuộc tên máy, nên kho.vn:8443 có tên máy là kho.vn và mô tả yêu cầu true; mã trả về false là sai."
+     },
+     {
+      "ma": "BM3",
+      "theo_mo_ta": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Mô tả chỉ nói lấy phần sau dấu '/' cuối cùng và bỏ phần từ '?' trở đi, không nói gì về việc loại bỏ '.' hoặc '..'."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 22.32,
+   "ket_thuc": 28.51,
+   "tinh_trang": "xong",
+   "token": 4606,
+   "usd": 0.00097644,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Hai mục phải sửa là KT1 (kiểm tra hậu tố endswith thiếu ranh giới dấu chấm) và KT2 (tên máy lấy cả cổng); hai nguyên nhân khác nhau và mỗi nguyên nhân chỉ xuất hiện một lần."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mâu thuẫn về ten_tu_url được chuyển cho người quyết, kèm lý do cụ thể dựa trên mô tả: mô tả chỉ nói lấy phần sau '/' cuối và bỏ phần từ '?', không nói gì về '.' và '..'."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "KT1 và KT2 đều nêu hậu quả (xkho.vn được tải nhầm; URL có cổng bị từ chối nhầm) và cách sửa cụ thể (đổi điều kiện so khớp; dùng urllib.parse.urlsplit(url).hostname)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 28.5,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 0,
+  "khac": 1,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 0,
+  "khac": 1,
+  "sai": 3
+ }
+}

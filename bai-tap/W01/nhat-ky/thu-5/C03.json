@@ -1,0 +1,115 @@
+{
+ "id": "C03",
+ "phieu": "Tệp srt xuất từ máy Windows đọc vào không ra câu nào cả, danh sách rỗng. Cùng tệp đó lưu trên máy Mac thì đọc được.",
+ "tuyen": "loi",
+ "ham": "doc_srt",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm doc_srt. Căn cứ: `doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'noi_dung': '\\ufeff1\\r\\n00:00:01,000 --> 00:00:02,500\\r\\nXin chào\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,000\\r\\nTạm biệt\\r\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2.5, 'chu': 'Xin chào'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'Tạm biệt'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'noi_dung': '1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nDòng một\\r\\nDòng hai\\r\\n\\r\\nghi chú\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,000\\r\\nA\\r\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Dòng một\\nDòng hai'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'A'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra [{'bat_dau': 1.0, 'ket_thuc': 2.5, 'chu': 'Xin chào\\r'}], tài liệu đòi [{'bat_dau': 1, 'ket_thuc': 2.5, 'chu': 'Xin chào'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'Tạm biệt'}]"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nTệp srt xuất từ máy Windows đọc vào không ra câu nào cả, danh sách rỗng. Cùng tệp đó lưu trên máy Mac thì đọc được.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "doc_srt",
+      "trich": "Tệp srt xuất từ máy Windows đọc vào không ra câu nào cả, danh sách rỗng. Cùng tệp đó lưu trên máy Mac thì đọc được."
+     }
+    ]
+   },
+   "cua": "qua",
+   "so_lan_hoi": 1,
+   "giay": 3.7,
+   "token": 3444,
+   "usd": 0.000679
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n\n<phieu>\nTệp srt xuất từ máy Windows đọc vào không ra câu nào cả, danh sách rỗng. Cùng tệp đó lưu trên máy Mac thì đọc được.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Đọc được tệp lưu từ Windows.",
+    "tinh_huong": "Tệp .srt được lưu trên máy Windows, khi đưa vào doc_srt thì trả về danh sách rỗng, không có câu nào. Cùng tệp đó lưu trên máy Mac thì đọc được bình thường."
+   },
+   "cua": "qua",
+   "so_lan_hoi": 1,
+   "giay": 3.7,
+   "token": 2423,
+   "usd": 0.00043
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n\nTÌNH HUỐNG\nTệp .srt được lưu trên máy Windows, khi đưa vào doc_srt thì trả về danh sách rỗng, không có câu nào. Cùng tệp đó lưu trên máy Mac thì đọc được bình thường.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"noi_dung\": \"\\ufeff1\\r\\n00:00:01,000 --> 00:00:02,500\\r\\nXin chào\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,000\\r\\nTạm biệt\\r\\n\"}",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2.5, \"chu\": \"Xin chào\"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"Tạm biệt\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"noi_dung\": \"1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nDòng một\\r\\nDòng hai\\r\\n\\r\\nghi chú\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,000\\r\\nA\\r\\n\"}",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Dòng một\\nDòng hai\"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"A\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "so_lan_hoi": 1,
+   "giay": 7.1,
+   "token": 3372,
+   "usd": 0.000966
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n\nCÁC LỜI GỌI\n1. doc_srt, tham số {\"noi_dung\": \"﻿1\\r\\n00:00:01,000 --> 00:00:02,500\\r\\nXin chào\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,000\\r\\nTạm biệt\\r\\n\"}\n2. doc_srt, tham số {\"noi_dung\": \"1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nDòng một\\r\\nDòng hai\\r\\n\\r\\nghi chú\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,000\\r\\nA\\r\\n\"}",
+   "ra": {
+    "ket_qua": [
+     {
+      "cach_tinh": "Bỏ BOM ở đầu tệp. Khối 1: giờ 00:00:01,000 --> 00:00:02,500 đổi thành 1 và 2.5 giây, lời là 'Xin chào'. Khối 2: giờ 00:00:03,000 --> 00:00:04,000 đổi thành 3 và 4 giây, lời là 'Tạm biệt'. Dấu xuống dòng cuối tệp không tạo khối mới. Kết quả là danh sách hai câu theo thứ tự giờ bắt đầu.",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2.5, \"chu\": \"Xin chào\"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"Tạm biệt\"}]",
+      "nem": ""
+     },
+     {
+      "cach_tinh": "Khối 1: giờ 1 đến 2 giây, có hai dòng chữ 'Dòng một' và 'Dòng hai' nên nối bằng xuống dòng thành 'Dòng một\\nDòng hai'. Khối 'ghi chú' không có dòng giờ nên bị bỏ qua mà không báo lỗi. Khối 2: giờ 3 đến 4 giây, lời là 'A'. Kết quả là danh sách hai câu theo thứ tự giờ bắt đầu.",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Dòng một\\nDòng hai\"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"A\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "so_lan_hoi": 1,
+   "giay": 9.8,
+   "token": 5962,
+   "usd": 0.001474
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm doc_srt. Căn cứ: `doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'noi_dung': '\\ufeff1\\r\\n00:00:01,000 --> 00:00:02,500\\r\\nXin chào\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,000\\r\\nTạm biệt\\r\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2.5, 'chu': 'Xin chào'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'Tạm biệt'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'noi_dung': '1\\r\\n00:00:01,000 --> 00:00:02,000\\r\\nDòng một\\r\\nDòng hai\\r\\n\\r\\nghi chú\\r\\n\\r\\n2\\r\\n00:00:03,000 --> 00:00:04,000\\r\\nA\\r\\n'}\n        ra = json.loads(json.dumps(phu_de.doc_srt(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Dòng một\\nDòng hai'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'A'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [{'bat_dau': 1.0, 'ket_thuc': 2.5, 'chu': 'Xin chào\\r'}], tài liệu đòi [{'bat_dau': 1, 'ket_thuc': 2.5, 'chu': 'Xin chào'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'Tạm biệt'}]"
+    },
+    {
+     "ca": "2",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'Dòng một\\r'}], tài liệu đòi [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Dòng một\\nDòng hai'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'A'}]"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

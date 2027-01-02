@@ -1,0 +1,109 @@
+{
+ "id": "K07",
+ "phieu": "Hai câu nói đè nhau 2 giây, tong_thoi_luong cộng cả 2 giây đó hai lần.",
+ "tuyen": "loi",
+ "ham": "tong_thoi_luong",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm tong_thoi_luong. Căn cứ: `tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 4, 'chu': 'a'}, {'bat_dau': 2, 'ket_thuc': 6, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.tong_thoi_luong(**vao)))\n        mong = 6\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 5, 'ket_thuc': 7, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.tong_thoi_luong(**vao)))\n        mong = 4\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra 8, tài liệu đòi 6"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nHai câu nói đè nhau 2 giây, tong_thoi_luong cộng cả 2 giây đó hai lần.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "tong_thoi_luong",
+      "trich": "Hai câu nói đè nhau 2 giây, tong_thoi_luong cộng cả 2 giây đó hai lần."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.0,
+   "token": 3359,
+   "usd": 0.00029703
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\n\n<phieu>\nHai câu nói đè nhau 2 giây, tong_thoi_luong cộng cả 2 giây đó hai lần.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.",
+    "tinh_huong": "Hai câu phụ đề nói đè nhau 2 giây, khi gọi tong_thoi_luong thì 2 giây chồng đó bị cộng hai lần vào tổng."
+   },
+   "cua": "qua",
+   "giay": 3.2,
+   "token": 2252,
+   "usd": 0.00037578000000000004
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\n\nTÌNH HUỐNG\nHai câu phụ đề nói đè nhau 2 giây, khi gọi tong_thoi_luong thì 2 giây chồng đó bị cộng hai lần vào tổng.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 4, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 6, \"chu\": \"b\"}]}",
+      "mong_doi_json": "6",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 5, \"ket_thuc\": 7, \"chu\": \"b\"}]}",
+      "mong_doi_json": "4",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.0,
+   "token": 2313,
+   "usd": 0.00047397
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\n\nCÁC LỜI GỌI\n1. tong_thoi_luong, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 4, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 6, \"chu\": \"b\"}]}\n2. tong_thoi_luong, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 5, \"ket_thuc\": 7, \"chu\": \"b\"}]}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "6",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "4",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 2.9,
+   "token": 1989,
+   "usd": 0.00032653
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm tong_thoi_luong. Căn cứ: `tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 4, 'chu': 'a'}, {'bat_dau': 2, 'ket_thuc': 6, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.tong_thoi_luong(**vao)))\n        mong = 6\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 5, 'ket_thuc': 7, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.tong_thoi_luong(**vao)))\n        mong = 4\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra 8, tài liệu đòi 6"
+    },
+    {
+     "ca": "2",
+     "ket": "dat",
+     "vi": ""
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

@@ -1,0 +1,93 @@
+{
+ "thay_doi": "H1",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "dong_lenh_loc",
+   "van_de": "Hàm không thoát dấu gạch chéo ngược (\\). Vòng lặp chỉ thay ', : và %, nên dấu \\ trong chu đi nguyên vào chuỗi lọc.",
+   "hau_qua": "Với chu có \\ ở cuối, ví dụ 'a\\', dấu \\ làm mất tác dụng dấu nháy đóng trong text='...', khiến chuỗi lọc ffmpeg bị hỏng hoặc bị lệch. Người nhập có thể phá cấu trúc chuỗi lọc. Test chỉ kiểm tra ':' nên không phát hiện.",
+   "cach_sua": "Thêm chr(92) vào đầu tuple thoát và xử lý dấu \\ trước tiên, ví dụ for k in (chr(92), \"'\", \":\", \"%\"), để không thoát lặp lại các dấu đã thêm.",
+   "tham_so_json": "{\"chu\": \"\\\\\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"drawtext=text='\\\\\\\\'\"",
+   "vao": {
+    "chu": "\\"
+   },
+   "gia_tri": "drawtext=text='\\\\'",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "moc",
+   "van_de": "Hàm không xử lý từ 3600 giây trở lên. Mô tả yêu cầu dạng G:PP:GG với phần giờ không có số 0 đầu, nhưng mã chỉ tính phút bằng giay // 60 nên ra số phút lớn hơn 59.",
+   "hau_qua": "Với 3600 giây, hàm trả về \"60:00\" thay vì \"1:00:00\". Mọi mốc từ một giờ trở lên đều sai định dạng trên dòng thời gian.",
+   "cach_sua": "Tách giờ: g = giay // 3600, p = (giay % 3600) // 60, s = giay % 60. Nếu g > 0 trả về f\"{g}:{p:02d}:{s:02d}\", còn không thì trả về f\"{p:02d}:{s:02d}\".",
+   "tham_so_json": "{\"giay\": 3600}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"1:00:00\"",
+   "vao": {
+    "giay": 3600
+   },
+   "gia_tri": "1:00:00",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 18.1,
+   "tinh_trang": "xong",
+   "token": 6449,
+   "usd": 0.00197257,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dong_lenh_loc",
+      "van_de": "Hàm không thoát dấu gạch chéo ngược (\\). Vòng lặp chỉ thay ', : và %, nên dấu \\ trong chu đi nguyên vào chuỗi lọc.",
+      "hau_qua": "Với chu có \\ ở cuối, ví dụ 'a\\', dấu \\ làm mất tác dụng dấu nháy đóng trong text='...', khiến chuỗi lọc ffmpeg bị hỏng hoặc bị lệch. Người nhập có thể phá cấu trúc chuỗi lọc. Test chỉ kiểm tra ':' nên không phát hiện.",
+      "cach_sua": "Thêm chr(92) vào đầu tuple thoát và xử lý dấu \\ trước tiên, ví dụ for k in (chr(92), \"'\", \":\", \"%\"), để không thoát lặp lại các dấu đã thêm.",
+      "tham_so_json": "{\"chu\": \"\\\\\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"drawtext=text='\\\\\\\\'\""
+     },
+     {
+      "ham": "moc",
+      "van_de": "Hàm không xử lý từ 3600 giây trở lên. Mô tả yêu cầu dạng G:PP:GG với phần giờ không có số 0 đầu, nhưng mã chỉ tính phút bằng giay // 60 nên ra số phút lớn hơn 59.",
+      "hau_qua": "Với 3600 giây, hàm trả về \"60:00\" thay vì \"1:00:00\". Mọi mốc từ một giờ trở lên đều sai định dạng trên dòng thời gian.",
+      "cach_sua": "Tách giờ: g = giay // 3600, p = (giay % 3600) // 60, s = giay % 60. Nếu g > 0 trả về f\"{g}:{p:02d}:{s:02d}\", còn không thì trả về f\"{p:02d}:{s:02d}\".",
+      "tham_so_json": "{\"giay\": 3600}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"1:00:00\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dong_lenh_loc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát dấu gạch chéo ngược, nên chu chứa \\ tạo ra chuỗi lọc sai và có thể làm hỏng cấu trúc ffmpeg."
+     },
+     {
+      "ham": "moc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không có dạng G:PP:GG cho từ 3600 giây trở lên, nên 3600 cho ra \"60:00\" thay vì \"1:00:00\"."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 18.1,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "dong_lenh_loc",
+   "moc"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

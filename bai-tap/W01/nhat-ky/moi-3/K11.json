@@ -1,0 +1,44 @@
+{
+ "id": "K11",
+ "phieu": "doi_gio báo sai rồi: dời muộn 5 giây thì câu đang ở giây 10 ra giây 15.",
+ "tuyen": "loi",
+ "ham": "doi_gio",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "hàm đang chạy đúng như tài liệu: `doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn.",
+ "dung_o": "doi-chieu",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\ndoi_gio báo sai rồi: dời muộn 5 giây thì câu đang ở giây 10 ra giây 15.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "doi_gio",
+      "trich": "doi_gio báo sai rồi: dời muộn 5 giây thì câu đang ở giây 10 ra giây 15."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 2.9,
+   "token": 3334,
+   "usd": 0.00022701999999999998
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\n\n<phieu>\ndoi_gio báo sai rồi: dời muộn 5 giây thì câu đang ở giây 10 ra giây 15.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_nhu_tai_lieu",
+    "cau_tai_lieu": "`doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn.",
+    "tinh_huong": "Gọi doi_gio với lech = 5 (dời muộn) cho một câu có bat_dau là 10, thì câu đó thành bat_dau 15."
+   },
+   "cua": "hàm đang chạy đúng như tài liệu: `doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn.",
+   "giay": 4.4,
+   "token": 2449,
+   "usd": 0.00038123000000000003
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

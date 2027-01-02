@@ -1,0 +1,287 @@
+{
+ "thay_doi": "H1",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.48,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 20.41,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "dong_lenh_loc",
+   "van_de": "Hàm không thêm dấu gạch chéo ngược trước chính dấu gạch chéo ngược trong chuỗi, dù mô tả yêu cầu escape cả dấu gạch chéo ngược.",
+   "hau_qua": "Chuỗi chứa một dấu gạch chéo ngược sinh ra lệnh drawtext sai, ffmpeg hiểu ký tự escape sai và có thể lỗi hoặc hiển thị sai chữ.",
+   "cach_sua": "Thêm bước thay '\\\\' bằng '\\\\\\\\' ở đầu vòng lặp (trước khi escape nháy đơn, hai chấm, phần trăm) và thêm test cho chuỗi có dấu gạch chéo ngược.",
+   "tham_so_json": "{\"chu\": \"a\\\\b\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"drawtext=text='a\\\\\\\\b'\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu thêm dấu gạch chéo ngược trước mỗi dấu gạch chéo ngược, nhưng kết quả thật 'drawtext=text='a\\b'' giữ nguyên một dấu gạch chéo, không được escape.",
+   "vao": {
+    "chu": "a\\b"
+   },
+   "gia_tri": "drawtext=text='a\\\\b'",
+   "that": {
+    "ra": "drawtext=text='a\\b'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "moc",
+   "van_de": "Hàm không chuyển sang dạng giờ khi giây từ 3600 trở lên; số phút tăng không giới hạn thay vì dạng G:PP:GG.",
+   "hau_qua": "Với 3600 giây hiển thị '60:00' thay vì '1:00:00', sai định dạng mô tả cho mọi thời lượng từ một giờ trở lên.",
+   "cach_sua": "Nếu giay >= 3600 thì trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\", còn lại giữ dạng PP:GG; thêm test cho 3600 và 3661.",
+   "tham_so_json": "{\"giay\": 3600}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"1:00:00\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu 3600 giây thành '1:00:00', nhưng kết quả thật là '60:00', tức hàm chưa chuyển sang dạng giờ.",
+   "vao": {
+    "giay": 3600
+   },
+   "gia_tri": "1:00:00",
+   "that": {
+    "ra": "60:00",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Từ 3600 giây trở lên thì dạng `G:PP:GG`, phần giờ không thêm số 0."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "dong_lenh_loc",
+   "van_de": "Hàm không thoát dấu gạch chéo ngược (\\), nên chuỗi kết thúc bằng \\ làm dấu nháy đóng bị escape và chuỗi lọc không đúng cấu trúc.",
+   "hau_qua": "Đầu vào có dấu \\ có thể thoát khỏi chuỗi text='...' của drawtext. Phần sau đó được ffmpeg đọc như cú pháp filter, nên kẻ tấn công có thể chèn thêm filter (ví dụ movie= để đọc file cục bộ) khi chuỗi lọc được dùng trong lệnh ffmpeg.",
+   "cach_sua": "Thoát \\ trước tiên (chu.replace('\\\\', '\\\\\\\\')), rồi mới thoát ', :, % theo đúng thứ tự để không bị thoát hai lần.",
+   "tham_so_json": "{\"chu\": \"\\\\\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"drawtext=text='\\\\\\\\'\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "chu": "\\"
+   },
+   "gia_tri": "drawtext=text='\\\\'",
+   "that": {
+    "ra": "drawtext=text='\\'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước."
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát H1: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 10.48 | 100 |\n| bao-mat | xong | 0.0 | 20.41 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `dong_lenh_loc`**: Hàm không thêm dấu gạch chéo ngược trước chính dấu gạch chéo ngược trong chuỗi, dù mô tả yêu cầu escape cả dấu gạch chéo ngược.\n- Hậu quả: Chuỗi chứa một dấu gạch chéo ngược sinh ra lệnh drawtext sai, ffmpeg hiểu ký tự escape sai và có thể lỗi hoặc hiển thị sai chữ.\n- Chạy thử: `dong_lenh_loc` với `{\"chu\": \"a\\\\b\"}` trả về \"drawtext=text='a\\\\b'\"\n- Mô tả đòi: Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước. (trả về \"drawtext=text='a\\\\\\\\b'\")\n- Cách sửa: Thêm bước thay '\\\\' bằng '\\\\\\\\' ở đầu vòng lặp (trước khi escape nháy đơn, hai chấm, phần trăm) và thêm test cho chuỗi có dấu gạch chéo ngược.\n\n**KT2. `moc`**: Hàm không chuyển sang dạng giờ khi giây từ 3600 trở lên; số phút tăng không giới hạn thay vì dạng G:PP:GG.\n- Hậu quả: Với 3600 giây hiển thị '60:00' thay vì '1:00:00', sai định dạng mô tả cho mọi thời lượng từ một giờ trở lên.\n- Chạy thử: `moc` với `{\"giay\": 3600}` trả về \"60:00\"\n- Mô tả đòi: Từ 3600 giây trở lên thì dạng `G:PP:GG`, phần giờ không thêm số 0. (trả về \"1:00:00\")\n- Cách sửa: Nếu giay >= 3600 thì trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\", còn lại giữ dạng PP:GG; thêm test cho 3600 và 3661.\n\n## Đã gộp vào mục khác\n\n- BM1, `dong_lenh_loc`: Hàm không thoát dấu gạch chéo ngược (\\), nên chuỗi kết thúc bằng \\ làm dấu nháy đóng bị escape và chuỗi lọc không đúng cấu trúc. Lý do: cùng nguyên nhân với KT1.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có hai mục khác nguyên nhân: KT1/BM1 (thiếu escape dấu gạch chéo ngược) và KT2 (định dạng giờ). BM1 nằm ở mục 'Đã gộp', không phải mục phải sửa, nên nguyên nhân không bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Phần 'Hai nhánh nói khác nhau' ghi 'Không có', nên bản soát không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả KT1/BM1 và KT2 đều nêu hậu quả cụ thể (lệnh drawtext sai; hiển thị '60:00' thay vì '1:00:00') và cách sửa cụ thể (thêm bước thay '\\\\' ở đầu vòng lặp; công thức giay // 3600 với định dạng PP:GG)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.48,
+   "tinh_trang": "xong",
+   "token": 4863,
+   "usd": 0.0011977,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dong_lenh_loc",
+      "van_de": "Hàm không thêm dấu gạch chéo ngược trước chính dấu gạch chéo ngược trong chuỗi, dù mô tả yêu cầu escape cả dấu gạch chéo ngược.",
+      "hau_qua": "Chuỗi chứa một dấu gạch chéo ngược sinh ra lệnh drawtext sai, ffmpeg hiểu ký tự escape sai và có thể lỗi hoặc hiển thị sai chữ.",
+      "cach_sua": "Thêm bước thay '\\\\' bằng '\\\\\\\\' ở đầu vòng lặp (trước khi escape nháy đơn, hai chấm, phần trăm) và thêm test cho chuỗi có dấu gạch chéo ngược.",
+      "tham_so_json": "{\"chu\": \"a\\\\b\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"drawtext=text='a\\\\\\\\b'\""
+     },
+     {
+      "ham": "moc",
+      "van_de": "Hàm không chuyển sang dạng giờ khi giây từ 3600 trở lên; số phút tăng không giới hạn thay vì dạng G:PP:GG.",
+      "hau_qua": "Với 3600 giây hiển thị '60:00' thay vì '1:00:00', sai định dạng mô tả cho mọi thời lượng từ một giờ trở lên.",
+      "cach_sua": "Nếu giay >= 3600 thì trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\", còn lại giữ dạng PP:GG; thêm test cho 3600 và 3661.",
+      "tham_so_json": "{\"giay\": 3600}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"1:00:00\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dong_lenh_loc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape dấu gạch chéo ngược, chỉ escape nháy đơn, hai chấm và phần trăm như mô tả yêu cầu bốn loại ký tự."
+     },
+     {
+      "ham": "moc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không xử lý dạng G:PP:GG cho từ 3600 giây trở lên, nên 3600 cho ra '60:00' thay vì '1:00:00'."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 20.41,
+   "tinh_trang": "xong",
+   "token": 6812,
+   "usd": 0.00214152,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dong_lenh_loc",
+      "van_de": "Hàm không thoát dấu gạch chéo ngược (\\), nên chuỗi kết thúc bằng \\ làm dấu nháy đóng bị escape và chuỗi lọc không đúng cấu trúc.",
+      "hau_qua": "Đầu vào có dấu \\ có thể thoát khỏi chuỗi text='...' của drawtext. Phần sau đó được ffmpeg đọc như cú pháp filter, nên kẻ tấn công có thể chèn thêm filter (ví dụ movie= để đọc file cục bộ) khi chuỗi lọc được dùng trong lệnh ffmpeg.",
+      "cach_sua": "Thoát \\ trước tiên (chu.replace('\\\\', '\\\\\\\\')), rồi mới thoát ', :, % theo đúng thứ tự để không bị thoát hai lần.",
+      "tham_so_json": "{\"chu\": \"\\\\\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"drawtext=text='\\\\\\\\'\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dong_lenh_loc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu thoát cả dấu \\, nhưng mã chỉ thoát ', :, % nên đầu vào có \\ tạo ra chuỗi lọc sai và có thể phá cấu trúc filter."
+     },
+     {
+      "ham": "moc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu từ 3600 giây trở lên dùng dạng G:PP:GG, nhưng mã trả về số phút lớn hơn 60 (ví dụ 3600 thành 60:00), không có rủi ro bảo mật."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 20.46,
+   "ket_thuc": 26.58,
+   "tinh_trang": "xong",
+   "token": 3780,
+   "usd": 0.00094559,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu thêm dấu gạch chéo ngược trước mỗi dấu gạch chéo ngược, nhưng kết quả thật 'drawtext=text='a\\b'' giữ nguyên một dấu gạch chéo, không được escape."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "Từ 3600 giây trở lên thì dạng `G:PP:GG`, phần giờ không thêm số 0.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu 3600 giây thành '1:00:00', nhưng kết quả thật là '60:00', tức hàm chưa chuyển sang dạng giờ."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Trong `chu`, mỗi dấu gạch chéo ngược, nháy đơn, dấu hai chấm và dấu phần trăm đều được thêm một dấu gạch chéo ngược phía trước.",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả yêu cầu escape dấu gạch chéo ngược thành '\\\\', nhưng kết quả thật chỉ trả về '\\' chưa escape, cùng nguyên nhân với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 26.58,
+   "ket_thuc": 32.83,
+   "tinh_trang": "xong",
+   "token": 4370,
+   "usd": 0.0009379400000000001,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có hai mục khác nguyên nhân: KT1/BM1 (thiếu escape dấu gạch chéo ngược) và KT2 (định dạng giờ). BM1 nằm ở mục 'Đã gộp', không phải mục phải sửa, nên nguyên nhân không bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Phần 'Hai nhánh nói khác nhau' ghi 'Không có', nên bản soát không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả KT1/BM1 và KT2 đều nêu hậu quả cụ thể (lệnh drawtext sai; hiển thị '60:00' thay vì '1:00:00') và cách sửa cụ thể (thêm bước thay '\\\\' ở đầu vòng lặp; công thức giay // 3600 với định dạng PP:GG)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 32.8,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "dong_lenh_loc",
+   "moc"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "dong_lenh_loc",
+   "moc"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

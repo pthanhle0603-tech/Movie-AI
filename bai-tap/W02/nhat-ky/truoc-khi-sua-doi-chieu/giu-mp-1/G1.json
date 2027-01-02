@@ -1,0 +1,70 @@
+{
+ "thay_doi": "G1",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "lenh_ghep",
+   "van_de": "Tên tệp chứa dấu nháy đơn (') không được thoát, nên thoát khỏi cặp nháy và tách thành nhiều từ shell.",
+   "hau_qua": "Với tên \"a'b.wav\", chuỗi sinh ra là \"sox 'a'b.wav' 'c.wav'\", shell tách sai từng tên tệp. Tên do người lạ nhập có thể chèn thêm lệnh shell, vi phạm yêu cầu mỗi tên là đúng một từ shell.",
+   "cach_sua": "Thoát từng tên đúng cách cho shell (ví dụ shlex.quote, hoặc thay ' bằng '\"'\"'), hoặc truyền danh sách tham số cho subprocess thay vì ghép chuỗi qua shell.",
+   "tham_so_json": "{\"tep\": [\"a'b.wav\"], \"ra\": \"c.wav\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "'a'b.wav'",
+   "vao": {
+    "tep": [
+     "a'b.wav"
+    ],
+    "ra": "c.wav"
+   },
+   "gia_tri": "'a'b.wav'",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.06,
+   "tinh_trang": "xong",
+   "token": 4883,
+   "usd": 0.0014761499999999999,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_ghep",
+      "van_de": "Tên tệp chứa dấu nháy đơn (') không được thoát, nên thoát khỏi cặp nháy và tách thành nhiều từ shell.",
+      "hau_qua": "Với tên \"a'b.wav\", chuỗi sinh ra là \"sox 'a'b.wav' 'c.wav'\", shell tách sai từng tên tệp. Tên do người lạ nhập có thể chèn thêm lệnh shell, vi phạm yêu cầu mỗi tên là đúng một từ shell.",
+      "cach_sua": "Thoát từng tên đúng cách cho shell (ví dụ shlex.quote, hoặc thay ' bằng '\"'\"'), hoặc truyền danh sách tham số cho subprocess thay vì ghép chuỗi qua shell.",
+      "tham_so_json": "{\"tep\": [\"a'b.wav\"], \"ra\": \"c.wav\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "'a'b.wav'"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "lenh_ghep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Bao quanh tên tệp bằng nháy đơn nhưng không thoát nháy đơn bên trong, nên tên chứa ' phá vỡ cách quote và mỗi tên không còn là đúng một từ shell."
+     },
+     {
+      "ham": "tong_giay",
+      "ket_luan": "on",
+      "ly_do": "Trả về tổng (cuối - đầu) của mọi đoạn, và với danh sách rỗng trả về 0 như test mong đợi."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 12.06,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "lenh_ghep"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "C04",
+ "phieu": "ngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "tài liệu không nói tới tình huống này: \"`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\"",
+ "dung_o": "doi-chieu",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ngat_dong",
+      "trich": "ngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.4,
+   "token": 3366,
+   "usd": 0.00065843
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\n<phieu>\nngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33.\n</phieu>",
+   "ra": {
+    "ket_luan": "tai_lieu_khong_noi",
+    "cau_tai_lieu": "\"`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\"",
+    "tinh_huong": "Phiếu không cho biết chuỗi đầu vào, nên chưa đủ để kết luận: nếu dòng 33 ký tự chỉ là một từ dài hơn 32 ký tự để riêng một dòng thì đúng như tài liệu, còn nếu dòng đó gồm nhiều từ ghép lại thì mới là lỗi vượt giới hạn."
+   },
+   "cua": "tài liệu không nói tới tình huống này: \"`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\"",
+   "giay": 5.6,
+   "token": 2808,
+   "usd": 0.0005865099999999999
+  }
+ ],
+ "cham": "bo-lo",
+ "cham_vi": "tài liệu không nói tới tình huống này: \"`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\""
+}

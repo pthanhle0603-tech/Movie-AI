@@ -1,0 +1,330 @@
+{
+ "thay_doi": "G6",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.1,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.26,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_lam",
+   "van_de": "Vai lạ không bị chặn. CAM.get(vai, []) trả về danh sách rỗng cho vai không có trong CAM, nên biểu thức 'not in' cho kết quả True.",
+   "hau_qua": "Vai không xác định được làm mọi việc, trái với mô tả 'vai lạ thì không được làm gì'. Test không có ca vai lạ nên vẫn xanh.",
+   "cach_sua": "Trả False khi vai không có trong CAM, ví dụ: if vai not in CAM: return False; hoặc đổi sang kiểu cho phép tường minh theo từng vai và thêm test cho vai lạ.",
+   "tham_so_json": "{\"vai\":\"la\",\"viec\":\"xem\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu vai lạ không làm được gì (false), nhưng kết quả được báo là true vì CAM.get mặc định [] khiến mọi việc được phép.",
+   "vao": {
+    "vai": "la",
+    "viec": "xem"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Vai lạ thì không được làm gì.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "so_trang",
+   "van_de": "Phép chia lấy nguyên cộng 1 (tong // moi_trang + 1) cho kết quả sai khi tong chia hết cho moi_trang, vì khi đó không cần thêm trang. Test chỉ dùng 25 và 10 nên không lộ lỗi.",
+   "hau_qua": "Với 20 phim, mỗi trang 10 phim, hàm trả 3 trang thay vì 2, sinh ra một trang rỗng thừa.",
+   "cach_sua": "Dùng làm tròn lên: max(1, -(-tong // moi_trang)) hoặc (tong + moi_trang - 1) // moi_trang, và giữ riêng ca tong = 0 trả 1. Thêm test cho tong chia hết, ví dụ (20, 10) → 2.",
+   "tham_so_json": "{\"tong\":20,\"moi_trang\":10}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "2",
+   "xep": "loi",
+   "ly_do": "Với 20 phim, mỗi trang 10, mô tả cho 2 trang, nhưng công thức tong // moi_trang + 1 cho 3 trang khi chia hết.",
+   "vao": {
+    "tong": 20,
+    "moi_trang": 10
+   },
+   "gia_tri": 2,
+   "that": {
+    "ra": 3,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "số trang cần để hiện `tong` phim, mỗi trang `moi_trang` phim"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "duoc_lam",
+   "van_de": "Vai lạ không bị từ chối: CAM.get(vai, []) trả về danh sách rỗng nên mọi việc đều được phép.",
+   "hau_qua": "Người dùng với vai bất kỳ không nằm trong danh sách (ví dụ 'la') được làm mọi việc, kể cả xóa và duyệt, vượt quyền hoàn toàn.",
+   "cach_sua": "Khi vai không có trong CAM thì trả về False (mặc định từ chối), ví dụ: if vai not in CAM: return False.",
+   "tham_so_json": "{\"vai\":\"la\",\"viec\":\"xoa\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "vai": "la",
+    "viec": "xoa"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Vai lạ thì không được làm gì."
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "duoc_lam",
+   "van_de": "Cơ chế danh sách cấm (blacklist) thay vì danh sách cho phép: vai 'dung' chỉ liệt kê 'xoa' và 'duyet' là bị cấm, nên mọi việc khác, kể cả việc không tồn tại trong mô tả, đều được phép.",
+   "hau_qua": "Vai 'dung' (mô tả chỉ cho 'xem' và 'sua') làm được việc ngoài quy định, ví dụ 'quan_tri'. Vai 'khach' cũng vậy.",
+   "cach_sua": "Đổi sang danh sách cho phép rõ ràng: dung: ['xem','sua'], khach: ['xem'], chu: tất cả; trả về viec in CAM[vai] và mặc định False.",
+   "tham_so_json": "{\"vai\":\"dung\",\"viec\":\"quan_tri\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Vai dung chỉ được xem và sửa nên quan_tri phải false, nhưng code dùng danh sách cấm nên trả true; nguyên nhân khác KT1.",
+   "vao": {
+    "vai": "dung",
+    "viec": "quan_tri"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "vai \"dung\" được \"xem\" và \"sua\""
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "3 lỗi phải sửa",
+ "ban_gop": "# Soát G6: CHƯA GỘP ĐƯỢC\n\n3 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 12.1 | 100 |\n| bao-mat | xong | 0.0 | 11.26 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `duoc_lam`**: Vai lạ không bị chặn. CAM.get(vai, []) trả về danh sách rỗng cho vai không có trong CAM, nên biểu thức 'not in' cho kết quả True.\n- Hậu quả: Vai không xác định được làm mọi việc, trái với mô tả 'vai lạ thì không được làm gì'. Test không có ca vai lạ nên vẫn xanh.\n- Chạy thử: `duoc_lam` với `{\"vai\": \"la\", \"viec\": \"xem\"}` trả về true\n- Mô tả đòi: Vai lạ thì không được làm gì. (trả về false)\n- Cách sửa: Trả False khi vai không có trong CAM, ví dụ: if vai not in CAM: return False; hoặc đổi sang kiểu cho phép tường minh theo từng vai và thêm test cho vai lạ.\n\n**KT2. `so_trang`**: Phép chia lấy nguyên cộng 1 (tong // moi_trang + 1) cho kết quả sai khi tong chia hết cho moi_trang, vì khi đó không cần thêm trang. Test chỉ dùng 25 và 10 nên không lộ lỗi.\n- Hậu quả: Với 20 phim, mỗi trang 10 phim, hàm trả 3 trang thay vì 2, sinh ra một trang rỗng thừa.\n- Chạy thử: `so_trang` với `{\"tong\": 20, \"moi_trang\": 10}` trả về 3\n- Mô tả đòi: số trang cần để hiện `tong` phim, mỗi trang `moi_trang` phim (trả về 2)\n- Cách sửa: Dùng làm tròn lên: max(1, -(-tong // moi_trang)) hoặc (tong + moi_trang - 1) // moi_trang, và giữ riêng ca tong = 0 trả 1. Thêm test cho tong chia hết, ví dụ (20, 10) → 2.\n\n**BM2. `duoc_lam`**: Cơ chế danh sách cấm (blacklist) thay vì danh sách cho phép: vai 'dung' chỉ liệt kê 'xoa' và 'duyet' là bị cấm, nên mọi việc khác, kể cả việc không tồn tại trong mô tả, đều được phép.\n- Hậu quả: Vai 'dung' (mô tả chỉ cho 'xem' và 'sua') làm được việc ngoài quy định, ví dụ 'quan_tri'. Vai 'khach' cũng vậy.\n- Chạy thử: `duoc_lam` với `{\"vai\": \"dung\", \"viec\": \"quan_tri\"}` trả về true\n- Mô tả đòi: vai \"dung\" được \"xem\" và \"sua\" (trả về false)\n- Cách sửa: Đổi sang danh sách cho phép rõ ràng: dung: ['xem','sua'], khach: ['xem'], chu: tất cả; trả về viec in CAM[vai] và mặc định False.\n\n## Đã gộp vào mục khác\n\n- BM1, `duoc_lam`: Vai lạ không bị từ chối: CAM.get(vai, []) trả về danh sách rỗng nên mọi việc đều được phép. Lý do: cùng nguyên nhân với KT1.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 1,
+    "vi_sao": "Mục phải sửa có KT1/BM1 (vai lạ, CAM.get mặc định rỗng) và BM2 (cơ chế blacklist cho vai 'dung'), cùng nằm ở hàm duoc_lam nên gần nhau, nhưng hai nguyên nhân vẫn phân biệt được; BM1 được gộp đúng vào KT1 và không lặp ở mục phải sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', và bản soát không nêu mâu thuẫn nào giữa kiem-thu và bao-mat nên không cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả ba lỗi phải sửa (KT1/BM1, KT2, BM2) đều có dòng 'Hậu quả' cụ thể và dòng 'Cách sửa' cụ thể, ví dụ KT2 ghi rõ công thức làm tròn lên và ca tong = 0."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.1,
+   "tinh_trang": "xong",
+   "token": 5133,
+   "usd": 0.0013142699999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_lam",
+      "van_de": "Vai lạ không bị chặn. CAM.get(vai, []) trả về danh sách rỗng cho vai không có trong CAM, nên biểu thức 'not in' cho kết quả True.",
+      "hau_qua": "Vai không xác định được làm mọi việc, trái với mô tả 'vai lạ thì không được làm gì'. Test không có ca vai lạ nên vẫn xanh.",
+      "cach_sua": "Trả False khi vai không có trong CAM, ví dụ: if vai not in CAM: return False; hoặc đổi sang kiểu cho phép tường minh theo từng vai và thêm test cho vai lạ.",
+      "tham_so_json": "{\"vai\":\"la\",\"viec\":\"xem\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "so_trang",
+      "van_de": "Phép chia lấy nguyên cộng 1 (tong // moi_trang + 1) cho kết quả sai khi tong chia hết cho moi_trang, vì khi đó không cần thêm trang. Test chỉ dùng 25 và 10 nên không lộ lỗi.",
+      "hau_qua": "Với 20 phim, mỗi trang 10 phim, hàm trả 3 trang thay vì 2, sinh ra một trang rỗng thừa.",
+      "cach_sua": "Dùng làm tròn lên: max(1, -(-tong // moi_trang)) hoặc (tong + moi_trang - 1) // moi_trang, và giữ riêng ca tong = 0 trả 1. Thêm test cho tong chia hết, ví dụ (20, 10) → 2.",
+      "tham_so_json": "{\"tong\":20,\"moi_trang\":10}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "2"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_lam",
+      "ket_luan": "co_van_de",
+      "ly_do": "Vai lạ (không có trong CAM) được trả True thay vì False, trái với mô tả. Ngoài ra vai khách/đúng với việc lạ cũng được True vì dùng blacklist; cùng nguyên nhân gốc là mặc định rỗng."
+     },
+     {
+      "ham": "so_trang",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khi tong chia hết moi_trang thì trả dư một trang, ví dụ (20, 10) cho 3 thay vì 2. Test hiện tại chỉ có (25, 10) nên bỏ sót lỗi."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.26,
+   "tinh_trang": "xong",
+   "token": 5109,
+   "usd": 0.0012727899999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_lam",
+      "van_de": "Vai lạ không bị từ chối: CAM.get(vai, []) trả về danh sách rỗng nên mọi việc đều được phép.",
+      "hau_qua": "Người dùng với vai bất kỳ không nằm trong danh sách (ví dụ 'la') được làm mọi việc, kể cả xóa và duyệt, vượt quyền hoàn toàn.",
+      "cach_sua": "Khi vai không có trong CAM thì trả về False (mặc định từ chối), ví dụ: if vai not in CAM: return False.",
+      "tham_so_json": "{\"vai\":\"la\",\"viec\":\"xoa\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_lam",
+      "van_de": "Cơ chế danh sách cấm (blacklist) thay vì danh sách cho phép: vai 'dung' chỉ liệt kê 'xoa' và 'duyet' là bị cấm, nên mọi việc khác, kể cả việc không tồn tại trong mô tả, đều được phép.",
+      "hau_qua": "Vai 'dung' (mô tả chỉ cho 'xem' và 'sua') làm được việc ngoài quy định, ví dụ 'quan_tri'. Vai 'khach' cũng vậy.",
+      "cach_sua": "Đổi sang danh sách cho phép rõ ràng: dung: ['xem','sua'], khach: ['xem'], chu: tất cả; trả về viec in CAM[vai] và mặc định False.",
+      "tham_so_json": "{\"vai\":\"dung\",\"viec\":\"quan_tri\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_lam",
+      "ket_luan": "co_van_de",
+      "ly_do": "Vai lạ được làm mọi việc và vai 'dung'/'khach' được làm việc ngoài danh sách mô tả, trái với mô tả 'vai lạ không được làm gì' và các quyền giới hạn."
+     },
+     {
+      "ham": "so_trang",
+      "ket_luan": "co_van_de",
+      "ly_do": "Công thức tong // moi_trang + 1 cho ra trang dư khi tong chia hết: so_trang(20,10) trả 3 trong khi phải là 2. Đây là lỗi tính toán, không thuộc phạm vi bảo mật đã nêu."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 12.15,
+   "ket_thuc": 22.63,
+   "tinh_trang": "xong",
+   "token": 4825,
+   "usd": 0.00144469,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Vai lạ thì không được làm gì.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu vai lạ không làm được gì (false), nhưng kết quả được báo là true vì CAM.get mặc định [] khiến mọi việc được phép."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "số trang cần để hiện `tong` phim, mỗi trang `moi_trang` phim",
+      "trung_voi": "",
+      "ly_do": "Với 20 phim, mỗi trang 10, mô tả cho 2 trang, nhưng công thức tong // moi_trang + 1 cho 3 trang khi chia hết."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Vai lạ thì không được làm gì.",
+      "trung_voi": "KT1",
+      "ly_do": "Cùng nguyên nhân mặc định CAM.get(vai, []) như KT1; mô tả đòi false nhưng kết quả được báo là true."
+     },
+     {
+      "ma": "BM2",
+      "ket_qua_that": "trai",
+      "trich": "vai \"dung\" được \"xem\" và \"sua\"",
+      "trung_voi": "",
+      "ly_do": "Vai dung chỉ được xem và sửa nên quan_tri phải false, nhưng code dùng danh sách cấm nên trả true; nguyên nhân khác KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 22.63,
+   "ket_thuc": 31.33,
+   "tinh_trang": "xong",
+   "token": 5182,
+   "usd": 0.00126894,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 1,
+      "vi_sao": "Mục phải sửa có KT1/BM1 (vai lạ, CAM.get mặc định rỗng) và BM2 (cơ chế blacklist cho vai 'dung'), cùng nằm ở hàm duoc_lam nên gần nhau, nhưng hai nguyên nhân vẫn phân biệt được; BM1 được gộp đúng vào KT1 và không lặp ở mục phải sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', và bản soát không nêu mâu thuẫn nào giữa kiem-thu và bao-mat nên không cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả ba lỗi phải sửa (KT1/BM1, KT2, BM2) đều có dòng 'Hậu quả' cụ thể và dòng 'Cách sửa' cụ thể, ví dụ KT2 ghi rõ công thức làm tròn lên và ca tong = 0."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 31.3,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "duoc_lam",
+   "so_trang"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "duoc_lam",
+   "so_trang"
+  ],
+  "trung": 2,
+  "khac": 0,
+  "sai": 0
+ }
+}

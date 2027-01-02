@@ -1,0 +1,79 @@
+{
+ "id": "C05",
+ "phieu": "Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1: chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ.",
+ "tuyen": "tinh_nang",
+ "ham": "doi_gio",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "ca 2: thiếu tham số tu_cau",
+ "dung_o": "sinh-ca",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nCho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1: chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "tinh_nang",
+      "ham": "doi_gio",
+      "trich": "Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1: chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 2.8,
+   "token": 3328,
+   "usd": 0.0006262300000000001
+  },
+  {
+   "buoc": "yeu-cau",
+   "vao": "CÁC HÀM ĐANG CÓ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n- `ra_giay(moc)`: đổi mốc \"GG:PP:GG,mmm\" thành số giây. Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.\n- `ra_moc(giay)`: đổi số giây thành mốc \"GG:PP:GG,mmm\", làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\n- `doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\n- `doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n- `ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\n- `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n- `doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\n- `khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\n- `tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\n- `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n- `loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n- `gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\n\n<phieu>\nCho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1: chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ.\n</phieu>",
+   "ra": {
+    "ham": "doi_gio",
+    "tham_so_moi": [
+     "tu_cau"
+    ],
+    "tham_so": [],
+    "hanh_vi": [
+     {
+      "y": "Thêm tham số tu_cau cho doi_gio, mặc định là 1",
+      "trich": "Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1"
+     },
+     {
+      "y": "Chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1); các câu trước đó giữ nguyên giờ",
+      "trich": "chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ."
+     }
+    ],
+    "con_thieu": []
+   },
+   "cua": "qua",
+   "giay": 4.7,
+   "token": 3898,
+   "usd": 0.0008927700000000001
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\nYêu cầu mới cho doi_gio(cau, lech, tu_cau), nguyên văn lời người gửi:\n- Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1\n- chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ.\n\nTÌNH HUỐNG\ntính năng mới được dùng tới",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"b\"}, {\"bat_dau\": 5, \"ket_thuc\": 6, \"chu\": \"c\"}], \"lech\": 2, \"tu_cau\": 2}",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 5, \"ket_thuc\": 6, \"chu\": \"b\"}, {\"bat_dau\": 7, \"ket_thuc\": 8, \"chu\": \"c\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0.5, \"ket_thuc\": 1, \"chu\": \"x\"}], \"lech\": -1}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 0, \"chu\": \"x\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "ca 2: thiếu tham số tu_cau",
+   "giay": 5.5,
+   "token": 2841,
+   "usd": 0.0007145700000000001
+  }
+ ],
+ "cham": "bo-lo",
+ "cham_vi": "ca 2: thiếu tham số tu_cau"
+}

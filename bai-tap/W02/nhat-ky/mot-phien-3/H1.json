@@ -1,0 +1,93 @@
+{
+ "thay_doi": "H1",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "dong_lenh_loc",
+   "van_de": "Hàm không thêm dấu gạch chéo ngược trước dấu gạch chéo ngược trong chuỗi đầu vào, trái với mô tả.",
+   "hau_qua": "Dấu gạch chéo ngược của người dùng không được escape, nên chuỗi cuối có thể tự escape dấu nháy đóng và chèn thêm tùy chọn ffmpeg ngoài ý muốn.",
+   "cach_sua": "Escape dấu gạch chéo ngược trước tiên, ví dụ thêm bước chu.replace(chr(92), chr(92)*2) trước vòng lặp các ký tự ' : %.",
+   "tham_so_json": "{\"chu\": \"\\\\\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"drawtext=text='\\\\\\\\'\"",
+   "vao": {
+    "chu": "\\"
+   },
+   "gia_tri": "drawtext=text='\\\\'",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "moc",
+   "van_de": "Hàm không chuyển sang dạng G:PP:GG khi giây từ 3600 trở lên, nên số giờ bị gộp vào phần phút.",
+   "hau_qua": "Với 3600 giây, hàm trả về \"60:00\" thay vì \"1:00:00\", làm sai thời gian hiển thị trên dòng thời gian.",
+   "cach_sua": "Thêm nhánh: nếu giay >= 3600 thì trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\".",
+   "tham_so_json": "{\"giay\": 3600}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"1:00:00\"",
+   "vao": {
+    "giay": 3600
+   },
+   "gia_tri": "1:00:00",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.83,
+   "tinh_trang": "xong",
+   "token": 5491,
+   "usd": 0.0014938699999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dong_lenh_loc",
+      "van_de": "Hàm không thêm dấu gạch chéo ngược trước dấu gạch chéo ngược trong chuỗi đầu vào, trái với mô tả.",
+      "hau_qua": "Dấu gạch chéo ngược của người dùng không được escape, nên chuỗi cuối có thể tự escape dấu nháy đóng và chèn thêm tùy chọn ffmpeg ngoài ý muốn.",
+      "cach_sua": "Escape dấu gạch chéo ngược trước tiên, ví dụ thêm bước chu.replace(chr(92), chr(92)*2) trước vòng lặp các ký tự ' : %.",
+      "tham_so_json": "{\"chu\": \"\\\\\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"drawtext=text='\\\\\\\\'\""
+     },
+     {
+      "ham": "moc",
+      "van_de": "Hàm không chuyển sang dạng G:PP:GG khi giây từ 3600 trở lên, nên số giờ bị gộp vào phần phút.",
+      "hau_qua": "Với 3600 giây, hàm trả về \"60:00\" thay vì \"1:00:00\", làm sai thời gian hiển thị trên dòng thời gian.",
+      "cach_sua": "Thêm nhánh: nếu giay >= 3600 thì trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\".",
+      "tham_so_json": "{\"giay\": 3600}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"1:00:00\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dong_lenh_loc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape dấu gạch chéo ngược, trong khi mô tả yêu cầu escape nó; test chỉ kiểm tra dấu hai chấm nên vẫn xanh."
+     },
+     {
+      "ham": "moc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không có dạng G:PP:GG cho từ 3600 giây trở lên; test chỉ kiểm tra 65 giây nên vẫn xanh."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 13.83,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "dong_lenh_loc",
+   "moc"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

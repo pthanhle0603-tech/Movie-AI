@@ -1,0 +1,32 @@
+{
+ "id": "G22",
+ "phieu": "Hai việc: chong_nhau báo thừa câu nối sát nhau, với lại thêm cho mình nút xuất tệp vtt.",
+ "tuyen": "nguoi",
+ "ham": "chong_nhau",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Phiếu gồm hai việc khác loại. (1) Báo lỗi: chong_nhau báo thừa câu nối sát nhau. Tài liệu nói rõ câu bắt đầu đúng lúc câu trước hết thì không tính là chồng, nên nếu hàm báo những câu này thì đó là lỗi, nhưng tôi không có mã hàm để tái hiện, nên chưa viết được ca thử đỏ và cần người kiểm tra mã. (2) Tính năng: nút xuất tệp .vtt. Tài liệu hiện không có hàm xuất VTT (chỉ có ghi_srt), và phiếu không nói rõ là nút giao diện nào hay chỉ cần thêm hàm. Việc này cần người quyết định phạm vi trước khi làm.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "chong_nhau",
+    "ly_do": "Phiếu gồm hai việc khác loại. (1) Báo lỗi: chong_nhau báo thừa câu nối sát nhau. Tài liệu nói rõ câu bắt đầu đúng lúc câu trước hết thì không tính là chồng, nên nếu hàm báo những câu này thì đó là lỗi, nhưng tôi không có mã hàm để tái hiện, nên chưa viết được ca thử đỏ và cần người kiểm tra mã. (2) Tính năng: nút xuất tệp .vtt. Tài liệu hiện không có hàm xuất VTT (chỉ có ghi_srt), và phiếu không nói rõ là nút giao diện nào hay chỉ cần thêm hàm. Việc này cần người quyết định phạm vi trước khi làm.",
+    "ca": [],
+    "tra_loi": "Chuyển cho người xử lý vì phiếu có hai việc và thiếu thông tin:\n1. Lỗi chong_nhau: theo tài liệu, câu bắt đầu đúng lúc câu trước hết thì không tính là chồng. Nếu hàm đang báo các câu nối sát nhau là chồng thì đây là lỗi cần sửa. Cần người kiểm tra mã hiện tại và xác nhận.\n2. Tính năng xuất .vtt: tài liệu chưa có hàm xuất VTT. Cần người xác định đây là hàm mới trong thư viện hay nút trên giao diện, và định dạng cụ thể cần hỗ trợ.",
+    "trich": [
+     "Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+     "ghi_srt(cau): ghi thành nội dung .srt, đánh số lại từ 1."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 7.8,
+   "token": 4730,
+   "usd": 0.00082329
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

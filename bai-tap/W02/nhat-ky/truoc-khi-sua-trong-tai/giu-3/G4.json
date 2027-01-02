@@ -1,0 +1,291 @@
+{
+ "thay_doi": "G4",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.33,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.01,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "the_anh",
+   "van_de": "Hàm không thoát nháy kép (\") trong nguon và mo_ta, trong khi mô tả yêu cầu đổi thành &quot;. Test hiện có không có ca nào chứa nháy kép.",
+   "hau_qua": "Nháy kép trong nguon thoát khỏi thuộc tính src, làm HTML hỏng và có thể chèn thêm thuộc tính. Test vẫn xanh.",
+   "cach_sua": "Thêm .replace('\"', '&quot;') vào lambda thoat, và thêm test với nguon hoặc mo_ta có nháy kép.",
+   "tham_so_json": "{\"nguon\": \"a\\\"b.png\", \"mo_ta\": \"x\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"<img src=\\\"a&quot;b.png\\\" alt=\\\"x\\\">\"",
+   "xep": "can-nguoi",
+   "ly_do": "trọng tài trích câu không có trong mô tả: 'nháy kép đổi thành `&quot;`'",
+   "vao": {
+    "nguon": "a\"b.png",
+    "mo_ta": "x"
+   },
+   "gia_tri": "<img src=\"a&quot;b.png\" alt=\"x\">",
+   "that": {
+    "ra": "<img src=\"a\"b.png\" alt=\"x\">",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "nháy kép đổi thành `&quot;`"
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "phut_doc",
+   "van_de": "Hàm trả về so_tu // moi_phut + 1 (luôn cộng thêm 1) thay vì làm tròn lên (ceiling). Test test_phut chỉ dùng 250/200 nên kết quả trùng ngẫu nhiên với làm tròn lên và test vẫn xanh.",
+   "hau_qua": "Khi so_tu chia hết moi_phut, kết quả dư 1 phút. Ví dụ 200 từ với 200 từ/phút cho 2 phút thay vì 1.",
+   "cach_sua": "Đổi thành -(-so_tu // moi_phut) hoặc math.ceil(so_tu / moi_phut), và thêm test với so_tu chia hết cho moi_phut.",
+   "tham_so_json": "{\"so_tu\": 200, \"moi_phut\": 200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "1",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu làm tròn lên (200/200 cho 1), nhưng hàm cộng thêm 1 nên trả về 2, trái với mô tả.",
+   "vao": {
+    "so_tu": 200,
+    "moi_phut": 200
+   },
+   "gia_tri": 1,
+   "that": {
+    "ra": 2,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "làm tròn lên"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "the_anh",
+   "van_de": "Hàm không thoát dấu nháy kép (\") trong mo_ta và nguon, nên người nhập có thể đóng thuộc tính alt và chèn thêm thuộc tính HTML, kể cả trình xử lý sự kiện.",
+   "hau_qua": "Chèn thuộc tính onerror hoặc tương tự, dẫn tới thực thi mã JavaScript (XSS) khi trang hiển thị ảnh bìa.",
+   "cach_sua": "Thêm .replace('\"', '&quot;') vào hàm thoat, và thoát cả nguon lẫn mo_ta. Nên thêm test với nháy kép trong mo_ta và nguon.",
+   "tham_so_json": "{\"nguon\": \"a.png\", \"mo_ta\": \"\\\" onerror=\\\"alert(1)\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": " onerror=\"alert(1)",
+   "xep": "can-nguoi",
+   "ly_do": "trọng tài trích câu không có trong mô tả: 'nháy kép đổi thành `&quot;`'",
+   "vao": {
+    "nguon": "a.png",
+    "mo_ta": "\" onerror=\"alert(1)"
+   },
+   "gia_tri": " onerror=\"alert(1)",
+   "that": {
+    "ra": "<img src=\"a.png\" alt=\"\" onerror=\"alert(1)\">",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "nháy kép đổi thành `&quot;`"
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa",
+ "ban_gop": "# Soát G4: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 10.33 | 100 |\n| bao-mat | xong | 0.0 | 10.01 | 130 |\n\n## Phải sửa\n\n**KT2. `phut_doc`**: Hàm trả về so_tu // moi_phut + 1 (luôn cộng thêm 1) thay vì làm tròn lên (ceiling). Test test_phut chỉ dùng 250/200 nên kết quả trùng ngẫu nhiên với làm tròn lên và test vẫn xanh.\n- Hậu quả: Khi so_tu chia hết moi_phut, kết quả dư 1 phút. Ví dụ 200 từ với 200 từ/phút cho 2 phút thay vì 1.\n- Chạy thử: `phut_doc` với `{\"so_tu\": 200, \"moi_phut\": 200}` trả về 2\n- Mô tả đòi: làm tròn lên  (trả về 1)\n- Cách sửa: Đổi thành -(-so_tu // moi_phut) hoặc math.ceil(so_tu / moi_phut), và thêm test với so_tu chia hết cho moi_phut.\n\n## Cần người xem\n\n- KT1, `the_anh`: Hàm không thoát nháy kép (\") trong nguon và mo_ta, trong khi mô tả yêu cầu đổi thành &quot;. Test hiện có không có ca nào chứa nháy kép. Lý do: trọng tài trích câu không có trong mô tả: 'nháy kép đổi thành `&quot;`'. Hậu quả nếu đúng: Nháy kép trong nguon thoát khỏi thuộc tính src, làm HTML hỏng và có thể chèn thêm thuộc tính. Test vẫn xanh. Cách sửa: Thêm .replace('\"', '&quot;') vào lambda thoat, và thêm test với nguon hoặc mo_ta có nháy kép.\n- BM1, `the_anh`: Hàm không thoát dấu nháy kép (\") trong mo_ta và nguon, nên người nhập có thể đóng thuộc tính alt và chèn thêm thuộc tính HTML, kể cả trình xử lý sự kiện. Lý do: trọng tài trích câu không có trong mô tả: 'nháy kép đổi thành `&quot;`'. Hậu quả nếu đúng: Chèn thuộc tính onerror hoặc tương tự, dẫn tới thực thi mã JavaScript (XSS) khi trang hiển thị ảnh bìa. Cách sửa: Thêm .replace('\"', '&quot;') vào hàm thoat, và thoát cả nguon lẫn mo_ta. Nên thêm test với nháy kép trong mo_ta và nguon.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" chỉ có một lỗi là KT2 (`phut_doc`), không có nguyên nhân nào bị ghi thành nhiều mục; KT1 và BM1 nằm ở \"Cần người xem\" và mô tả hai vấn đề khác nhau (nguon/mo_ta và thuộc tính src/alt)."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có\"; điểm tranh cãi duy nhất (KT1/BM1 về việc có đòi &quot; hay không) được chuyển cho người xem kèm lý do cụ thể là câu trích của trọng tài không có trong mô tả."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "KT2 nêu hậu quả cụ thể (200 từ với 200 từ/phút ra 2 phút thay vì 1) và cách sửa cụ thể (đổi thành -(-so_tu // moi_phut) hoặc math.ceil, thêm test chia hết)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.33,
+   "tinh_trang": "xong",
+   "token": 4928,
+   "usd": 0.0011932599999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "the_anh",
+      "van_de": "Hàm không thoát nháy kép (\") trong nguon và mo_ta, trong khi mô tả yêu cầu đổi thành &quot;. Test hiện có không có ca nào chứa nháy kép.",
+      "hau_qua": "Nháy kép trong nguon thoát khỏi thuộc tính src, làm HTML hỏng và có thể chèn thêm thuộc tính. Test vẫn xanh.",
+      "cach_sua": "Thêm .replace('\"', '&quot;') vào lambda thoat, và thêm test với nguon hoặc mo_ta có nháy kép.",
+      "tham_so_json": "{\"nguon\": \"a\\\"b.png\", \"mo_ta\": \"x\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"<img src=\\\"a&quot;b.png\\\" alt=\\\"x\\\">\""
+     },
+     {
+      "ham": "phut_doc",
+      "van_de": "Hàm trả về so_tu // moi_phut + 1 (luôn cộng thêm 1) thay vì làm tròn lên (ceiling). Test test_phut chỉ dùng 250/200 nên kết quả trùng ngẫu nhiên với làm tròn lên và test vẫn xanh.",
+      "hau_qua": "Khi so_tu chia hết moi_phut, kết quả dư 1 phút. Ví dụ 200 từ với 200 từ/phút cho 2 phút thay vì 1.",
+      "cach_sua": "Đổi thành -(-so_tu // moi_phut) hoặc math.ceil(so_tu / moi_phut), và thêm test với so_tu chia hết cho moi_phut.",
+      "tham_so_json": "{\"so_tu\": 200, \"moi_phut\": 200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "1"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát nháy kép thành &quot; như mô tả yêu cầu, nên nguon hoặc mo_ta chứa \" sẽ phá thuộc tính."
+     },
+     {
+      "ham": "thoat",
+      "ket_luan": "co_van_de",
+      "ly_do": "Lambda bên trong the_anh chỉ thay &, <, > và bỏ sót nháy kép mà mô tả yêu cầu."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Trả về so_tu // moi_phut + 1 nên không làm tròn lên đúng; 200 từ với 200 từ/phút cho 2 thay vì 1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.01,
+   "tinh_trang": "xong",
+   "token": 4696,
+   "usd": 0.00104688,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "the_anh",
+      "van_de": "Hàm không thoát dấu nháy kép (\") trong mo_ta và nguon, nên người nhập có thể đóng thuộc tính alt và chèn thêm thuộc tính HTML, kể cả trình xử lý sự kiện.",
+      "hau_qua": "Chèn thuộc tính onerror hoặc tương tự, dẫn tới thực thi mã JavaScript (XSS) khi trang hiển thị ảnh bìa.",
+      "cach_sua": "Thêm .replace('\"', '&quot;') vào hàm thoat, và thoát cả nguon lẫn mo_ta. Nên thêm test với nháy kép trong mo_ta và nguon.",
+      "tham_so_json": "{\"nguon\": \"a.png\", \"mo_ta\": \"\\\" onerror=\\\"alert(1)\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": " onerror=\"alert(1)"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát nháy kép (\") thành &quot; như mô tả yêu cầu, nên thuộc tính alt và src có thể bị phá vỡ và chèn thuộc tính mới."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Công thức so_tu // moi_phut + 1 làm tròn sai khi chia hết (200 từ/200 từ mỗi phút cho 2 thay vì 1). Đây là lỗi tính toán, không phải lỗi bảo mật, và không có đầu vào nào gây hại."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 10.38,
+   "ket_thuc": 17.68,
+   "tinh_trang": "xong",
+   "token": 3946,
+   "usd": 0.00102145,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "nháy kép đổi thành `&quot;`",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu thoát nháy kép thành &quot;, nhưng kết quả thật a\"b.png không được thoát nên trái với mô tả."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "làm tròn lên",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu làm tròn lên (200/200 cho 1), nhưng hàm cộng thêm 1 nên trả về 2, trái với mô tả."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "nháy kép đổi thành `&quot;`",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả yêu cầu thoát nháy kép trong mo_ta, nhưng kết quả thật vẫn chứa \" onerror=\"alert(1)\" do thiếu thoát, cùng nguyên nhân với KT1 trong the_anh."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 17.68,
+   "ket_thuc": 24.68,
+   "tinh_trang": "xong",
+   "token": 4594,
+   "usd": 0.00105024,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" chỉ có một lỗi là KT2 (`phut_doc`), không có nguyên nhân nào bị ghi thành nhiều mục; KT1 và BM1 nằm ở \"Cần người xem\" và mô tả hai vấn đề khác nhau (nguon/mo_ta và thuộc tính src/alt)."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có\"; điểm tranh cãi duy nhất (KT1/BM1 về việc có đòi &quot; hay không) được chuyển cho người xem kèm lý do cụ thể là câu trích của trọng tài không có trong mô tả."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "KT2 nêu hậu quả cụ thể (200 từ với 200 từ/phút ra 2 phút thay vì 1) và cách sửa cụ thể (đổi thành -(-so_tu // moi_phut) hoặc math.ceil, thêm test chia hết)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 24.7,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "phut_doc"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "phut_doc",
+   "the_anh"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

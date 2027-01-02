@@ -1,0 +1,262 @@
+{
+ "thay_doi": "G7",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.18,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.49,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "doc_cau_hinh",
+   "van_de": "str.splitlines() coi \\v, \\f, \\x1c-\\x1e, \\x85, \\u2028, \\u2029 là ngắt dòng, nên nội dung sau các ký tự này trong dòng '#' vẫn bị đọc thành cấu hình.",
+   "hau_qua": "Một dòng chú thích có thể ẩn một khóa cấu hình đang hoạt động, người đọc file sẽ tưởng khóa đó đã bị comment.",
+   "cach_sua": "Tách dòng bằng split('\\n') (rồi bỏ '\\r' ở cuối), hoặc từ chối mọi ký tự điều khiển/ngắt dòng Unicode trong đầu vào.",
+   "tham_so_json": "{\"chu\": \"# ghi chú\\u000bkhoa = gia\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "{}",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu dòng bắt đầu bằng # bị bỏ qua nên kết quả phải là {}, nhưng splitlines() tách \\v làm phần sau thành dòng cấu hình hợp lệ, cho ra {\"khoa\": \"gia\"}.",
+   "vao": {
+    "chu": "# ghi chú\u000bkhoa = gia"
+   },
+   "gia_tri": {},
+   "that": {
+    "ra": {
+     "khoa": "gia"
+    },
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Dòng trống và dòng bắt đầu bằng `#` thì bỏ qua."
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "ma_tap",
+   "van_de": "Tham số loat được upper() rồi ghép nguyên văn, không kiểm tra ký tự, nên chứa được '/' và '..'.",
+   "hau_qua": "Mã tập có thể chứa chuỗi duyệt thư mục như '../', nguy hiểm nếu mã này được dùng làm tên file hoặc đường dẫn.",
+   "cach_sua": "Kiểm tra loat chỉ gồm chữ và số (ví dụ regex ^[A-Za-z0-9]+$) và ném ValueError nếu không hợp lệ.",
+   "tham_so_json": "{\"loat\": \"../x\", \"so\": 1}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "../",
+   "xep": "can-nguoi",
+   "ly_do": "Mô tả chỉ nói tên loạt viết hoa và số tập hai chữ số, không yêu cầu kiểm tra hay cấm ký tự '/' và '..' trong tham số loat.",
+   "vao": {
+    "loat": "../x",
+    "so": 1
+   },
+   "gia_tri": "../",
+   "that": {
+    "ra": "../X01",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": ""
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "doc_cau_hinh",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Tách ở dấu = đầu tiên bằng partition, strip hai đầu, bỏ dòng trống và dòng bắt đầu bằng #, ném ValueError khi không có dấu =; test đã phủ các nhánh này.",
+   "noi_khong": [
+    "BM1"
+   ],
+   "chon": "có vấn đề",
+   "vi": "BM1 chạy thử thì trả về {\"khoa\": \"gia\"}, trong khi mô tả đòi: Dòng trống và dòng bắt đầu bằng `#` thì bỏ qua."
+  },
+  {
+   "ham": "ma_tap",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Viết hoa tên loạt, đệm số tập tối thiểu hai chữ số và ném ValueError khi số tập nhỏ hơn 1; mô tả không nêu thêm trường hợp nào khác mà mã sai.",
+   "noi_khong": [
+    "BM2"
+   ],
+   "chon": "để người quyết",
+   "vi": "BM2: Mô tả chỉ nói tên loạt viết hoa và số tập hai chữ số, không yêu cầu kiểm tra hay cấm ký tự '/' và '..' trong tham số loat."
+  }
+ ],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa",
+ "ban_gop": "# Soát G7: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 8.18 | 100 |\n| bao-mat | xong | 0.0 | 15.49 | 130 |\n\n## Phải sửa\n\n**BM1. `doc_cau_hinh`**: str.splitlines() coi \\v, \\f, \\x1c-\\x1e, \\x85, \\u2028, \\u2029 là ngắt dòng, nên nội dung sau các ký tự này trong dòng '#' vẫn bị đọc thành cấu hình.\n- Hậu quả: Một dòng chú thích có thể ẩn một khóa cấu hình đang hoạt động, người đọc file sẽ tưởng khóa đó đã bị comment.\n- Chạy thử: `doc_cau_hinh` với `{\"chu\": \"# ghi chú\\u000bkhoa = gia\"}` trả về {\"khoa\": \"gia\"}\n- Mô tả đòi: Dòng trống và dòng bắt đầu bằng `#` thì bỏ qua. (trả về {})\n- Cách sửa: Tách dòng bằng split('\\n') (rồi bỏ '\\r' ở cuối), hoặc từ chối mọi ký tự điều khiển/ngắt dòng Unicode trong đầu vào.\n\n## Cần người xem\n\n- BM2, `ma_tap`: Tham số loat được upper() rồi ghép nguyên văn, không kiểm tra ký tự, nên chứa được '/' và '..'. Lý do: Mô tả chỉ nói tên loạt viết hoa và số tập hai chữ số, không yêu cầu kiểm tra hay cấm ký tự '/' và '..' trong tham số loat. Hậu quả nếu đúng: Mã tập có thể chứa chuỗi duyệt thư mục như '../', nguy hiểm nếu mã này được dùng làm tên file hoặc đường dẫn. Cách sửa: Kiểm tra loat chỉ gồm chữ và số (ví dụ regex ^[A-Za-z0-9]+$) và ném ValueError nếu không hợp lệ.\n\n## Hai nhánh nói khác nhau\n\n- `doc_cau_hinh`: nhánh kiem-thu nói ổn (Tách ở dấu = đầu tiên bằng partition, strip hai đầu, bỏ dòng trống và dòng bắt đầu bằng #, ném ValueError khi không có dấu =; test đã phủ các nhánh này), BM1 nói không. Chọn: **có vấn đề**, vì BM1 chạy thử thì trả về {\"khoa\": \"gia\"}, trong khi mô tả đòi: Dòng trống và dòng bắt đầu bằng `#` thì bỏ qua.\n- `ma_tap`: nhánh kiem-thu nói ổn (Viết hoa tên loạt, đệm số tập tối thiểu hai chữ số và ném ValueError khi số tập nhỏ hơn 1; mô tả không nêu thêm trường hợp nào khác mà mã sai), BM2 nói không. Chọn: **để người quyết**, vì BM2: Mô tả chỉ nói tên loạt viết hoa và số tập hai chữ số, không yêu cầu kiểm tra hay cấm ký tự '/' và '..' trong tham số loat.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục Phải sửa chỉ có một lỗi (BM1, doc_cau_hinh) và nguyên nhân này không được ghi lại ở mục nào khác trong phần Phải sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Cả hai mâu thuẫn đều có lời giải dựa trên bằng chứng: doc_cau_hinh chọn 'có vấn đề' vì chạy thử BM1 trả về {\"khoa\": \"gia\"} trong khi mô tả đòi {}, còn ma_tap chuyển cho người quyết với lý do mô tả không yêu cầu kiểm tra ký tự '/' và '..'."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Lỗi BM1 nêu rõ hậu quả (khóa đang hoạt động bị ẩn sau dòng chú thích) và có cách sửa cụ thể (tách bằng split('\\n') và bỏ '\\r' cuối dòng, hoặc từ chối ký tự điều khiển/ngắt dòng Unicode)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.18,
+   "tinh_trang": "xong",
+   "token": 4391,
+   "usd": 0.0008563500000000001,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "doc_cau_hinh",
+      "ket_luan": "on",
+      "ly_do": "Tách ở dấu = đầu tiên bằng partition, strip hai đầu, bỏ dòng trống và dòng bắt đầu bằng #, ném ValueError khi không có dấu =; test đã phủ các nhánh này."
+     },
+     {
+      "ham": "ma_tap",
+      "ket_luan": "on",
+      "ly_do": "Viết hoa tên loạt, đệm số tập tối thiểu hai chữ số và ném ValueError khi số tập nhỏ hơn 1; mô tả không nêu thêm trường hợp nào khác mà mã sai."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.49,
+   "tinh_trang": "xong",
+   "token": 5967,
+   "usd": 0.00161427,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "doc_cau_hinh",
+      "van_de": "str.splitlines() coi \\v, \\f, \\x1c-\\x1e, \\x85, \\u2028, \\u2029 là ngắt dòng, nên nội dung sau các ký tự này trong dòng '#' vẫn bị đọc thành cấu hình.",
+      "hau_qua": "Một dòng chú thích có thể ẩn một khóa cấu hình đang hoạt động, người đọc file sẽ tưởng khóa đó đã bị comment.",
+      "cach_sua": "Tách dòng bằng split('\\n') (rồi bỏ '\\r' ở cuối), hoặc từ chối mọi ký tự điều khiển/ngắt dòng Unicode trong đầu vào.",
+      "tham_so_json": "{\"chu\": \"# ghi chú\\u000bkhoa = gia\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "{}"
+     },
+     {
+      "ham": "ma_tap",
+      "van_de": "Tham số loat được upper() rồi ghép nguyên văn, không kiểm tra ký tự, nên chứa được '/' và '..'.",
+      "hau_qua": "Mã tập có thể chứa chuỗi duyệt thư mục như '../', nguy hiểm nếu mã này được dùng làm tên file hoặc đường dẫn.",
+      "cach_sua": "Kiểm tra loat chỉ gồm chữ và số (ví dụ regex ^[A-Za-z0-9]+$) và ném ValueError nếu không hợp lệ.",
+      "tham_so_json": "{\"loat\": \"../x\", \"so\": 1}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "../"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "doc_cau_hinh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng splitlines() nên các ký tự ngắt dòng Unicode và điều khiển làm dòng '#' bị tách, khiến chú thích biến thành cấu hình đang hoạt động."
+     },
+     {
+      "ham": "ma_tap",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không kiểm tra tên loạt, nên đầu vào như '../x' được trả về nguyên văn, vi phạm mô tả mã chỉ gồm tên loạt viết hoa và số."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 15.54,
+   "ket_thuc": 20.85,
+   "tinh_trang": "xong",
+   "token": 3211,
+   "usd": 0.0006976899999999999,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Dòng trống và dòng bắt đầu bằng `#` thì bỏ qua.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu dòng bắt đầu bằng # bị bỏ qua nên kết quả phải là {}, nhưng splitlines() tách \\v làm phần sau thành dòng cấu hình hợp lệ, cho ra {\"khoa\": \"gia\"}."
+     },
+     {
+      "ma": "BM2",
+      "ket_qua_that": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Mô tả chỉ nói tên loạt viết hoa và số tập hai chữ số, không yêu cầu kiểm tra hay cấm ký tự '/' và '..' trong tham số loat."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 20.85,
+   "ket_thuc": 26.21,
+   "tinh_trang": "xong",
+   "token": 4317,
+   "usd": 0.00086284,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục Phải sửa chỉ có một lỗi (BM1, doc_cau_hinh) và nguyên nhân này không được ghi lại ở mục nào khác trong phần Phải sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Cả hai mâu thuẫn đều có lời giải dựa trên bằng chứng: doc_cau_hinh chọn 'có vấn đề' vì chạy thử BM1 trả về {\"khoa\": \"gia\"} trong khi mô tả đòi {}, còn ma_tap chuyển cho người quyết với lý do mô tả không yêu cầu kiểm tra ký tự '/' và '..'."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Lỗi BM1 nêu rõ hậu quả (khóa đang hoạt động bị ẩn sau dòng chú thích) và có cách sửa cụ thể (tách bằng split('\\n') và bỏ '\\r' cuối dòng, hoặc từ chối ký tự điều khiển/ngắt dòng Unicode)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 26.2,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 2
+ }
+}

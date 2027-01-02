@@ -1,0 +1,95 @@
+{
+ "id": "C04",
+ "phieu": "ngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33, trong dòng đó toàn từ ngắn.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm ngat_dong. Căn cứ: `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'a a a a a a a a a a a a a a a a a'}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'a a a a a a a a a a a a a a a a\\na'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra 'a a a a a a a a a a a a a a a a a', tài liệu đòi 'a a a a a a a a a a a a a a a a\\na'"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33, trong dòng đó toàn từ ngắn.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ngat_dong",
+      "trich": "ngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33, trong dòng đó toàn từ ngắn."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.2,
+   "token": 3376,
+   "usd": 0.00024184
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\n<phieu>\nngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33, trong dòng đó toàn từ ngắn.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào.",
+    "tinh_huong": "Gọi ngat_dong với một lời dài gồm nhiều từ ngắn liên tiếp, để dùng toi_da mặc định 32, khiến hàm ngắt ra một dòng có 33 ký tự toàn từ ngắn, trong khi tài liệu yêu cầu mỗi dòng không quá 32 ký tự."
+   },
+   "cua": "qua",
+   "giay": 5.2,
+   "token": 2650,
+   "usd": 0.0007296
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\nTÌNH HUỐNG\nGọi ngat_dong với một lời dài gồm nhiều từ ngắn liên tiếp, để dùng toi_da mặc định 32, khiến hàm ngắt ra một dòng có 33 ký tự toàn từ ngắn, trong khi tài liệu yêu cầu mỗi dòng không quá 32 ký tự.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"chu\": \"a a a a a a a a a a a a a a a a a\"}",
+      "mong_doi_json": "\"a a a a a a a a a a a a a a a a\\na\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 7.2,
+   "token": 3161,
+   "usd": 0.00085747
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\nCÁC LỜI GỌI\n1. ngat_dong, tham số {\"chu\": \"a a a a a a a a a a a a a a a a a\"}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "\"a a a a a a a a a a a a a a a a\\na\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.4,
+   "token": 2523,
+   "usd": 0.00060793
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm ngat_dong. Căn cứ: `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'a a a a a a a a a a a a a a a a a'}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'a a a a a a a a a a a a a a a a\\na'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra 'a a a a a a a a a a a a a a a a a', tài liệu đòi 'a a a a a a a a a a a a a a a a\\na'"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

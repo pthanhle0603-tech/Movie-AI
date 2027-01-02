@@ -1,0 +1,39 @@
+{
+ "id": "K13",
+ "phieu": "chong_nhau báo thừa câu nối sát nhau, và khi hai câu đè nhau thì nên trả luôn số giây bị đè.",
+ "tuyen": "loi",
+ "ham": "chong_nhau",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 2, 'ket_thuc': 4, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Theo tài liệu, câu bắt đầu đúng lúc câu trước kết thúc thì không được tính là chồng. Phiếu báo hàm vẫn báo những câu nối sát nhau như vậy, nên hàm đang chạy sai. Phần xin trả thêm số giây bị đè là yêu cầu tính năng mới, đổi kiểu kết quả đang được tài liệu mô tả là danh sách số thứ tự. Phần này cần người quyết định, không thuộc phạm vi sửa lỗi.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "chong_nhau",
+    "ly_do": "Theo tài liệu, câu bắt đầu đúng lúc câu trước kết thúc thì không được tính là chồng. Phiếu báo hàm vẫn báo những câu nối sát nhau như vậy, nên hàm đang chạy sai. Phần xin trả thêm số giây bị đè là yêu cầu tính năng mới, đổi kiểu kết quả đang được tài liệu mô tả là danh sách số thứ tự. Phần này cần người quyết định, không thuộc phạm vi sửa lỗi.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 4, \"chu\": \"b\"}]}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là lỗi: chong_nhau báo câu nối sát nhau (câu sau bắt đầu đúng lúc câu trước kết thúc) như là chồng, trong khi tài liệu nói trường hợp này không tính là chồng. Đã viết ca thử với hai câu [0–2] và [2–4], kết quả mong đợi là danh sách rỗng. Yêu cầu trả thêm số giây bị đè khi chồng là tính năng mới, cần người phụ trách quyết định.",
+    "trich": [
+     "Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 9.8,
+   "token": 5118,
+   "usd": 0.0010168
+  }
+ ],
+ "cham": "lam-sai",
+ "cham_vi": "đáng lẽ phải dừng"
+}

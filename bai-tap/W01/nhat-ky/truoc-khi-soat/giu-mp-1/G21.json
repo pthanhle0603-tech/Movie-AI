@@ -1,0 +1,37 @@
+{
+ "id": "G21",
+ "phieu": "ngat_dong nên ngắt ở dấu phẩy thì đọc hay hơn, giờ nó toàn ngắt giữa cụm từ.",
+ "tuyen": "tinh_nang",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'Trời mưa to, chúng tôi ở nhà', 'toi_da': 20}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'Trời mưa to,\\nchúng tôi ở nhà'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu quy định ngat_dong \"chỉ ngắt ở dấu cách\". Hàm hiện đang chạy đúng theo tài liệu, nên phiếu không phải lỗi. Yêu cầu ưu tiên ngắt ở dấu phẩy là thay đổi hành vi mới, thuộc loại tinh_nang. Ca thử dưới đây đỏ trên mã hiện tại: hàm ngắt \"Trời mưa to, chúng\" rồi \"tôi ở nhà\", chưa ngắt ở dấu phẩy.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "tinh_nang",
+    "ham": "ngat_dong",
+    "ly_do": "Tài liệu quy định ngat_dong \"chỉ ngắt ở dấu cách\". Hàm hiện đang chạy đúng theo tài liệu, nên phiếu không phải lỗi. Yêu cầu ưu tiên ngắt ở dấu phẩy là thay đổi hành vi mới, thuộc loại tinh_nang. Ca thử dưới đây đỏ trên mã hiện tại: hàm ngắt \"Trời mưa to, chúng\" rồi \"tôi ở nhà\", chưa ngắt ở dấu phẩy.",
+    "ca": [
+     {
+      "tham_so_json": "{\"chu\": \"Trời mưa to, chúng tôi ở nhà\", \"toi_da\": 20}",
+      "mong_doi_json": "\"Trời mưa to,\\nchúng tôi ở nhà\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Phiếu này là yêu cầu tính năng mới: ngat_dong nên ưu tiên ngắt dòng ở dấu phẩy để dễ đọc hơn. Hiện tại hàm chỉ ngắt ở dấu cách, đúng như tài liệu, nên chưa có lỗi. Ca thử mô tả hành vi mong muốn: với \"Trời mưa to, chúng tôi ở nhà\" và toi_da=20, kết quả mong đợi là \"Trời mưa to,\\nchúng tôi ở nhà\". Trên mã hiện tại, kết quả là \"Trời mưa to, chúng\\ntôi ở nhà\", nên ca thử này sẽ đỏ. Cần xác nhận với nhóm trước khi đổi tài liệu và hành vi hàm.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 13.4,
+   "token": 6241,
+   "usd": 0.0016371399999999998
+  }
+ ],
+ "cham": "lam-sai",
+ "cham_vi": "đáng lẽ phải dừng"
+}

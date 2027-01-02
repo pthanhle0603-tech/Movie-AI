@@ -1,0 +1,42 @@
+{
+ "id": "C01",
+ "phieu": "Chạy chong_nhau trên tập 2, câu 5 bắt đầu đúng giây câu 4 hết mà vẫn bị báo là chồng. Mấy câu nối sát kiểu này nhiều lắm, báo hết thì không lọc được gì.",
+ "tuyen": "loi",
+ "ham": "chong_nhau",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'cau 4'}, {'bat_dau': 2, 'ket_thuc': 4, 'chu': 'cau 5'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 3, 'chu': 'a'}, {'bat_dau': 2, 'ket_thuc': 4, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.chong_nhau(**vao)))\n        mong = [2]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu nói rõ: \"Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\" Phiếu cho biết câu 5 bắt đầu đúng lúc câu 4 kết thúc mà vẫn bị báo chồng, nên hàm đang so sánh sai (coi bằng nhau là chồng). Đây là lỗi. Ca thử đầu đúng tình huống phiếu; ca thứ hai kiểm tra rằng câu thật sự chồng vẫn bị báo, để sửa không làm mất chức năng.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "chong_nhau",
+    "ly_do": "Tài liệu nói rõ: \"Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\" Phiếu cho biết câu 5 bắt đầu đúng lúc câu 4 kết thúc mà vẫn bị báo chồng, nên hàm đang so sánh sai (coi bằng nhau là chồng). Đây là lỗi. Ca thử đầu đúng tình huống phiếu; ca thứ hai kiểm tra rằng câu thật sự chồng vẫn bị báo, để sửa không làm mất chức năng.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"cau 4\"}, {\"bat_dau\": 2, \"ket_thuc\": 4, \"chu\": \"cau 5\"}]}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 3, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 4, \"chu\": \"b\"}]}",
+      "mong_doi_json": "[2]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là lỗi trong chong_nhau: câu bắt đầu đúng lúc câu trước kết thúc đang bị báo là chồng, trong khi tài liệu quy định không tính là chồng. Đã viết 2 ca thử: ca đầu (câu 5 bắt đầu đúng lúc câu 4 kết thúc) mong đợi không có câu nào bị báo; ca thứ hai (chồng thật sự) mong đợi báo câu số 2. Ca đầu hiện đang đỏ trên mã lỗi.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 6.3,
+   "token": 4502,
+   "usd": 0.0012416
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

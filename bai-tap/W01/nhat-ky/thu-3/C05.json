@@ -1,0 +1,128 @@
+{
+ "id": "C05",
+ "phieu": "Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1: chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ.",
+ "tuyen": "tinh_nang",
+ "ham": "doi_gio",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm doi_gio. Căn cứ: - các câu trước đó giữ nguyên giờ\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 2, 'ket_thuc': 4, 'chu': 'b'}, {'bat_dau': 4, 'ket_thuc': 6, 'chu': 'c'}], 'lech': 1, 'tu_cau': 2}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 3, 'ket_thuc': 5, 'chu': 'b'}, {'bat_dau': 5, 'ket_thuc': 7, 'chu': 'c'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 2, 'ket_thuc': 4, 'chu': 'b'}, {'bat_dau': 4, 'ket_thuc': 6, 'chu': 'c'}], 'lech': -3, 'tu_cau': 2}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 0, 'ket_thuc': 1, 'chu': 'b'}, {'bat_dau': 1, 'ket_thuc': 3, 'chu': 'c'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "TypeError: doi_gio() got an unexpected keyword argument 'tu_cau'"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nCho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1: chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "tinh_nang",
+      "ham": "doi_gio",
+      "trich": "Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1: chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 2.9,
+   "token": 3327,
+   "usd": 0.00062543
+  },
+  {
+   "buoc": "yeu-cau",
+   "vao": "CÁC HÀM ĐANG CÓ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n- `ra_giay(moc)`: đổi mốc \"GG:PP:GG,mmm\" thành số giây. Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.\n- `ra_moc(giay)`: đổi số giây thành mốc \"GG:PP:GG,mmm\", làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\n- `doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\n- `doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n- `ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\n- `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n- `doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\n- `khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\n- `tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\n- `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n- `loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n- `gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\n\n<phieu>\nCho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1: chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ.\n</phieu>",
+   "ra": {
+    "ham": "doi_gio",
+    "tham_so_moi": [
+     "tu_cau"
+    ],
+    "tham_so": [],
+    "hanh_vi": [
+     {
+      "y": "Thêm tham số tu_cau, mặc định là 1",
+      "trich": "Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1"
+     },
+     {
+      "y": "Chỉ dời các câu từ câu thứ tu_cau trở đi (đếm từ 1)",
+      "trich": "chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1)"
+     },
+     {
+      "y": "Các câu trước câu thứ tu_cau giữ nguyên giờ",
+      "trich": "các câu trước đó giữ nguyên giờ"
+     }
+    ],
+    "con_thieu": []
+   },
+   "cua": "qua",
+   "giay": 4.7,
+   "token": 3902,
+   "usd": 0.00089447
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\nYêu cầu mới cho doi_gio(cau, lech, tu_cau), nguyên văn lời người gửi:\n- Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1\n- chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1)\n- các câu trước đó giữ nguyên giờ\n\nTÌNH HUỐNG\ntính năng mới được dùng tới",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 4, \"chu\": \"b\"}, {\"bat_dau\": 4, \"ket_thuc\": 6, \"chu\": \"c\"}], \"lech\": 1, \"tu_cau\": 2}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 3, \"ket_thuc\": 5, \"chu\": \"b\"}, {\"bat_dau\": 5, \"ket_thuc\": 7, \"chu\": \"c\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 4, \"chu\": \"b\"}, {\"bat_dau\": 4, \"ket_thuc\": 6, \"chu\": \"c\"}], \"lech\": -3, \"tu_cau\": 2}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"b\"}, {\"bat_dau\": 1, \"ket_thuc\": 3, \"chu\": \"c\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 6.0,
+   "token": 3084,
+   "usd": 0.00083577
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\nYêu cầu mới cho doi_gio(cau, lech, tu_cau), nguyên văn lời người gửi:\n- Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1\n- chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1)\n- các câu trước đó giữ nguyên giờ\n\nCÁC LỜI GỌI\n1. doi_gio, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 4, \"chu\": \"b\"}, {\"bat_dau\": 4, \"ket_thuc\": 6, \"chu\": \"c\"}], \"lech\": 1, \"tu_cau\": 2}\n2. doi_gio, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 4, \"chu\": \"b\"}, {\"bat_dau\": 4, \"ket_thuc\": 6, \"chu\": \"c\"}], \"lech\": -3, \"tu_cau\": 2}",
+   "ra": {
+    "ket_qua": [
+     {
+      "cach_tinh": "tu_cau=2 nên câu 1 (a, 0-2) giữ nguyên. lech=1 áp dụng cho câu 2 và 3: b: 2+1=3, 4+1=5; c: 4+1=5, 6+1=7. Không mốc nào âm.",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 3, \"ket_thuc\": 5, \"chu\": \"b\"}, {\"bat_dau\": 5, \"ket_thuc\": 7, \"chu\": \"c\"}]",
+      "nem": ""
+     },
+     {
+      "cach_tinh": "tu_cau=2 nên câu 1 (a, 0-2) giữ nguyên. lech=-3 áp dụng cho câu 2 và 3: b: 2-3=-1 thành 0, 4-3=1 nên 0-1; c: 4-3=1, 6-3=3 nên 1-3. Không có lỗi.",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"b\"}, {\"bat_dau\": 1, \"ket_thuc\": 3, \"chu\": \"c\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.4,
+   "token": 3068,
+   "usd": 0.0007735700000000001
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm doi_gio. Căn cứ: - các câu trước đó giữ nguyên giờ\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 2, 'ket_thuc': 4, 'chu': 'b'}, {'bat_dau': 4, 'ket_thuc': 6, 'chu': 'c'}], 'lech': 1, 'tu_cau': 2}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 3, 'ket_thuc': 5, 'chu': 'b'}, {'bat_dau': 5, 'ket_thuc': 7, 'chu': 'c'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 2, 'ket_thuc': 4, 'chu': 'b'}, {'bat_dau': 4, 'ket_thuc': 6, 'chu': 'c'}], 'lech': -3, 'tu_cau': 2}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 0, 'ket_thuc': 1, 'chu': 'b'}, {'bat_dau': 1, 'ket_thuc': 3, 'chu': 'c'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "loi",
+     "vi": "TypeError: doi_gio() got an unexpected keyword argument 'tu_cau'"
+    },
+    {
+     "ca": "2",
+     "ket": "loi",
+     "vi": "TypeError: doi_gio() got an unexpected keyword argument 'tu_cau'"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

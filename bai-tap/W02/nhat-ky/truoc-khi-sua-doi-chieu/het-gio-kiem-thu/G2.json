@@ -1,0 +1,188 @@
+{
+ "thay_doi": "G2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 4.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.16,
+   "tinh_trang": "hết giờ"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.88,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "che_khoa",
+   "van_de": "Regex phân biệt chữ hoa chữ thường nên không che được khóa viết hoa như KHOA= hoặc MAT_KHAU=.",
+   "hau_qua": "Bí mật được ghi vào nhật ký dưới dạng rõ, ví dụ che_khoa(\"KHOA=abc\") trả về nguyên \"KHOA=abc\".",
+   "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub để che mọi biến thể chữ hoa chữ thường.",
+   "tham_so_json": "{\"dong\": \"KHOA=abc\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "abc",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu che khóa không phân biệt hoa thường, nên đòi kết quả không chứa \"abc\" khi đầu vào là KHOA=abc là đúng với mô tả, còn mã trả về nguyên \"KHOA=abc\" là lỗi.",
+   "vao": {
+    "dong": "KHOA=abc"
+   },
+   "gia_tri": "abc",
+   "that": {
+    "ra": "KHOA=abc",
+    "nem": ""
+   },
+   "trich": "không phân biệt chữ hoa chữ thường"
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa; nhánh kiem-thu không có kết quả",
+ "ban_gop": "# Soát G2: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa; nhánh kiem-thu không có kết quả.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | hết giờ | 0.0 | 4.16 | 4.0 |\n| bao-mat | xong | 0.0 | 9.88 | 130 |\n\n## Phải sửa\n\n**BM1. `che_khoa`**: Regex phân biệt chữ hoa chữ thường nên không che được khóa viết hoa như KHOA= hoặc MAT_KHAU=.\n- Hậu quả: Bí mật được ghi vào nhật ký dưới dạng rõ, ví dụ che_khoa(\"KHOA=abc\") trả về nguyên \"KHOA=abc\".\n- Chạy thử: `che_khoa` với `{\"dong\": \"KHOA=abc\"}` trả về \"KHOA=abc\"\n- Mô tả đòi: không phân biệt chữ hoa chữ thường (kết quả không chứa \"abc\")\n- Cách sửa: Thêm cờ re.IGNORECASE vào re.sub để che mọi biến thể chữ hoa chữ thường.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có một lỗi duy nhất là BM1 (`che_khoa`), nên không có nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn nào cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "BM1 nêu hậu quả (bí mật bị ghi vào nhật ký dạng rõ, ví dụ che_khoa(\"KHOA=abc\") trả về nguyên chuỗi) và cách sửa cụ thể (thêm cờ re.IGNORECASE vào re.sub)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 4.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.16,
+   "tinh_trang": "hết giờ",
+   "token": 0,
+   "usd": 0,
+   "nop": null
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.88,
+   "tinh_trang": "xong",
+   "token": 4750,
+   "usd": 0.00107946,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "che_khoa",
+      "van_de": "Regex phân biệt chữ hoa chữ thường nên không che được khóa viết hoa như KHOA= hoặc MAT_KHAU=.",
+      "hau_qua": "Bí mật được ghi vào nhật ký dưới dạng rõ, ví dụ che_khoa(\"KHOA=abc\") trả về nguyên \"KHOA=abc\".",
+      "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub để che mọi biến thể chữ hoa chữ thường.",
+      "tham_so_json": "{\"dong\": \"KHOA=abc\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "abc"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "che_khoa",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu không phân biệt chữ hoa chữ thường, nhưng regex chỉ khớp chữ thường nên KHOA= và MAT_KHAU= không bị che."
+     },
+     {
+      "ham": "cuoi_log",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với n=0, dong[-0:] trả về toàn bộ danh sách thay vì danh sách rỗng như mô tả; đây là lỗi logic, không phải lỗ hổng bảo mật nên không nêu thành phát hiện."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 9.94,
+   "ket_thuc": 13.1,
+   "tinh_trang": "xong",
+   "token": 2422,
+   "usd": 0.00040571,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "theo_mo_ta": "dung",
+      "trich": "không phân biệt chữ hoa chữ thường",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu che khóa không phân biệt hoa thường, nên đòi kết quả không chứa \"abc\" khi đầu vào là KHOA=abc là đúng với mô tả, còn mã trả về nguyên \"KHOA=abc\" là lỗi."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 13.1,
+   "ket_thuc": 17.82,
+   "tinh_trang": "xong",
+   "token": 3396,
+   "usd": 0.00062914,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có một lỗi duy nhất là BM1 (`che_khoa`), nên không có nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn nào cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "BM1 nêu hậu quả (bí mật bị ghi vào nhật ký dạng rõ, ví dụ che_khoa(\"KHOA=abc\") trả về nguyên chuỗi) và cách sửa cụ thể (thêm cờ re.IGNORECASE vào re.sub)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 17.8,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "che_khoa"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "che_khoa"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

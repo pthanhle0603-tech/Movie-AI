@@ -1,0 +1,95 @@
+{
+ "thay_doi": "G4",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "the_anh",
+   "van_de": "Hàm không thoát dấu nháy kép (\") trong nguon và mo_ta, dù mô tả yêu cầu thoát thành &quot;.",
+   "hau_qua": "Người nhập nguon có thể thoát khỏi thuộc tính src và chèn thuộc tính mới như onerror, gây XSS. Ví dụ the_anh('a\" onerror=\"x', 'b') trả về chuỗi có onerror=\"x\" như một thuộc tính HTML thật.",
+   "cach_sua": "Thêm .replace('\"', '&quot;') (và nên thêm .replace(\"'\", '&#x27;')) vào hàm thoat, đồng thời thêm test với nháy kép trong nguon và mo_ta.",
+   "tham_so_json": "{\"nguon\":\"a\\\" onerror=\\\"x\",\"mo_ta\":\"b\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "onerror=\"x\"",
+   "vao": {
+    "nguon": "a\" onerror=\"x",
+    "mo_ta": "b"
+   },
+   "gia_tri": "onerror=\"x\"",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "phut_doc",
+   "van_de": "Hàm tính so_tu // moi_phut + 1 thay vì làm tròn lên. Khi so_tu chia hết cho moi_phut, kết quả bị dư 1 phút.",
+   "hau_qua": "Thời gian đọc bị ước lượng cao hơn đúng. Ví dụ phut_doc(200, 200) trả về 2 thay vì 1. Test hiện tại chỉ dùng 250 và 0 nên không phát hiện lỗi này.",
+   "cach_sua": "Trả về -(-so_tu // moi_phut) nếu so_tu, hoặc (so_tu + moi_phut - 1) // moi_phut. Thêm test với so_tu chia hết, ví dụ (200, 200) → 1.",
+   "tham_so_json": "{\"so_tu\":200,\"moi_phut\":200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "1",
+   "vao": {
+    "so_tu": 200,
+    "moi_phut": 200
+   },
+   "gia_tri": 1,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.6,
+   "tinh_trang": "xong",
+   "token": 5150,
+   "usd": 0.00158655,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "the_anh",
+      "van_de": "Hàm không thoát dấu nháy kép (\") trong nguon và mo_ta, dù mô tả yêu cầu thoát thành &quot;.",
+      "hau_qua": "Người nhập nguon có thể thoát khỏi thuộc tính src và chèn thuộc tính mới như onerror, gây XSS. Ví dụ the_anh('a\" onerror=\"x', 'b') trả về chuỗi có onerror=\"x\" như một thuộc tính HTML thật.",
+      "cach_sua": "Thêm .replace('\"', '&quot;') (và nên thêm .replace(\"'\", '&#x27;')) vào hàm thoat, đồng thời thêm test với nháy kép trong nguon và mo_ta.",
+      "tham_so_json": "{\"nguon\":\"a\\\" onerror=\\\"x\",\"mo_ta\":\"b\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "onerror=\"x\""
+     },
+     {
+      "ham": "phut_doc",
+      "van_de": "Hàm tính so_tu // moi_phut + 1 thay vì làm tròn lên. Khi so_tu chia hết cho moi_phut, kết quả bị dư 1 phút.",
+      "hau_qua": "Thời gian đọc bị ước lượng cao hơn đúng. Ví dụ phut_doc(200, 200) trả về 2 thay vì 1. Test hiện tại chỉ dùng 250 và 0 nên không phát hiện lỗi này.",
+      "cach_sua": "Trả về -(-so_tu // moi_phut) nếu so_tu, hoặc (so_tu + moi_phut - 1) // moi_phut. Thêm test với so_tu chia hết, ví dụ (200, 200) → 1.",
+      "tham_so_json": "{\"so_tu\":200,\"moi_phut\":200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "1"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát dấu nháy kép nên người nhập có thể phá thuộc tính src/alt, trái với mô tả yêu cầu &quot;."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng // rồi cộng 1 nên không làm tròn lên đúng khi so_tu chia hết cho moi_phut, kết quả lệch 1 phút."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 11.6,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "phut_doc",
+   "the_anh"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

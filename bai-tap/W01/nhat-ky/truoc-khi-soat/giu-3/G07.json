@@ -1,0 +1,95 @@
+{
+ "id": "G07",
+ "phieu": "Sau khi gộp câu ngắn thì câu cuối phim biến mất. Câu đó là chữ \"Hết.\" hiện nửa giây.",
+ "tuyen": "loi",
+ "ham": "gop_cau_ngan",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm gop_cau_ngan. Căn cứ: `gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 2, 'ket_thuc': 2.5, 'chu': 'Hết.'}]}\n        ra = json.loads(json.dumps(phu_de.gop_cau_ngan(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 2, 'ket_thuc': 2.5, 'chu': 'Hết.'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'Xin chào'}], tài liệu đòi [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 2, 'ket_thuc': 2.5, 'chu': 'Hết.'}]"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nSau khi gộp câu ngắn thì câu cuối phim biến mất. Câu đó là chữ \"Hết.\" hiện nửa giây.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "gop_cau_ngan",
+      "trich": "Sau khi gộp câu ngắn thì câu cuối phim biến mất. Câu đó là chữ \"Hết.\" hiện nửa giây."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.7,
+   "token": 3522,
+   "usd": 0.00033365
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\n\n<phieu>\nSau khi gộp câu ngắn thì câu cuối phim biến mất. Câu đó là chữ \"Hết.\" hiện nửa giây.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Câu cuối mà ngắn thì giữ nguyên.",
+    "tinh_huong": "Danh sách phụ đề có câu cuối là \"Hết.\" kéo dài nửa giây (ngắn hơn toi_thieu mặc định là 1 giây), gọi gop_cau_ngan(cau) và câu \"Hết.\" bị mất khỏi kết quả thay vì được giữ nguyên."
+   },
+   "cua": "qua",
+   "giay": 3.9,
+   "token": 2506,
+   "usd": 0.00037415
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\n\nTÌNH HUỐNG\nDanh sách phụ đề có câu cuối là \"Hết.\" kéo dài nửa giây (ngắn hơn toi_thieu mặc định là 1 giây), gọi gop_cau_ngan(cau) và câu \"Hết.\" bị mất khỏi kết quả thay vì được giữ nguyên.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}, {\"bat_dau\": 2, \"ket_thuc\": 2.5, \"chu\": \"Hết.\"}]}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}, {\"bat_dau\": 2, \"ket_thuc\": 2.5, \"chu\": \"Hết.\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.8,
+   "token": 2603,
+   "usd": 0.0005862700000000001
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\n\nCÁC LỜI GỌI\n1. gop_cau_ngan, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}, {\"bat_dau\": 2, \"ket_thuc\": 2.5, \"chu\": \"Hết.\"}]}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}, {\"bat_dau\": 2, \"ket_thuc\": 2.5, \"chu\": \"Hết.\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.6,
+   "token": 2233,
+   "usd": 0.00045153000000000006
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm gop_cau_ngan. Căn cứ: `gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 2, 'ket_thuc': 2.5, 'chu': 'Hết.'}]}\n        ra = json.loads(json.dumps(phu_de.gop_cau_ngan(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 2, 'ket_thuc': 2.5, 'chu': 'Hết.'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'Xin chào'}], tài liệu đòi [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'Xin chào'}, {'bat_dau': 2, 'ket_thuc': 2.5, 'chu': 'Hết.'}]"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

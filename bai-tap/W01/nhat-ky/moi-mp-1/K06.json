@@ -1,0 +1,44 @@
+{
+ "id": "K06",
+ "phieu": "Câu chỉ có một dấu xuống dòng trong phần chữ vẫn còn nguyên sau khi chạy loc_trong.",
+ "tuyen": "loi",
+ "ham": "loc_trong",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': '\\n'}]}\n        ra = json.loads(json.dumps(phu_de.loc_trong(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': '\\n'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}]}\n        ra = json.loads(json.dumps(phu_de.loc_trong(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu yêu cầu loc_trong bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng. Phiếu báo câu chỉ có một dấu xuống dòng vẫn còn sau khi chạy, nên hàm đang chạy sai.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "loc_trong",
+    "ly_do": "Tài liệu yêu cầu loc_trong bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng. Phiếu báo câu chỉ có một dấu xuống dòng vẫn còn sau khi chạy, nên hàm đang chạy sai.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"\\n\"}]}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"\\n\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}]}",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "",
+    "trich": [
+     "bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 6.4,
+   "token": 4291,
+   "usd": 0.0011508
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

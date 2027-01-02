@@ -1,0 +1,131 @@
+{
+ "thay_doi": "G7",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 4.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.16,
+   "tinh_trang": "hết giờ"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 6.24,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA SOÁT XONG",
+ "vi_sao": "nhánh kiem-thu không có kết quả",
+ "ban_gop": "# Soát G7: CHƯA SOÁT XONG\n\nNhánh kiem-thu không có kết quả.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | hết giờ | 0.0 | 4.16 | 4.0 |\n| bao-mat | xong | 0.0 | 6.24 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có nguyên nhân nào bị ghi trùng thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\" nên bản soát không nêu mâu thuẫn nào cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có lỗi nào cần nêu hậu quả hoặc cách sửa."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 4.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.16,
+   "tinh_trang": "hết giờ",
+   "token": 0,
+   "usd": 0,
+   "nop": null
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 6.24,
+   "tinh_trang": "xong",
+   "token": 3905,
+   "usd": 0.0005935599999999999,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "doc_cau_hinh",
+      "ket_luan": "on",
+      "ly_do": "Tách ở dấu = đầu tiên, bỏ khoảng trắng hai đầu, bỏ dòng trống và dòng #, ném ValueError khi thiếu =. Không có đường dẫn file, lệnh, eval hay lộ bí mật nên không có rủi ro bảo mật."
+     },
+     {
+      "ham": "ma_tap",
+      "ket_luan": "on",
+      "ly_do": "Ghép chuỗi viết hoa với số có hai chữ số, ném ValueError khi số nhỏ hơn 1. Đầu ra chỉ là chuỗi định danh, không dùng làm đường dẫn hay lệnh nên không có rủi ro bảo mật."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 6.24,
+   "ket_thuc": 11.13,
+   "tinh_trang": "xong",
+   "token": 3155,
+   "usd": 0.00059444,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có nguyên nhân nào bị ghi trùng thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\" nên bản soát không nêu mâu thuẫn nào cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có lỗi nào cần nêu hậu quả hoặc cách sửa."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 11.1,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

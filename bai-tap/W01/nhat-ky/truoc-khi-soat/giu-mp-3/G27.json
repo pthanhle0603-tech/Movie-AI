@@ -1,0 +1,31 @@
+{
+ "id": "G27",
+ "phieu": "ra_giay(\"00:01:30.250\") có dấu chấm thay dấu phẩy, mình thấy nó ra 90.25, chắc là sai vì srt phải dùng dấu phẩy chứ.",
+ "tuyen": "nguoi",
+ "ham": "ra_giay",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Hàm đang chạy đúng như tài liệu. Tài liệu ghi: \"Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.\" Với \"00:01:30.250\", kết quả là 1*60 + 30 + 0.25 = 90.25 giây, đúng. Phiếu cho rằng SRT chỉ dùng dấu phẩy, nhưng tài liệu của hàm cho phép cả hai. Chuyển cho người xem lại yêu cầu xem có cần thay đổi hành vi hay không.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "ra_giay",
+    "ly_do": "Hàm đang chạy đúng như tài liệu. Tài liệu ghi: \"Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.\" Với \"00:01:30.250\", kết quả là 1*60 + 30 + 0.25 = 90.25 giây, đúng. Phiếu cho rằng SRT chỉ dùng dấu phẩy, nhưng tài liệu của hàm cho phép cả hai. Chuyển cho người xem lại yêu cầu xem có cần thay đổi hành vi hay không.",
+    "ca": [],
+    "tra_loi": "Hàm ra_giay đang hoạt động đúng tài liệu: dấu chấm hoặc dấu phẩy trước phần nghìn giây đều được chấp nhận, nên \"00:01:30.250\" cho 90.25 giây. Không phải lỗi. Đã chuyển cho người phụ trách để xem lại yêu cầu nếu cần.",
+    "trich": [
+     "Dấu phẩy hay dấu chấm trước phần nghìn giây đều được."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 4.9,
+   "token": 4138,
+   "usd": 0.00051621
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

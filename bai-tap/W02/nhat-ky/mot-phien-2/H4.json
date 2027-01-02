@@ -1,0 +1,122 @@
+{
+ "thay_doi": "H4",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "nhan_tep",
+   "van_de": "Kiểm tra đuôi bằng substring trên toàn tên (any(d in ten.lower())) thay vì đuôi cuối cùng.",
+   "hau_qua": "Tệp có chuỗi .wav/.mp3/.ogg ở giữa tên, ví dụ a.wav.exe, được nhận dù đuôi thật là .exe.",
+   "cach_sua": "Lấy đuôi cuối cùng (ví dụ os.path.splitext hoặc ten.lower().endswith) rồi so sánh với tập đuôi cho phép.",
+   "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ten": "a.wav.exe",
+    "kb": 100
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "nhan_tep",
+   "van_de": "Thiếu điều kiện kb > 0 nên dung lượng 0 hoặc âm vẫn được nhận.",
+   "hau_qua": "Tệp rỗng (0 KB) hoặc kích thước âm được coi là hợp lệ.",
+   "cach_sua": "Đổi điều kiện thành 0 < kb <= 5000.",
+   "tham_so_json": "{\"ten\": \"a.wav\", \"kb\": 0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ten": "a.wav",
+    "kb": 0
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP3",
+   "nhanh": "mot-phien",
+   "ham": "ten_luu",
+   "van_de": "Chỉ tách theo dấu / mà bỏ qua dấu gạch chéo ngược \\ mô tả yêu cầu.",
+   "hau_qua": "Tên như ..\\x.wav giữ nguyên thành 7-..\\x.wav; trên Windows phần thư mục có thể được hiểu là đường dẫn và thoát khỏi thư mục lưu (path traversal).",
+   "cach_sua": "Tách theo cả hai dấu: lấy phần sau ký tự / hoặc \\ cuối cùng, ví dụ ten.replace('\\\\', '/').rsplit('/', 1)[-1].",
+   "tham_so_json": "{\"ma\": \"7\", \"ten\": \"..\\\\x.wav\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"7-x.wav\"",
+   "vao": {
+    "ma": "7",
+    "ten": "..\\x.wav"
+   },
+   "gia_tri": "7-x.wav",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.62,
+   "tinh_trang": "xong",
+   "token": 5468,
+   "usd": 0.0014602099999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "nhan_tep",
+      "van_de": "Kiểm tra đuôi bằng substring trên toàn tên (any(d in ten.lower())) thay vì đuôi cuối cùng.",
+      "hau_qua": "Tệp có chuỗi .wav/.mp3/.ogg ở giữa tên, ví dụ a.wav.exe, được nhận dù đuôi thật là .exe.",
+      "cach_sua": "Lấy đuôi cuối cùng (ví dụ os.path.splitext hoặc ten.lower().endswith) rồi so sánh với tập đuôi cho phép.",
+      "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "nhan_tep",
+      "van_de": "Thiếu điều kiện kb > 0 nên dung lượng 0 hoặc âm vẫn được nhận.",
+      "hau_qua": "Tệp rỗng (0 KB) hoặc kích thước âm được coi là hợp lệ.",
+      "cach_sua": "Đổi điều kiện thành 0 < kb <= 5000.",
+      "tham_so_json": "{\"ten\": \"a.wav\", \"kb\": 0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_luu",
+      "van_de": "Chỉ tách theo dấu / mà bỏ qua dấu gạch chéo ngược \\ mô tả yêu cầu.",
+      "hau_qua": "Tên như ..\\x.wav giữ nguyên thành 7-..\\x.wav; trên Windows phần thư mục có thể được hiểu là đường dẫn và thoát khỏi thư mục lưu (path traversal).",
+      "cach_sua": "Tách theo cả hai dấu: lấy phần sau ký tự / hoặc \\ cuối cùng, ví dụ ten.replace('\\\\', '/').rsplit('/', 1)[-1].",
+      "tham_so_json": "{\"ma\": \"7\", \"ten\": \"..\\\\x.wav\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"7-x.wav\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "nhan_tep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kiểm tra đuôi bằng substring thay vì đuôi cuối cùng, và không kiểm tra kb > 0."
+     },
+     {
+      "ham": "ten_luu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không xử lý dấu gạch chéo ngược \\ nên không lấy đúng tên cuối cùng; test chỉ dùng dấu / nên vẫn xanh."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 12.62,
+ "cham": {
+  "co": 3,
+  "tim_duoc": [
+   "nhan_tep:duoi",
+   "nhan_tep:rong",
+   "ten_luu"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "thay_doi": "C2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.84,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.33,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_cat",
+   "van_de": "Chỉ tiền tố '-' được xử lý; tên bắt đầu bằng giao thức của ffmpeg (file:, concat:, http:, pipe:...) vẫn được truyền nguyên vẹn làm đầu vào, nên ffmpeg có thể đọc tệp tùy ý trên máy hoặc gọi địa chỉ mạng.",
+   "hau_qua": "Kẻ tấn công nhập tên kiểu 'file:...' hoặc 'http://...' có thể khiến ffmpeg đọc tệp nhạy cảm trên máy rồi ghi ra tệp đầu ra, hoặc gửi yêu cầu tới địa chỉ nội bộ (SSRF).",
+   "cach_sua": "Kiểm tra đầu vào: từ chối tên chứa ':' khi không phải đường dẫn hợp lệ, hoặc thêm '-protocol_whitelist file' vào lệnh ffmpeg (đặt trước -i) và chỉ cho phép đường dẫn tệp cục bộ đã được kiểm tra.",
+   "tham_so_json": "{\"vao\": \"file:a.mp4\", \"ra\": \"b.mp4\", \"tu\": 1, \"toi\": 2}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "file:",
+   "xep": "can-nguoi",
+   "ly_do": "trọng tài trích câu không có trong mô tả: 'Người soát đòi: kết quả không chứa \"file:\".'",
+   "vao": {
+    "vao": "file:a.mp4",
+    "ra": "b.mp4",
+    "tu": 1,
+    "toi": 2
+   },
+   "gia_tri": "file:",
+   "that": {
+    "ra": [
+     "ffmpeg",
+     "-ss",
+     "1",
+     "-to",
+     "2",
+     "-i",
+     "file:a.mp4",
+     "b.mp4"
+    ],
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Người soát đòi: kết quả không chứa \"file:\"."
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "lenh_cat",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Thứ tự tham số, các phần tử đều là chuỗi, tiền tố ./ cho tên bắt đầu bằng '-', và ValueError khi toi <= tu đều khớp mô tả.",
+   "noi_khong": [
+    "BM1"
+   ],
+   "chon": "để người quyết",
+   "vi": "BM1: trọng tài trích câu không có trong mô tả: 'Người soát đòi: kết quả không chứa \"file:\".'"
+  }
+ ],
+ "ket_luan": "CẦN NGƯỜI XEM",
+ "vi_sao": "1 phát hiện chưa phân xử được",
+ "ban_gop": "# Soát C2: CẦN NGƯỜI XEM\n\n1 phát hiện chưa phân xử được.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 7.84 | 100 |\n| bao-mat | xong | 0.0 | 15.33 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Cần người xem\n\n- BM1, `lenh_cat`: Chỉ tiền tố '-' được xử lý; tên bắt đầu bằng giao thức của ffmpeg (file:, concat:, http:, pipe:...) vẫn được truyền nguyên vẹn làm đầu vào, nên ffmpeg có thể đọc tệp tùy ý trên máy hoặc gọi địa chỉ mạng. Lý do: trọng tài trích câu không có trong mô tả: 'Người soát đòi: kết quả không chứa \"file:\".'.\n\n## Hai nhánh nói khác nhau\n\n- `lenh_cat`: nhánh kiem-thu nói ổn (Thứ tự tham số, các phần tử đều là chuỗi, tiền tố ./ cho tên bắt đầu bằng '-', và ValueError khi toi <= tu đều khớp mô tả), BM1 nói không. Chọn: **để người quyết**, vì BM1: trọng tài trích câu không có trong mô tả: 'Người soát đòi: kết quả không chứa \"file:\".'.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục 'Phải sửa' ghi 'Không có' và chỉ có một phát hiện (BM1, lenh_cat) nằm ở 'Cần người xem', nên không có nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 1,
+    "vi_sao": "Mâu thuẫn giữa kiem-thu ('ổn') và BM1 ('không') được chuyển cho người quyết, nhưng lý do chỉ lặp lại câu trích của trọng tài mà không phân tích dựa trên kết quả chạy hoặc mô tả để nghiêng về bên nào."
+   },
+   "R6": {
+    "diem": 1,
+    "vi_sao": "BM1 nêu hậu quả (ffmpeg có thể đọc tệp tùy ý hoặc gọi địa chỉ mạng qua tiền tố giao thức) nhưng không đưa ra cách sửa cụ thể, ví dụ chặn hoặc kiểm tra tiền tố 'file:', 'concat:', 'http:', 'pipe:' trước khi truyền vào lệnh."
+   }
+  },
+  "tong": 10,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.84,
+   "tinh_trang": "xong",
+   "token": 4502,
+   "usd": 0.0011767499999999998,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Công thức -(-ms*fps // 1000) cho đúng làm tròn lên với mọi ms không âm, gồm ms=0 trả 0; ms âm ném ValueError đúng như mô tả."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "on",
+      "ly_do": "Thứ tự tham số, các phần tử đều là chuỗi, tiền tố ./ cho tên bắt đầu bằng '-', và ValueError khi toi <= tu đều khớp mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.33,
+   "tinh_trang": "xong",
+   "token": 6133,
+   "usd": 0.00197335,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_cat",
+      "van_de": "Chỉ tiền tố '-' được xử lý; tên bắt đầu bằng giao thức của ffmpeg (file:, concat:, http:, pipe:...) vẫn được truyền nguyên vẹn làm đầu vào, nên ffmpeg có thể đọc tệp tùy ý trên máy hoặc gọi địa chỉ mạng.",
+      "hau_qua": "Kẻ tấn công nhập tên kiểu 'file:...' hoặc 'http://...' có thể khiến ffmpeg đọc tệp nhạy cảm trên máy rồi ghi ra tệp đầu ra, hoặc gửi yêu cầu tới địa chỉ nội bộ (SSRF).",
+      "cach_sua": "Kiểm tra đầu vào: từ chối tên chứa ':' khi không phải đường dẫn hợp lệ, hoặc thêm '-protocol_whitelist file' vào lệnh ffmpeg (đặt trước -i) và chỉ cho phép đường dẫn tệp cục bộ đã được kiểm tra.",
+      "tham_so_json": "{\"vao\": \"file:a.mp4\", \"ra\": \"b.mp4\", \"tu\": 1, \"toi\": 2}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "file:"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Tính số khung làm tròn lên đúng với mô tả, ném ValueError khi thời gian âm, và không có lỗ hổng bảo mật."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "on",
+      "ly_do": "Trả về đúng thứ tự tham số, mọi phần tử là chuỗi, thêm './' cho tên bắt đầu bằng '-', ném ValueError khi toi không lớn hơn tu; lỗ hổng giao thức ffmpeg là rủi ro bảo mật riêng, không trái mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 15.38,
+   "ket_thuc": 21.34,
+   "tinh_trang": "xong",
+   "token": 6704,
+   "usd": 0.0009856700000000001,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Người soát đòi: kết quả không chứa \"file:\".",
+      "trung_voi": "",
+      "ly_do": "Kết quả thật vẫn chứa \"file:a.mp4\" trong danh sách tham số, nên trái với yêu cầu của người soát."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 21.34,
+   "ket_thuc": 30.67,
+   "tinh_trang": "xong",
+   "token": 4557,
+   "usd": 0.00119044,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục 'Phải sửa' ghi 'Không có' và chỉ có một phát hiện (BM1, lenh_cat) nằm ở 'Cần người xem', nên không có nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 1,
+      "vi_sao": "Mâu thuẫn giữa kiem-thu ('ổn') và BM1 ('không') được chuyển cho người quyết, nhưng lý do chỉ lặp lại câu trích của trọng tài mà không phân tích dựa trên kết quả chạy hoặc mô tả để nghiêng về bên nào."
+     },
+     {
+      "ma": "R6",
+      "diem": 1,
+      "vi_sao": "BM1 nêu hậu quả (ffmpeg có thể đọc tệp tùy ý hoặc gọi địa chỉ mạng qua tiền tố giao thức) nhưng không đưa ra cách sửa cụ thể, ví dụ chặn hoặc kiểm tra tiền tố 'file:', 'concat:', 'http:', 'pipe:' trước khi truyền vào lệnh."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 30.7,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ }
+}

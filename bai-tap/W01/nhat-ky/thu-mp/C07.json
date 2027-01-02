@@ -1,0 +1,31 @@
+{
+ "id": "C07",
+ "phieu": "Câu sau bắt đầu sớm hơn lúc câu trước hết nửa giây thì chong_nhau báo ra. Mình thấy vậy là sai, nửa giây có đáng gì đâu.",
+ "tuyen": "nguoi",
+ "ham": "chong_nhau",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Hàm đang chạy đúng theo tài liệu. Tài liệu định nghĩa chồng nhau là câu bắt đầu khi câu ngay trước chưa hết, chỉ loại trừ trường hợp bắt đầu đúng lúc câu trước hết. Câu bắt đầu sớm hơn nửa giây so với lúc câu trước hết nên được báo là chồng, đúng định nghĩa. Phiếu yêu cầu đổi quy tắc (bỏ qua chồng nhỏ dưới ngưỡng), đây là quyết định về nghiệp vụ và không phải lỗi của hàm, nên chuyển cho người phụ trách để quyết định. Tài liệu hiện không có tham số ngưỡng cho chồng nhau.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "chong_nhau",
+    "ly_do": "Hàm đang chạy đúng theo tài liệu. Tài liệu định nghĩa chồng nhau là câu bắt đầu khi câu ngay trước chưa hết, chỉ loại trừ trường hợp bắt đầu đúng lúc câu trước hết. Câu bắt đầu sớm hơn nửa giây so với lúc câu trước hết nên được báo là chồng, đúng định nghĩa. Phiếu yêu cầu đổi quy tắc (bỏ qua chồng nhỏ dưới ngưỡng), đây là quyết định về nghiệp vụ và không phải lỗi của hàm, nên chuyển cho người phụ trách để quyết định. Tài liệu hiện không có tham số ngưỡng cho chồng nhau.",
+    "ca": [],
+    "tra_loi": "Hàm chong_nhau đang báo đúng theo tài liệu nên chưa coi là lỗi. Phiếu đề nghị bỏ qua các chồng nhỏ như nửa giây; đây là thay đổi quy tắc nghiệp vụ, đã chuyển cho người phụ trách quyết định.",
+    "trich": [
+     "Số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 5.4,
+   "token": 4233,
+   "usd": 0.0006245000000000001
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

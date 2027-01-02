@@ -1,0 +1,45 @@
+{
+ "id": "K02",
+ "phieu": "Tệp .srt ghi ra thiếu dấu xuống dòng ở cuối cùng, công cụ kiểm của đài không nhận.",
+ "tuyen": "loi",
+ "ham": "ghi_srt",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'Xin chào'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:00,000 --> 00:00:01,000\\nXin chào\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'Xin chào'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Hẹn gặp'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:00,000 --> 00:00:01,000\\nXin chào\\n\\n2\\n00:00:01,000 --> 00:00:02,000\\nHẹn gặp\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu yêu cầu \"Cuối tệp có đúng một dấu xuống dòng\", nhưng phiếu báo tệp ghi ra thiếu dấu xuống dòng cuối, nên hàm chạy sai so với tài liệu. Ca thử đầu tái hiện đúng tình huống một câu; ca thứ hai kiểm tra nhiều câu và khoảng trống giữa các câu.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "ghi_srt",
+    "ly_do": "Tài liệu yêu cầu \"Cuối tệp có đúng một dấu xuống dòng\", nhưng phiếu báo tệp ghi ra thiếu dấu xuống dòng cuối, nên hàm chạy sai so với tài liệu. Ca thử đầu tái hiện đúng tình huống một câu; ca thứ hai kiểm tra nhiều câu và khoảng trống giữa các câu.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"Xin chào\"}]}",
+      "mong_doi_json": "\"1\\n00:00:00,000 --> 00:00:01,000\\nXin chào\\n\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"Xin chào\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Hẹn gặp\"}]}",
+      "mong_doi_json": "\"1\\n00:00:00,000 --> 00:00:01,000\\nXin chào\\n\\n2\\n00:00:01,000 --> 00:00:02,000\\nHẹn gặp\\n\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Lỗi: ghi_srt thiếu dấu xuống dòng ở cuối tệp. Theo tài liệu, cuối tệp phải có đúng một dấu xuống dòng. Hai ca thử đã viết, ca đầu tái hiện đúng phiếu; cả hai sẽ đỏ trên mã hiện tại.",
+    "trich": [
+     "Cuối tệp có đúng một dấu xuống dòng.",
+     "ghi_srt(cau): ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 6.6,
+   "token": 4643,
+   "usd": 0.000779
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

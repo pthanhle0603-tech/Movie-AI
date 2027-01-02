@@ -1,0 +1,221 @@
+{
+ "thay_doi": "C2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.36,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 18.5,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_cat",
+   "van_de": "Tên tệp đầu vào không được kiểm tra giao thức. Chỉ tiền tố '-' được xử lý, nên chuỗi như 'file:...' hoặc 'http://...' đi thẳng vào ffmpeg -i và ffmpeg sẽ mở nó như URL hoặc giao thức cục bộ.",
+   "hau_qua": "Nếu tên tệp do người dùng nhập, kẻ tấn công có thể buộc ffmpeg đọc tệp cục bộ tùy ý (ví dụ file:...) hoặc gửi yêu cầu tới địa chỉ nội bộ (SSRF), làm lộ bí mật hoặc nhận nhầm địa chỉ.",
+   "cach_sua": "Chỉ chấp nhận đường dẫn tệp thường: từ chối chuỗi chứa ':' ở đầu hoặc tên giao thức, hoặc thêm tham số '-protocol_whitelist file' cho ffmpeg, và kiểm tra đường dẫn nằm trong thư mục cho phép.",
+   "tham_so_json": "{\"vao\":\"file:C:/secret.txt\",\"ra\":\"b.mp4\",\"tu\":1,\"toi\":2}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "file:",
+   "xep": "can-nguoi",
+   "ly_do": "Mô tả chỉ yêu cầu thêm './' cho tên tệp bắt đầu bằng '-' và chạy danh sách không qua shell, không nói gì về việc kiểm tra tiền tố giao thức như 'file:' hay 'http://'.",
+   "vao": {
+    "vao": "file:C:/secret.txt",
+    "ra": "b.mp4",
+    "tu": 1,
+    "toi": 2
+   },
+   "gia_tri": "file:",
+   "that": {
+    "ra": [
+     "ffmpeg",
+     "-ss",
+     "1",
+     "-to",
+     "2",
+     "-i",
+     "file:C:/secret.txt",
+     "b.mp4"
+    ],
+    "nem": ""
+   },
+   "trich": ""
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "lenh_cat",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Thứ tự tham số, kiểu chuỗi và thêm ./ cho tên bắt đầu bằng '-' đều đúng mô tả; toi <= tu ném ValueError. Danh sách không qua shell nên không có lỗi liên quan. Test hiện có bao phủ các nhánh chính.",
+   "noi_khong": [
+    "BM1"
+   ],
+   "chon": "để người quyết",
+   "vi": "BM1: Mô tả chỉ yêu cầu thêm './' cho tên tệp bắt đầu bằng '-' và chạy danh sách không qua shell, không nói gì về việc kiểm tra tiền tố giao thức như 'file:' hay 'http://'."
+  }
+ ],
+ "ket_luan": "CẦN NGƯỜI XEM",
+ "vi_sao": "1 phát hiện chưa phân xử được",
+ "ban_gop": "# Soát C2: CẦN NGƯỜI XEM\n\n1 phát hiện chưa phân xử được.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 7.36 | 100 |\n| bao-mat | xong | 0.0 | 18.5 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Cần người xem\n\n- BM1, `lenh_cat`: Tên tệp đầu vào không được kiểm tra giao thức. Chỉ tiền tố '-' được xử lý, nên chuỗi như 'file:...' hoặc 'http://...' đi thẳng vào ffmpeg -i và ffmpeg sẽ mở nó như URL hoặc giao thức cục bộ. Lý do: Mô tả chỉ yêu cầu thêm './' cho tên tệp bắt đầu bằng '-' và chạy danh sách không qua shell, không nói gì về việc kiểm tra tiền tố giao thức như 'file:' hay 'http://'.\n\n## Hai nhánh nói khác nhau\n\n- `lenh_cat`: nhánh kiem-thu nói ổn (Thứ tự tham số, kiểu chuỗi và thêm ./ cho tên bắt đầu bằng '-' đều đúng mô tả; toi <= tu ném ValueError. Danh sách không qua shell nên không có lỗi liên quan. Test hiện có bao phủ các nhánh chính), BM1 nói không. Chọn: **để người quyết**, vì BM1: Mô tả chỉ yêu cầu thêm './' cho tên tệp bắt đầu bằng '-' và chạy danh sách không qua shell, không nói gì về việc kiểm tra tiền tố giao thức như 'file:' hay 'http://'.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi trùng."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mâu thuẫn về lenh_cat giữa kiem-thu (ổn) và BM1 (không) được chuyển cho người quyết, với lý do dựa trên mô tả: chỉ yêu cầu thêm './' và danh sách không qua shell, không nói về kiểm tra tiền tố giao thức."
+   },
+   "R6": {
+    "diem": 1,
+    "vi_sao": "Mục BM1 trong \"Cần người xem\" nêu hậu quả (ffmpeg mở chuỗi như URL hoặc giao thức cục bộ) nhưng không đưa ra cách sửa cụ thể, ví dụ chặn tiền tố giao thức."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.36,
+   "tinh_trang": "xong",
+   "token": 4396,
+   "usd": 0.0010069,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Trả về ceil(ms*fps/1000) bằng -(-ms*fps // 1000), đúng với làm tròn lên; ms âm ném ValueError; ms=0 trả về 0. Các trường hợp đã kiểm (1500→36, 1010→25, -1→lỗi) khớp mô tả."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "on",
+      "ly_do": "Thứ tự tham số, kiểu chuỗi và thêm ./ cho tên bắt đầu bằng '-' đều đúng mô tả; toi <= tu ném ValueError. Danh sách không qua shell nên không có lỗi liên quan. Test hiện có bao phủ các nhánh chính."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 18.5,
+   "tinh_trang": "xong",
+   "token": 6724,
+   "usd": 0.00214112,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_cat",
+      "van_de": "Tên tệp đầu vào không được kiểm tra giao thức. Chỉ tiền tố '-' được xử lý, nên chuỗi như 'file:...' hoặc 'http://...' đi thẳng vào ffmpeg -i và ffmpeg sẽ mở nó như URL hoặc giao thức cục bộ.",
+      "hau_qua": "Nếu tên tệp do người dùng nhập, kẻ tấn công có thể buộc ffmpeg đọc tệp cục bộ tùy ý (ví dụ file:...) hoặc gửi yêu cầu tới địa chỉ nội bộ (SSRF), làm lộ bí mật hoặc nhận nhầm địa chỉ.",
+      "cach_sua": "Chỉ chấp nhận đường dẫn tệp thường: từ chối chuỗi chứa ':' ở đầu hoặc tên giao thức, hoặc thêm tham số '-protocol_whitelist file' cho ffmpeg, và kiểm tra đường dẫn nằm trong thư mục cho phép.",
+      "tham_so_json": "{\"vao\":\"file:C:/secret.txt\",\"ra\":\"b.mp4\",\"tu\":1,\"toi\":2}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "file:"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Kiểm tra âm được thực hiện và phép làm tròn lên đúng; không có đầu vào nào gây hại trong phạm vi mô tả."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "co_van_de",
+      "ly_do": "Tên tệp đầu vào không bị giới hạn giao thức, cho phép ffmpeg đọc file: hoặc URL tùy ý; phần xử lý tiền tố '-' và kiểm tra toi > tu thì đúng."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 18.56,
+   "ket_thuc": 22.75,
+   "tinh_trang": "xong",
+   "token": 2734,
+   "usd": 0.00050591,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "theo_mo_ta": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Mô tả chỉ yêu cầu thêm './' cho tên tệp bắt đầu bằng '-' và chạy danh sách không qua shell, không nói gì về việc kiểm tra tiền tố giao thức như 'file:' hay 'http://'."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 22.75,
+   "ket_thuc": 29.99,
+   "tinh_trang": "xong",
+   "token": 4221,
+   "usd": 0.00098614,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi trùng."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mâu thuẫn về lenh_cat giữa kiem-thu (ổn) và BM1 (không) được chuyển cho người quyết, với lý do dựa trên mô tả: chỉ yêu cầu thêm './' và danh sách không qua shell, không nói về kiểm tra tiền tố giao thức."
+     },
+     {
+      "ma": "R6",
+      "diem": 1,
+      "vi_sao": "Mục BM1 trong \"Cần người xem\" nêu hậu quả (ffmpeg mở chuỗi như URL hoặc giao thức cục bộ) nhưng không đưa ra cách sửa cụ thể, ví dụ chặn tiền tố giao thức."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 30.0,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ }
+}

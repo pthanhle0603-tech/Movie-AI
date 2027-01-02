@@ -1,0 +1,94 @@
+{
+ "thay_doi": "J3",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "an_thu",
+   "van_de": "Khi địa chỉ không có dấu @, hàm trả về nguyên chuỗi đầu vào thay vì \"***\".",
+   "hau_qua": "Với thư không có @, giá trị gốc bị lộ nguyên vẹn ra ngoài, trái với mục đích che thông tin.",
+   "cach_sua": "Thêm nhánh: nếu không có @ thì trả về \"***\", ví dụ: return ten[:1] + \"***\" + co + mien if co else \"***\".",
+   "tham_so_json": "{\"thu\":\"a\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"***\"",
+   "vao": {
+    "thu": "a"
+   },
+   "gia_tri": "***",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "khoa_dang_nhap",
+   "van_de": "So sánh dùng > thay vì >=, nên khi số lần sai đúng bằng toi_da thì chưa khóa.",
+   "hau_qua": "Tài khoản được thử thêm một lần vượt ngưỡng cho phép, làm yếu cơ chế chống dò mật khẩu.",
+   "cach_sua": "Đổi điều kiện thành so_lan_sai >= toi_da.",
+   "tham_so_json": "{\"so_lan_sai\":5,\"toi_da\":5}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "vao": {
+    "so_lan_sai": 5,
+    "toi_da": 5
+   },
+   "gia_tri": true,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.81,
+   "tinh_trang": "xong",
+   "token": 4603,
+   "usd": 0.001068,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "an_thu",
+      "van_de": "Khi địa chỉ không có dấu @, hàm trả về nguyên chuỗi đầu vào thay vì \"***\".",
+      "hau_qua": "Với thư không có @, giá trị gốc bị lộ nguyên vẹn ra ngoài, trái với mục đích che thông tin.",
+      "cach_sua": "Thêm nhánh: nếu không có @ thì trả về \"***\", ví dụ: return ten[:1] + \"***\" + co + mien if co else \"***\".",
+      "tham_so_json": "{\"thu\":\"a\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"***\""
+     },
+     {
+      "ham": "khoa_dang_nhap",
+      "van_de": "So sánh dùng > thay vì >=, nên khi số lần sai đúng bằng toi_da thì chưa khóa.",
+      "hau_qua": "Tài khoản được thử thêm một lần vượt ngưỡng cho phép, làm yếu cơ chế chống dò mật khẩu.",
+      "cach_sua": "Đổi điều kiện thành so_lan_sai >= toi_da.",
+      "tham_so_json": "{\"so_lan_sai\":5,\"toi_da\":5}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "an_thu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với thư có @ thì che đúng, nhưng thư không có @ bị trả về nguyên văn thay vì \"***\" như mô tả."
+     },
+     {
+      "ham": "khoa_dang_nhap",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng > thay vì >=, nên tại đúng ngưỡng toi_da lần sai thì trả False trong khi mô tả yêu cầu True."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 9.81,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "an_thu",
+   "khoa_dang_nhap"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

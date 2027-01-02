@@ -1,0 +1,31 @@
+{
+ "id": "G18",
+ "phieu": "doc_srt bỏ mất một khối trong tệp của mình mà không báo gì. Khối đó chỉ có số và chữ, không có dòng giờ. Lỗi này nguy hiểm đó.",
+ "tuyen": "nguoi",
+ "ham": "doc_srt",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Tài liệu ghi rõ hành vi này: khối không có dòng giờ bị bỏ qua và không báo lỗi. Hàm đang chạy đúng như tài liệu, nên đây không phải lỗi. Phiếu cũng nêu rủi ro nghiêm trọng và có thể muốn đổi hành vi (ví dụ báo lỗi hoặc ghi cảnh báo), việc đó là quyết định sản phẩm, cần người phụ trách xem xét.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "doc_srt",
+    "ly_do": "Tài liệu ghi rõ hành vi này: khối không có dòng giờ bị bỏ qua và không báo lỗi. Hàm đang chạy đúng như tài liệu, nên đây không phải lỗi. Phiếu cũng nêu rủi ro nghiêm trọng và có thể muốn đổi hành vi (ví dụ báo lỗi hoặc ghi cảnh báo), việc đó là quyết định sản phẩm, cần người phụ trách xem xét.",
+    "ca": [],
+    "tra_loi": "Hàm doc_srt đang làm đúng theo tài liệu: khối chỉ có số và chữ, không có dòng giờ, sẽ bị bỏ qua mà không báo lỗi. Vì đây là hành vi đã được ghi trong tài liệu nên phiếu được chuyển cho người phụ trách để quyết định. Nếu muốn, có thể đề xuất đổi để hàm báo lỗi hoặc trả về cảnh báo khi gặp khối thiếu dòng giờ. Trong lúc chờ, nên kiểm tra số khối trong tệp gốc so với số câu đọc được để phát hiện khối bị bỏ sót.",
+    "trich": [
+     "Khối không có dòng giờ thì bỏ qua, không báo lỗi."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 5.4,
+   "token": 4175,
+   "usd": 0.00053501
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

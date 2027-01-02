@@ -1,0 +1,31 @@
+{
+ "id": "K12",
+ "phieu": "chong_nhau trả về [3] trong khi câu 2 và câu 3 đè nhau, lẽ ra phải kể cả câu 2 chứ.",
+ "tuyen": "nguoi",
+ "ham": "chong_nhau",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Hàm chạy đúng theo tài liệu. Tài liệu chỉ tính câu bắt đầu khi câu ngay trước chưa hết, nên câu 3 (bắt đầu lúc câu 2 chưa kết thúc) được tính, còn câu 2 thì không. Phiếu muốn tính cả câu 2, tức là đổi quy tắc, và việc đó cần người phụ trách quyết định. Không phải lỗi của hàm.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "chong_nhau",
+    "ly_do": "Hàm chạy đúng theo tài liệu. Tài liệu chỉ tính câu bắt đầu khi câu ngay trước chưa hết, nên câu 3 (bắt đầu lúc câu 2 chưa kết thúc) được tính, còn câu 2 thì không. Phiếu muốn tính cả câu 2, tức là đổi quy tắc, và việc đó cần người phụ trách quyết định. Không phải lỗi của hàm.",
+    "ca": [],
+    "tra_loi": "Hàm đang trả về [3] đúng theo tài liệu: chỉ câu bắt đầu khi câu ngay trước chưa hết mới được tính. Ở đây câu 3 bắt đầu trong lúc câu 2 còn chạy nên câu 3 được đánh dấu, còn câu 2 thì không. Nếu muốn kết quả gồm cả câu 2 thì cần đổi yêu cầu, nên chuyển cho người phụ trách để quyết định.",
+    "trich": [
+     "chong_nhau(cau): số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 6.6,
+   "token": 4372,
+   "usd": 0.0006418400000000001
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

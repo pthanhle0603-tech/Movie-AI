@@ -1,0 +1,45 @@
+{
+ "id": "G09",
+ "phieu": "Ngắt lời 10 ký tự một dòng: \"chào các bạn\" ra nguyên một dòng \"chào các bạn\"? Không, ra \"chào các\" rồi \"bạn\", ổn. Nhưng \"một hai ba bốn\" thì dòng đầu là \"một hai ba\" còn \"con mèo đen\" lại ra một dòng 11 ký tự.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'con mèo đen', 'toi_da': 10}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'con mèo\\nđen'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'chu': 'chào các bạn', 'toi_da': 10}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'chào các\\nbạn'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Theo tài liệu, ngat_dong phải giữ mỗi dòng không quá toi_da ký tự và chỉ ngắt ở dấu cách. Với toi_da=10, \"con mèo đen\" (11 ký tự) không có từ nào dài hơn 10, nên phải tách thành \"con mèo\" và \"đen\". Phiếu báo hàm lại giữ nguyên thành một dòng 11 ký tự, nên hàm đang sai. Hai trường hợp \"chào các bạn\" và \"một hai ba bốn\" cho kết quả đúng như tài liệu.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "ngat_dong",
+    "ly_do": "Theo tài liệu, ngat_dong phải giữ mỗi dòng không quá toi_da ký tự và chỉ ngắt ở dấu cách. Với toi_da=10, \"con mèo đen\" (11 ký tự) không có từ nào dài hơn 10, nên phải tách thành \"con mèo\" và \"đen\". Phiếu báo hàm lại giữ nguyên thành một dòng 11 ký tự, nên hàm đang sai. Hai trường hợp \"chào các bạn\" và \"một hai ba bốn\" cho kết quả đúng như tài liệu.",
+    "ca": [
+     {
+      "tham_so_json": "{\"chu\": \"con mèo đen\", \"toi_da\": 10}",
+      "mong_doi_json": "\"con mèo\\nđen\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"chu\": \"chào các bạn\", \"toi_da\": 10}",
+      "mong_doi_json": "\"chào các\\nbạn\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Phiếu báo lỗi của ngat_dong. Ca đầu \"con mèo đen\" với toi_da=10 phải ra \"con mèo\" và \"đen\", nhưng hàm đang giữ nguyên một dòng 11 ký tự, nên ca này sẽ đỏ trên mã hiện tại. Ca thứ hai \"chào các bạn\" là trường hợp đã đúng theo phiếu, dùng để kiểm tra thêm.",
+    "trich": [
+     "mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào",
+     "Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 9.1,
+   "token": 5304,
+   "usd": 0.0011470400000000002
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

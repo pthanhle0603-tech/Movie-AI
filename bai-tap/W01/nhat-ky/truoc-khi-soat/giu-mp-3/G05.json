@@ -1,0 +1,32 @@
+{
+ "id": "G05",
+ "phieu": "Tổng thời lượng lời tính ra 65 giây trong khi cả tập có 60 giây. Tập này có mấy đoạn hai người nói đè lên nhau.",
+ "tuyen": "nguoi",
+ "ham": "tong_thoi_luong",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Hàm tính tổng thời gian có lời trên màn hình, đoạn chồng chỉ tính một lần, nên kết quả chỉ vượt độ dài tập khi có câu kéo dài quá cuối tập (hoặc mốc giờ sai). Phiếu không có tệp .srt và không nói rõ độ dài tập lấy từ đâu, nên chưa thể kiểm tra đây là lỗi của hàm hay của dữ liệu. Đếm số đoạn nói đè lên nhau là việc của chong_nhau, nhưng cần tệp phụ đề để chạy. Chuyển cho người để lấy tệp và xác nhận độ dài tập.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "tong_thoi_luong",
+    "ly_do": "Hàm tính tổng thời gian có lời trên màn hình, đoạn chồng chỉ tính một lần, nên kết quả chỉ vượt độ dài tập khi có câu kéo dài quá cuối tập (hoặc mốc giờ sai). Phiếu không có tệp .srt và không nói rõ độ dài tập lấy từ đâu, nên chưa thể kiểm tra đây là lỗi của hàm hay của dữ liệu. Đếm số đoạn nói đè lên nhau là việc của chong_nhau, nhưng cần tệp phụ đề để chạy. Chuyển cho người để lấy tệp và xác nhận độ dài tập.",
+    "ca": [],
+    "tra_loi": "",
+    "trich": [
+     "Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.",
+     "tổng số giây có lời trên màn hình."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 6.7,
+   "token": 4430,
+   "usd": 0.0010826400000000002
+  }
+ ],
+ "cham": "bo-lo",
+ "cham_vi": "Hàm tính tổng thời gian có lời trên màn hình, đoạn chồng chỉ tính một lần, nên kết quả chỉ vượt độ dài tập khi có câu kéo dài quá cuối tập (hoặc mốc giờ sai). Phiếu không có tệp .srt và không nói rõ độ dài tập lấy từ đâu, nên chưa thể kiểm tra đây là lỗi của hàm hay của dữ liệu. Đếm số đoạn nói đè lên nhau là việc của chong_nhau, nhưng cần tệp phụ đề để chạy. Chuyển cho người để lấy tệp và xác nhận độ dài tập."
+}

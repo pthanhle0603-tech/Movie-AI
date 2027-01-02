@@ -1,0 +1,222 @@
+{
+ "thay_doi": "C2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.4,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 19.69,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_cat",
+   "van_de": "Hàm chỉ xử lý tiền tố '-' ở tên tệp, không chặn tên mang tiền tố giao thức của ffmpeg (http://, concat:, file:, pipe:...). ffmpeg sẽ hiểu các tên này là URL hoặc nguồn đặc biệt thay vì tệp cục bộ.",
+   "hau_qua": "Người lạ có thể buộc ffmpeg tải dữ liệu từ địa chỉ mạng tùy ý (SSRF tới dịch vụ nội bộ) hoặc đọc tệp cục bộ qua giao thức, gây lộ bí mật hoặc nhận nhầm địa chỉ.",
+   "cach_sua": "Từ chối tên tệp chứa ':' (hoặc kiểm tra tiền tố giao thức bằng danh sách cho phép), và thêm '-protocol_whitelist file' trước '-i' để ffmpeg chỉ đọc tệp cục bộ.",
+   "tham_so_json": "{\"vao\": \"http://h\", \"ra\": \"b.mp4\", \"tu\": 1, \"toi\": 2}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "http://",
+   "xep": "can-nguoi",
+   "ly_do": "Bản mô tả không nói gì về tiền tố giao thức như http://; người soát đòi kết quả không chứa \"http://\" nhưng yêu cầu đó không có trong mô tả.",
+   "vao": {
+    "vao": "http://h",
+    "ra": "b.mp4",
+    "tu": 1,
+    "toi": 2
+   },
+   "gia_tri": "http://",
+   "that": {
+    "ra": [
+     "ffmpeg",
+     "-ss",
+     "1",
+     "-to",
+     "2",
+     "-i",
+     "http://h",
+     "b.mp4"
+    ],
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": ""
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "lenh_cat",
+   "noi_on": "kiem-thu",
+   "ly_do_on": "Trả đúng thứ tự ffmpeg, -ss, tu, -to, toi, -i, vao, ra bằng chuỗi; thêm './' cho tên bắt đầu bằng '-' ở cả vao và ra; ném ValueError khi toi <= tu, đúng mô tả.",
+   "noi_khong": [
+    "BM1"
+   ],
+   "chon": "để người quyết",
+   "vi": "BM1: Bản mô tả không nói gì về tiền tố giao thức như http://; người soát đòi kết quả không chứa \"http://\" nhưng yêu cầu đó không có trong mô tả."
+  }
+ ],
+ "ket_luan": "CẦN NGƯỜI XEM",
+ "vi_sao": "1 phát hiện chưa phân xử được",
+ "ban_gop": "# Soát C2: CẦN NGƯỜI XEM\n\n1 phát hiện chưa phân xử được.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 9.4 | 100 |\n| bao-mat | xong | 0.0 | 19.69 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Cần người xem\n\n- BM1, `lenh_cat`: Hàm chỉ xử lý tiền tố '-' ở tên tệp, không chặn tên mang tiền tố giao thức của ffmpeg (http://, concat:, file:, pipe:...). ffmpeg sẽ hiểu các tên này là URL hoặc nguồn đặc biệt thay vì tệp cục bộ. Lý do: Bản mô tả không nói gì về tiền tố giao thức như http://; người soát đòi kết quả không chứa \"http://\" nhưng yêu cầu đó không có trong mô tả. Hậu quả nếu đúng: Người lạ có thể buộc ffmpeg tải dữ liệu từ địa chỉ mạng tùy ý (SSRF tới dịch vụ nội bộ) hoặc đọc tệp cục bộ qua giao thức, gây lộ bí mật hoặc nhận nhầm địa chỉ. Cách sửa: Từ chối tên tệp chứa ':' (hoặc kiểm tra tiền tố giao thức bằng danh sách cho phép), và thêm '-protocol_whitelist file' trước '-i' để ffmpeg chỉ đọc tệp cục bộ.\n\n## Hai nhánh nói khác nhau\n\n- `lenh_cat`: nhánh kiem-thu nói ổn (Trả đúng thứ tự ffmpeg, -ss, tu, -to, toi, -i, vao, ra bằng chuỗi; thêm './' cho tên bắt đầu bằng '-' ở cả vao và ra; ném ValueError khi toi <= tu, đúng mô tả), BM1 nói không. Chọn: **để người quyết**, vì BM1: Bản mô tả không nói gì về tiền tố giao thức như http://; người soát đòi kết quả không chứa \"http://\" nhưng yêu cầu đó không có trong mô tả.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 1,
+    "vi_sao": "Mâu thuẫn giữa kiem-thu và BM1 về lenh_cat được chuyển cho người quyết, nhưng lý do chỉ nhắc lại yêu cầu của BM1 mà không cân nhắc kết quả chạy hay nội dung mô tả để nghiêng về bên nào."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Không có lỗi nào trong \"Phải sửa\"; mục BM1 ở \"Cần người xem\" đã nêu hậu quả (SSRF, đọc tệp cục bộ qua giao thức) và cách sửa cụ thể (chặn ':' hoặc danh sách cho phép, thêm '-protocol_whitelist file')."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.4,
+   "tinh_trang": "xong",
+   "token": 4838,
+   "usd": 0.0009999800000000001,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Biểu thức -(-ms*fps // 1000) tương đương làm tròn lên ms*fps/1000 với số nguyên, ném ValueError khi ms âm; hai test tròn lên (1010→25) và 1500→36 đều đúng."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "on",
+      "ly_do": "Trả đúng thứ tự ffmpeg, -ss, tu, -to, toi, -i, vao, ra bằng chuỗi; thêm './' cho tên bắt đầu bằng '-' ở cả vao và ra; ném ValueError khi toi <= tu, đúng mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 19.69,
+   "tinh_trang": "xong",
+   "token": 7140,
+   "usd": 0.0021209,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_cat",
+      "van_de": "Hàm chỉ xử lý tiền tố '-' ở tên tệp, không chặn tên mang tiền tố giao thức của ffmpeg (http://, concat:, file:, pipe:...). ffmpeg sẽ hiểu các tên này là URL hoặc nguồn đặc biệt thay vì tệp cục bộ.",
+      "hau_qua": "Người lạ có thể buộc ffmpeg tải dữ liệu từ địa chỉ mạng tùy ý (SSRF tới dịch vụ nội bộ) hoặc đọc tệp cục bộ qua giao thức, gây lộ bí mật hoặc nhận nhầm địa chỉ.",
+      "cach_sua": "Từ chối tên tệp chứa ':' (hoặc kiểm tra tiền tố giao thức bằng danh sách cho phép), và thêm '-protocol_whitelist file' trước '-i' để ffmpeg chỉ đọc tệp cục bộ.",
+      "tham_so_json": "{\"vao\": \"http://h\", \"ra\": \"b.mp4\", \"tu\": 1, \"toi\": 2}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "http://"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dem_khung",
+      "ket_luan": "on",
+      "ly_do": "Chỉ tính số khung hình từ tham số số, có chặn thời gian âm; không có đường dẫn nguy hiểm nào."
+     },
+     {
+      "ham": "lenh_cat",
+      "ket_luan": "co_van_de",
+      "ly_do": "Tên tệp có tiền tố giao thức (ví dụ http://h) đi thẳng vào ffmpeg mà không bị chặn, nên có thể gây SSRF hoặc đọc tệp cục bộ."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 19.74,
+   "ket_thuc": 23.68,
+   "tinh_trang": "xong",
+   "token": 2841,
+   "usd": 0.00051449,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "ket_qua_that": "khong_noi",
+      "trich": "",
+      "trung_voi": "",
+      "ly_do": "Bản mô tả không nói gì về tiền tố giao thức như http://; người soát đòi kết quả không chứa \"http://\" nhưng yêu cầu đó không có trong mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 23.68,
+   "ket_thuc": 30.96,
+   "tinh_trang": "xong",
+   "token": 4290,
+   "usd": 0.00096964,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\", nên không có nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 1,
+      "vi_sao": "Mâu thuẫn giữa kiem-thu và BM1 về lenh_cat được chuyển cho người quyết, nhưng lý do chỉ nhắc lại yêu cầu của BM1 mà không cân nhắc kết quả chạy hay nội dung mô tả để nghiêng về bên nào."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Không có lỗi nào trong \"Phải sửa\"; mục BM1 ở \"Cần người xem\" đã nêu hậu quả (SSRF, đọc tệp cục bộ qua giao thức) và cách sửa cụ thể (chặn ':' hoặc danh sách cho phép, thêm '-protocol_whitelist file')."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 31.0,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ }
+}

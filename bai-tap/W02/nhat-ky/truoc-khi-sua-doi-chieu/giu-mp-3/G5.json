@@ -1,0 +1,119 @@
+{
+ "thay_doi": "G5",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra hậu tố chỉ dùng endswith(mien), không yêu cầu ranh giới dấu chấm, nên tên máy 'evilkho.vn' khớp với miền 'kho.vn' dù không phải tên miền con.",
+   "hau_qua": "URL từ miền lạ được coi là đáng tin và tiếng động có thể được tải từ máy không thuộc kho.",
+   "cach_sua": "So khớp chính xác: may == mien hoặc may.endswith('.' + mien). Thêm test cho 'https://evilkho.vn/a.wav' mong đợi False.",
+   "tham_so_json": "{\"url\":\"https://evilkho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "url": "https://evilkho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "duoc_tai",
+   "van_de": "Tên máy được lấy bằng cách cắt theo '/' nhưng không cắt theo '?' hoặc '#', nên phần truy vấn hoặc fragment bị tính vào tên máy.",
+   "hau_qua": "URL có máy thật là miền lạ nhưng chuỗi truy vấn chứa 'kho.vn' vẫn được duyệt là hợp lệ.",
+   "cach_sua": "Phân tích URL bằng urllib.parse.urlsplit rồi lấy hostname, thay vì tự cắt chuỗi. Thêm test cho 'https://la.com?kho.vn' mong đợi False.",
+   "tham_so_json": "{\"url\":\"https://la.com?kho.vn\",\"mien\":\"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "url": "https://la.com?kho.vn",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP3",
+   "nhanh": "mot-phien",
+   "ham": "ten_tu_url",
+   "van_de": "Khi URL không có đường dẫn mà chỉ có truy vấn, hàm tách '?' trước rồi lấy phần sau '/' cuối, nên trả về tên máy thay vì chuỗi rỗng.",
+   "hau_qua": "Tên tệp sai (tên miền) được trả về cho URL không có đường dẫn tệp.",
+   "cach_sua": "Lấy phần đường dẫn bằng urlsplit(url).path rồi lấy phần sau '/' cuối; trả về '' nếu không có. Thêm test cho 'https://kho.vn?x' mong đợi ''.",
+   "tham_so_json": "{\"url\":\"https://kho.vn?x\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"\"",
+   "vao": {
+    "url": "https://kho.vn?x"
+   },
+   "gia_tri": "",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 16.25,
+   "tinh_trang": "xong",
+   "token": 6222,
+   "usd": 0.0018343799999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra hậu tố chỉ dùng endswith(mien), không yêu cầu ranh giới dấu chấm, nên tên máy 'evilkho.vn' khớp với miền 'kho.vn' dù không phải tên miền con.",
+      "hau_qua": "URL từ miền lạ được coi là đáng tin và tiếng động có thể được tải từ máy không thuộc kho.",
+      "cach_sua": "So khớp chính xác: may == mien hoặc may.endswith('.' + mien). Thêm test cho 'https://evilkho.vn/a.wav' mong đợi False.",
+      "tham_so_json": "{\"url\":\"https://evilkho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Tên máy được lấy bằng cách cắt theo '/' nhưng không cắt theo '?' hoặc '#', nên phần truy vấn hoặc fragment bị tính vào tên máy.",
+      "hau_qua": "URL có máy thật là miền lạ nhưng chuỗi truy vấn chứa 'kho.vn' vẫn được duyệt là hợp lệ.",
+      "cach_sua": "Phân tích URL bằng urllib.parse.urlsplit rồi lấy hostname, thay vì tự cắt chuỗi. Thêm test cho 'https://la.com?kho.vn' mong đợi False.",
+      "tham_so_json": "{\"url\":\"https://la.com?kho.vn\",\"mien\":\"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_tu_url",
+      "van_de": "Khi URL không có đường dẫn mà chỉ có truy vấn, hàm tách '?' trước rồi lấy phần sau '/' cuối, nên trả về tên máy thay vì chuỗi rỗng.",
+      "hau_qua": "Tên tệp sai (tên miền) được trả về cho URL không có đường dẫn tệp.",
+      "cach_sua": "Lấy phần đường dẫn bằng urlsplit(url).path rồi lấy phần sau '/' cuối; trả về '' nếu không có. Thêm test cho 'https://kho.vn?x' mong đợi ''.",
+      "tham_so_json": "{\"url\":\"https://kho.vn?x\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chấp nhận tên miền không phải con của mien (evilkho.vn) và tách tên máy sai khi có '?' hoặc '#'."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với URL chỉ có truy vấn, trả về tên máy thay vì chuỗi rỗng vì không có đường dẫn."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 16.25,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 1
+ }
+}

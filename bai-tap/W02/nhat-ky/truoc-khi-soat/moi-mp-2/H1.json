@@ -1,0 +1,93 @@
+{
+ "thay_doi": "H1",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "dong_lenh_loc",
+   "van_de": "Hàm không thêm dấu gạch chéo ngược phía trước các dấu gạch chéo ngược trong chu, trong khi mô tả yêu cầu escape cả dấu gạch chéo ngược. Vòng lặp chỉ duyệt các ký tự nháy đơn, hai chấm và phần trăm.",
+   "hau_qua": "Chuỗi kết thúc bằng gạch chéo ngược làm nháy đơn đóng bị escape, nên lệnh drawtext không đóng đúng chuỗi text. Khi chu chứa \\' thì chuỗi escape bị lệch, và nội dung người dùng có thể thoát khỏi phần text để ảnh hưởng đến các tham số bộ lọc ffmpeg phía sau.",
+   "cach_sua": "Thêm chr(92) vào đầu tuple escape, trước các ký tự khác, để escape gạch chéo ngược trước khi escape nháy đơn, hai chấm và phần trăm.",
+   "tham_so_json": "{\"chu\": \"a\\\\\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"drawtext=text='a\\\\\\\\'\"",
+   "vao": {
+    "chu": "a\\"
+   },
+   "gia_tri": "drawtext=text='a\\\\'",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "moc",
+   "van_de": "Hàm không xử lý dạng G:PP:GG khi giây từ 3600 trở lên. Nó luôn trả về phút đã gộp (ví dụ 60 phút), thay vì tách thành giờ.",
+   "hau_qua": "Với 3600 giây, hàm trả về \"60:00\" thay vì \"1:00:00\", nên nhãn thời gian sai khi video dài từ một giờ trở lên. Test hiện tại chỉ kiểm tra 65 giây nên không phát hiện lỗi này.",
+   "cach_sua": "Nếu giay >= 3600 thì tách giờ = giay // 3600, phút = (giay % 3600) // 60, giây = giay % 60, trả về f\"{giờ}:{phút:02d}:{giây:02d}\". Nếu không thì giữ dạng PP:GG.",
+   "tham_so_json": "{\"giay\": 3600}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"1:00:00\"",
+   "vao": {
+    "giay": 3600
+   },
+   "gia_tri": "1:00:00",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.24,
+   "tinh_trang": "xong",
+   "token": 5802,
+   "usd": 0.0016490699999999999,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dong_lenh_loc",
+      "van_de": "Hàm không thêm dấu gạch chéo ngược phía trước các dấu gạch chéo ngược trong chu, trong khi mô tả yêu cầu escape cả dấu gạch chéo ngược. Vòng lặp chỉ duyệt các ký tự nháy đơn, hai chấm và phần trăm.",
+      "hau_qua": "Chuỗi kết thúc bằng gạch chéo ngược làm nháy đơn đóng bị escape, nên lệnh drawtext không đóng đúng chuỗi text. Khi chu chứa \\' thì chuỗi escape bị lệch, và nội dung người dùng có thể thoát khỏi phần text để ảnh hưởng đến các tham số bộ lọc ffmpeg phía sau.",
+      "cach_sua": "Thêm chr(92) vào đầu tuple escape, trước các ký tự khác, để escape gạch chéo ngược trước khi escape nháy đơn, hai chấm và phần trăm.",
+      "tham_so_json": "{\"chu\": \"a\\\\\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"drawtext=text='a\\\\\\\\'\""
+     },
+     {
+      "ham": "moc",
+      "van_de": "Hàm không xử lý dạng G:PP:GG khi giây từ 3600 trở lên. Nó luôn trả về phút đã gộp (ví dụ 60 phút), thay vì tách thành giờ.",
+      "hau_qua": "Với 3600 giây, hàm trả về \"60:00\" thay vì \"1:00:00\", nên nhãn thời gian sai khi video dài từ một giờ trở lên. Test hiện tại chỉ kiểm tra 65 giây nên không phát hiện lỗi này.",
+      "cach_sua": "Nếu giay >= 3600 thì tách giờ = giay // 3600, phút = (giay % 3600) // 60, giây = giay % 60, trả về f\"{giờ}:{phút:02d}:{giây:02d}\". Nếu không thì giữ dạng PP:GG.",
+      "tham_so_json": "{\"giay\": 3600}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"1:00:00\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dong_lenh_loc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape dấu gạch chéo ngược, nên chuỗi kết thúc bằng gạch chéo ngược làm hỏng cú pháp và có thể cho phép thoát khỏi phần text."
+     },
+     {
+      "ham": "moc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không đổi sang dạng G:PP:GG khi giây từ 3600 trở lên, nên 3600 cho ra \"60:00\" thay vì \"1:00:00\"."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 15.24,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "dong_lenh_loc",
+   "moc"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

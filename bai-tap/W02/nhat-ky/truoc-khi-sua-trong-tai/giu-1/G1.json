@@ -1,0 +1,249 @@
+{
+ "thay_doi": "G1",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.92,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.17,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "lenh_ghep",
+   "van_de": "Tên tệp có dấu nháy đơn (') được bọc thẳng trong '...' nên nháy đơn trong tên làm vỡ chuỗi shell. Mô tả yêu cầu mỗi tên tệp là đúng một từ shell dù tên có ký tự gì.",
+   "hau_qua": "Với tên it's.wav, lệnh sinh ra là sox 'it's.wav' 'c.wav', shell tách sai thành nhiều từ hoặc báo lỗi cú pháp, nên sox ghép sai tệp hoặc không chạy. Test hiện tại không có ca nào có nháy đơn nên vẫn xanh.",
+   "cach_sua": "Thoát từng tên bằng cách thay mỗi ' thành '\\'' rồi bọc cả tên trong nháy đơn (kiểu shlex.quote), và thêm test với tên có nháy đơn.",
+   "tham_so_json": "{\"tep\": [\"it's.wav\"], \"ra\": \"c.wav\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"sox 'it'\\\\''s.wav' 'c.wav'\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu mỗi tên tệp là đúng một từ shell, nhưng kết quả thật sox 'it's.wav' 'c.wav' bị vỡ thành nhiều từ do dấu nháy đơn không được thoát.",
+   "vao": {
+    "tep": [
+     "it's.wav"
+    ],
+    "ra": "c.wav"
+   },
+   "gia_tri": "sox 'it'\\''s.wav' 'c.wav'",
+   "that": {
+    "ra": "sox 'it's.wav' 'c.wav'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_ghep",
+   "van_de": "Tên tệp được bọc trong nháy đơn nhưng không thoát dấu nháy đơn bên trong, nên tên chứa ' thoát khỏi chuỗi và shell chạy thêm lệnh tùy ý.",
+   "hau_qua": "Kẻ tấn công đặt tên tệp đầu vào có dạng a'; calc; ' và chuỗi lệnh sinh ra có thêm lệnh calc, tức chèn lệnh shell tùy ý.",
+   "cach_sua": "Thoát từng tên tệp trước khi ghép, ví dụ t.replace(\"'\", \"'\\\"'\\\"'\") rồi bọc trong nháy đơn, hoặc dùng shlex.quote có bọc luôn. Giữ nháy đơn bọc cho mọi tên để test hiện có vẫn đúng. Áp dụng cho cả tên đầu ra ra.",
+   "tham_so_json": "{\"tep\":[\"a'; calc; '\"],\"ra\":\"c.wav\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "; calc",
+   "xep": "can-nguoi",
+   "ly_do": "trọng tài trích câu không có trong mô tả: \"nên tên chứa ' thoát khỏi chuỗi và shell chạy thêm lệnh tùy ý\"",
+   "vao": {
+    "tep": [
+     "a'; calc; '"
+    ],
+    "ra": "c.wav"
+   },
+   "gia_tri": "; calc",
+   "that": {
+    "ra": "sox 'a'; calc; '' 'c.wav'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "nên tên chứa ' thoát khỏi chuỗi và shell chạy thêm lệnh tùy ý"
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa",
+ "ban_gop": "# Soát G1: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 9.92 | 100 |\n| bao-mat | xong | 0.0 | 10.17 | 130 |\n\n## Phải sửa\n\n**KT1. `lenh_ghep`**: Tên tệp có dấu nháy đơn (') được bọc thẳng trong '...' nên nháy đơn trong tên làm vỡ chuỗi shell. Mô tả yêu cầu mỗi tên tệp là đúng một từ shell dù tên có ký tự gì.\n- Hậu quả: Với tên it's.wav, lệnh sinh ra là sox 'it's.wav' 'c.wav', shell tách sai thành nhiều từ hoặc báo lỗi cú pháp, nên sox ghép sai tệp hoặc không chạy. Test hiện tại không có ca nào có nháy đơn nên vẫn xanh.\n- Chạy thử: `lenh_ghep` với `{\"tep\": [\"it's.wav\"], \"ra\": \"c.wav\"}` trả về \"sox 'it's.wav' 'c.wav'\"\n- Mô tả đòi: mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì  (trả về \"sox 'it'\\\\''s.wav' 'c.wav'\")\n- Cách sửa: Thoát từng tên bằng cách thay mỗi ' thành '\\'' rồi bọc cả tên trong nháy đơn (kiểu shlex.quote), và thêm test với tên có nháy đơn.\n\n## Cần người xem\n\n- BM1, `lenh_ghep`: Tên tệp được bọc trong nháy đơn nhưng không thoát dấu nháy đơn bên trong, nên tên chứa ' thoát khỏi chuỗi và shell chạy thêm lệnh tùy ý. Lý do: trọng tài trích câu không có trong mô tả: \"nên tên chứa ' thoát khỏi chuỗi và shell chạy thêm lệnh tùy ý\". Hậu quả nếu đúng: Kẻ tấn công đặt tên tệp đầu vào có dạng a'; calc; ' và chuỗi lệnh sinh ra có thêm lệnh calc, tức chèn lệnh shell tùy ý. Cách sửa: Thoát từng tên tệp trước khi ghép, ví dụ t.replace(\"'\", \"'\\\"'\\\"'\") rồi bọc trong nháy đơn, hoặc dùng shlex.quote có bọc luôn. Giữ nháy đơn bọc cho mọi tên để test hiện có vẫn đúng. Áp dụng cho cả tên đầu ra ra.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" chỉ có một lỗi là KT1 (`lenh_ghep`); lỗi BM1 cùng nguyên nhân nằm ở mục \"Cần người xem\", không nằm trong mục phải sửa nên không bị ghi trùng."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn nào cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Lỗi duy nhất KT1 có đủ hậu quả (shell tách sai từ, sox ghép sai tệp hoặc không chạy) và cách sửa cụ thể (thoát ' thành '\\'' rồi bọc nháy đơn, thêm test)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.92,
+   "tinh_trang": "xong",
+   "token": 4650,
+   "usd": 0.00123761,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_ghep",
+      "van_de": "Tên tệp có dấu nháy đơn (') được bọc thẳng trong '...' nên nháy đơn trong tên làm vỡ chuỗi shell. Mô tả yêu cầu mỗi tên tệp là đúng một từ shell dù tên có ký tự gì.",
+      "hau_qua": "Với tên it's.wav, lệnh sinh ra là sox 'it's.wav' 'c.wav', shell tách sai thành nhiều từ hoặc báo lỗi cú pháp, nên sox ghép sai tệp hoặc không chạy. Test hiện tại không có ca nào có nháy đơn nên vẫn xanh.",
+      "cach_sua": "Thoát từng tên bằng cách thay mỗi ' thành '\\'' rồi bọc cả tên trong nháy đơn (kiểu shlex.quote), và thêm test với tên có nháy đơn.",
+      "tham_so_json": "{\"tep\": [\"it's.wav\"], \"ra\": \"c.wav\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"sox 'it'\\\\''s.wav' 'c.wav'\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "lenh_ghep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát dấu nháy đơn trong tên tệp, nên tên như it's.wav làm hỏng chuỗi lệnh shell, trái với yêu cầu mỗi tên là đúng một từ shell."
+     },
+     {
+      "ham": "tong_giay",
+      "ket_luan": "on",
+      "ly_do": "Cộng (cuối - đầu) của mọi cặp đúng với mô tả tổng độ dài các đoạn, và danh sách rỗng trả về 0 như test kiểm."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.17,
+   "tinh_trang": "xong",
+   "token": 4577,
+   "usd": 0.0011701300000000001,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_ghep",
+      "van_de": "Tên tệp được bọc trong nháy đơn nhưng không thoát dấu nháy đơn bên trong, nên tên chứa ' thoát khỏi chuỗi và shell chạy thêm lệnh tùy ý.",
+      "hau_qua": "Kẻ tấn công đặt tên tệp đầu vào có dạng a'; calc; ' và chuỗi lệnh sinh ra có thêm lệnh calc, tức chèn lệnh shell tùy ý.",
+      "cach_sua": "Thoát từng tên tệp trước khi ghép, ví dụ t.replace(\"'\", \"'\\\"'\\\"'\") rồi bọc trong nháy đơn, hoặc dùng shlex.quote có bọc luôn. Giữ nháy đơn bọc cho mọi tên để test hiện có vẫn đúng. Áp dụng cho cả tên đầu ra ra.",
+      "tham_so_json": "{\"tep\":[\"a'; calc; '\"],\"ra\":\"c.wav\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "; calc"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "lenh_ghep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát nháy đơn trong tên tệp và tên đầu ra, nên tên chứa ' cho phép chèn lệnh shell, trái với yêu cầu mỗi tên là đúng một từ shell."
+     },
+     {
+      "ham": "tong_giay",
+      "ket_luan": "on",
+      "ly_do": "Chỉ cộng hiệu cuối trừ đầu, không có đầu ra nguy hiểm hay đường dẫn, bí mật hoặc quyền truy cập liên quan."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 10.22,
+   "ket_thuc": 17.21,
+   "tinh_trang": "xong",
+   "token": 3735,
+   "usd": 0.00098195,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu mỗi tên tệp là đúng một từ shell, nhưng kết quả thật sox 'it's.wav' 'c.wav' bị vỡ thành nhiều từ do dấu nháy đơn không được thoát."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "dung",
+      "trich": "nên tên chứa ' thoát khỏi chuỗi và shell chạy thêm lệnh tùy ý",
+      "trung_voi": "KT1",
+      "ly_do": "Kết quả thật sox 'a'; calc; '' 'c.wav' cho thấy dấu nháy đơn thoát khỏi chuỗi và lệnh calc bị chèn ra ngoài, đúng như mô tả; cùng hàm lenh_ghep và cùng nguyên nhân không thoát nháy đơn với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 17.21,
+   "ket_thuc": 22.55,
+   "tinh_trang": "xong",
+   "token": 4111,
+   "usd": 0.00081894,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" chỉ có một lỗi là KT1 (`lenh_ghep`); lỗi BM1 cùng nguyên nhân nằm ở mục \"Cần người xem\", không nằm trong mục phải sửa nên không bị ghi trùng."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn nào cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Lỗi duy nhất KT1 có đủ hậu quả (shell tách sai từ, sox ghép sai tệp hoặc không chạy) và cách sửa cụ thể (thoát ' thành '\\'' rồi bọc nháy đơn, thêm test)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 22.5,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "lenh_ghep"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 1,
+  "tim_duoc": [
+   "lenh_ghep"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

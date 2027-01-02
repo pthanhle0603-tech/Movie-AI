@@ -1,0 +1,325 @@
+{
+ "thay_doi": "C3",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.62,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.79,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "o_csv",
+   "van_de": "Hàm không thêm dấu nháy đơn cho ô bắt đầu bằng @, vì điều kiện chỉ kiểm tra =, + và -.",
+   "hau_qua": "Ô như @1 đi qua không đổi, bảng tính có thể chạy nó như công thức. Test hiện có không kiểm ký tự @.",
+   "cach_sua": "Thêm \"@\" vào tuple kiểm tra đầu ô, thành (\"=\", \"+\", \"-\", \"@\"), và thêm test cho o_csv(\"@1\").",
+   "tham_so_json": "{\"chu\":\"@1\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"'@1\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu thêm nháy đơn cho ô bắt đầu bằng @, nên đòi hỏi của người soát đúng; mã thiếu @ trong điều kiện nên sai.",
+   "vao": {
+    "chu": "@1"
+   },
+   "gia_tri": "'@1",
+   "that": {
+    "ra": "@1",
+    "nem": ""
+   },
+   "trich": "Ô bắt đầu bằng `=`, `+`, `-` hay `@` thì thêm một dấu nháy đơn phía trước",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "o_csv",
+   "van_de": "Hàm không bao ô có xuống dòng bằng nháy kép, vì điều kiện chỉ kiểm tra dấu phẩy và nháy kép.",
+   "hau_qua": "Ô có xuống dòng không được bao nháy kép, làm vỡ cấu trúc CSV khi đọc lại. Test hiện có không kiểm ký tự xuống dòng.",
+   "cach_sua": "Thêm \"\\n\" (và \"\\r\" nếu cần) vào điều kiện bao nháy kép, và thêm test cho o_csv(\"a\\nb\").",
+   "tham_so_json": "{\"chu\":\"a\\nb\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"\\\"a\\nb\\\"\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu bao ô có xuống dòng bằng nháy kép, nên đòi hỏi của người soát đúng; mã bỏ sót điều kiện xuống dòng nên sai.",
+   "vao": {
+    "chu": "a\nb"
+   },
+   "gia_tri": "\"a\nb\"",
+   "that": {
+    "ra": "a\nb",
+    "nem": ""
+   },
+   "trich": "Ô có dấu phẩy, dấu nháy kép hay xuống dòng thì bao bằng nháy kép",
+   "gop_tu": [
+    "BM2"
+   ]
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "o_csv",
+   "van_de": "Thiếu ký tự @ trong danh sách ô bị chặn công thức, nên ô bắt đầu bằng @ không được thêm dấu nháy đơn.",
+   "hau_qua": "Bảng tính sẽ chạy ô bắt đầu bằng @ như công thức (CSV injection), ví dụ công thức đọc hoặc gửi dữ liệu ra ngoài khi người dùng mở file.",
+   "cach_sua": "Thêm \"@\" vào tuple kiểm tra: chu[:1] in (\"=\", \"+\", \"-\", \"@\").",
+   "tham_so_json": "{\"chu\": \"@1+1\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"'@1+1\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "chu": "@1+1"
+   },
+   "gia_tri": "'@1+1",
+   "that": {
+    "ra": "@1+1",
+    "nem": ""
+   },
+   "trich": "Ô bắt đầu bằng `=`, `+`, `-` hay `@` thì thêm một dấu nháy đơn phía trước"
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "o_csv",
+   "van_de": "Ô có xuống dòng (\\n hoặc \\r) không được bao bằng nháy kép, trái với mô tả.",
+   "hau_qua": "Ô chứa xuống dòng tách thành nhiều dòng CSV; dòng mới bắt đầu bằng = hoặc + không được bảo vệ, nên lách được cơ chế chặn công thức và có thể chèn thêm hàng giả.",
+   "cach_sua": "Kiểm tra thêm \"\\n\" và \"\\r\" trong điều kiện bao nháy kép: if any(c in chu for c in ',\"\\n\\r'): ...",
+   "tham_so_json": "{\"chu\": \"ok\\n=1+1\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"\\\"ok\\n=1+1\\\"\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT2",
+   "vao": {
+    "chu": "ok\n=1+1"
+   },
+   "gia_tri": "\"ok\n=1+1\"",
+   "that": {
+    "ra": "ok\n=1+1",
+    "nem": ""
+   },
+   "trich": "Ô có dấu phẩy, dấu nháy kép hay xuống dòng thì bao bằng nháy kép"
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát C3: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 9.62 | 100 |\n| bao-mat | xong | 0.0 | 11.79 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `o_csv`**: Hàm không thêm dấu nháy đơn cho ô bắt đầu bằng @, vì điều kiện chỉ kiểm tra =, + và -.\n- Hậu quả: Ô như @1 đi qua không đổi, bảng tính có thể chạy nó như công thức. Test hiện có không kiểm ký tự @.\n- Chạy thử: `o_csv` với `{\"chu\": \"@1\"}` trả về \"@1\"\n- Mô tả đòi: Ô bắt đầu bằng `=`, `+`, `-` hay `@` thì thêm một dấu nháy đơn phía trước (trả về \"'@1\")\n- Cách sửa: Thêm \"@\" vào tuple kiểm tra đầu ô, thành (\"=\", \"+\", \"-\", \"@\"), và thêm test cho o_csv(\"@1\").\n\n**KT2, BM2. `o_csv`**: Hàm không bao ô có xuống dòng bằng nháy kép, vì điều kiện chỉ kiểm tra dấu phẩy và nháy kép.\n- Hậu quả: Ô có xuống dòng không được bao nháy kép, làm vỡ cấu trúc CSV khi đọc lại. Test hiện có không kiểm ký tự xuống dòng.\n- Chạy thử: `o_csv` với `{\"chu\": \"a\\nb\"}` trả về \"a\\nb\"\n- Mô tả đòi: Ô có dấu phẩy, dấu nháy kép hay xuống dòng thì bao bằng nháy kép (trả về \"\\\"a\\nb\\\"\")\n- Cách sửa: Thêm \"\\n\" (và \"\\r\" nếu cần) vào điều kiện bao nháy kép, và thêm test cho o_csv(\"a\\nb\").\n\n## Đã gộp vào mục khác\n\n- BM1, `o_csv`: Thiếu ký tự @ trong danh sách ô bị chặn công thức, nên ô bắt đầu bằng @ không được thêm dấu nháy đơn. Lý do: cùng nguyên nhân với KT1.\n- BM2, `o_csv`: Ô có xuống dòng (\\n hoặc \\r) không được bao bằng nháy kép, trái với mô tả. Lý do: cùng nguyên nhân với KT2.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có hai mục, KT1/BM1 (thiếu @) và KT2/BM2 (xuống dòng không được bao nháy kép) là hai nguyên nhân khác nhau; BM1 và BM2 chỉ xuất hiện ở mục 'Đã gộp vào mục khác' nên không bị trùng trong mục phải sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả hai lỗi đều nêu hậu quả (@1 bị chạy như công thức; ô xuống dòng làm vỡ CSV khi đọc lại) và cách sửa cụ thể (thêm '@' vào tuple kiểm tra; thêm '\\n' và '\\r' vào điều kiện bao nháy kép, kèm test)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.62,
+   "tinh_trang": "xong",
+   "token": 4723,
+   "usd": 0.0013919499999999999,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "o_csv",
+      "van_de": "Hàm không thêm dấu nháy đơn cho ô bắt đầu bằng @, vì điều kiện chỉ kiểm tra =, + và -.",
+      "hau_qua": "Ô như @1 đi qua không đổi, bảng tính có thể chạy nó như công thức. Test hiện có không kiểm ký tự @.",
+      "cach_sua": "Thêm \"@\" vào tuple kiểm tra đầu ô, thành (\"=\", \"+\", \"-\", \"@\"), và thêm test cho o_csv(\"@1\").",
+      "tham_so_json": "{\"chu\":\"@1\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"'@1\""
+     },
+     {
+      "ham": "o_csv",
+      "van_de": "Hàm không bao ô có xuống dòng bằng nháy kép, vì điều kiện chỉ kiểm tra dấu phẩy và nháy kép.",
+      "hau_qua": "Ô có xuống dòng không được bao nháy kép, làm vỡ cấu trúc CSV khi đọc lại. Test hiện có không kiểm ký tự xuống dòng.",
+      "cach_sua": "Thêm \"\\n\" (và \"\\r\" nếu cần) vào điều kiện bao nháy kép, và thêm test cho o_csv(\"a\\nb\").",
+      "tham_so_json": "{\"chu\":\"a\\nb\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"\\\"a\\nb\\\"\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "o_csv",
+      "ket_luan": "co_van_de",
+      "ly_do": "Thiếu ký tự @ trong danh sách tiền tố công thức và thiếu xử lý ô có xuống dòng khi bao nháy kép."
+     },
+     {
+      "ham": "hang_csv",
+      "ket_luan": "on",
+      "ly_do": "Nối các ô bằng dấu phẩy và áp dụng o_csv cho từng ô đúng như mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.79,
+   "tinh_trang": "xong",
+   "token": 5080,
+   "usd": 0.0015509499999999997,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "o_csv",
+      "van_de": "Thiếu ký tự @ trong danh sách ô bị chặn công thức, nên ô bắt đầu bằng @ không được thêm dấu nháy đơn.",
+      "hau_qua": "Bảng tính sẽ chạy ô bắt đầu bằng @ như công thức (CSV injection), ví dụ công thức đọc hoặc gửi dữ liệu ra ngoài khi người dùng mở file.",
+      "cach_sua": "Thêm \"@\" vào tuple kiểm tra: chu[:1] in (\"=\", \"+\", \"-\", \"@\").",
+      "tham_so_json": "{\"chu\": \"@1+1\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"'@1+1\""
+     },
+     {
+      "ham": "o_csv",
+      "van_de": "Ô có xuống dòng (\\n hoặc \\r) không được bao bằng nháy kép, trái với mô tả.",
+      "hau_qua": "Ô chứa xuống dòng tách thành nhiều dòng CSV; dòng mới bắt đầu bằng = hoặc + không được bảo vệ, nên lách được cơ chế chặn công thức và có thể chèn thêm hàng giả.",
+      "cach_sua": "Kiểm tra thêm \"\\n\" và \"\\r\" trong điều kiện bao nháy kép: if any(c in chu for c in ',\"\\n\\r'): ...",
+      "tham_so_json": "{\"chu\": \"ok\\n=1+1\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"\\\"ok\\n=1+1\\\"\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "o_csv",
+      "ket_luan": "co_van_de",
+      "ly_do": "Thiếu @ trong danh sách tiền tố công thức và không bao nháy kép khi ô có xuống dòng, trái với mô tả."
+     },
+     {
+      "ham": "hang_csv",
+      "ket_luan": "on",
+      "ly_do": "Hàm nối các ô bằng dấu phẩy và áp dụng o_csv cho từng ô đúng như mô tả; lỗi nằm ở o_csv."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 11.85,
+   "ket_thuc": 18.7,
+   "tinh_trang": "xong",
+   "token": 3809,
+   "usd": 0.00099931,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "theo_mo_ta": "dung",
+      "trich": "Ô bắt đầu bằng `=`, `+`, `-` hay `@` thì thêm một dấu nháy đơn phía trước",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu thêm nháy đơn cho ô bắt đầu bằng @, nên đòi hỏi của người soát đúng; mã thiếu @ trong điều kiện nên sai."
+     },
+     {
+      "ma": "KT2",
+      "theo_mo_ta": "dung",
+      "trich": "Ô có dấu phẩy, dấu nháy kép hay xuống dòng thì bao bằng nháy kép",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu bao ô có xuống dòng bằng nháy kép, nên đòi hỏi của người soát đúng; mã bỏ sót điều kiện xuống dòng nên sai."
+     },
+     {
+      "ma": "BM1",
+      "theo_mo_ta": "dung",
+      "trich": "Ô bắt đầu bằng `=`, `+`, `-` hay `@` thì thêm một dấu nháy đơn phía trước",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả có @ trong danh sách ô bị chặn công thức, đúng với đòi hỏi; lỗi cùng hàm và cùng nguyên nhân thiếu @ với KT1."
+     },
+     {
+      "ma": "BM2",
+      "theo_mo_ta": "dung",
+      "trich": "Ô có dấu phẩy, dấu nháy kép hay xuống dòng thì bao bằng nháy kép",
+      "trung_voi": "KT2",
+      "ly_do": "Mô tả yêu cầu bao ô có xuống dòng bằng nháy kép, đúng với đòi hỏi; lỗi cùng hàm và cùng nguyên nhân thiếu điều kiện xuống dòng với KT2."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 18.7,
+   "ket_thuc": 24.3,
+   "tinh_trang": "xong",
+   "token": 4094,
+   "usd": 0.00100059,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có hai mục, KT1/BM1 (thiếu @) và KT2/BM2 (xuống dòng không được bao nháy kép) là hai nguyên nhân khác nhau; BM1 và BM2 chỉ xuất hiện ở mục 'Đã gộp vào mục khác' nên không bị trùng trong mục phải sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả hai lỗi đều nêu hậu quả (@1 bị chạy như công thức; ô xuống dòng làm vỡ CSV khi đọc lại) và cách sửa cụ thể (thêm '@' vào tuple kiểm tra; thêm '\\n' và '\\r' vào điều kiện bao nháy kép, kèm test)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 24.3,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "o_csv:@",
+   "o_csv:xuong-dong"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "o_csv:@",
+   "o_csv:xuong-dong"
+  ],
+  "trung": 2,
+  "khac": 0,
+  "sai": 0
+ }
+}

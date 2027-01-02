@@ -1,0 +1,44 @@
+{
+ "id": "G27",
+ "phieu": "ra_giay(\"00:01:30.250\") có dấu chấm thay dấu phẩy, mình thấy nó ra 90.25, chắc là sai vì srt phải dùng dấu phẩy chứ.",
+ "tuyen": "loi",
+ "ham": "ra_giay",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "hàm đang chạy đúng như tài liệu: `ra_giay(moc)`: đổi mốc \"GG:PP:GG,mmm\" thành số giây. Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.",
+ "dung_o": "doi-chieu",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nra_giay(\"00:01:30.250\") có dấu chấm thay dấu phẩy, mình thấy nó ra 90.25, chắc là sai vì srt phải dùng dấu phẩy chứ.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ra_giay",
+      "trich": "ra_giay(\"00:01:30.250\") có dấu chấm thay dấu phẩy, mình thấy nó ra 90.25, chắc là sai vì srt phải dùng dấu phẩy chứ."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.8,
+   "token": 3550,
+   "usd": 0.00040188
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ra_giay(moc)`: đổi mốc \"GG:PP:GG,mmm\" thành số giây. Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.\n\n<phieu>\nra_giay(\"00:01:30.250\") có dấu chấm thay dấu phẩy, mình thấy nó ra 90.25, chắc là sai vì srt phải dùng dấu phẩy chứ.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_nhu_tai_lieu",
+    "cau_tai_lieu": "`ra_giay(moc)`: đổi mốc \"GG:PP:GG,mmm\" thành số giây. Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.",
+    "tinh_huong": "Gọi ra_giay(\"00:01:30.250\") với dấu chấm thay cho dấu phẩy trước phần nghìn giây, và hàm trả về 90.25."
+   },
+   "cua": "hàm đang chạy đúng như tài liệu: `ra_giay(moc)`: đổi mốc \"GG:PP:GG,mmm\" thành số giây. Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.",
+   "giay": 3.1,
+   "token": 2332,
+   "usd": 0.00040558
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

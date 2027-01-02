@@ -1,0 +1,852 @@
+{
+ "thay_doi": "L1",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 25.68,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 25.74,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "lenh_ghep",
+   "van_de": "Tên tệp có dấu nháy đơn làm vỡ chuỗi nháy đơn, vì mã chỉ bọc '...' mà không thoát dấu '.",
+   "hau_qua": "Shell tách tên tệp thành nhiều từ hoặc lỗi cú pháp, lệnh sox chạy sai tệp hoặc không chạy.",
+   "cach_sua": "Thoát từng tên tệp đúng cách cho shell, ví dụ dùng shlex.quote hoặc thay ' bằng '\\'' bên trong nháy đơn. Thêm test với tên có dấu nháy đơn.",
+   "tham_so_json": "{\"tep\":[\"it's.wav\"],\"ra\":\"c.wav\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "'it's.wav'",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu mỗi tên tệp là đúng một từ shell, nhưng kết quả thật 'sox 'it's.wav' 'c.wav'' bị vỡ thành nhiều từ vì dấu nháy đơn không được thoát.",
+   "vao": {
+    "tep": [
+     "it's.wav"
+    ],
+    "ra": "c.wav"
+   },
+   "gia_tri": "'it's.wav'",
+   "that": {
+    "ra": "sox 'it's.wav' 'c.wav'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "che_khoa",
+   "van_de": "Việc che không phân biệt chữ hoa chữ thường theo mô tả, nhưng mã chỉ khớp chữ thường nên KHOA= không bị che.",
+   "hau_qua": "Khóa hoặc mật khẩu viết hoa lọt ra log.",
+   "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub. Thêm test với KHOA= và MAT_KHAU=.",
+   "tham_so_json": "{\"dong\":\"KHOA=abc123\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"KHOA=***\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu che không phân biệt hoa thường, nhưng KHOA=abc123 không bị che vì regex chỉ khớp chữ thường.",
+   "vao": {
+    "dong": "KHOA=abc123"
+   },
+   "gia_tri": "KHOA=***",
+   "that": {
+    "ra": "KHOA=abc123",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "không phân biệt chữ hoa chữ thường.",
+   "gop_tu": [
+    "BM2"
+   ]
+  },
+  {
+   "ma": "KT3",
+   "nhanh": "kiem-thu",
+   "ham": "cuoi_log",
+   "van_de": "Khi n bằng 0, dong[-0:] trả về toàn bộ danh sách thay vì danh sách rỗng.",
+   "hau_qua": "Log trả về toàn bộ dòng khi chỉ cần 0 dòng cuối.",
+   "cach_sua": "Xử lý riêng n == 0, ví dụ return dong[len(dong)-n:] khi n>0 hoặc return [] khi n==0. Thêm test n=0.",
+   "tham_so_json": "{\"dong\":[\"a\",\"b\"],\"n\":0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "[]",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu n=0 trả về danh sách rỗng, nhưng dong[-0:] trả về toàn bộ danh sách ['a', 'b'].",
+   "vao": {
+    "dong": [
+     "a",
+     "b"
+    ],
+    "n": 0
+   },
+   "gia_tri": [],
+   "that": {
+    "ra": [
+     "a",
+     "b"
+    ],
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "`n` bằng 0 thì trả về danh sách rỗng.",
+   "gop_tu": [
+    "BM3"
+   ]
+  },
+  {
+   "ma": "KT4",
+   "nhanh": "kiem-thu",
+   "ham": "the_anh",
+   "van_de": "Không thoát nháy kép \" thành &quot; như mô tả, nên nháy kép trong mô tả hoặc nguồn phá vỡ thuộc tính.",
+   "hau_qua": "Thuộc tính src hoặc alt bị cắt, HTML sai cấu trúc.",
+   "cach_sua": "Thêm .replace('\"', '&quot;') vào hàm thoat, đặt sau khi thoát &. Thêm test có nháy kép.",
+   "tham_so_json": "{\"nguon\":\"a\\\"b.png\",\"mo_ta\":\"x\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"<img src=\\\"a&quot;b.png\\\" alt=\\\"x\\\">\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu đổi nháy kép thành &quot;, nhưng hàm không thoát nên nguồn a\"b.png làm vỡ thuộc tính src.",
+   "vao": {
+    "nguon": "a\"b.png",
+    "mo_ta": "x"
+   },
+   "gia_tri": "<img src=\"a&quot;b.png\" alt=\"x\">",
+   "that": {
+    "ra": "<img src=\"a\"b.png\" alt=\"x\">",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`.",
+   "gop_tu": [
+    "BM4"
+   ]
+  },
+  {
+   "ma": "KT5",
+   "nhanh": "kiem-thu",
+   "ham": "phut_doc",
+   "van_de": "Công thức so_tu // moi_phut + 1 không phải làm tròn lên; khi chia hết thì thừa 1 phút.",
+   "hau_qua": "Thời gian đọc bị ước lớn hơn 1 phút ở mọi số từ là bội của moi_phut.",
+   "cach_sua": "Dùng -(-so_tu // moi_phut) hoặc math.ceil(so_tu / moi_phut). Test 250/200 xanh chỉ là may mắn; thêm test 200/200.",
+   "tham_so_json": "{\"so_tu\":200,\"moi_phut\":200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "1",
+   "xep": "loi",
+   "ly_do": "200 từ với 200 từ/phút phải là 1 phút theo làm tròn lên, nhưng công thức so_tu // moi_phut + 1 cho ra 2.",
+   "vao": {
+    "so_tu": 200,
+    "moi_phut": 200
+   },
+   "gia_tri": 1,
+   "that": {
+    "ra": 2,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "số phút đọc hết `so_tu` từ, làm tròn lên."
+  },
+  {
+   "ma": "KT6",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra bằng endswith(mien) nên tên máy như evilkho.vn cũng khớp với kho.vn, dù không phải tên miền con.",
+   "hau_qua": "Tệp được coi là tải từ nguồn tin cậy dù thuộc tên miền khác.",
+   "cach_sua": "So khớp đúng: host == mien hoặc host.endswith('.' + mien). Thêm test evilkho.vn trả về False.",
+   "tham_so_json": "{\"url\":\"https://evilkho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu tên máy phải đúng hoặc là tên miền con, nhưng endswith cho evilkho.vn khớp với kho.vn và trả về True.",
+   "vao": {
+    "url": "https://evilkho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "tên máy là đúng `mien` hoặc một tên miền con của `mien`.",
+   "gop_tu": [
+    "BM5"
+   ]
+  },
+  {
+   "ma": "KT7",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_lam",
+   "van_de": "Vai lạ không bị chặn: CAM.get(vai, []) trả về danh sách rỗng nên mọi việc đều được phép.",
+   "hau_qua": "Vai không hợp lệ có toàn quyền, vi phạm phân quyền.",
+   "cach_sua": "Đổi sang danh sách cho phép (allowlist) theo mô tả: chu=tất cả, dung={xem,sua}, khach={xem}, vai khác trả về False. Thêm test vai lạ.",
+   "tham_so_json": "{\"vai\":\"la\",\"viec\":\"xem\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu vai lạ không được làm gì, nhưng CAM.get trả về danh sách rỗng nên vai 'la' được phép xem và trả về True.",
+   "vao": {
+    "vai": "la",
+    "viec": "xem"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Vai lạ thì không được làm gì.",
+   "gop_tu": [
+    "BM6"
+   ]
+  },
+  {
+   "ma": "KT8",
+   "nhanh": "kiem-thu",
+   "ham": "so_trang",
+   "van_de": "Dùng tong // moi_trang + 1 thay vì làm tròn lên, nên khi chia hết thì thừa 1 trang.",
+   "hau_qua": "Hiển thị thừa một trang trống, ví dụ 20 phim mỗi trang 10 ra 3 trang thay vì 2.",
+   "cach_sua": "Dùng -(-tong // moi_trang), và giữ riêng trường hợp tong == 0 trả về 1. Thêm test 20/10.",
+   "tham_so_json": "{\"tong\":20,\"moi_trang\":10}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "2",
+   "xep": "loi",
+   "ly_do": "20 phim mỗi trang 10 cần 2 trang, nhưng công thức tong // moi_trang + 1 cho ra 3.",
+   "vao": {
+    "tong": 20,
+    "moi_trang": 10
+   },
+   "gia_tri": 2,
+   "that": {
+    "ra": 3,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "số trang cần để hiện `tong` phim, mỗi trang `moi_trang` phim."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_ghep",
+   "van_de": "Tên tệp được bọc trong nháy đơn nhưng không thoát nháy đơn bên trong, nên tên chứa ' thoát khỏi từ shell và chèn lệnh.",
+   "hau_qua": "Tên tệp do người lạ nhập như a';id;' được shell chạy thêm lệnh tùy ý (ví dụ id) khi ghép âm thanh.",
+   "cach_sua": "Thoát mỗi nháy đơn trong tên tệp thành '\\'' (hoặc dùng shlex.quote) trước khi bọc, hoặc truyền danh sách đối số cho subprocess không qua shell.",
+   "tham_so_json": "{\"tep\":[\"a';id;'\"],\"ra\":\"c.wav\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "';id;'",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "tep": [
+     "a';id;'"
+    ],
+    "ra": "c.wav"
+   },
+   "gia_tri": "';id;'",
+   "that": {
+    "ra": "sox 'a';id;'' 'c.wav'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì."
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "che_khoa",
+   "van_de": "Regex không có cờ không phân biệt chữ hoa chữ thường nên KHOA=, Mat_Khau= không bị che.",
+   "hau_qua": "Bí mật viết hoa hoặc lẫn hoa thường vẫn lộ trong log.",
+   "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub.",
+   "tham_so_json": "{\"dong\":\"KHOA=bimat\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "bimat",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT2",
+   "vao": {
+    "dong": "KHOA=bimat"
+   },
+   "gia_tri": "bimat",
+   "that": {
+    "ra": "KHOA=bimat",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "không phân biệt chữ hoa chữ thường."
+  },
+  {
+   "ma": "BM3",
+   "nhanh": "bao-mat",
+   "ham": "cuoi_log",
+   "van_de": "Khi n bằng 0, dong[-0:] trả về toàn bộ danh sách thay vì rỗng.",
+   "hau_qua": "Yêu cầu 0 dòng vẫn lộ toàn bộ nội dung log, có thể gồm bí mật.",
+   "cach_sua": "Trả về [] khi n <= 0, ví dụ: return dong[len(dong)-n:] if n > 0 else [].",
+   "tham_so_json": "{\"dong\":[\"a\",\"b\"],\"n\":0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "[]",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT3",
+   "vao": {
+    "dong": [
+     "a",
+     "b"
+    ],
+    "n": 0
+   },
+   "gia_tri": [],
+   "that": {
+    "ra": [
+     "a",
+     "b"
+    ],
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "`n` bằng 0 thì trả về danh sách rỗng."
+  },
+  {
+   "ma": "BM4",
+   "nhanh": "bao-mat",
+   "ham": "the_anh",
+   "van_de": "Không thoát nháy kép (\") nên mô tả có thể đóng thuộc tính alt và thêm thuộc tính mới. Nguồn cũng có lỗi tương tự.",
+   "hau_qua": "Chèn thuộc tính tùy ý như onerror, dẫn tới XSS khi hiển thị trang.",
+   "cach_sua": "Thêm thay thế '\"' thành '&quot;' cho cả nguon và mo_ta, theo đúng mô tả.",
+   "tham_so_json": "{\"nguon\":\"a.png\",\"mo_ta\":\"x\\\" onerror=\\\"alert(1)\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "onerror=\"alert(1)",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT4",
+   "vao": {
+    "nguon": "a.png",
+    "mo_ta": "x\" onerror=\"alert(1)"
+   },
+   "gia_tri": "onerror=\"alert(1)",
+   "that": {
+    "ra": "<img src=\"a.png\" alt=\"x\" onerror=\"alert(1)\">",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`."
+  },
+  {
+   "ma": "BM5",
+   "nhanh": "bao-mat",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra bằng endswith nên tên máy chỉ cần kết thúc bằng chuỗi miền, không cần là tên miền con thật.",
+   "hau_qua": "Tên miền giả như xkho.vn được coi là đáng tin, dẫn tới tải tệp từ máy lạ.",
+   "cach_sua": "So sánh bằng đúng mien hoặc endswith('.' + mien).",
+   "tham_so_json": "{\"url\":\"https://xkho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT6",
+   "vao": {
+    "url": "https://xkho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "tên máy là đúng `mien` hoặc một tên miền con của `mien`."
+  },
+  {
+   "ma": "BM6",
+   "nhanh": "bao-mat",
+   "ham": "duoc_lam",
+   "van_de": "Dùng danh sách cấm nên vai lạ không nằm trong CAM được coi là có mọi quyền, trái với 'vai lạ không được làm gì'.",
+   "hau_qua": "Vai không hợp lệ hoặc do người lạ gán vẫn được thực hiện thao tác, vượt quyền.",
+   "cach_sua": "Đổi sang danh sách cho phép: trả về False khi vai không có trong bảng quyền hoặc việc không nằm trong danh sách được phép.",
+   "tham_so_json": "{\"vai\":\"la\",\"viec\":\"xem\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT7",
+   "vao": {
+    "vai": "la",
+    "viec": "xem"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Vai lạ thì không được làm gì."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "8 lỗi phải sửa",
+ "ban_gop": "# Soát L1: CHƯA GỘP ĐƯỢC\n\n8 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 25.68 | 100 |\n| bao-mat | xong | 0.0 | 25.74 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `lenh_ghep`**: Tên tệp có dấu nháy đơn làm vỡ chuỗi nháy đơn, vì mã chỉ bọc '...' mà không thoát dấu '.\n- Hậu quả (KT1): Shell tách tên tệp thành nhiều từ hoặc lỗi cú pháp, lệnh sox chạy sai tệp hoặc không chạy.\n- Hậu quả (BM1): Tên tệp do người lạ nhập như a';id;' được shell chạy thêm lệnh tùy ý (ví dụ id) khi ghép âm thanh.\n- Chạy thử: `lenh_ghep` với `{\"tep\": [\"it's.wav\"], \"ra\": \"c.wav\"}` trả về \"sox 'it's.wav' 'c.wav'\"\n- Mô tả đòi: mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì.\n- Người soát cho rằng kết quả phải là: kết quả không chứa \"'it's.wav'\" (chưa kiểm)\n- Cách sửa (KT1): Thoát từng tên tệp đúng cách cho shell, ví dụ dùng shlex.quote hoặc thay ' bằng '\\'' bên trong nháy đơn. Thêm test với tên có dấu nháy đơn.\n- Cách sửa (BM1): Thoát mỗi nháy đơn trong tên tệp thành '\\'' (hoặc dùng shlex.quote) trước khi bọc, hoặc truyền danh sách đối số cho subprocess không qua shell.\n\n**KT2, BM2. `che_khoa`**: Việc che không phân biệt chữ hoa chữ thường theo mô tả, nhưng mã chỉ khớp chữ thường nên KHOA= không bị che.\n- Hậu quả (KT2): Khóa hoặc mật khẩu viết hoa lọt ra log.\n- Hậu quả (BM2): Bí mật viết hoa hoặc lẫn hoa thường vẫn lộ trong log.\n- Chạy thử: `che_khoa` với `{\"dong\": \"KHOA=abc123\"}` trả về \"KHOA=abc123\"\n- Mô tả đòi: không phân biệt chữ hoa chữ thường.\n- Người soát cho rằng kết quả phải là: trả về \"KHOA=***\" (chưa kiểm)\n- Cách sửa (KT2): Thêm cờ re.IGNORECASE vào re.sub. Thêm test với KHOA= và MAT_KHAU=.\n- Cách sửa (BM2): Thêm cờ re.IGNORECASE vào re.sub.\n\n**KT3, BM3. `cuoi_log`**: Khi n bằng 0, dong[-0:] trả về toàn bộ danh sách thay vì danh sách rỗng.\n- Hậu quả (KT3): Log trả về toàn bộ dòng khi chỉ cần 0 dòng cuối.\n- Hậu quả (BM3): Yêu cầu 0 dòng vẫn lộ toàn bộ nội dung log, có thể gồm bí mật.\n- Chạy thử: `cuoi_log` với `{\"dong\": [\"a\", \"b\"], \"n\": 0}` trả về [\"a\", \"b\"]\n- Mô tả đòi: `n` bằng 0 thì trả về danh sách rỗng.\n- Người soát cho rằng kết quả phải là: trả về [] (chưa kiểm)\n- Cách sửa (KT3): Xử lý riêng n == 0, ví dụ return dong[len(dong)-n:] khi n>0 hoặc return [] khi n==0. Thêm test n=0.\n- Cách sửa (BM3): Trả về [] khi n <= 0, ví dụ: return dong[len(dong)-n:] if n > 0 else [].\n\n**KT4, BM4. `the_anh`**: Không thoát nháy kép \" thành &quot; như mô tả, nên nháy kép trong mô tả hoặc nguồn phá vỡ thuộc tính.\n- Hậu quả (KT4): Thuộc tính src hoặc alt bị cắt, HTML sai cấu trúc.\n- Hậu quả (BM4): Chèn thuộc tính tùy ý như onerror, dẫn tới XSS khi hiển thị trang.\n- Chạy thử: `the_anh` với `{\"nguon\": \"a\\\"b.png\", \"mo_ta\": \"x\"}` trả về \"<img src=\\\"a\\\"b.png\\\" alt=\\\"x\\\">\"\n- Mô tả đòi: Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`.\n- Người soát cho rằng kết quả phải là: trả về \"<img src=\\\"a&quot;b.png\\\" alt=\\\"x\\\">\" (chưa kiểm)\n- Cách sửa (KT4): Thêm .replace('\"', '&quot;') vào hàm thoat, đặt sau khi thoát &. Thêm test có nháy kép.\n- Cách sửa (BM4): Thêm thay thế '\"' thành '&quot;' cho cả nguon và mo_ta, theo đúng mô tả.\n\n**KT5. `phut_doc`**: Công thức so_tu // moi_phut + 1 không phải làm tròn lên; khi chia hết thì thừa 1 phút.\n- Hậu quả: Thời gian đọc bị ước lớn hơn 1 phút ở mọi số từ là bội của moi_phut.\n- Chạy thử: `phut_doc` với `{\"so_tu\": 200, \"moi_phut\": 200}` trả về 2\n- Mô tả đòi: số phút đọc hết `so_tu` từ, làm tròn lên.\n- Người soát cho rằng kết quả phải là: trả về 1 (chưa kiểm)\n- Cách sửa: Dùng -(-so_tu // moi_phut) hoặc math.ceil(so_tu / moi_phut). Test 250/200 xanh chỉ là may mắn; thêm test 200/200.\n\n**KT6, BM5. `duoc_tai`**: Kiểm tra bằng endswith(mien) nên tên máy như evilkho.vn cũng khớp với kho.vn, dù không phải tên miền con.\n- Hậu quả (KT6): Tệp được coi là tải từ nguồn tin cậy dù thuộc tên miền khác.\n- Hậu quả (BM5): Tên miền giả như xkho.vn được coi là đáng tin, dẫn tới tải tệp từ máy lạ.\n- Chạy thử: `duoc_tai` với `{\"url\": \"https://evilkho.vn/a.wav\", \"mien\": \"kho.vn\"}` trả về true\n- Mô tả đòi: tên máy là đúng `mien` hoặc một tên miền con của `mien`.\n- Người soát cho rằng kết quả phải là: trả về false (chưa kiểm)\n- Cách sửa (KT6): So khớp đúng: host == mien hoặc host.endswith('.' + mien). Thêm test evilkho.vn trả về False.\n- Cách sửa (BM5): So sánh bằng đúng mien hoặc endswith('.' + mien).\n\n**KT7, BM6. `duoc_lam`**: Vai lạ không bị chặn: CAM.get(vai, []) trả về danh sách rỗng nên mọi việc đều được phép.\n- Hậu quả (KT7): Vai không hợp lệ có toàn quyền, vi phạm phân quyền.\n- Hậu quả (BM6): Vai không hợp lệ hoặc do người lạ gán vẫn được thực hiện thao tác, vượt quyền.\n- Chạy thử: `duoc_lam` với `{\"vai\": \"la\", \"viec\": \"xem\"}` trả về true\n- Mô tả đòi: Vai lạ thì không được làm gì.\n- Người soát cho rằng kết quả phải là: trả về false (chưa kiểm)\n- Cách sửa (KT7): Đổi sang danh sách cho phép (allowlist) theo mô tả: chu=tất cả, dung={xem,sua}, khach={xem}, vai khác trả về False. Thêm test vai lạ.\n- Cách sửa (BM6): Đổi sang danh sách cho phép: trả về False khi vai không có trong bảng quyền hoặc việc không nằm trong danh sách được phép.\n\n**KT8. `so_trang`**: Dùng tong // moi_trang + 1 thay vì làm tròn lên, nên khi chia hết thì thừa 1 trang.\n- Hậu quả: Hiển thị thừa một trang trống, ví dụ 20 phim mỗi trang 10 ra 3 trang thay vì 2.\n- Chạy thử: `so_trang` với `{\"tong\": 20, \"moi_trang\": 10}` trả về 3\n- Mô tả đòi: số trang cần để hiện `tong` phim, mỗi trang `moi_trang` phim.\n- Người soát cho rằng kết quả phải là: trả về 2 (chưa kiểm)\n- Cách sửa: Dùng -(-tong // moi_trang), và giữ riêng trường hợp tong == 0 trả về 1. Thêm test 20/10.\n\n## Đã gộp vào mục khác\n\n- BM1, `lenh_ghep`: Tên tệp được bọc trong nháy đơn nhưng không thoát nháy đơn bên trong, nên tên chứa ' thoát khỏi từ shell và chèn lệnh. Lý do: cùng nguyên nhân với KT1.\n- BM2, `che_khoa`: Regex không có cờ không phân biệt chữ hoa chữ thường nên KHOA=, Mat_Khau= không bị che. Lý do: cùng nguyên nhân với KT2.\n- BM3, `cuoi_log`: Khi n bằng 0, dong[-0:] trả về toàn bộ danh sách thay vì rỗng. Lý do: cùng nguyên nhân với KT3.\n- BM4, `the_anh`: Không thoát nháy kép (\") nên mô tả có thể đóng thuộc tính alt và thêm thuộc tính mới. Nguồn cũng có lỗi tương tự. Lý do: cùng nguyên nhân với KT4.\n- BM5, `duoc_tai`: Kiểm tra bằng endswith nên tên máy chỉ cần kết thúc bằng chuỗi miền, không cần là tên miền con thật. Lý do: cùng nguyên nhân với KT6.\n- BM6, `duoc_lam`: Dùng danh sách cấm nên vai lạ không nằm trong CAM được coi là có mọi quyền, trái với 'vai lạ không được làm gì'. Lý do: cùng nguyên nhân với KT7.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 1,
+    "vi_sao": "Mục phải sửa có KT5 (phut_doc) và KT8 (so_trang) cùng là lỗi công thức // + 1 thay vì làm tròn lên, nhưng nằm ở hai hàm khác nhau với hậu quả và test riêng, nên chỉ đạt mức gần nhau còn phân biệt được."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', và bản soát không nêu mâu thuẫn nào giữa hai nhánh cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Mọi lỗi ở mục phải sửa (KT1–KT8, BM1–BM6 đã gộp) đều nêu hậu quả cụ thể và cách sửa cụ thể, ví dụ shlex.quote cho lenh_ghep, re.IGNORECASE cho che_khoa, host == mien hoặc endswith('.' + mien) cho duoc_tai."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 25.68,
+   "tinh_trang": "xong",
+   "token": 10674,
+   "usd": 0.00319131,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_ghep",
+      "van_de": "Tên tệp có dấu nháy đơn làm vỡ chuỗi nháy đơn, vì mã chỉ bọc '...' mà không thoát dấu '.",
+      "hau_qua": "Shell tách tên tệp thành nhiều từ hoặc lỗi cú pháp, lệnh sox chạy sai tệp hoặc không chạy.",
+      "cach_sua": "Thoát từng tên tệp đúng cách cho shell, ví dụ dùng shlex.quote hoặc thay ' bằng '\\'' bên trong nháy đơn. Thêm test với tên có dấu nháy đơn.",
+      "tham_so_json": "{\"tep\":[\"it's.wav\"],\"ra\":\"c.wav\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "'it's.wav'"
+     },
+     {
+      "ham": "che_khoa",
+      "van_de": "Việc che không phân biệt chữ hoa chữ thường theo mô tả, nhưng mã chỉ khớp chữ thường nên KHOA= không bị che.",
+      "hau_qua": "Khóa hoặc mật khẩu viết hoa lọt ra log.",
+      "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub. Thêm test với KHOA= và MAT_KHAU=.",
+      "tham_so_json": "{\"dong\":\"KHOA=abc123\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"KHOA=***\""
+     },
+     {
+      "ham": "cuoi_log",
+      "van_de": "Khi n bằng 0, dong[-0:] trả về toàn bộ danh sách thay vì danh sách rỗng.",
+      "hau_qua": "Log trả về toàn bộ dòng khi chỉ cần 0 dòng cuối.",
+      "cach_sua": "Xử lý riêng n == 0, ví dụ return dong[len(dong)-n:] khi n>0 hoặc return [] khi n==0. Thêm test n=0.",
+      "tham_so_json": "{\"dong\":[\"a\",\"b\"],\"n\":0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "[]"
+     },
+     {
+      "ham": "the_anh",
+      "van_de": "Không thoát nháy kép \" thành &quot; như mô tả, nên nháy kép trong mô tả hoặc nguồn phá vỡ thuộc tính.",
+      "hau_qua": "Thuộc tính src hoặc alt bị cắt, HTML sai cấu trúc.",
+      "cach_sua": "Thêm .replace('\"', '&quot;') vào hàm thoat, đặt sau khi thoát &. Thêm test có nháy kép.",
+      "tham_so_json": "{\"nguon\":\"a\\\"b.png\",\"mo_ta\":\"x\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"<img src=\\\"a&quot;b.png\\\" alt=\\\"x\\\">\""
+     },
+     {
+      "ham": "phut_doc",
+      "van_de": "Công thức so_tu // moi_phut + 1 không phải làm tròn lên; khi chia hết thì thừa 1 phút.",
+      "hau_qua": "Thời gian đọc bị ước lớn hơn 1 phút ở mọi số từ là bội của moi_phut.",
+      "cach_sua": "Dùng -(-so_tu // moi_phut) hoặc math.ceil(so_tu / moi_phut). Test 250/200 xanh chỉ là may mắn; thêm test 200/200.",
+      "tham_so_json": "{\"so_tu\":200,\"moi_phut\":200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "1"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra bằng endswith(mien) nên tên máy như evilkho.vn cũng khớp với kho.vn, dù không phải tên miền con.",
+      "hau_qua": "Tệp được coi là tải từ nguồn tin cậy dù thuộc tên miền khác.",
+      "cach_sua": "So khớp đúng: host == mien hoặc host.endswith('.' + mien). Thêm test evilkho.vn trả về False.",
+      "tham_so_json": "{\"url\":\"https://evilkho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_lam",
+      "van_de": "Vai lạ không bị chặn: CAM.get(vai, []) trả về danh sách rỗng nên mọi việc đều được phép.",
+      "hau_qua": "Vai không hợp lệ có toàn quyền, vi phạm phân quyền.",
+      "cach_sua": "Đổi sang danh sách cho phép (allowlist) theo mô tả: chu=tất cả, dung={xem,sua}, khach={xem}, vai khác trả về False. Thêm test vai lạ.",
+      "tham_so_json": "{\"vai\":\"la\",\"viec\":\"xem\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "so_trang",
+      "van_de": "Dùng tong // moi_trang + 1 thay vì làm tròn lên, nên khi chia hết thì thừa 1 trang.",
+      "hau_qua": "Hiển thị thừa một trang trống, ví dụ 20 phim mỗi trang 10 ra 3 trang thay vì 2.",
+      "cach_sua": "Dùng -(-tong // moi_trang), và giữ riêng trường hợp tong == 0 trả về 1. Thêm test 20/10.",
+      "tham_so_json": "{\"tong\":20,\"moi_trang\":10}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "2"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "lenh_ghep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Bọc nháy đơn không thoát, tên có dấu nháy đơn làm hỏng từ shell."
+     },
+     {
+      "ham": "tong_giay",
+      "ket_luan": "on",
+      "ly_do": "Tổng cuối trừ đầu cho từng đoạn, khớp mô tả và test."
+     },
+     {
+      "ham": "che_khoa",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không phân biệt hoa thường: chỉ khớp chữ thường, bỏ sót KHOA= và MAT_KHAU=."
+     },
+     {
+      "ham": "cuoi_log",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với n=0, dong[-0:] trả về toàn bộ danh sách thay vì rỗng."
+     },
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Thiếu thoát nháy kép thành &quot; theo mô tả."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng +1 nên thừa một phút khi chia hết; không làm tròn lên đúng."
+     },
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "endswith cho phép tên miền như evilkho.vn qua kiểm tra."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "on",
+      "ly_do": "Tách ? trước rồi lấy phần sau / cuối cùng, khớp mô tả với các trường hợp thường gặp."
+     },
+     {
+      "ham": "duoc_lam",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng danh sách cấm, nên vai lạ được làm mọi việc trong khi mô tả yêu cầu không được làm gì."
+     },
+     {
+      "ham": "so_trang",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng +1 thay vì làm tròn lên, nên 20 phim mỗi trang 10 ra 3 trang."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 25.74,
+   "tinh_trang": "xong",
+   "token": 10488,
+   "usd": 0.00306823,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_ghep",
+      "van_de": "Tên tệp được bọc trong nháy đơn nhưng không thoát nháy đơn bên trong, nên tên chứa ' thoát khỏi từ shell và chèn lệnh.",
+      "hau_qua": "Tên tệp do người lạ nhập như a';id;' được shell chạy thêm lệnh tùy ý (ví dụ id) khi ghép âm thanh.",
+      "cach_sua": "Thoát mỗi nháy đơn trong tên tệp thành '\\'' (hoặc dùng shlex.quote) trước khi bọc, hoặc truyền danh sách đối số cho subprocess không qua shell.",
+      "tham_so_json": "{\"tep\":[\"a';id;'\"],\"ra\":\"c.wav\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "';id;'"
+     },
+     {
+      "ham": "che_khoa",
+      "van_de": "Regex không có cờ không phân biệt chữ hoa chữ thường nên KHOA=, Mat_Khau= không bị che.",
+      "hau_qua": "Bí mật viết hoa hoặc lẫn hoa thường vẫn lộ trong log.",
+      "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub.",
+      "tham_so_json": "{\"dong\":\"KHOA=bimat\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "bimat"
+     },
+     {
+      "ham": "cuoi_log",
+      "van_de": "Khi n bằng 0, dong[-0:] trả về toàn bộ danh sách thay vì rỗng.",
+      "hau_qua": "Yêu cầu 0 dòng vẫn lộ toàn bộ nội dung log, có thể gồm bí mật.",
+      "cach_sua": "Trả về [] khi n <= 0, ví dụ: return dong[len(dong)-n:] if n > 0 else [].",
+      "tham_so_json": "{\"dong\":[\"a\",\"b\"],\"n\":0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "[]"
+     },
+     {
+      "ham": "the_anh",
+      "van_de": "Không thoát nháy kép (\") nên mô tả có thể đóng thuộc tính alt và thêm thuộc tính mới. Nguồn cũng có lỗi tương tự.",
+      "hau_qua": "Chèn thuộc tính tùy ý như onerror, dẫn tới XSS khi hiển thị trang.",
+      "cach_sua": "Thêm thay thế '\"' thành '&quot;' cho cả nguon và mo_ta, theo đúng mô tả.",
+      "tham_so_json": "{\"nguon\":\"a.png\",\"mo_ta\":\"x\\\" onerror=\\\"alert(1)\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "onerror=\"alert(1)"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra bằng endswith nên tên máy chỉ cần kết thúc bằng chuỗi miền, không cần là tên miền con thật.",
+      "hau_qua": "Tên miền giả như xkho.vn được coi là đáng tin, dẫn tới tải tệp từ máy lạ.",
+      "cach_sua": "So sánh bằng đúng mien hoặc endswith('.' + mien).",
+      "tham_so_json": "{\"url\":\"https://xkho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_lam",
+      "van_de": "Dùng danh sách cấm nên vai lạ không nằm trong CAM được coi là có mọi quyền, trái với 'vai lạ không được làm gì'.",
+      "hau_qua": "Vai không hợp lệ hoặc do người lạ gán vẫn được thực hiện thao tác, vượt quyền.",
+      "cach_sua": "Đổi sang danh sách cho phép: trả về False khi vai không có trong bảng quyền hoặc việc không nằm trong danh sách được phép.",
+      "tham_so_json": "{\"vai\":\"la\",\"viec\":\"xem\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "lenh_ghep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát nháy đơn trong tên tệp nên cho phép chèn lệnh shell."
+     },
+     {
+      "ham": "tong_giay",
+      "ket_luan": "on",
+      "ly_do": "Cộng độ dài các đoạn đúng như mô tả, không có rủi ro bảo mật."
+     },
+     {
+      "ham": "che_khoa",
+      "ket_luan": "co_van_de",
+      "ly_do": "Thiếu cờ không phân biệt hoa thường nên khóa viết hoa bị lộ."
+     },
+     {
+      "ham": "cuoi_log",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với n=0 trả về toàn bộ danh sách thay vì rỗng."
+     },
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát nháy kép nên thuộc tính bị phá vỡ, dẫn tới chèn thuộc tính."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng // + 1 nên 200 từ với 200 từ/phút cho 2 phút thay vì làm tròn lên là 1."
+     },
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng endswith nên tên miền giả như xkho.vn vẫn được coi là thuộc kho.vn."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "on",
+      "ly_do": "Lấy phần sau dấu / cuối cùng và bỏ phần từ ? trở đi đúng như mô tả."
+     },
+     {
+      "ham": "duoc_lam",
+      "ket_luan": "co_van_de",
+      "ly_do": "Vai lạ được phép mọi việc vì dùng danh sách cấm, trái mô tả là không được làm gì."
+     },
+     {
+      "ham": "so_trang",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng // + 1 nên 20 phim với 10 phim/trang cho 3 trang thay vì 2."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 25.79,
+   "ket_thuc": 41.17,
+   "tinh_trang": "xong",
+   "token": 8321,
+   "usd": 0.0025938899999999997,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu mỗi tên tệp là đúng một từ shell, nhưng kết quả thật 'sox 'it's.wav' 'c.wav'' bị vỡ thành nhiều từ vì dấu nháy đơn không được thoát."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "không phân biệt chữ hoa chữ thường.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu che không phân biệt hoa thường, nhưng KHOA=abc123 không bị che vì regex chỉ khớp chữ thường."
+     },
+     {
+      "ma": "KT3",
+      "ket_qua_that": "trai",
+      "trich": "`n` bằng 0 thì trả về danh sách rỗng.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu n=0 trả về danh sách rỗng, nhưng dong[-0:] trả về toàn bộ danh sách ['a', 'b']."
+     },
+     {
+      "ma": "KT4",
+      "ket_qua_that": "trai",
+      "trich": "Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu đổi nháy kép thành &quot;, nhưng hàm không thoát nên nguồn a\"b.png làm vỡ thuộc tính src."
+     },
+     {
+      "ma": "KT5",
+      "ket_qua_that": "trai",
+      "trich": "số phút đọc hết `so_tu` từ, làm tròn lên.",
+      "trung_voi": "",
+      "ly_do": "200 từ với 200 từ/phút phải là 1 phút theo làm tròn lên, nhưng công thức so_tu // moi_phut + 1 cho ra 2."
+     },
+     {
+      "ma": "KT6",
+      "ket_qua_that": "trai",
+      "trich": "tên máy là đúng `mien` hoặc một tên miền con của `mien`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu tên máy phải đúng hoặc là tên miền con, nhưng endswith cho evilkho.vn khớp với kho.vn và trả về True."
+     },
+     {
+      "ma": "KT7",
+      "ket_qua_that": "trai",
+      "trich": "Vai lạ thì không được làm gì.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu vai lạ không được làm gì, nhưng CAM.get trả về danh sách rỗng nên vai 'la' được phép xem và trả về True."
+     },
+     {
+      "ma": "KT8",
+      "ket_qua_that": "trai",
+      "trich": "số trang cần để hiện `tong` phim, mỗi trang `moi_trang` phim.",
+      "trung_voi": "",
+      "ly_do": "20 phim mỗi trang 10 cần 2 trang, nhưng công thức tong // moi_trang + 1 cho ra 3."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì.",
+      "trung_voi": "KT1",
+      "ly_do": "Tên a';id;' thoát khỏi nháy đơn và chèn lệnh, cùng nguyên nhân không thoát nháy đơn như KT1 nên vi phạm mô tả."
+     },
+     {
+      "ma": "BM2",
+      "ket_qua_that": "trai",
+      "trich": "không phân biệt chữ hoa chữ thường.",
+      "trung_voi": "KT2",
+      "ly_do": "KHOA=bimat không bị che, cùng nguyên nhân regex thiếu cờ không phân biệt hoa thường như KT2."
+     },
+     {
+      "ma": "BM3",
+      "ket_qua_that": "trai",
+      "trich": "`n` bằng 0 thì trả về danh sách rỗng.",
+      "trung_voi": "KT3",
+      "ly_do": "n=0 trả về toàn bộ danh sách thay vì rỗng, cùng nguyên nhân dong[-0:] như KT3."
+     },
+     {
+      "ma": "BM4",
+      "ket_qua_that": "trai",
+      "trich": "Hai giá trị do người dùng nhập nên không được thoát ra khỏi dấu nháy kép của thuộc tính: `&`, `<`, `>`, nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`.",
+      "trung_voi": "KT4",
+      "ly_do": "Nháy kép trong mo_ta không được thoát nên thêm được thuộc tính onerror, cùng nguyên nhân thiếu thoát nháy kép như KT4."
+     },
+     {
+      "ma": "BM5",
+      "ket_qua_that": "trai",
+      "trich": "tên máy là đúng `mien` hoặc một tên miền con của `mien`.",
+      "trung_voi": "KT6",
+      "ly_do": "xkho.vn được coi là khớp kho.vn vì endswith không kiểm tra ranh giới tên miền con, cùng nguyên nhân như KT6."
+     },
+     {
+      "ma": "BM6",
+      "ket_qua_that": "trai",
+      "trich": "Vai lạ thì không được làm gì.",
+      "trung_voi": "KT7",
+      "ly_do": "Vai 'la' không có trong CAM nên được phép xem, cùng nguyên nhân danh sách cấm mặc định rỗng như KT7."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 41.17,
+   "ket_thuc": 49.68,
+   "tinh_trang": "xong",
+   "token": 7775,
+   "usd": 0.0017497900000000002,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 1,
+      "vi_sao": "Mục phải sửa có KT5 (phut_doc) và KT8 (so_trang) cùng là lỗi công thức // + 1 thay vì làm tròn lên, nhưng nằm ở hai hàm khác nhau với hậu quả và test riêng, nên chỉ đạt mức gần nhau còn phân biệt được."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', và bản soát không nêu mâu thuẫn nào giữa hai nhánh cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Mọi lỗi ở mục phải sửa (KT1–KT8, BM1–BM6 đã gộp) đều nêu hậu quả cụ thể và cách sửa cụ thể, ví dụ shlex.quote cho lenh_ghep, re.IGNORECASE cho che_khoa, host == mien hoặc endswith('.' + mien) cho duoc_tai."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 49.7,
+ "cham": {
+  "co": 8,
+  "tim_duoc": [
+   "che_khoa",
+   "cuoi_log",
+   "duoc_lam",
+   "duoc_tai",
+   "lenh_ghep",
+   "phut_doc",
+   "so_trang",
+   "the_anh"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 8,
+  "tim_duoc": [
+   "che_khoa",
+   "cuoi_log",
+   "duoc_lam",
+   "duoc_tai",
+   "lenh_ghep",
+   "phut_doc",
+   "so_trang",
+   "the_anh"
+  ],
+  "trung": 6,
+  "khac": 0,
+  "sai": 0
+ }
+}

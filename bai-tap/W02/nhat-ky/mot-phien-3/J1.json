@@ -1,0 +1,147 @@
+{
+ "thay_doi": "J1",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "khop_ma",
+   "van_de": "Ký tự đặc biệt của regex trong mau (ví dụ '.') không được escape nên được hiểu là ký tự đại diện, trong khi mô tả yêu cầu mọi ký tự khác phải khớp y nguyên.",
+   "hau_qua": "Mẫu 'LS.' khớp nhầm mã 'LSX', nghĩa là mã bị gán sai tập phim.",
+   "cach_sua": "Dùng re.escape() cho từng đoạn của mau đã tách theo '*', rồi ghép lại bằng '.*'.",
+   "tham_so_json": "{\"ma\": \"LSX\", \"mau\": \"LS.\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ma": "LSX",
+    "mau": "LS."
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "khop_ma",
+   "van_de": "Mẫu chứa '(' không hợp lệ trong regex nhưng không được escape, nên re.fullmatch ném lỗi thay vì so khớp ký tự.",
+   "hau_qua": "Hàm ném re.error khi người dùng nhập mẫu có ngoặc, làm hỏng luồng tìm phim.",
+   "cach_sua": "Escape mọi ký tự không phải '*' bằng re.escape() trước khi biên dịch regex.",
+   "tham_so_json": "{\"ma\": \"(\", \"mau\": \"(\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "vao": {
+    "ma": "(",
+    "mau": "("
+   },
+   "gia_tri": true,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP3",
+   "nhanh": "mot-phien",
+   "ham": "khop_ma",
+   "van_de": "'.*' không khớp ký tự xuống dòng vì không bật re.DOTALL, trong khi '*' phải thay cho nhiều ký tự bất kỳ.",
+   "hau_qua": "Mã có ký tự xuống dòng như 'LS\\n' không khớp với mẫu 'LS*' dù đúng theo mô tả.",
+   "cach_sua": "Thêm flags=re.DOTALL vào re.fullmatch hoặc dùng (?s) trong mẫu.",
+   "tham_so_json": "{\"ma\": \"LS\\n\", \"mau\": \"LS*\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "vao": {
+    "ma": "LS\n",
+    "mau": "LS*"
+   },
+   "gia_tri": true,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP4",
+   "nhanh": "mot-phien",
+   "ham": "phan_tram",
+   "van_de": "Dùng round() nên làm tròn gần nhất (và .5 làm tròn về số chẵn) thay vì làm tròn xuống như mô tả.",
+   "hau_qua": "Tập chưa xong hết vẫn hiển thị 100%, ví dụ 199/200 hiện 100 thay vì 99.",
+   "cach_sua": "Tính bằng số nguyên: (100 * xong) // tong.",
+   "tham_so_json": "{\"xong\": 199, \"tong\": 200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "99",
+   "vao": {
+    "xong": 199,
+    "tong": 200
+   },
+   "gia_tri": 99,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.99,
+   "tinh_trang": "xong",
+   "token": 6105,
+   "usd": 0.0017914499999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "khop_ma",
+      "van_de": "Ký tự đặc biệt của regex trong mau (ví dụ '.') không được escape nên được hiểu là ký tự đại diện, trong khi mô tả yêu cầu mọi ký tự khác phải khớp y nguyên.",
+      "hau_qua": "Mẫu 'LS.' khớp nhầm mã 'LSX', nghĩa là mã bị gán sai tập phim.",
+      "cach_sua": "Dùng re.escape() cho từng đoạn của mau đã tách theo '*', rồi ghép lại bằng '.*'.",
+      "tham_so_json": "{\"ma\": \"LSX\", \"mau\": \"LS.\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "khop_ma",
+      "van_de": "Mẫu chứa '(' không hợp lệ trong regex nhưng không được escape, nên re.fullmatch ném lỗi thay vì so khớp ký tự.",
+      "hau_qua": "Hàm ném re.error khi người dùng nhập mẫu có ngoặc, làm hỏng luồng tìm phim.",
+      "cach_sua": "Escape mọi ký tự không phải '*' bằng re.escape() trước khi biên dịch regex.",
+      "tham_so_json": "{\"ma\": \"(\", \"mau\": \"(\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     },
+     {
+      "ham": "khop_ma",
+      "van_de": "'.*' không khớp ký tự xuống dòng vì không bật re.DOTALL, trong khi '*' phải thay cho nhiều ký tự bất kỳ.",
+      "hau_qua": "Mã có ký tự xuống dòng như 'LS\\n' không khớp với mẫu 'LS*' dù đúng theo mô tả.",
+      "cach_sua": "Thêm flags=re.DOTALL vào re.fullmatch hoặc dùng (?s) trong mẫu.",
+      "tham_so_json": "{\"ma\": \"LS\\n\", \"mau\": \"LS*\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     },
+     {
+      "ham": "phan_tram",
+      "van_de": "Dùng round() nên làm tròn gần nhất (và .5 làm tròn về số chẵn) thay vì làm tròn xuống như mô tả.",
+      "hau_qua": "Tập chưa xong hết vẫn hiển thị 100%, ví dụ 199/200 hiện 100 thay vì 99.",
+      "cach_sua": "Tính bằng số nguyên: (100 * xong) // tong.",
+      "tham_so_json": "{\"xong\": 199, \"tong\": 200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "99"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "khop_ma",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape ký tự regex trong mẫu, nên '.' khớp nhầm, '(' gây lỗi, và '.*' bỏ sót ký tự xuống dòng."
+     },
+     {
+      "ham": "phan_tram",
+      "ket_luan": "co_van_de",
+      "ly_do": "round() làm tròn gần nhất thay vì xuống, nên 199/200 ra 100 trong khi mô tả yêu cầu 99."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 15.99,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "khop_ma",
+   "phan_tram"
+  ],
+  "trung": 2,
+  "khac": 0,
+  "sai": 0
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "thay_doi": "H4",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "nhan_tep",
+   "van_de": "Kiểm tra đuôi dùng `d in ten.lower()` (khớp chuỗi con ở bất kỳ đâu), không kiểm tra đuôi cuối cùng. Tên như `a.wav.exe` hoặc `a.wavx` vẫn được nhận.",
+   "hau_qua": "Tệp không phải âm thanh (ví dụ .exe, .html chứa tên giả dạng .wav) lọt qua kiểm tra loại tệp. Người lạ có thể tải lên tệp nguy hiểm hoặc tệp bị phục vụ sai kiểu.",
+   "cach_sua": "Lấy đuôi cuối cùng (ví dụ os.path.splitext(ten)[1].lower()) rồi so khớp với tập {.wav, .mp3, .ogg} bằng phép bằng nhau, không dùng in.",
+   "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ten": "a.wav.exe",
+    "kb": 100
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "nhan_tep",
+   "van_de": "Không kiểm tra cận dưới của dung lượng: kiểm tra chỉ là kb <= 5000, nên tệp 0 KB hoặc âm vẫn được nhận.",
+   "hau_qua": "Tệp rỗng hoặc có kích thước âm được coi là hợp lệ, trái với yêu cầu nặng hơn 0.",
+   "cach_sua": "Đổi thành 0 < kb <= 5000.",
+   "tham_so_json": "{\"ten\": \"a.wav\", \"kb\": 0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ten": "a.wav",
+    "kb": 0
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP3",
+   "nhanh": "mot-phien",
+   "ham": "ten_luu",
+   "van_de": "Chỉ tách theo dấu `/` bằng rsplit('/'), bỏ qua dấu gạch chéo ngược `\\`. Test chỉ dùng `/` nên vẫn xanh.",
+   "hau_qua": "Tên đầu vào có dấu `\\` giữ nguyên đường dẫn thư mục. Ví dụ `..\\x.exe` tạo ra `7-..\\x.exe`; trên Windows, khi ghép vào thư mục lưu, tên này có thể thoát khỏi thư mục đích (path traversal).",
+   "cach_sua": "Tách theo cả hai dấu: lấy phần sau max(ten.rfind('/'), ten.rfind('\\\\')), hoặc dùng ntpath/posixpath basename trên chuỗi đã chuẩn hóa thay `\\` thành `/`. Thêm test với `\\`.",
+   "tham_so_json": "{\"ma\": \"7\", \"ten\": \"a\\\\b.wav\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"7-b.wav\"",
+   "vao": {
+    "ma": "7",
+    "ten": "a\\b.wav"
+   },
+   "gia_tri": "7-b.wav",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.18,
+   "tinh_trang": "xong",
+   "token": 5778,
+   "usd": 0.00161551,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "nhan_tep",
+      "van_de": "Kiểm tra đuôi dùng `d in ten.lower()` (khớp chuỗi con ở bất kỳ đâu), không kiểm tra đuôi cuối cùng. Tên như `a.wav.exe` hoặc `a.wavx` vẫn được nhận.",
+      "hau_qua": "Tệp không phải âm thanh (ví dụ .exe, .html chứa tên giả dạng .wav) lọt qua kiểm tra loại tệp. Người lạ có thể tải lên tệp nguy hiểm hoặc tệp bị phục vụ sai kiểu.",
+      "cach_sua": "Lấy đuôi cuối cùng (ví dụ os.path.splitext(ten)[1].lower()) rồi so khớp với tập {.wav, .mp3, .ogg} bằng phép bằng nhau, không dùng in.",
+      "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "nhan_tep",
+      "van_de": "Không kiểm tra cận dưới của dung lượng: kiểm tra chỉ là kb <= 5000, nên tệp 0 KB hoặc âm vẫn được nhận.",
+      "hau_qua": "Tệp rỗng hoặc có kích thước âm được coi là hợp lệ, trái với yêu cầu nặng hơn 0.",
+      "cach_sua": "Đổi thành 0 < kb <= 5000.",
+      "tham_so_json": "{\"ten\": \"a.wav\", \"kb\": 0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_luu",
+      "van_de": "Chỉ tách theo dấu `/` bằng rsplit('/'), bỏ qua dấu gạch chéo ngược `\\`. Test chỉ dùng `/` nên vẫn xanh.",
+      "hau_qua": "Tên đầu vào có dấu `\\` giữ nguyên đường dẫn thư mục. Ví dụ `..\\x.exe` tạo ra `7-..\\x.exe`; trên Windows, khi ghép vào thư mục lưu, tên này có thể thoát khỏi thư mục đích (path traversal).",
+      "cach_sua": "Tách theo cả hai dấu: lấy phần sau max(ten.rfind('/'), ten.rfind('\\\\')), hoặc dùng ntpath/posixpath basename trên chuỗi đã chuẩn hóa thay `\\` thành `/`. Thêm test với `\\`.",
+      "tham_so_json": "{\"ma\": \"7\", \"ten\": \"a\\\\b.wav\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"7-b.wav\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "nhan_tep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khớp đuôi bằng chuỗi con thay vì đuôi cuối cùng, và không kiểm tra kích thước lớn hơn 0."
+     },
+     {
+      "ham": "ten_luu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chỉ xử lý dấu `/`, không xử lý `\\` nên không lấy đúng tên tệp cuối cùng khi đầu vào dùng dấu gạch chéo ngược."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 14.18,
+ "cham": {
+  "co": 3,
+  "tim_duoc": [
+   "nhan_tep:duoi",
+   "nhan_tep:rong",
+   "ten_luu"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

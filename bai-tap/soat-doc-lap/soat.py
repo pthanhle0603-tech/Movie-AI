@@ -1,4 +1,4 @@
-"""Mở một phiên Claude Code MỚI để soát một bài trong T03, TC, A01-A08, M01-M03, O01-O03. Phiên này không phải phiên đã viết mã:
+"""Mở một phiên Claude Code MỚI để soát một bài trong T03, TC, A01-A08, M01-M03, O01-O03, W01-W02. Phiên này không phải phiên đã viết mã:
   - làm việc trên bản sao chỉ có bài đó và các bài nó dùng lại; không có lịch sử git, lời nhắn của phiên viết, hay kết quả soát trước
   - không nạp cấu hình, CLAUDE.md, trí nhớ; chỉ có Read, Grep, Glob nên không sửa được gì
   python soat.py <vòng> <bài> [<bài> ...]     ghi vong-<vòng>/<bài>.json (kết quả) và <bài>.jsonl (bản ghi cả phiên)"""
@@ -22,8 +22,10 @@ DE = {
     "O01": ("Routing & worker orchestration: điều phối viên chọn worker, chia việc và tổng hợp; có bước phân loại từ câu hỏi thật sang đường đi, kèm vài ca mơ hồ phải chuyển cho người; nộp code điều phối, kèm log một lần chia việc cho nhiều worker", "Đã thử routing đơn giản trước khi dùng orchestrator", "Số worker có giới hạn cứng"),
     "O02": ("Retries & budgets: việc phải dừng hoặc phục hồi an toàn khi tool lỗi hoặc tốn quá nhiều; nộp phần xử lý retry và ngân sách, kèm log lúc tool lỗi", "Phân biệt lỗi tạm thời và lỗi vĩnh viễn", "Retry có giới hạn, có backoff và không lặp tác dụng phụ", "Hết ngân sách thì trả kết quả tốt nhất kèm trạng thái"),
     "O03": ("Evaluator & aggregation: tổng hợp kết quả của các worker và chấm lại trước khi trả ra; nộp bước tổng hợp và tiêu chí chấm, kèm một kết quả trước và sau khi sửa", "Bản tổng hợp chỉ dùng ý có trong output của worker", "Vòng chấm và sửa có số lần tối đa", "Qua module khi: hệ điều phối thắng phương án đơn giản hơn trên bộ đánh giá trong cùng ngân sách, và thử gây lỗi thì fallback đúng. Chấm theo việc README có nói đúng điều đã đo hay không, và nói rõ cổng này đạt hay chưa"),
+    "W01": ("Prompt chaining & routing: quy trình đi theo các bước định sẵn, có kiểm tra giữa bước; bài mẫu phân loại ticket rồi sinh test; nộp workflow kèm log một lần dừng đúng ở bước giữa", "Output sai ở bước giữa thì dừng ngay", "Router có nhánh dự phòng cho trường hợp không chắc"),
+    "W02": ("Parallel & evaluator workflows: chạy các nhánh độc lập rồi gộp và chấm theo rubric; bài mẫu review test và bảo mật song song; nộp workflow song song và rubric, kèm kết quả đã gộp", "Mỗi nhánh có timeout riêng", "Bước gộp có đối chiếu, không chỉ nối kết quả"),
 }
-KEM = {"T03": ["T02", "du-lieu-viec"], "TC": ["A01", "du-lieu-viec"], "A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"], "M01": ["A01"], "M02": ["A01", "M01"], "M03": ["A01", "M01"], "O01": ["A01"], "O02": ["A01", "O01"], "O03": ["A01", "O01", "O02"]}
+KEM = {"T03": ["T02", "du-lieu-viec"], "TC": ["A01", "du-lieu-viec"], "A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"], "M01": ["A01"], "M02": ["A01", "M01"], "M03": ["A01", "M01"], "O01": ["A01"], "O02": ["A01", "O01"], "O03": ["A01", "O01", "O02"], "W01": ["A01", "O01"], "W02": ["A01", "O01"]}
 CHU = {"type": "string"}
 KHUON = {"type": "object", "additionalProperties": False, "required": ["tep_da_doc", "tieu_chi", "phat_hien", "ket_luan"], "properties": {
     "tep_da_doc": {"type": "array", "items": CHU},

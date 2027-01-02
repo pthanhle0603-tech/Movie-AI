@@ -1,0 +1,32 @@
+{
+ "id": "K13",
+ "phieu": "chong_nhau báo thừa câu nối sát nhau, và khi hai câu đè nhau thì nên trả luôn số giây bị đè.",
+ "tuyen": "nguoi",
+ "ham": "chong_nhau",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Phần \"báo thừa câu nối sát nhau\" đúng theo tài liệu: câu bắt đầu đúng lúc câu trước hết thì không tính là chồng, nên hàm không báo các câu nối sát. Phần xin trả số giây bị đè là tính năng mới, tài liệu hiện chỉ trả danh sách số thứ tự, không có số giây đè. Phiếu gộp một kết luận \"lỗi\" (không đúng) với một yêu cầu tính năng, nên chuyển cho người quyết định xem có làm tính năng này không và đặt tên, kiểu trả về ra sao.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "chong_nhau",
+    "ly_do": "Phần \"báo thừa câu nối sát nhau\" đúng theo tài liệu: câu bắt đầu đúng lúc câu trước hết thì không tính là chồng, nên hàm không báo các câu nối sát. Phần xin trả số giây bị đè là tính năng mới, tài liệu hiện chỉ trả danh sách số thứ tự, không có số giây đè. Phiếu gộp một kết luận \"lỗi\" (không đúng) với một yêu cầu tính năng, nên chuyển cho người quyết định xem có làm tính năng này không và đặt tên, kiểu trả về ra sao.",
+    "tra_loi": "Hàm chong_nhau đang chạy đúng tài liệu, không phải lỗi. Yêu cầu trả thêm số giây bị đè là tính năng mới, chuyển cho người phụ trách để quyết định.",
+    "trich": [
+     "Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.",
+     "chong_nhau(cau): số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết."
+    ],
+    "ca": []
+   },
+   "cua": "không có cửa",
+   "giay": 6.9,
+   "token": 4438,
+   "usd": 0.0007365399999999999
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

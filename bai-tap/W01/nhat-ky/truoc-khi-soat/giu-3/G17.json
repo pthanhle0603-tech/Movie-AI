@@ -1,0 +1,44 @@
+{
+ "id": "G17",
+ "phieu": "ngat_dong bị lỗi rồi, để 20 ký tự mà có một dòng 27 ký tự. Dòng đó chỉ có đúng một từ là đường dẫn trang web.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "hàm đang chạy đúng như tài liệu: Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.",
+ "dung_o": "doi-chieu",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nngat_dong bị lỗi rồi, để 20 ký tự mà có một dòng 27 ký tự. Dòng đó chỉ có đúng một từ là đường dẫn trang web.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ngat_dong",
+      "trich": "ngat_dong bị lỗi rồi, để 20 ký tự mà có một dòng 27 ký tự."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.7,
+   "token": 3735,
+   "usd": 0.00043201
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\n<phieu>\nngat_dong bị lỗi rồi, để 20 ký tự mà có một dòng 27 ký tự. Dòng đó chỉ có đúng một từ là đường dẫn trang web.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_nhu_tai_lieu",
+    "cau_tai_lieu": "Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.",
+    "tinh_huong": "Gọi ngat_dong với toi_da=20 trên một lời có một từ là đường dẫn trang web dài 27 ký tự, không có dấu cách trong từ đó; kết quả có một dòng 27 ký tự chỉ chứa đúng đường dẫn đó."
+   },
+   "cua": "hàm đang chạy đúng như tài liệu: Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.",
+   "giay": 3.4,
+   "token": 2449,
+   "usd": 0.00032978
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

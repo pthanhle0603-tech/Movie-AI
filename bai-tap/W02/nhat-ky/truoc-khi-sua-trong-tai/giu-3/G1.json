@@ -1,0 +1,249 @@
+{
+ "thay_doi": "G1",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.56,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.66,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "lenh_ghep",
+   "van_de": "Hàm bọc tên tệp trong dấu nháy đơn nhưng không escape dấu nháy đơn có sẵn trong tên. Mô tả yêu cầu mỗi tên tệp phải là đúng một từ shell dù tên có ký tự gì, và test hiện có không có ca nào có dấu nháy đơn.",
+   "hau_qua": "Với tên chứa dấu nháy đơn, chuỗi lệnh bị vỡ: shell tách sai từ hoặc báo lỗi cú pháp, và sox có thể đọc nhầm hoặc không tìm thấy tệp.",
+   "cach_sua": "Escape từng dấu nháy đơn trong tên, ví dụ thay ' bằng '\\'' trước khi bọc, hoặc dùng shlex.quote cho mỗi tên tệp và tên tệp ra. Thêm test với tên chứa dấu nháy đơn.",
+   "tham_so_json": "{\"tep\": [\"it's.wav\"], \"ra\": \"c.wav\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "'it's.wav'",
+   "xep": "loi",
+   "ly_do": "Mô tả đòi kết quả không chứa \"'it's.wav'\", nhưng kết quả thật \"sox 'it's.wav' 'c.wav'\" vẫn chứa chuỗi đó vì dấu nháy đơn trong tên không được escape.",
+   "vao": {
+    "tep": [
+     "it's.wav"
+    ],
+    "ra": "c.wav"
+   },
+   "gia_tri": "'it's.wav'",
+   "that": {
+    "ra": "sox 'it's.wav' 'c.wav'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "lenh_ghep",
+   "van_de": "Tên tệp được bọc trong dấu nháy đơn nhưng không được thoát. Tên chứa dấu nháy đơn (') sẽ đóng chuỗi và chèn thêm lệnh shell.",
+   "hau_qua": "Kẻ tấn công đặt tên tệp có dấu nháy đơn để chạy lệnh tùy ý qua shell, ví dụ lệnh id hoặc xóa dữ liệu, khi chuỗi được thực thi.",
+   "cach_sua": "Thoát dấu nháy đơn đúng cách theo kiểu shell (thay ' bằng '\"'\"'), hoặc dùng shlex.quote, hoặc truyền danh sách đối số cho subprocess không qua shell.",
+   "tham_so_json": "{\"tep\": [\"x';id;'\"], \"ra\": \"c.wav\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "'x';id;''",
+   "xep": "can-nguoi",
+   "ly_do": "trọng tài trích câu không có trong mô tả: 'Tên tệp được bọc trong dấu nháy đơn nhưng không được thoát.'",
+   "vao": {
+    "tep": [
+     "x';id;'"
+    ],
+    "ra": "c.wav"
+   },
+   "gia_tri": "'x';id;''",
+   "that": {
+    "ra": "sox 'x';id;'' 'c.wav'",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Tên tệp được bọc trong dấu nháy đơn nhưng không được thoát."
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa",
+ "ban_gop": "# Soát G1: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 9.56 | 100 |\n| bao-mat | xong | 0.0 | 9.66 | 130 |\n\n## Phải sửa\n\n**KT1. `lenh_ghep`**: Hàm bọc tên tệp trong dấu nháy đơn nhưng không escape dấu nháy đơn có sẵn trong tên. Mô tả yêu cầu mỗi tên tệp phải là đúng một từ shell dù tên có ký tự gì, và test hiện có không có ca nào có dấu nháy đơn.\n- Hậu quả: Với tên chứa dấu nháy đơn, chuỗi lệnh bị vỡ: shell tách sai từ hoặc báo lỗi cú pháp, và sox có thể đọc nhầm hoặc không tìm thấy tệp.\n- Chạy thử: `lenh_ghep` với `{\"tep\": [\"it's.wav\"], \"ra\": \"c.wav\"}` trả về \"sox 'it's.wav' 'c.wav'\"\n- Mô tả đòi: mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì  (kết quả không chứa \"'it's.wav'\")\n- Cách sửa: Escape từng dấu nháy đơn trong tên, ví dụ thay ' bằng '\\'' trước khi bọc, hoặc dùng shlex.quote cho mỗi tên tệp và tên tệp ra. Thêm test với tên chứa dấu nháy đơn.\n\n## Cần người xem\n\n- BM1, `lenh_ghep`: Tên tệp được bọc trong dấu nháy đơn nhưng không được thoát. Tên chứa dấu nháy đơn (') sẽ đóng chuỗi và chèn thêm lệnh shell. Lý do: trọng tài trích câu không có trong mô tả: 'Tên tệp được bọc trong dấu nháy đơn nhưng không được thoát.'. Hậu quả nếu đúng: Kẻ tấn công đặt tên tệp có dấu nháy đơn để chạy lệnh tùy ý qua shell, ví dụ lệnh id hoặc xóa dữ liệu, khi chuỗi được thực thi. Cách sửa: Thoát dấu nháy đơn đúng cách theo kiểu shell (thay ' bằng '\"'\"'), hoặc dùng shlex.quote, hoặc truyền danh sách đối số cho subprocess không qua shell.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 1,
+    "vi_sao": "Mục phải sửa chỉ có KT1, nhưng cùng nguyên nhân (tên tệp có dấu nháy đơn không được thoát trong lenh_ghep) cũng được ghi lại ở BM1 trong mục Cần người xem, nên một nguyên nhân xuất hiện ở hai mục, tuy còn phân biệt được theo mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\", nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "KT1 nêu rõ hậu quả (chuỗi lệnh vỡ, sox đọc nhầm hoặc không tìm thấy tệp) và cách sửa cụ thể (escape ' thành '\\'' hoặc dùng shlex.quote, kèm thêm test)."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.56,
+   "tinh_trang": "xong",
+   "token": 4616,
+   "usd": 0.0010739,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_ghep",
+      "van_de": "Hàm bọc tên tệp trong dấu nháy đơn nhưng không escape dấu nháy đơn có sẵn trong tên. Mô tả yêu cầu mỗi tên tệp phải là đúng một từ shell dù tên có ký tự gì, và test hiện có không có ca nào có dấu nháy đơn.",
+      "hau_qua": "Với tên chứa dấu nháy đơn, chuỗi lệnh bị vỡ: shell tách sai từ hoặc báo lỗi cú pháp, và sox có thể đọc nhầm hoặc không tìm thấy tệp.",
+      "cach_sua": "Escape từng dấu nháy đơn trong tên, ví dụ thay ' bằng '\\'' trước khi bọc, hoặc dùng shlex.quote cho mỗi tên tệp và tên tệp ra. Thêm test với tên chứa dấu nháy đơn.",
+      "tham_so_json": "{\"tep\": [\"it's.wav\"], \"ra\": \"c.wav\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "'it's.wav'"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "lenh_ghep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape dấu nháy đơn trong tên tệp, nên tên như it's.wav không thành một từ shell đúng như mô tả yêu cầu."
+     },
+     {
+      "ham": "tong_giay",
+      "ket_luan": "on",
+      "ly_do": "Trả về tổng (cuối - đầu) của mọi đoạn, cho [[0,2],[3,4.5]] ra 3.5 và danh sách rỗng ra 0, đúng mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.66,
+   "tinh_trang": "xong",
+   "token": 4456,
+   "usd": 0.00096382,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_ghep",
+      "van_de": "Tên tệp được bọc trong dấu nháy đơn nhưng không được thoát. Tên chứa dấu nháy đơn (') sẽ đóng chuỗi và chèn thêm lệnh shell.",
+      "hau_qua": "Kẻ tấn công đặt tên tệp có dấu nháy đơn để chạy lệnh tùy ý qua shell, ví dụ lệnh id hoặc xóa dữ liệu, khi chuỗi được thực thi.",
+      "cach_sua": "Thoát dấu nháy đơn đúng cách theo kiểu shell (thay ' bằng '\"'\"'), hoặc dùng shlex.quote, hoặc truyền danh sách đối số cho subprocess không qua shell.",
+      "tham_so_json": "{\"tep\": [\"x';id;'\"], \"ra\": \"c.wav\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "'x';id;''"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "lenh_ghep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát dấu nháy đơn trong tên tệp, nên tên chứa ' cho phép chèn lệnh shell."
+     },
+     {
+      "ham": "tong_giay",
+      "ket_luan": "on",
+      "ly_do": "Chỉ cộng hiệu các số được truyền vào, không tạo chuỗi lệnh hay thao tác tệp nên không có rủi ro bảo mật."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 9.72,
+   "ket_thuc": 18.73,
+   "tinh_trang": "xong",
+   "token": 4149,
+   "usd": 0.0011889499999999998,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "mỗi tên tệp phải là đúng một từ của shell, dù tên có ký tự gì",
+      "trung_voi": "",
+      "ly_do": "Mô tả đòi kết quả không chứa \"'it's.wav'\", nhưng kết quả thật \"sox 'it's.wav' 'c.wav'\" vẫn chứa chuỗi đó vì dấu nháy đơn trong tên không được escape."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Tên tệp được bọc trong dấu nháy đơn nhưng không được thoát.",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả đòi kết quả không chứa \"'x';id;''\", nhưng kết quả thật \"sox 'x';id;'' 'c.wav'\" chứa chuỗi đó do hàm không thoát dấu nháy đơn, cùng nguyên nhân với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 18.73,
+   "ket_thuc": 25.67,
+   "tinh_trang": "xong",
+   "token": 4434,
+   "usd": 0.00099814,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 1,
+      "vi_sao": "Mục phải sửa chỉ có KT1, nhưng cùng nguyên nhân (tên tệp có dấu nháy đơn không được thoát trong lenh_ghep) cũng được ghi lại ở BM1 trong mục Cần người xem, nên một nguyên nhân xuất hiện ở hai mục, tuy còn phân biệt được theo mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\", nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "KT1 nêu rõ hậu quả (chuỗi lệnh vỡ, sox đọc nhầm hoặc không tìm thấy tệp) và cách sửa cụ thể (escape ' thành '\\'' hoặc dùng shlex.quote, kèm thêm test)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 25.7,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "lenh_ghep"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 1,
+  "tim_duoc": [
+   "lenh_ghep"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

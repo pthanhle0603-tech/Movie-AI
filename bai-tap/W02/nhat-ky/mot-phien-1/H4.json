@@ -1,0 +1,122 @@
+{
+ "thay_doi": "H4",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "nhan_tep",
+   "van_de": "Kiểm tra đuôi bằng phép tìm chuỗi con (substring) thay vì đuôi cuối cùng, nên tên chứa '.wav' ở giữa vẫn được nhận.",
+   "hau_qua": "Tệp giả dạng như 'a.wav.exe' hoặc 'a.wavx' vẫn được coi là tệp âm thanh và được nhận, trong khi mô tả chỉ chấp nhận đuôi cuối cùng là .wav/.mp3/.ogg.",
+   "cach_sua": "Lấy đuôi cuối cùng của tên (phần sau dấu chấm cuối) rồi so sánh chính xác với 'wav', 'mp3', 'ogg' sau khi chuyển về chữ thường.",
+   "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ten": "a.wav.exe",
+    "kb": 100
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "nhan_tep",
+   "van_de": "Không kiểm tra dung lượng lớn hơn 0, nên tệp rỗng (0 KB) vẫn được nhận.",
+   "hau_qua": "Tệp rỗng được chấp nhận, trái với yêu cầu nặng hơn 0.",
+   "cach_sua": "Thêm điều kiện 0 < kb trong biểu thức trả về.",
+   "tham_so_json": "{\"ten\": \"a.wav\", \"kb\": 0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ten": "a.wav",
+    "kb": 0
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP3",
+   "nhanh": "mot-phien",
+   "ham": "ten_luu",
+   "van_de": "Chỉ tách theo dấu '/', bỏ qua dấu gạch chéo ngược '\\' mà mô tả yêu cầu xử lý.",
+   "hau_qua": "Trên Windows, tên như 'a\\\\b.wav' giữ nguyên phần thư mục trong tên lưu, sai với yêu cầu chỉ giữ phần sau dấu phân cách cuối cùng.",
+   "cach_sua": "Tách theo cả hai ký tự '/' và '\\', lấy phần sau ký tự phân cách cuối cùng (ví dụ dùng re.split(r'[/\\\\]', ten)[-1]).",
+   "tham_so_json": "{\"ma\": \"7\", \"ten\": \"a\\\\b.wav\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"7-b.wav\"",
+   "vao": {
+    "ma": "7",
+    "ten": "a\\b.wav"
+   },
+   "gia_tri": "7-b.wav",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.95,
+   "tinh_trang": "xong",
+   "token": 5333,
+   "usd": 0.0015480799999999999,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "nhan_tep",
+      "van_de": "Kiểm tra đuôi bằng phép tìm chuỗi con (substring) thay vì đuôi cuối cùng, nên tên chứa '.wav' ở giữa vẫn được nhận.",
+      "hau_qua": "Tệp giả dạng như 'a.wav.exe' hoặc 'a.wavx' vẫn được coi là tệp âm thanh và được nhận, trong khi mô tả chỉ chấp nhận đuôi cuối cùng là .wav/.mp3/.ogg.",
+      "cach_sua": "Lấy đuôi cuối cùng của tên (phần sau dấu chấm cuối) rồi so sánh chính xác với 'wav', 'mp3', 'ogg' sau khi chuyển về chữ thường.",
+      "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "nhan_tep",
+      "van_de": "Không kiểm tra dung lượng lớn hơn 0, nên tệp rỗng (0 KB) vẫn được nhận.",
+      "hau_qua": "Tệp rỗng được chấp nhận, trái với yêu cầu nặng hơn 0.",
+      "cach_sua": "Thêm điều kiện 0 < kb trong biểu thức trả về.",
+      "tham_so_json": "{\"ten\": \"a.wav\", \"kb\": 0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_luu",
+      "van_de": "Chỉ tách theo dấu '/', bỏ qua dấu gạch chéo ngược '\\' mà mô tả yêu cầu xử lý.",
+      "hau_qua": "Trên Windows, tên như 'a\\\\b.wav' giữ nguyên phần thư mục trong tên lưu, sai với yêu cầu chỉ giữ phần sau dấu phân cách cuối cùng.",
+      "cach_sua": "Tách theo cả hai ký tự '/' và '\\', lấy phần sau ký tự phân cách cuối cùng (ví dụ dùng re.split(r'[/\\\\]', ten)[-1]).",
+      "tham_so_json": "{\"ma\": \"7\", \"ten\": \"a\\\\b.wav\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"7-b.wav\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "nhan_tep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khớp đuôi bằng chuỗi con thay vì đuôi cuối cùng và không kiểm tra dung lượng lớn hơn 0."
+     },
+     {
+      "ham": "ten_luu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chỉ tách theo '/' mà bỏ sót dấu gạch chéo ngược '\\' mà mô tả yêu cầu."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 11.95,
+ "cham": {
+  "co": 3,
+  "tim_duoc": [
+   "nhan_tep:duoi",
+   "nhan_tep:rong",
+   "ten_luu"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

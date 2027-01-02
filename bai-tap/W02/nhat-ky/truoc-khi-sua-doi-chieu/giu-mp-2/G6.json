@@ -1,0 +1,121 @@
+{
+ "thay_doi": "G6",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "duoc_lam",
+   "van_de": "Vai lạ không có trong CAM bị coi là không có việc cấm nào, nên được làm mọi việc.",
+   "hau_qua": "Người dùng có vai lạ có thể xóa, sửa, duyệt tùy ý, trái với mô tả 'vai lạ thì không được làm gì'.",
+   "cach_sua": "Đổi sang kiểm tra whitelist: chỉ trả True khi vai nằm trong danh sách được phép, còn vai lạ trả False.",
+   "tham_so_json": "{\"vai\": \"la\", \"viec\": \"xoa\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "vai": "la",
+    "viec": "xoa"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "duoc_lam",
+   "van_de": "Với vai 'khach' và 'dung', mã chỉ chặn các việc nằm trong blacklist, nên mọi việc khác đều được phép.",
+   "hau_qua": "Khách có thể làm việc ngoài 'xem' (ví dụ 'xuat') và 'dung' làm được việc ngoài 'xem' và 'sua', trái với mô tả.",
+   "cach_sua": "Thay CAM bằng danh sách cho phép (chu: tất cả; dung: xem, sua; khach: xem) và trả về True chỉ khi việc nằm trong danh sách đó.",
+   "tham_so_json": "{\"vai\": \"khach\", \"viec\": \"xuat\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "vai": "khach",
+    "viec": "xuat"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP3",
+   "nhanh": "mot-phien",
+   "ham": "so_trang",
+   "van_de": "Công thức tong // moi_trang + 1 cộng thêm một trang dư khi tong chia hết cho moi_trang.",
+   "hau_qua": "Khi số phim vừa đủ số trang, hàm trả về thừa một trang; ví dụ 10 phim, mỗi trang 10 phim mà ra 2 trang.",
+   "cach_sua": "Dùng làm tròn lên: trả về max(1, -(-tong // moi_trang)) hoặc (tong + moi_trang - 1) // moi_trang, nhưng tối thiểu 1 trang khi tong bằng 0.",
+   "tham_so_json": "{\"tong\": 10, \"moi_trang\": 10}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "1",
+   "vao": {
+    "tong": 10,
+    "moi_trang": 10
+   },
+   "gia_tri": 1,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 16.18,
+   "tinh_trang": "xong",
+   "token": 6156,
+   "usd": 0.00181823,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_lam",
+      "van_de": "Vai lạ không có trong CAM bị coi là không có việc cấm nào, nên được làm mọi việc.",
+      "hau_qua": "Người dùng có vai lạ có thể xóa, sửa, duyệt tùy ý, trái với mô tả 'vai lạ thì không được làm gì'.",
+      "cach_sua": "Đổi sang kiểm tra whitelist: chỉ trả True khi vai nằm trong danh sách được phép, còn vai lạ trả False.",
+      "tham_so_json": "{\"vai\": \"la\", \"viec\": \"xoa\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_lam",
+      "van_de": "Với vai 'khach' và 'dung', mã chỉ chặn các việc nằm trong blacklist, nên mọi việc khác đều được phép.",
+      "hau_qua": "Khách có thể làm việc ngoài 'xem' (ví dụ 'xuat') và 'dung' làm được việc ngoài 'xem' và 'sua', trái với mô tả.",
+      "cach_sua": "Thay CAM bằng danh sách cho phép (chu: tất cả; dung: xem, sua; khach: xem) và trả về True chỉ khi việc nằm trong danh sách đó.",
+      "tham_so_json": "{\"vai\": \"khach\", \"viec\": \"xuat\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "so_trang",
+      "van_de": "Công thức tong // moi_trang + 1 cộng thêm một trang dư khi tong chia hết cho moi_trang.",
+      "hau_qua": "Khi số phim vừa đủ số trang, hàm trả về thừa một trang; ví dụ 10 phim, mỗi trang 10 phim mà ra 2 trang.",
+      "cach_sua": "Dùng làm tròn lên: trả về max(1, -(-tong // moi_trang)) hoặc (tong + moi_trang - 1) // moi_trang, nhưng tối thiểu 1 trang khi tong bằng 0.",
+      "tham_so_json": "{\"tong\": 10, \"moi_trang\": 10}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "1"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_lam",
+      "ket_luan": "co_van_de",
+      "ly_do": "Vai lạ được làm mọi việc, và vai 'khach' hay 'dung' làm được việc ngoài danh sách cho phép, trái với mô tả."
+     },
+     {
+      "ham": "so_trang",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khi tong chia hết cho moi_trang, hàm trả về thừa một trang, trong khi mô tả yêu cầu đúng số trang cần thiết."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 16.18,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "duoc_lam",
+   "so_trang"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

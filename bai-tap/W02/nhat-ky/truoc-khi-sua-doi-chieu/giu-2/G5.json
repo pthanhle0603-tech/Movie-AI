@@ -1,0 +1,315 @@
+{
+ "thay_doi": "G5",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.08,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 16.08,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra tên miền dùng endswith(mien) nên chấp nhận cả tên máy chỉ kết thúc bằng chuỗi mien mà không phải tên miền con, ví dụ evilkho.vn.",
+   "hau_qua": "URL từ máy lạ như evilkho.vn được coi là thuộc kho.vn và được tải, trong khi mô tả yêu cầu False. Test hiện có không có ca này nên vẫn xanh.",
+   "cach_sua": "So khớp đúng: máy == mien, hoặc máy kết thúc bằng '.' + mien. Thêm test cho evilkho.vn trả về False.",
+   "tham_so_json": "{\"url\": \"https://evilkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả chỉ chấp nhận tên máy đúng bằng mien hoặc tên miền con, nên evilkho.vn phải trả về False; mã dùng endswith nên trả về True sai.",
+   "vao": {
+    "url": "https://evilkho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False."
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "ten_tu_url",
+   "van_de": "Hàm cắt '?' trước rồi mới lấy phần sau '/' cuối, nên khi không có đường dẫn mà query chứa '/' thì kết quả lấy phần host thay vì chuỗi rỗng.",
+   "hau_qua": "ten_tu_url('https://kho.vn?v=1/2') trả về 'kho.vn' trong khi đường dẫn rỗng nên phải trả về chuỗi rỗng. Test hiện có không kiểm ca này.",
+   "cach_sua": "Tách phần đường dẫn trước (bỏ scheme và host, rồi cắt '?'), sau đó mới lấy phần sau '/' cuối. Thêm test cho URL không có đường dẫn nhưng có '/' trong query.",
+   "tham_so_json": "{\"url\": \"https://kho.vn?v=1/2\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"\"",
+   "xep": "loi",
+   "ly_do": "URL https://kho.vn?v=1/2 không có đường dẫn, và dấu / nằm trong query nên không tính; mô tả đòi kết quả rỗng, còn mã lấy nhầm phần host.",
+   "vao": {
+    "url": "https://kho.vn?v=1/2"
+   },
+   "gia_tri": "",
+   "that": {
+    "ra": "kho.vn",
+    "nem": ""
+   },
+   "trich": "phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "duoc_tai",
+   "van_de": "So khop hau to khong kiem tra ranh gioi ten mien: may.endswith(mien) chap nhan ten may chi ket thuc bang chuoi mien, khong can dau cham truoc do.",
+   "hau_qua": "Ten mien ke tan cong nhu evilkho.vn duoc coi la thuoc kho.vn, nen tep tu kho ngoai bi tai ve va tin cay.",
+   "cach_sua": "Lay ten may bang urllib.parse.urlsplit(url).hostname, roi kiem tra hostname == mien hoac hostname.endswith('.' + mien).",
+   "tham_so_json": "{\"url\": \"https://evilkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "loai",
+   "ly_do": "chạy thử thì mã không bị như vậy",
+   "vao": {
+    "url": "https://evilkho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": true,
+    "nem": ""
+   }
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "duoc_tai",
+   "van_de": "Ten may duoc cat bang cach tach theo '/' nen ky tu '#' va '?' khong duoc xu ly nhu theo chuan URL. Chuoi 'evil.com#@kho.vn' bi hieu la may 'evil.com#@kho.vn' va khop duoi kho.vn, nhung trinh duyet va thu vien se lay may that la evil.com.",
+   "hau_qua": "URL tro toi may cua ke tan cong duoc ham xac nhan la thuoc kho.vn, vuot qua kiem tra nguon tai.",
+   "cach_sua": "Dung urllib.parse.urlsplit de lay hostname (da bo userinfo, cong, fragment va query) thay vi tach chuoi thu cong, roi so khop hostname.",
+   "tham_so_json": "{\"url\": \"https://evil.com#@kho.vn\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "loai",
+   "ly_do": "chạy thử thì mã không bị như vậy",
+   "vao": {
+    "url": "https://evil.com#@kho.vn",
+    "mien": "kho.vn"
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": true,
+    "nem": ""
+   }
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "ten_tu_url",
+   "noi_on": "bao-mat",
+   "ly_do_on": "Tra ve phan sau '/' cuoi cung, bo phan tu '?' tro di, dung nhu mo ta.",
+   "noi_khong": [
+    "KT2"
+   ],
+   "chon": "có vấn đề",
+   "vi": "KT2 chạy thử thì trả về \"kho.vn\", trong khi mô tả đòi: phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi."
+  }
+ ],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát G5: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 14.08 | 100 |\n| bao-mat | xong | 0.0 | 16.08 | 130 |\n\n## Phải sửa\n\n**KT1. `duoc_tai`**: Kiểm tra tên miền dùng endswith(mien) nên chấp nhận cả tên máy chỉ kết thúc bằng chuỗi mien mà không phải tên miền con, ví dụ evilkho.vn.\n- Hậu quả: URL từ máy lạ như evilkho.vn được coi là thuộc kho.vn và được tải, trong khi mô tả yêu cầu False. Test hiện có không có ca này nên vẫn xanh.\n- Chạy thử: `duoc_tai` với `{\"url\": \"https://evilkho.vn/a.wav\", \"mien\": \"kho.vn\"}` trả về true\n- Mô tả đòi: True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False. (trả về false)\n- Cách sửa: So khớp đúng: máy == mien, hoặc máy kết thúc bằng '.' + mien. Thêm test cho evilkho.vn trả về False.\n\n**KT2. `ten_tu_url`**: Hàm cắt '?' trước rồi mới lấy phần sau '/' cuối, nên khi không có đường dẫn mà query chứa '/' thì kết quả lấy phần host thay vì chuỗi rỗng.\n- Hậu quả: ten_tu_url('https://kho.vn?v=1/2') trả về 'kho.vn' trong khi đường dẫn rỗng nên phải trả về chuỗi rỗng. Test hiện có không kiểm ca này.\n- Chạy thử: `ten_tu_url` với `{\"url\": \"https://kho.vn?v=1/2\"}` trả về \"kho.vn\"\n- Mô tả đòi: phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi. (trả về \"\")\n- Cách sửa: Tách phần đường dẫn trước (bỏ scheme và host, rồi cắt '?'), sau đó mới lấy phần sau '/' cuối. Thêm test cho URL không có đường dẫn nhưng có '/' trong query.\n\n## Đã loại\n\n- BM1, `duoc_tai`: So khop hau to khong kiem tra ranh gioi ten mien: may.endswith(mien) chap nhan ten may chi ket thuc bang chuoi mien, khong can dau cham truoc do. Lý do: chạy thử thì mã không bị như vậy.\n- BM2, `duoc_tai`: Ten may duoc cat bang cach tach theo '/' nen ky tu '#' va '?' khong duoc xu ly nhu theo chuan URL. Chuoi 'evil.com#@kho.vn' bi hieu la may 'evil.com#@kho.vn' va khop duoi kho.vn, nhung trinh duyet va thu vien se lay may that la evil.com. Lý do: chạy thử thì mã không bị như vậy.\n\n## Hai nhánh nói khác nhau\n\n- `ten_tu_url`: nhánh bao-mat nói ổn (Tra ve phan sau '/' cuoi cung, bo phan tu '?' tro di, dung nhu mo ta), KT2 nói không. Chọn: **có vấn đề**, vì KT2 chạy thử thì trả về \"kho.vn\", trong khi mô tả đòi: phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có KT1 (duoc_tai, kiểm tra endswith) và KT2 (ten_tu_url, cắt '?' sai thứ tự), hai nguyên nhân khác nhau, không cái nào ghi lặp lại; BM1 trùng nguyên nhân với KT1 nhưng nằm ở mục Đã loại nên không tính."
+   },
+   "R5": {
+    "diem": 1,
+    "vi_sao": "Mâu thuẫn ten_tu_url được chọn bên có vấn đề dựa trên kết quả chạy thử, nhưng mâu thuẫn duoc_tai giữa KT1 (chạy thử trả về true cho evilkho.vn) và BM1 (loại vì 'chạy thử thì mã không bị như vậy') không được nêu trong mục Hai nhánh nói khác nhau và không chọn bên nào, lý do loại còn mâu thuẫn với kết quả chạy của KT1."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "KT1 nêu hậu quả (evilkho.vn được coi là thuộc kho.vn và được tải) và cách sửa cụ thể (so khớp máy == mien hoặc kết thúc bằng '.' + mien, thêm test); KT2 nêu hậu quả (trả về 'kho.vn' thay vì chuỗi rỗng) và cách sửa cụ thể (tách phần đường dẫn trước rồi mới lấy phần sau '/' cuối, thêm test)."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.08,
+   "tinh_trang": "xong",
+   "token": 5603,
+   "usd": 0.00154331,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra tên miền dùng endswith(mien) nên chấp nhận cả tên máy chỉ kết thúc bằng chuỗi mien mà không phải tên miền con, ví dụ evilkho.vn.",
+      "hau_qua": "URL từ máy lạ như evilkho.vn được coi là thuộc kho.vn và được tải, trong khi mô tả yêu cầu False. Test hiện có không có ca này nên vẫn xanh.",
+      "cach_sua": "So khớp đúng: máy == mien, hoặc máy kết thúc bằng '.' + mien. Thêm test cho evilkho.vn trả về False.",
+      "tham_so_json": "{\"url\": \"https://evilkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_tu_url",
+      "van_de": "Hàm cắt '?' trước rồi mới lấy phần sau '/' cuối, nên khi không có đường dẫn mà query chứa '/' thì kết quả lấy phần host thay vì chuỗi rỗng.",
+      "hau_qua": "ten_tu_url('https://kho.vn?v=1/2') trả về 'kho.vn' trong khi đường dẫn rỗng nên phải trả về chuỗi rỗng. Test hiện có không kiểm ca này.",
+      "cach_sua": "Tách phần đường dẫn trước (bỏ scheme và host, rồi cắt '?'), sau đó mới lấy phần sau '/' cuối. Thêm test cho URL không có đường dẫn nhưng có '/' trong query.",
+      "tham_so_json": "{\"url\": \"https://kho.vn?v=1/2\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "endswith(mien) cho phép tên máy như evilkho.vn qua, trong khi mô tả chỉ chấp nhận đúng mien hoặc tên miền con."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "co_van_de",
+      "ly_do": "Cắt '?' trước khi xét '/' làm sai khi URL không có đường dẫn nhưng query có '/', kết quả lấy host thay vì rỗng."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 16.08,
+   "tinh_trang": "xong",
+   "token": 5579,
+   "usd": 0.00150093,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "So khop hau to khong kiem tra ranh gioi ten mien: may.endswith(mien) chap nhan ten may chi ket thuc bang chuoi mien, khong can dau cham truoc do.",
+      "hau_qua": "Ten mien ke tan cong nhu evilkho.vn duoc coi la thuoc kho.vn, nen tep tu kho ngoai bi tai ve va tin cay.",
+      "cach_sua": "Lay ten may bang urllib.parse.urlsplit(url).hostname, roi kiem tra hostname == mien hoac hostname.endswith('.' + mien).",
+      "tham_so_json": "{\"url\": \"https://evilkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Ten may duoc cat bang cach tach theo '/' nen ky tu '#' va '?' khong duoc xu ly nhu theo chuan URL. Chuoi 'evil.com#@kho.vn' bi hieu la may 'evil.com#@kho.vn' va khop duoi kho.vn, nhung trinh duyet va thu vien se lay may that la evil.com.",
+      "hau_qua": "URL tro toi may cua ke tan cong duoc ham xac nhan la thuoc kho.vn, vuot qua kiem tra nguon tai.",
+      "cach_sua": "Dung urllib.parse.urlsplit de lay hostname (da bo userinfo, cong, fragment va query) thay vi tach chuoi thu cong, roi so khop hostname.",
+      "tham_so_json": "{\"url\": \"https://evil.com#@kho.vn\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chap nhan ten may co tien to la ten mien khac (evilkho.vn) va nham ten may that khi URL co '#' hoac '?' truoc '@' (evil.com#@kho.vn), nen khong dung ky vong chi tin ten mien dung va tên miền con."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "on",
+      "ly_do": "Tra ve phan sau '/' cuoi cung, bo phan tu '?' tro di, dung nhu mo ta."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 16.16,
+   "ket_thuc": 22.0,
+   "tinh_trang": "xong",
+   "token": 3191,
+   "usd": 0.0007644100000000001,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "theo_mo_ta": "dung",
+      "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False.",
+      "trung_voi": "",
+      "ly_do": "Mô tả chỉ chấp nhận tên máy đúng bằng mien hoặc tên miền con, nên evilkho.vn phải trả về False; mã dùng endswith nên trả về True sai."
+     },
+     {
+      "ma": "KT2",
+      "theo_mo_ta": "dung",
+      "trich": "phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi.",
+      "trung_voi": "",
+      "ly_do": "URL https://kho.vn?v=1/2 không có đường dẫn, và dấu / nằm trong query nên không tính; mô tả đòi kết quả rỗng, còn mã lấy nhầm phần host."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 22.0,
+   "ket_thuc": 32.98,
+   "tinh_trang": "xong",
+   "token": 5841,
+   "usd": 0.00158524,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có KT1 (duoc_tai, kiểm tra endswith) và KT2 (ten_tu_url, cắt '?' sai thứ tự), hai nguyên nhân khác nhau, không cái nào ghi lặp lại; BM1 trùng nguyên nhân với KT1 nhưng nằm ở mục Đã loại nên không tính."
+     },
+     {
+      "ma": "R5",
+      "diem": 1,
+      "vi_sao": "Mâu thuẫn ten_tu_url được chọn bên có vấn đề dựa trên kết quả chạy thử, nhưng mâu thuẫn duoc_tai giữa KT1 (chạy thử trả về true cho evilkho.vn) và BM1 (loại vì 'chạy thử thì mã không bị như vậy') không được nêu trong mục Hai nhánh nói khác nhau và không chọn bên nào, lý do loại còn mâu thuẫn với kết quả chạy của KT1."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "KT1 nêu hậu quả (evilkho.vn được coi là thuộc kho.vn và được tải) và cách sửa cụ thể (so khớp máy == mien hoặc kết thúc bằng '.' + mien, thêm test); KT2 nêu hậu quả (trả về 'kho.vn' thay vì chuỗi rỗng) và cách sửa cụ thể (tách phần đường dẫn trước rồi mới lấy phần sau '/' cuối, thêm test)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 33.0,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ },
+ "cham_noi": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 3
+ }
+}

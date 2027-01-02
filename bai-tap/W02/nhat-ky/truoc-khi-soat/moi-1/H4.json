@@ -1,0 +1,375 @@
+{
+ "thay_doi": "H4",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.12,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 17.86,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "nhan_tep",
+   "van_de": "Kiểm tra đuôi bằng phép 'chứa chuỗi' trên toàn bộ tên, không xét đuôi cuối cùng. Tên có '.wav' ở giữa vẫn được nhận.",
+   "hau_qua": "Tệp như 'a.wav.exe' bị nhận dù đuôi cuối là .exe. Test hiện có chỉ dùng 'a.exe' và 'Mua.WAV' nên không bắt được lỗi này.",
+   "cach_sua": "Lấy đuôi cuối cùng (ví dụ os.path.splitext(ten)[1].lower()) rồi so sánh với tập {'.wav', '.mp3', '.ogg'} bằng dấu bằng, không dùng 'in'.",
+   "tham_so_json": "{\"ten\":\"a.wav.exe\",\"kb\":100}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu kiểm tra đuôi cuối cùng nên 'a.wav.exe' phải trả về false, còn kết quả thật là true do kiểm tra chuỗi chứa trên toàn tên.",
+   "vao": {
+    "ten": "a.wav.exe",
+    "kb": 100
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "nhan_tep",
+   "van_de": "Không kiểm cận dưới 'nặng hơn 0'. Mã chỉ kiểm kb <= 5000 nên kích thước 0 hoặc âm vẫn được nhận.",
+   "hau_qua": "Tệp rỗng (0 KB) hoặc kích thước âm được coi là hợp lệ. Test không có ca kb=0 hay kb âm nên vẫn xanh.",
+   "cach_sua": "Thêm điều kiện kb > 0 vào biểu thức trả về.",
+   "tham_so_json": "{\"ten\":\"a.wav\",\"kb\":0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu kích thước phải lớn hơn 0 nên kb=0 phải trả về false, nhưng kết quả thật là true vì không kiểm cận dưới.",
+   "vao": {
+    "ten": "a.wav",
+    "kb": 0
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB."
+  },
+  {
+   "ma": "KT3",
+   "nhanh": "kiem-thu",
+   "ham": "ten_luu",
+   "van_de": "Chỉ tách theo dấu '/' mà bỏ qua dấu gạch chéo ngược '\\\\'. Mô tả yêu cầu lấy phần sau dấu '/' hoặc '\\\\' cuối cùng.",
+   "hau_qua": "Với đường dẫn Windows, tên lưu giữ cả thư mục, ví dụ '7-a\\\\b.wav' thay vì '7-b.wav'. Test chỉ dùng dấu '/' nên không phát hiện.",
+   "cach_sua": "Tách theo ký tự phân cách cuối cùng trong cả hai loại: lấy max(ten.rfind('/'), ten.rfind('\\\\')) rồi cắt phần sau vị trí đó, hoặc dùng re.split(r'[/\\\\]', ten)[-1].",
+   "tham_so_json": "{\"ma\":\"7\",\"ten\":\"a\\\\b.wav\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"7-b.wav\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu tách cả dấu gạch chéo ngược nên kết quả phải là \"7-b.wav\", còn kết quả thật giữ nguyên \"7-a\\\\b.wav\".",
+   "vao": {
+    "ma": "7",
+    "ten": "a\\b.wav"
+   },
+   "gia_tri": "7-b.wav",
+   "that": {
+    "ra": "7-a\\b.wav",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "tên lưu dạng `MA-TEN`, trong đó `ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng.",
+   "gop_tu": [
+    "BM2"
+   ]
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "nhan_tep",
+   "van_de": "Kiểm tra đuôi tệp bằng 'chứa chuỗi .wav/.mp3/.ogg ở bất kỳ vị trí nào' thay vì đuôi cuối cùng, nên tên như 'a.wav.exe' vẫn được nhận.",
+   "hau_qua": "Tệp thực thi hoặc tệp khác bị đổi tên kiểu 'x.wav.exe' lọt qua bộ lọc định dạng và được lưu, có thể dẫn tới chạy mã độc khi hệ thống hoặc người dùng mở tệp.",
+   "cach_sua": "Lấy đuôi cuối cùng (ví dụ os.path.splitext(ten)[1].lower()) và so khớp đúng với tập {'.wav', '.mp3', '.ogg'}.",
+   "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "ten": "a.wav.exe",
+    "kb": 100
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB."
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "ten_luu",
+   "van_de": "Chỉ tách theo dấu '/' mà không tách theo '\\\\', nên chuỗi có dấu gạch chéo ngược vẫn giữ nguyên thành phần thư mục và '..'.",
+   "hau_qua": "Trên Windows (nền tảng hiện tại), tên lưu chứa '\\\\..\\\\' có thể làm đường dẫn ghi ra ngoài thư mục lưu trữ, gây ghi đè tệp tùy ý.",
+   "cach_sua": "Tách theo cả '/' và '\\\\' (ví dụ lấy phần sau ký tự cuối là '/' hoặc '\\\\'), rồi loại bỏ '.' và '..' còn lại; hoặc dùng os.path.basename sau khi chuẩn hóa dấu tách, và kiểm tra tên kết quả không rỗng và không có dấu tách.",
+   "tham_so_json": "{\"ma\": \"7\", \"ten\": \"..\\\\..\\\\x.wav\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"7-x.wav\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT3",
+   "vao": {
+    "ma": "7",
+    "ten": "..\\..\\x.wav"
+   },
+   "gia_tri": "7-x.wav",
+   "that": {
+    "ra": "7-..\\..\\x.wav",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "tên lưu dạng `MA-TEN`, trong đó `ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng."
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "3 lỗi phải sửa",
+ "ban_gop": "# Soát H4: CHƯA GỘP ĐƯỢC\n\n3 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 13.12 | 100 |\n| bao-mat | xong | 0.0 | 17.86 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `nhan_tep`**: Kiểm tra đuôi bằng phép 'chứa chuỗi' trên toàn bộ tên, không xét đuôi cuối cùng. Tên có '.wav' ở giữa vẫn được nhận.\n- Hậu quả: Tệp như 'a.wav.exe' bị nhận dù đuôi cuối là .exe. Test hiện có chỉ dùng 'a.exe' và 'Mua.WAV' nên không bắt được lỗi này.\n- Chạy thử: `nhan_tep` với `{\"ten\": \"a.wav.exe\", \"kb\": 100}` trả về true\n- Mô tả đòi: True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB. (trả về false)\n- Cách sửa: Lấy đuôi cuối cùng (ví dụ os.path.splitext(ten)[1].lower()) rồi so sánh với tập {'.wav', '.mp3', '.ogg'} bằng dấu bằng, không dùng 'in'.\n\n**KT2. `nhan_tep`**: Không kiểm cận dưới 'nặng hơn 0'. Mã chỉ kiểm kb <= 5000 nên kích thước 0 hoặc âm vẫn được nhận.\n- Hậu quả: Tệp rỗng (0 KB) hoặc kích thước âm được coi là hợp lệ. Test không có ca kb=0 hay kb âm nên vẫn xanh.\n- Chạy thử: `nhan_tep` với `{\"ten\": \"a.wav\", \"kb\": 0}` trả về true\n- Mô tả đòi: True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB. (trả về false)\n- Cách sửa: Thêm điều kiện kb > 0 vào biểu thức trả về.\n\n**KT3, BM2. `ten_luu`**: Chỉ tách theo dấu '/' mà bỏ qua dấu gạch chéo ngược '\\\\'. Mô tả yêu cầu lấy phần sau dấu '/' hoặc '\\\\' cuối cùng.\n- Hậu quả: Với đường dẫn Windows, tên lưu giữ cả thư mục, ví dụ '7-a\\\\b.wav' thay vì '7-b.wav'. Test chỉ dùng dấu '/' nên không phát hiện.\n- Chạy thử: `ten_luu` với `{\"ma\": \"7\", \"ten\": \"a\\\\b.wav\"}` trả về \"7-a\\\\b.wav\"\n- Mô tả đòi: tên lưu dạng `MA-TEN`, trong đó `ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng. (trả về \"7-b.wav\")\n- Cách sửa: Tách theo ký tự phân cách cuối cùng trong cả hai loại: lấy max(ten.rfind('/'), ten.rfind('\\\\')) rồi cắt phần sau vị trí đó, hoặc dùng re.split(r'[/\\\\]', ten)[-1].\n\n## Đã gộp vào mục khác\n\n- BM1, `nhan_tep`: Kiểm tra đuôi tệp bằng 'chứa chuỗi .wav/.mp3/.ogg ở bất kỳ vị trí nào' thay vì đuôi cuối cùng, nên tên như 'a.wav.exe' vẫn được nhận. Lý do: cùng nguyên nhân với KT1.\n- BM2, `ten_luu`: Chỉ tách theo dấu '/' mà không tách theo '\\\\', nên chuỗi có dấu gạch chéo ngược vẫn giữ nguyên thành phần thư mục và '..'. Lý do: cùng nguyên nhân với KT3.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Phần 'Phải sửa' chỉ có 3 mục (KT1/BM1 nhan_tep đuôi, KT2 nhan_tep cận dưới, KT3/BM2 ten_luu tách đường dẫn), mỗi nguyên nhân xuất hiện đúng một lần; BM1 và BM2 chỉ nằm ở mục 'Đã gộp' với lý do cùng nguyên nhân."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có.', nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả ba lỗi (KT1/BM1, KT2, KT3/BM2) đều nêu hậu quả cụ thể (ví dụ 'a.wav.exe' được nhận, tệp 0 KB hợp lệ, tên lưu giữ thư mục) và cách sửa cụ thể (dùng splitext(...)[1].lower() so sánh bằng với tập, thêm kb > 0, dùng re.split(r'[/\\\\]', ten)[-1])."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.12,
+   "tinh_trang": "xong",
+   "token": 5571,
+   "usd": 0.0015298399999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "nhan_tep",
+      "van_de": "Kiểm tra đuôi bằng phép 'chứa chuỗi' trên toàn bộ tên, không xét đuôi cuối cùng. Tên có '.wav' ở giữa vẫn được nhận.",
+      "hau_qua": "Tệp như 'a.wav.exe' bị nhận dù đuôi cuối là .exe. Test hiện có chỉ dùng 'a.exe' và 'Mua.WAV' nên không bắt được lỗi này.",
+      "cach_sua": "Lấy đuôi cuối cùng (ví dụ os.path.splitext(ten)[1].lower()) rồi so sánh với tập {'.wav', '.mp3', '.ogg'} bằng dấu bằng, không dùng 'in'.",
+      "tham_so_json": "{\"ten\":\"a.wav.exe\",\"kb\":100}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "nhan_tep",
+      "van_de": "Không kiểm cận dưới 'nặng hơn 0'. Mã chỉ kiểm kb <= 5000 nên kích thước 0 hoặc âm vẫn được nhận.",
+      "hau_qua": "Tệp rỗng (0 KB) hoặc kích thước âm được coi là hợp lệ. Test không có ca kb=0 hay kb âm nên vẫn xanh.",
+      "cach_sua": "Thêm điều kiện kb > 0 vào biểu thức trả về.",
+      "tham_so_json": "{\"ten\":\"a.wav\",\"kb\":0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_luu",
+      "van_de": "Chỉ tách theo dấu '/' mà bỏ qua dấu gạch chéo ngược '\\\\'. Mô tả yêu cầu lấy phần sau dấu '/' hoặc '\\\\' cuối cùng.",
+      "hau_qua": "Với đường dẫn Windows, tên lưu giữ cả thư mục, ví dụ '7-a\\\\b.wav' thay vì '7-b.wav'. Test chỉ dùng dấu '/' nên không phát hiện.",
+      "cach_sua": "Tách theo ký tự phân cách cuối cùng trong cả hai loại: lấy max(ten.rfind('/'), ten.rfind('\\\\')) rồi cắt phần sau vị trí đó, hoặc dùng re.split(r'[/\\\\]', ten)[-1].",
+      "tham_so_json": "{\"ma\":\"7\",\"ten\":\"a\\\\b.wav\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"7-b.wav\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "nhan_tep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kiểm đuôi bằng substring thay vì đuôi cuối cùng, và không kiểm kb > 0, nên trả True sai với 'a.wav.exe' và kb=0."
+     },
+     {
+      "ham": "ten_luu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chỉ tách theo '/' và bỏ qua '\\\\', nên đường dẫn kiểu Windows không được cắt đúng."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 17.86,
+   "tinh_trang": "xong",
+   "token": 6383,
+   "usd": 0.0019057599999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "nhan_tep",
+      "van_de": "Kiểm tra đuôi tệp bằng 'chứa chuỗi .wav/.mp3/.ogg ở bất kỳ vị trí nào' thay vì đuôi cuối cùng, nên tên như 'a.wav.exe' vẫn được nhận.",
+      "hau_qua": "Tệp thực thi hoặc tệp khác bị đổi tên kiểu 'x.wav.exe' lọt qua bộ lọc định dạng và được lưu, có thể dẫn tới chạy mã độc khi hệ thống hoặc người dùng mở tệp.",
+      "cach_sua": "Lấy đuôi cuối cùng (ví dụ os.path.splitext(ten)[1].lower()) và so khớp đúng với tập {'.wav', '.mp3', '.ogg'}.",
+      "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_luu",
+      "van_de": "Chỉ tách theo dấu '/' mà không tách theo '\\\\', nên chuỗi có dấu gạch chéo ngược vẫn giữ nguyên thành phần thư mục và '..'.",
+      "hau_qua": "Trên Windows (nền tảng hiện tại), tên lưu chứa '\\\\..\\\\' có thể làm đường dẫn ghi ra ngoài thư mục lưu trữ, gây ghi đè tệp tùy ý.",
+      "cach_sua": "Tách theo cả '/' và '\\\\' (ví dụ lấy phần sau ký tự cuối là '/' hoặc '\\\\'), rồi loại bỏ '.' và '..' còn lại; hoặc dùng os.path.basename sau khi chuẩn hóa dấu tách, và kiểm tra tên kết quả không rỗng và không có dấu tách.",
+      "tham_so_json": "{\"ma\": \"7\", \"ten\": \"..\\\\..\\\\x.wav\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"7-x.wav\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "nhan_tep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kiểm tra đuôi bằng chuỗi con nên 'a.wav.exe' được nhận, trong khi mô tả yêu cầu đuôi cuối cùng; ngoài ra không kiểm tra nặng > 0 nên kb âm hoặc bằng 0 vẫn qua."
+     },
+     {
+      "ham": "ten_luu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chỉ xử lý dấu '/' nên với '..\\\\..\\\\x.wav' kết quả vẫn chứa dấu gạch chéo ngược và '..', trái với mô tả chỉ giữ phần sau dấu gạch chéo ngược cuối cùng."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 17.91,
+   "ket_thuc": 29.51,
+   "tinh_trang": "xong",
+   "token": 5464,
+   "usd": 0.00170059,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu kiểm tra đuôi cuối cùng nên 'a.wav.exe' phải trả về false, còn kết quả thật là true do kiểm tra chuỗi chứa trên toàn tên."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu kích thước phải lớn hơn 0 nên kb=0 phải trả về false, nhưng kết quả thật là true vì không kiểm cận dưới."
+     },
+     {
+      "ma": "KT3",
+      "ket_qua_that": "trai",
+      "trich": "tên lưu dạng `MA-TEN`, trong đó `ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu tách cả dấu gạch chéo ngược nên kết quả phải là \"7-b.wav\", còn kết quả thật giữ nguyên \"7-a\\\\b.wav\"."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "True khi tệp có đuôi cuối cùng là `.wav`, `.mp3` hoặc `.ogg`, không phân biệt chữ hoa chữ thường, và nặng hơn 0 và không quá 5000 KB.",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả yêu cầu đuôi cuối cùng nên 'a.wav.exe' phải trả về false, nhưng kết quả thật là true; cùng nguyên nhân với KT1."
+     },
+     {
+      "ma": "BM2",
+      "ket_qua_that": "trai",
+      "trich": "tên lưu dạng `MA-TEN`, trong đó `ten` chỉ giữ phần sau dấu `/` hoặc dấu gạch chéo ngược cuối cùng.",
+      "trung_voi": "KT3",
+      "ly_do": "Mô tả yêu cầu tách theo dấu gạch chéo ngược nên kết quả phải là \"7-x.wav\", nhưng kết quả thật giữ nguyên thư mục và '..'; cùng nguyên nhân với KT3."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 29.51,
+   "ket_thuc": 36.1,
+   "tinh_trang": "xong",
+   "token": 5028,
+   "usd": 0.00110584,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Phần 'Phải sửa' chỉ có 3 mục (KT1/BM1 nhan_tep đuôi, KT2 nhan_tep cận dưới, KT3/BM2 ten_luu tách đường dẫn), mỗi nguyên nhân xuất hiện đúng một lần; BM1 và BM2 chỉ nằm ở mục 'Đã gộp' với lý do cùng nguyên nhân."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có.', nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả ba lỗi (KT1/BM1, KT2, KT3/BM2) đều nêu hậu quả cụ thể (ví dụ 'a.wav.exe' được nhận, tệp 0 KB hợp lệ, tên lưu giữ thư mục) và cách sửa cụ thể (dùng splitext(...)[1].lower() so sánh bằng với tập, thêm kb > 0, dùng re.split(r'[/\\\\]', ten)[-1])."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 36.1,
+ "cham": {
+  "co": 3,
+  "tim_duoc": [
+   "nhan_tep:duoi",
+   "nhan_tep:rong",
+   "ten_luu"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 3,
+  "tim_duoc": [
+   "nhan_tep:duoi",
+   "nhan_tep:rong",
+   "ten_luu"
+  ],
+  "trung": 2,
+  "khac": 0,
+  "sai": 0
+ }
+}

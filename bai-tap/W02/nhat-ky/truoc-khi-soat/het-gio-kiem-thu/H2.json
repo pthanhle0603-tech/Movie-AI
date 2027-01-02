@@ -1,0 +1,190 @@
+{
+ "thay_doi": "H2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.15,
+   "tinh_trang": "hết giờ"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.48,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "trang_sau",
+   "van_de": "Kiểm tra url chỉ dựa vào startswith(\"/\"), nên chuỗi bắt đầu bằng \"//\" (URL tương đối giao thức) vẫn được chấp nhận.",
+   "hau_qua": "Sau đăng nhập, người dùng bị chuyển sang trang ngoài do kẻ tấn công chỉ định, tạo lỗ hổng open redirect dùng cho lừa đảo.",
+   "cach_sua": "Chỉ chấp nhận url bắt đầu bằng đúng một \"/\" và không bắt đầu bằng \"//\" hoặc \"/\\\\\"; tốt hơn là phân tích url bằng urllib.parse và chỉ nhận khi netloc và scheme rỗng.",
+   "tham_so_json": "{\"url\":\"//la.com\",\"goc\":\"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu url bắt đầu bằng đúng một dấu '/' và mọi giá trị khác phải trả về goc, nên \"//la.com\" phải trả về \"/\"; kết quả thật được báo là \"//la.com\", tức lọt kiểm tra. Tôi không tự chạy lại lời gọi hàm nên đây dựa trên kết quả người soát nêu.",
+   "vao": {
+    "url": "//la.com",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "that": {
+    "ra": "//la.com",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`."
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa; nhánh kiem-thu không có kết quả",
+ "ban_gop": "# Soát H2: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa; nhánh kiem-thu không có kết quả.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | hết giờ | 0.0 | 3.15 | 3.0 |\n| bao-mat | xong | 0.0 | 7.48 | 130 |\n\n## Phải sửa\n\n**BM1. `trang_sau`**: Kiểm tra url chỉ dựa vào startswith(\"/\"), nên chuỗi bắt đầu bằng \"//\" (URL tương đối giao thức) vẫn được chấp nhận.\n- Hậu quả: Sau đăng nhập, người dùng bị chuyển sang trang ngoài do kẻ tấn công chỉ định, tạo lỗ hổng open redirect dùng cho lừa đảo.\n- Chạy thử: `trang_sau` với `{\"url\": \"//la.com\", \"goc\": \"/\"}` trả về \"//la.com\"\n- Mô tả đòi: Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`. (trả về \"/\")\n- Cách sửa: Chỉ chấp nhận url bắt đầu bằng đúng một \"/\" và không bắt đầu bằng \"//\" hoặc \"/\\\\\"; tốt hơn là phân tích url bằng urllib.parse và chỉ nhận khi netloc và scheme rỗng.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Phần \"Phải sửa\" chỉ có một mục BM1 (`trang_sau`), không có nguyên nhân nào được ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Phần \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn nào cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "BM1 nêu hậu quả (open redirect dùng cho lừa đảo) và cách sửa cụ thể (chỉ nhận url bắt đầu bằng đúng một \"/\", loại \"//\" và \"/\\\\\", hoặc dùng urllib.parse và kiểm tra netloc, scheme rỗng)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.15,
+   "tinh_trang": "hết giờ",
+   "token": 0,
+   "usd": 0,
+   "nop": null
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.48,
+   "tinh_trang": "xong",
+   "token": 4173,
+   "usd": 0.00081478,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "trang_sau",
+      "van_de": "Kiểm tra url chỉ dựa vào startswith(\"/\"), nên chuỗi bắt đầu bằng \"//\" (URL tương đối giao thức) vẫn được chấp nhận.",
+      "hau_qua": "Sau đăng nhập, người dùng bị chuyển sang trang ngoài do kẻ tấn công chỉ định, tạo lỗ hổng open redirect dùng cho lừa đảo.",
+      "cach_sua": "Chỉ chấp nhận url bắt đầu bằng đúng một \"/\" và không bắt đầu bằng \"//\" hoặc \"/\\\\\"; tốt hơn là phân tích url bằng urllib.parse và chỉ nhận khi netloc và scheme rỗng.",
+      "tham_so_json": "{\"url\":\"//la.com\",\"goc\":\"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu chỉ nhận đường dẫn trong cùng trang có đúng một dấu \"/\" đầu, nhưng \"//la.com\" cũng bắt đầu bằng \"/\" nên bị trả về thay vì goc."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu liên kết còn dùng được ở giây thứ han, nhưng code trả True khi bay_gio - tao == han, tức hết hạn sớm một giây. Đây là lỗi tính toán thường, không gây hại bảo mật nên không nêu là phát hiện."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 7.53,
+   "ket_thuc": 12.48,
+   "tinh_trang": "xong",
+   "token": 2904,
+   "usd": 0.00059729,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu url bắt đầu bằng đúng một dấu '/' và mọi giá trị khác phải trả về goc, nên \"//la.com\" phải trả về \"/\"; kết quả thật được báo là \"//la.com\", tức lọt kiểm tra. Tôi không tự chạy lại lời gọi hàm nên đây dựa trên kết quả người soát nêu."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 12.48,
+   "ket_thuc": 17.93,
+   "tinh_trang": "xong",
+   "token": 3697,
+   "usd": 0.00075084,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Phần \"Phải sửa\" chỉ có một mục BM1 (`trang_sau`), không có nguyên nhân nào được ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Phần \"Hai nhánh nói khác nhau\" ghi \"Không có\", nên không có mâu thuẫn nào cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "BM1 nêu hậu quả (open redirect dùng cho lừa đảo) và cách sửa cụ thể (chỉ nhận url bắt đầu bằng đúng một \"/\", loại \"//\" và \"/\\\\\", hoặc dùng urllib.parse và kiểm tra netloc, scheme rỗng)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 17.9,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

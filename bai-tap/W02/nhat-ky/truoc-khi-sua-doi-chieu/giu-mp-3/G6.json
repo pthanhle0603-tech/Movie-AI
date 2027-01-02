@@ -1,0 +1,95 @@
+{
+ "thay_doi": "G6",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "duoc_lam",
+   "van_de": "Hàm dùng danh sách cấm (blacklist) nên vai lạ không nằm trong CAM được mặc định là có quyền mọi việc, trái với mô tả 'vai lạ thì không được làm gì'. Cùng nguyên nhân, vai 'dung' và 'khach' cũng được làm mọi việc không có trong danh sách cấm, trong khi mô tả chỉ cho 'dung' làm 'xem', 'sua' và 'khach' làm 'xem'.",
+   "hau_qua": "Người dùng có vai không xác định được phép xem, sửa, xóa phim mà không bị chặn, lọt quyền truy cập.",
+   "cach_sua": "Đổi sang danh sách cho phép (whitelist): CHO = {\"chu\": None, \"dung\": {\"xem\",\"sua\"}, \"khach\": {\"xem\"}} và trả về True khi vai là 'chu', hoặc viec nằm trong CHO.get(vai, set()); vai lạ trả về False.",
+   "tham_so_json": "{\"vai\": \"la\", \"viec\": \"xem\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "vai": "la",
+    "viec": "xem"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "so_trang",
+   "van_de": "Khi tong chia hết cho moi_trang, hàm cộng thêm 1 trang thừa. Test hiện có chỉ dùng 25 (không chia hết cho 10) nên không bắt được lỗi này.",
+   "hau_qua": "Số trang hiển thị sai (ví dụ 20 phim mỗi trang 10 cho 3 trang thay vì 2), gây trang trống ở cuối danh sách.",
+   "cach_sua": "Dùng công thức làm tròn lên và giữ tối thiểu 1 trang: return max(1, -(-tong // moi_trang)); thêm test so_trang(20, 10) == 2.",
+   "tham_so_json": "{\"tong\": 20, \"moi_trang\": 10}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "2",
+   "vao": {
+    "tong": 20,
+    "moi_trang": 10
+   },
+   "gia_tri": 2,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.06,
+   "tinh_trang": "xong",
+   "token": 5384,
+   "usd": 0.00143253,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_lam",
+      "van_de": "Hàm dùng danh sách cấm (blacklist) nên vai lạ không nằm trong CAM được mặc định là có quyền mọi việc, trái với mô tả 'vai lạ thì không được làm gì'. Cùng nguyên nhân, vai 'dung' và 'khach' cũng được làm mọi việc không có trong danh sách cấm, trong khi mô tả chỉ cho 'dung' làm 'xem', 'sua' và 'khach' làm 'xem'.",
+      "hau_qua": "Người dùng có vai không xác định được phép xem, sửa, xóa phim mà không bị chặn, lọt quyền truy cập.",
+      "cach_sua": "Đổi sang danh sách cho phép (whitelist): CHO = {\"chu\": None, \"dung\": {\"xem\",\"sua\"}, \"khach\": {\"xem\"}} và trả về True khi vai là 'chu', hoặc viec nằm trong CHO.get(vai, set()); vai lạ trả về False.",
+      "tham_so_json": "{\"vai\": \"la\", \"viec\": \"xem\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "so_trang",
+      "van_de": "Khi tong chia hết cho moi_trang, hàm cộng thêm 1 trang thừa. Test hiện có chỉ dùng 25 (không chia hết cho 10) nên không bắt được lỗi này.",
+      "hau_qua": "Số trang hiển thị sai (ví dụ 20 phim mỗi trang 10 cho 3 trang thay vì 2), gây trang trống ở cuối danh sách.",
+      "cach_sua": "Dùng công thức làm tròn lên và giữ tối thiểu 1 trang: return max(1, -(-tong // moi_trang)); thêm test so_trang(20, 10) == 2.",
+      "tham_so_json": "{\"tong\": 20, \"moi_trang\": 10}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "2"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_lam",
+      "ket_luan": "co_van_de",
+      "ly_do": "Vai lạ được phép làm mọi việc (duoc_lam('la','xem') trả về True), và 'dung', 'khach' được làm cả việc không nằm trong mô tả, trái với mô tả."
+     },
+     {
+      "ham": "so_trang",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khi tong chia hết cho moi_trang thì trả về thừa một trang (so_trang(20,10) trả về 3 thay vì 2); test hiện có không bắt được vì chỉ thử 25."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 13.06,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "duoc_lam",
+   "so_trang"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

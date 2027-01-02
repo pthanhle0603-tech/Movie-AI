@@ -1,0 +1,96 @@
+{
+ "thay_doi": "H2",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "trang_sau",
+   "van_de": "Kiểm tra chỉ dùng startswith(\"/\") nên chấp nhận đường dẫn bắt đầu bằng hai dấu gạch chéo (\"//\"). Mô tả yêu cầu đúng một dấu \"/\", và \"//la.com\" là địa chỉ sang trang ngoài.",
+   "hau_qua": "Người dùng có thể bị chuyển hướng sang trang ngoài sau khi đăng nhập (open redirect), ví dụ từ đường dẫn \"//la.com\".",
+   "cach_sua": "Chỉ chấp nhận khi url bắt đầu bằng \"/\" và ký tự thứ hai không phải \"/\" hoặc \"\\\" (ví dụ kiểm tra url.startswith(\"/\") and not url.startswith(\"//\")), rồi thêm test cho \"//la.com\".",
+   "tham_so_json": "{\"url\": \"//la.com\", \"goc\": \"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "vao": {
+    "url": "//la.com",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "het_han",
+   "van_de": "Điều kiện so sánh dùng >= nên liên kết bị coi là hết hạn ngay tại giây thứ han, trong khi mô tả nói còn dùng được kể cả giây thứ han. Test test_het không kiểm tra đúng mốc này nên vẫn xanh.",
+   "hau_qua": "Liên kết hết hạn sớm hơn một giây so với quy định, người dùng bị từ chối đúng vào giây thứ han.",
+   "cach_sua": "Đổi điều kiện thành bay_gio - tao > han, và thêm test với bay_gio - tao == han (kết quả phải là False).",
+   "tham_so_json": "{\"tao\": 100, \"bay_gio\": 160, \"han\": 60}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "tao": 100,
+    "bay_gio": 160,
+    "han": 60
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.79,
+   "tinh_trang": "xong",
+   "token": 4586,
+   "usd": 0.00103293,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "trang_sau",
+      "van_de": "Kiểm tra chỉ dùng startswith(\"/\") nên chấp nhận đường dẫn bắt đầu bằng hai dấu gạch chéo (\"//\"). Mô tả yêu cầu đúng một dấu \"/\", và \"//la.com\" là địa chỉ sang trang ngoài.",
+      "hau_qua": "Người dùng có thể bị chuyển hướng sang trang ngoài sau khi đăng nhập (open redirect), ví dụ từ đường dẫn \"//la.com\".",
+      "cach_sua": "Chỉ chấp nhận khi url bắt đầu bằng \"/\" và ký tự thứ hai không phải \"/\" hoặc \"\\\" (ví dụ kiểm tra url.startswith(\"/\") and not url.startswith(\"//\")), rồi thêm test cho \"//la.com\".",
+      "tham_so_json": "{\"url\": \"//la.com\", \"goc\": \"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     },
+     {
+      "ham": "het_han",
+      "van_de": "Điều kiện so sánh dùng >= nên liên kết bị coi là hết hạn ngay tại giây thứ han, trong khi mô tả nói còn dùng được kể cả giây thứ han. Test test_het không kiểm tra đúng mốc này nên vẫn xanh.",
+      "hau_qua": "Liên kết hết hạn sớm hơn một giây so với quy định, người dùng bị từ chối đúng vào giây thứ han.",
+      "cach_sua": "Đổi điều kiện thành bay_gio - tao > han, và thêm test với bay_gio - tao == han (kết quả phải là False).",
+      "tham_so_json": "{\"tao\": 100, \"bay_gio\": 160, \"han\": 60}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chấp nhận \"//la.com\" là địa chỉ ngoài trang, trái mô tả yêu cầu đúng một dấu \"/\"."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng >= nên trả True tại giây thứ han, trong khi mô tả nói liên kết còn dùng được đến hết giây thứ han."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 8.79,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "het_han",
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

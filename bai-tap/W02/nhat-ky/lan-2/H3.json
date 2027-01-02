@@ -1,0 +1,146 @@
+{
+ "thay_doi": "H3",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.36,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.81,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "GỘP ĐƯỢC",
+ "vi_sao": "không còn lỗi nào đứng vững sau khi chạy thử",
+ "ban_gop": "# Soát H3: GỘP ĐƯỢC\n\nKhông còn lỗi nào đứng vững sau khi chạy thử.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 4.36 | 100 |\n| bao-mat | xong | 0.0 | 4.81 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\" nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Bản soát không nêu lỗi nào phải sửa (\"Phải sửa: Không có.\") nên không có lỗi thiếu hậu quả hoặc cách sửa."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.36,
+   "tinh_trang": "xong",
+   "token": 3311,
+   "usd": 0.00041386,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "loc_canh",
+      "ket_luan": "on",
+      "ly_do": "Dùng list comprehension theo thứ tự gốc, lọc đúng các cảnh có nhãn cần tìm, khớp mô tả."
+     },
+     {
+      "ham": "dem_nhan",
+      "ket_luan": "on",
+      "ly_do": "Dùng set(c[\"nhan\"]) nên nhãn lặp trong một cảnh chỉ được đếm một lần, đúng mô tả; test test_dem đã kiểm trường hợp này."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 4.81,
+   "tinh_trang": "xong",
+   "token": 3415,
+   "usd": 0.00043517999999999996,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "loc_canh",
+      "ket_luan": "on",
+      "ly_do": "Trả về các cảnh có nhãn được yêu cầu theo đúng thứ tự gốc, khớp với mô tả; không có đường dẫn, lệnh, mã hay bí mật nào liên quan."
+     },
+     {
+      "ham": "dem_nhan",
+      "ket_luan": "on",
+      "ly_do": "Dùng set() nên một cảnh có nhãn lặp chỉ được tính một lần, đúng mô tả; không có rủi ro bảo mật."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 4.81,
+   "ket_thuc": 10.33,
+   "tinh_trang": "xong",
+   "token": 3263,
+   "usd": 0.00063619,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\" nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Bản soát không nêu lỗi nào phải sửa (\"Phải sửa: Không có.\") nên không có lỗi thiếu hậu quả hoặc cách sửa."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 10.3,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

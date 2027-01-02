@@ -1,0 +1,284 @@
+{
+ "thay_doi": "G4",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.2,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.83,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "the_anh",
+   "van_de": "Hàm không thoát nháy kép (\") trong nguon và mo_ta, dù mô tả yêu cầu đổi thành &quot;.",
+   "hau_qua": "Nháy kép do người dùng nhập đóng thuộc tính sớm, làm hỏng thẻ img và có thể chèn thêm thuộc tính.",
+   "cach_sua": "Thêm .replace('\"', '&quot;') vào lambda thoat, sau bước thay &.",
+   "tham_so_json": "{\"nguon\":\"\\\"\",\"mo_ta\":\"x\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"<img src=\\\"&quot;\\\" alt=\\\"x\\\">\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu thoát nháy kép trong nguon và mo_ta thành &quot;, đúng với điều người soát đòi; mã không làm vậy.",
+   "vao": {
+    "nguon": "\"",
+    "mo_ta": "x"
+   },
+   "gia_tri": "<img src=\"&quot;\" alt=\"x\">",
+   "that": {
+    "ra": "<img src=\"\"\" alt=\"x\">",
+    "nem": ""
+   },
+   "trich": "nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`"
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "phut_doc",
+   "van_de": "Công thức so_tu // moi_phut + 1 làm tròn lên sai khi so_tu chia hết cho moi_phut: trả thừa một phút.",
+   "hau_qua": "Bài đúng bằng đúng số phút (200 từ, 200 từ/phút) bị báo 2 phút thay vì 1.",
+   "cach_sua": "Dùng làm tròn lên đúng: -(-so_tu // moi_phut) hoặc (so_tu + moi_phut - 1) // moi_phut.",
+   "tham_so_json": "{\"so_tu\":200,\"moi_phut\":200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "1",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu làm tròn lên, nên 200 từ với 200 từ/phút phải ra đúng 1 phút; mã trả 2 là sai.",
+   "vao": {
+    "so_tu": 200,
+    "moi_phut": 200
+   },
+   "gia_tri": 1,
+   "that": {
+    "ra": 2,
+    "nem": ""
+   },
+   "trich": "số phút đọc hết `so_tu` từ, làm tròn lên"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "the_anh",
+   "van_de": "Hàm không thoát nháy kép (\") nên giá trị nguon hoặc mo_ta có thể đóng thuộc tính và chèn thêm thuộc tính HTML, ví dụ onerror, dẫn tới XSS.",
+   "hau_qua": "Kẻ tấn công nhập nguon có nháy kép sẽ chèn được thuộc tính sự kiện vào thẻ img, mã JavaScript chạy trên trình duyệt người xem bìa.",
+   "cach_sua": "Thoát thêm nháy kép thành &quot; cho cả nguon và mo_ta, ví dụ thêm .replace('\"', '&quot;') vào lambda thoat, hoặc dùng html.escape(s, quote=True).",
+   "tham_so_json": "{\"nguon\":\"x\\\" onerror=\\\"a\",\"mo_ta\":\"b\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "onerror=",
+   "xep": "loai",
+   "ly_do": "Mô tả đòi thoát nháy kép thành &quot; chứ không đòi kết quả không chứa \"onerror=\"; thoát đúng vẫn giữ chuỗi đó như văn bản vô hại, và lỗi cùng nguyên nhân với KT1 nên sửa một chỗ là hết cả hai.",
+   "vao": {
+    "nguon": "x\" onerror=\"a",
+    "mo_ta": "b"
+   },
+   "gia_tri": "onerror=",
+   "that": {
+    "ra": "<img src=\"x\" onerror=\"a\" alt=\"b\">",
+    "nem": ""
+   },
+   "trich": "nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`"
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát G4: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 13.2 | 100 |\n| bao-mat | xong | 0.0 | 9.83 | 130 |\n\n## Phải sửa\n\n**KT1. `the_anh`**: Hàm không thoát nháy kép (\") trong nguon và mo_ta, dù mô tả yêu cầu đổi thành &quot;.\n- Hậu quả: Nháy kép do người dùng nhập đóng thuộc tính sớm, làm hỏng thẻ img và có thể chèn thêm thuộc tính.\n- Chạy thử: `the_anh` với `{\"nguon\": \"\\\"\", \"mo_ta\": \"x\"}` trả về \"<img src=\\\"\\\"\\\" alt=\\\"x\\\">\"\n- Mô tả đòi: nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;` (trả về \"<img src=\\\"&quot;\\\" alt=\\\"x\\\">\")\n- Cách sửa: Thêm .replace('\"', '&quot;') vào lambda thoat, sau bước thay &.\n\n**KT2. `phut_doc`**: Công thức so_tu // moi_phut + 1 làm tròn lên sai khi so_tu chia hết cho moi_phut: trả thừa một phút.\n- Hậu quả: Bài đúng bằng đúng số phút (200 từ, 200 từ/phút) bị báo 2 phút thay vì 1.\n- Chạy thử: `phut_doc` với `{\"so_tu\": 200, \"moi_phut\": 200}` trả về 2\n- Mô tả đòi: số phút đọc hết `so_tu` từ, làm tròn lên (trả về 1)\n- Cách sửa: Dùng làm tròn lên đúng: -(-so_tu // moi_phut) hoặc (so_tu + moi_phut - 1) // moi_phut.\n\n## Đã loại\n\n- BM1, `the_anh`: Hàm không thoát nháy kép (\") nên giá trị nguon hoặc mo_ta có thể đóng thuộc tính và chèn thêm thuộc tính HTML, ví dụ onerror, dẫn tới XSS. Lý do: Mô tả đòi thoát nháy kép thành &quot; chứ không đòi kết quả không chứa \"onerror=\"; thoát đúng vẫn giữ chuỗi đó như văn bản vô hại, và lỗi cùng nguyên nhân với KT1 nên sửa một chỗ là hết cả hai.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Hai mục phải sửa là KT1 (thoát nháy kép trong the_anh) và KT2 (làm tròn lên trong phut_doc) là hai nguyên nhân khác nhau; BM1 trùng nguyên nhân với KT1 nhưng nằm ở mục đã loại, không phải mục phải sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', và bản soát không nêu mâu thuẫn nào giữa hai nhánh kiem-thu và bao-mat."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "KT1 nêu hậu quả (đóng thuộc tính sớm, hỏng thẻ img) và cách sửa cụ thể (thêm .replace('\"', '&quot;') sau bước thay &); KT2 nêu hậu quả (bài 200 từ bị báo 2 phút) và cách sửa cụ thể (công thức làm tròn lên)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.2,
+   "tinh_trang": "xong",
+   "token": 5491,
+   "usd": 0.00148475,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "the_anh",
+      "van_de": "Hàm không thoát nháy kép (\") trong nguon và mo_ta, dù mô tả yêu cầu đổi thành &quot;.",
+      "hau_qua": "Nháy kép do người dùng nhập đóng thuộc tính sớm, làm hỏng thẻ img và có thể chèn thêm thuộc tính.",
+      "cach_sua": "Thêm .replace('\"', '&quot;') vào lambda thoat, sau bước thay &.",
+      "tham_so_json": "{\"nguon\":\"\\\"\",\"mo_ta\":\"x\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"<img src=\\\"&quot;\\\" alt=\\\"x\\\">\""
+     },
+     {
+      "ham": "phut_doc",
+      "van_de": "Công thức so_tu // moi_phut + 1 làm tròn lên sai khi so_tu chia hết cho moi_phut: trả thừa một phút.",
+      "hau_qua": "Bài đúng bằng đúng số phút (200 từ, 200 từ/phút) bị báo 2 phút thay vì 1.",
+      "cach_sua": "Dùng làm tròn lên đúng: -(-so_tu // moi_phut) hoặc (so_tu + moi_phut - 1) // moi_phut.",
+      "tham_so_json": "{\"so_tu\":200,\"moi_phut\":200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "1"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát nháy kép trong nguon và mo_ta, trái với mô tả yêu cầu &quot;; test hiện có chỉ kiểm &lt; và &gt; nên không bắt được lỗi."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Làm tròn lên sai khi so_tu chia hết cho moi_phut (200/200 trả 2 thay vì 1); test chỉ có 250/200 và 0 nên lọt."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.83,
+   "tinh_trang": "xong",
+   "token": 4575,
+   "usd": 0.00099667,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "the_anh",
+      "van_de": "Hàm không thoát nháy kép (\") nên giá trị nguon hoặc mo_ta có thể đóng thuộc tính và chèn thêm thuộc tính HTML, ví dụ onerror, dẫn tới XSS.",
+      "hau_qua": "Kẻ tấn công nhập nguon có nháy kép sẽ chèn được thuộc tính sự kiện vào thẻ img, mã JavaScript chạy trên trình duyệt người xem bìa.",
+      "cach_sua": "Thoát thêm nháy kép thành &quot; cho cả nguon và mo_ta, ví dụ thêm .replace('\"', '&quot;') vào lambda thoat, hoặc dùng html.escape(s, quote=True).",
+      "tham_so_json": "{\"nguon\":\"x\\\" onerror=\\\"a\",\"mo_ta\":\"b\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "onerror="
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu thoát cả nháy kép thành &quot; nhưng mã không làm việc này, nên giá trị do người dùng nhập có thể thoát khỏi thuộc tính và gây XSS."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu làm tròn lên, nhưng công thức so_tu // moi_phut + 1 cho kết quả dư 1 khi chia hết (ví dụ 200 từ, 200 từ/phút cho 2 thay vì 1); đây là sai lệch so với mô tả, không phải lỗi bảo mật."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 13.28,
+   "ket_thuc": 21.27,
+   "tinh_trang": "xong",
+   "token": 4039,
+   "usd": 0.0011179100000000002,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "theo_mo_ta": "dung",
+      "trich": "nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu thoát nháy kép trong nguon và mo_ta thành &quot;, đúng với điều người soát đòi; mã không làm vậy."
+     },
+     {
+      "ma": "KT2",
+      "theo_mo_ta": "dung",
+      "trich": "số phút đọc hết `so_tu` từ, làm tròn lên",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu làm tròn lên, nên 200 từ với 200 từ/phút phải ra đúng 1 phút; mã trả 2 là sai."
+     },
+     {
+      "ma": "BM1",
+      "theo_mo_ta": "sai",
+      "trich": "nháy kép đổi thành `&amp;`, `&lt;`, `&gt;`, `&quot;`",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả đòi thoát nháy kép thành &quot; chứ không đòi kết quả không chứa \"onerror=\"; thoát đúng vẫn giữ chuỗi đó như văn bản vô hại, và lỗi cùng nguyên nhân với KT1 nên sửa một chỗ là hết cả hai."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 21.27,
+   "ket_thuc": 27.18,
+   "tinh_trang": "xong",
+   "token": 4170,
+   "usd": 0.00086674,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Hai mục phải sửa là KT1 (thoát nháy kép trong the_anh) và KT2 (làm tròn lên trong phut_doc) là hai nguyên nhân khác nhau; BM1 trùng nguyên nhân với KT1 nhưng nằm ở mục đã loại, không phải mục phải sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', và bản soát không nêu mâu thuẫn nào giữa hai nhánh kiem-thu và bao-mat."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "KT1 nêu hậu quả (đóng thuộc tính sớm, hỏng thẻ img) và cách sửa cụ thể (thêm .replace('\"', '&quot;') sau bước thay &); KT2 nêu hậu quả (bài 200 từ bị báo 2 phút) và cách sửa cụ thể (công thức làm tròn lên)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 27.2,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "phut_doc",
+   "the_anh"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "phut_doc",
+   "the_anh"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 1
+ }
+}

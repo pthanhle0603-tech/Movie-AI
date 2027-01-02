@@ -1,0 +1,32 @@
+{
+ "id": "G20",
+ "phieu": "Hàm tong_thoi_luong và khoang_lang cộng lại không bằng độ dài phim, chắc một trong hai cái sai.",
+ "tuyen": "nguoi",
+ "ham": "tong_thoi_luong, khoang_lang",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Phiếu không có đầu vào cụ thể nào để tái hiện, và tài liệu không định nghĩa \"độ dài phim\". Theo tài liệu, khoang_lang chỉ tính khoảng lặng từ toi_thieu giây (mặc định 2) trở lên, nên các khoảng trống ngắn hơn bị bỏ qua, và tổng hai hàm sẽ không khớp độ dài phim. Đây có thể là hành vi đúng. Tuy nhiên có một điểm cần người kiểm tra mã: khoang_lang xét \"hai câu liền nhau\", nên nếu một câu dài đang hiển thị bao trùm câu sau, hàm có thể báo nhầm một khoảng lặng. Nhóm cần xác nhận mã thực tế và đầu vào gây lệch, rồi quyết định có phải lỗi không. Chưa đủ căn cứ để kết luận hàm nào sai.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "tong_thoi_luong, khoang_lang",
+    "ly_do": "Phiếu không có đầu vào cụ thể nào để tái hiện, và tài liệu không định nghĩa \"độ dài phim\". Theo tài liệu, khoang_lang chỉ tính khoảng lặng từ toi_thieu giây (mặc định 2) trở lên, nên các khoảng trống ngắn hơn bị bỏ qua, và tổng hai hàm sẽ không khớp độ dài phim. Đây có thể là hành vi đúng. Tuy nhiên có một điểm cần người kiểm tra mã: khoang_lang xét \"hai câu liền nhau\", nên nếu một câu dài đang hiển thị bao trùm câu sau, hàm có thể báo nhầm một khoảng lặng. Nhóm cần xác nhận mã thực tế và đầu vào gây lệch, rồi quyết định có phải lỗi không. Chưa đủ căn cứ để kết luận hàm nào sai.",
+    "ca": [],
+    "tra_loi": "Chưa đủ căn cứ để kết luận hàm nào sai, nên chuyển cho người kiểm tra. Theo tài liệu, khoang_lang bỏ qua các khoảng ngắn hơn toi_thieu (mặc định 2 giây), và tong_thoi_luong không tính khoảng không có lời, nên tổng hai hàm không cần bằng độ dài phim. Người kiểm tra nên xem thêm trường hợp một câu dài bao trùm câu sau, vì khi đó khoang_lang có thể báo nhầm khoảng lặng.",
+    "trich": [
+     "khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây)",
+     "Hai câu chồng nhau thì đoạn chồng chỉ tính một lần."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 8.4,
+   "token": 4966,
+   "usd": 0.00100084
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

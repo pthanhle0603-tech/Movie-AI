@@ -1,0 +1,109 @@
+{
+ "id": "C02",
+ "phieu": "Dời phụ đề sớm lên 3 giây thì câu đầu tiên thành giờ âm, trình phát không mở được tệp.",
+ "tuyen": "loi",
+ "ham": "doi_gio",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm doi_gio. Căn cứ: `doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1.0, 'ket_thuc': 4.0, 'chu': 'a'}], 'lech': -3}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 1.0, 'chu': 'a'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 1.0, 'ket_thuc': 4.0, 'chu': 'a'}, {'bat_dau': 5.0, 'ket_thuc': 7.0, 'chu': 'b'}], 'lech': -3}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 1.0, 'chu': 'a'}, {'bat_dau': 2.0, 'ket_thuc': 4.0, 'chu': 'b'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra [{'bat_dau': -2.0, 'ket_thuc': 1.0, 'chu': 'a'}], tài liệu đòi [{'bat_dau': 0, 'ket_thuc': 1.0, 'chu': 'a'}]"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nDời phụ đề sớm lên 3 giây thì câu đầu tiên thành giờ âm, trình phát không mở được tệp.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "doi_gio",
+      "trich": "Dời phụ đề sớm lên 3 giây thì câu đầu tiên thành giờ âm, trình phát không mở được tệp."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.3,
+   "token": 3548,
+   "usd": 0.00039123
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\n\n<phieu>\nDời phụ đề sớm lên 3 giây thì câu đầu tiên thành giờ âm, trình phát không mở được tệp.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Mốc nào thành âm thì lấy 0.",
+    "tinh_huong": "Gọi doi_gio với lech = -3 trên danh sách có câu đầu tiên bắt đầu trước giây thứ 3 (ví dụ bat_dau = 1.0): mốc bat_dau của câu đó thành -2.0, nhưng tài liệu quy định mốc thành âm phải được lấy bằng 0."
+   },
+   "cua": "qua",
+   "giay": 4.1,
+   "token": 2413,
+   "usd": 0.00036048
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\n\nTÌNH HUỐNG\nGọi doi_gio với lech = -3 trên danh sách có câu đầu tiên bắt đầu trước giây thứ 3 (ví dụ bat_dau = 1.0): mốc bat_dau của câu đó thành -2.0, nhưng tài liệu quy định mốc thành âm phải được lấy bằng 0.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1.0, \"ket_thuc\": 4.0, \"chu\": \"a\"}], \"lech\": -3}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 1.0, \"chu\": \"a\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1.0, \"ket_thuc\": 4.0, \"chu\": \"a\"}, {\"bat_dau\": 5.0, \"ket_thuc\": 7.0, \"chu\": \"b\"}], \"lech\": -3}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 1.0, \"chu\": \"a\"}, {\"bat_dau\": 2.0, \"ket_thuc\": 4.0, \"chu\": \"b\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.7,
+   "token": 2549,
+   "usd": 0.0005760699999999999
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\n\nCÁC LỜI GỌI\n1. doi_gio, tham số {\"cau\": [{\"bat_dau\": 1.0, \"ket_thuc\": 4.0, \"chu\": \"a\"}], \"lech\": -3}\n2. doi_gio, tham số {\"cau\": [{\"bat_dau\": 1.0, \"ket_thuc\": 4.0, \"chu\": \"a\"}, {\"bat_dau\": 5.0, \"ket_thuc\": 7.0, \"chu\": \"b\"}], \"lech\": -3}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[{\"bat_dau\": 0.0, \"ket_thuc\": 1.0, \"chu\": \"a\"}]",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "[{\"bat_dau\": 0.0, \"ket_thuc\": 1.0, \"chu\": \"a\"}, {\"bat_dau\": 2.0, \"ket_thuc\": 4.0, \"chu\": \"b\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.2,
+   "token": 2353,
+   "usd": 0.00051243
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm doi_gio. Căn cứ: `doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1.0, 'ket_thuc': 4.0, 'chu': 'a'}], 'lech': -3}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 1.0, 'chu': 'a'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 1.0, 'ket_thuc': 4.0, 'chu': 'a'}, {'bat_dau': 5.0, 'ket_thuc': 7.0, 'chu': 'b'}], 'lech': -3}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 1.0, 'chu': 'a'}, {'bat_dau': 2.0, 'ket_thuc': 4.0, 'chu': 'b'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [{'bat_dau': -2.0, 'ket_thuc': 1.0, 'chu': 'a'}], tài liệu đòi [{'bat_dau': 0, 'ket_thuc': 1.0, 'chu': 'a'}]"
+    },
+    {
+     "ca": "2",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [{'bat_dau': -2.0, 'ket_thuc': 1.0, 'chu': 'a'}, {'bat_dau': 2.0, 'ket_thuc': 4.0, 'chu': 'b'}], tài liệu đòi [{'bat_dau': 0, 'ket_thuc': 1.0, 'chu': 'a'}, {'bat_dau': 2.0, 'ket_thuc': 4.0, 'chu': 'b'}]"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

@@ -1,0 +1,38 @@
+{
+ "thay_doi": "H3",
+ "phat_hien": [],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 5.5,
+   "tinh_trang": "xong",
+   "token": 3587,
+   "usd": 0.0005337300000000001,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "loc_canh",
+      "ket_luan": "on",
+      "ly_do": "Trả về các cảnh có nhãn nhan theo đúng thứ tự gốc, khớp mô tả; test test_loc cũng kiểm tra đúng hành vi này."
+     },
+     {
+      "ham": "dem_nhan",
+      "ket_luan": "on",
+      "ly_do": "Dùng set(c[\"nhan\"]) nên nhãn lặp trong một cảnh chỉ tính một lần, đúng mô tả; test test_dem có cảnh ghi lặp nhãn x và kiểm tra kết quả {\"x\": 2, \"y\": 1}."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 5.5,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

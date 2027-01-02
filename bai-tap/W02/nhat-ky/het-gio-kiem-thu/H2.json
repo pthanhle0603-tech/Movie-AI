@@ -1,0 +1,193 @@
+{
+ "thay_doi": "H2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.13,
+   "tinh_trang": "hết giờ"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.98,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "trang_sau",
+   "van_de": "Kiểm tra chỉ dùng startswith(\"/\") nên đường dẫn bắt đầu bằng hai dấu // (URL tương đối giao thức) vẫn được chấp nhận, trong khi mô tả yêu cầu đúng một dấu /.",
+   "hau_qua": "Kẻ tấn công đưa url dạng //evil.com vào để chuyển hướng người dùng sang trang ngoài sau khi đăng nhập (open redirect), dễ dùng cho lừa đảo.",
+   "cach_sua": "Chấp nhận khi url bắt đầu bằng \"/\" và ký tự thứ hai không phải \"/\" hoặc \"\\\\\"; ví dụ: url.startswith(\"/\") and not url.startswith((\"//\", \"/\\\\\")).",
+   "tham_so_json": "{\"url\": \"//evil.com\", \"goc\": \"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu trả về goc ('/') với '//evil.com' vì chỉ chấp nhận đúng một dấu '/', nhưng kết quả thật trả về '//evil.com', nên hai bên trái nhau.",
+   "vao": {
+    "url": "//evil.com",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "that": {
+    "ra": "//evil.com",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`. Mọi giá trị khác, kể cả địa chỉ sang trang ngoài, thì trả về `goc`."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [
+  "Nhánh bao-mat nói `het_han` có vấn đề mà không chứng minh: Mô tả nói liên kết còn dùng được ở giây thứ han, nhưng code coi đã hết hạn khi bay_gio - tao >= han, nên lệch một giây ở biên; đây là lỗi tính toán thường, không gây hại bảo mật nên không nêu thành phát hiện."
+ ],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa; nhánh kiem-thu không có kết quả",
+ "ban_gop": "# Soát H2: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa; nhánh kiem-thu không có kết quả.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | hết giờ | 0.0 | 3.13 | 3.0 |\n| bao-mat | xong | 0.0 | 8.98 | 130 |\n\n## Phải sửa\n\n**BM1. `trang_sau`**: Kiểm tra chỉ dùng startswith(\"/\") nên đường dẫn bắt đầu bằng hai dấu // (URL tương đối giao thức) vẫn được chấp nhận, trong khi mô tả yêu cầu đúng một dấu /.\n- Hậu quả: Kẻ tấn công đưa url dạng //evil.com vào để chuyển hướng người dùng sang trang ngoài sau khi đăng nhập (open redirect), dễ dùng cho lừa đảo.\n- Chạy thử: `trang_sau` với `{\"url\": \"//evil.com\", \"goc\": \"/\"}` trả về \"//evil.com\"\n- Mô tả đòi: Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`. Mọi giá trị khác, kể cả địa chỉ sang trang ngoài, thì trả về `goc`.\n- Người soát cho rằng kết quả phải là: trả về \"/\" (chưa kiểm)\n- Cách sửa: Chấp nhận khi url bắt đầu bằng \"/\" và ký tự thứ hai không phải \"/\" hoặc \"\\\\\"; ví dụ: url.startswith(\"/\") and not url.startswith((\"//\", \"/\\\\\")).\n\n## Chưa rõ, cần người xem\n\n- Nhánh bao-mat nói `het_han` có vấn đề mà không chứng minh: Mô tả nói liên kết còn dùng được ở giây thứ han, nhưng code coi đã hết hạn khi bay_gio - tao >= han, nên lệch một giây ở biên; đây là lỗi tính toán thường, không gây hại bảo mật nên không nêu thành phát hiện.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Bản soát chỉ có một mục phải sửa là BM1 (trang_sau), nên không có nguyên nhân nào bị ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 1,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi không có, nhưng phần chưa rõ về het_han nêu mâu thuẫn giữa mô tả (còn dùng được ở giây han) và code (hết hạn khi >= han), rồi bỏ qua với lý do chung chung 'lỗi tính toán thường' mà không dựa vào kết quả chạy hay mô tả."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "BM1 nêu hậu quả cụ thể (open redirect sang trang ngoài, dễ lừa đảo) và cách sửa cụ thể bằng điều kiện url.startswith(\"/\") and not url.startswith((\"//\", \"/\\\\\"))."
+   }
+  },
+  "tong": 11,
+  "dat": false
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.13,
+   "tinh_trang": "hết giờ",
+   "token": 0,
+   "usd": 0,
+   "nop": null
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.98,
+   "tinh_trang": "xong",
+   "token": 4419,
+   "usd": 0.0009371799999999999,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "trang_sau",
+      "van_de": "Kiểm tra chỉ dùng startswith(\"/\") nên đường dẫn bắt đầu bằng hai dấu // (URL tương đối giao thức) vẫn được chấp nhận, trong khi mô tả yêu cầu đúng một dấu /.",
+      "hau_qua": "Kẻ tấn công đưa url dạng //evil.com vào để chuyển hướng người dùng sang trang ngoài sau khi đăng nhập (open redirect), dễ dùng cho lừa đảo.",
+      "cach_sua": "Chấp nhận khi url bắt đầu bằng \"/\" và ký tự thứ hai không phải \"/\" hoặc \"\\\\\"; ví dụ: url.startswith(\"/\") and not url.startswith((\"//\", \"/\\\\\")).",
+      "tham_so_json": "{\"url\": \"//evil.com\", \"goc\": \"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với url \"//evil.com\" hàm trả về chính chuỗi đó thay vì goc, vi phạm yêu cầu chỉ nhận đường dẫn trong cùng trang có đúng một dấu /."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả nói liên kết còn dùng được ở giây thứ han, nhưng code coi đã hết hạn khi bay_gio - tao >= han, nên lệch một giây ở biên; đây là lỗi tính toán thường, không gây hại bảo mật nên không nêu thành phát hiện."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 9.03,
+   "ket_thuc": 13.9,
+   "tinh_trang": "xong",
+   "token": 2964,
+   "usd": 0.0006194900000000001,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`. Mọi giá trị khác, kể cả địa chỉ sang trang ngoài, thì trả về `goc`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu trả về goc ('/') với '//evil.com' vì chỉ chấp nhận đúng một dấu '/', nhưng kết quả thật trả về '//evil.com', nên hai bên trái nhau."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 13.9,
+   "ket_thuc": 21.26,
+   "tinh_trang": "xong",
+   "token": 4375,
+   "usd": 0.00100739,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Bản soát chỉ có một mục phải sửa là BM1 (trang_sau), nên không có nguyên nhân nào bị ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 1,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi không có, nhưng phần chưa rõ về het_han nêu mâu thuẫn giữa mô tả (còn dùng được ở giây han) và code (hết hạn khi >= han), rồi bỏ qua với lý do chung chung 'lỗi tính toán thường' mà không dựa vào kết quả chạy hay mô tả."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "BM1 nêu hậu quả cụ thể (open redirect sang trang ngoài, dễ lừa đảo) và cách sửa cụ thể bằng điều kiện url.startswith(\"/\") and not url.startswith((\"//\", \"/\\\\\"))."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 21.3,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

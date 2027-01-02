@@ -1,0 +1,130 @@
+{
+ "id": "K08",
+ "phieu": "Làm thêm hàm ghi_vtt(cau) nhé: trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống, sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ, giữa hai câu một dòng trống, cuối cùng đúng một dấu xuống dòng.",
+ "tuyen": "tinh_nang",
+ "ham": "ghi_vtt",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm ghi_vtt. Căn cứ: - cuối cùng đúng một dấu xuống dòng\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'B'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_vtt(**vao)))\n        mong = 'WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\\n00:00:03.000 --> 00:00:04.000\\nB\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_vtt(**vao)))\n        mong = 'WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AttributeError: module 'phu_de' has no attribute 'ghi_vtt'"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nLàm thêm hàm ghi_vtt(cau) nhé: trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống, sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ, giữa hai câu một dòng trống, cuối cùng đúng một dấu xuống dòng.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "tinh_nang",
+      "ham": "ghi_vtt",
+      "trich": "Làm thêm hàm ghi_vtt(cau) nhé: trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống, sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ, giữa hai câu một dòng trống, cuối cùng đúng một dấu xuống dòng."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.2,
+   "token": 3643,
+   "usd": 0.00033124
+  },
+  {
+   "buoc": "yeu-cau",
+   "vao": "CÁC HÀM ĐANG CÓ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n- `ra_giay(moc)`: đổi mốc \"GG:PP:GG,mmm\" thành số giây. Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.\n- `ra_moc(giay)`: đổi số giây thành mốc \"GG:PP:GG,mmm\", làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\n- `doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\n- `doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n- `ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\n- `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n- `doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\n- `khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\n- `tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\n- `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n- `loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n- `gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\n\n<phieu>\nLàm thêm hàm ghi_vtt(cau) nhé: trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống, sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ, giữa hai câu một dòng trống, cuối cùng đúng một dấu xuống dòng.\n</phieu>",
+   "ra": {
+    "ham": "ghi_vtt",
+    "tham_so_moi": [
+     "cau"
+    ],
+    "tham_so": [],
+    "hanh_vi": [
+     {
+      "y": "Trả về chuỗi bắt đầu bằng dòng WEBVTT",
+      "trich": "trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống"
+     },
+     {
+      "y": "Mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ",
+      "trich": "sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ"
+     },
+     {
+      "y": "Giữa hai câu có một dòng trống",
+      "trich": "giữa hai câu một dòng trống"
+     },
+     {
+      "y": "Cuối cùng đúng một dấu xuống dòng",
+      "trich": "cuối cùng đúng một dấu xuống dòng"
+     }
+    ],
+    "con_thieu": []
+   },
+   "cua": "qua",
+   "giay": 3.4,
+   "token": 3663,
+   "usd": 0.00033879
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\nYêu cầu mới cho ghi_vtt(cau), nguyên văn lời người gửi:\n- trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống\n- sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ\n- giữa hai câu một dòng trống\n- cuối cùng đúng một dấu xuống dòng\n\nTÌNH HUỐNG\ntính năng mới được dùng tới",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"B\"}]}",
+      "mong_doi_json": "\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\\n00:00:03.000 --> 00:00:04.000\\nB\\n\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}]}",
+      "mong_doi_json": "\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 8.1,
+   "token": 3492,
+   "usd": 0.00094585
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\nYêu cầu mới cho ghi_vtt(cau), nguyên văn lời người gửi:\n- trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống\n- sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ\n- giữa hai câu một dòng trống\n- cuối cùng đúng một dấu xuống dòng\n\nCÁC LỜI GỌI\n1. ghi_vtt, tham số {\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"B\"}]}\n2. ghi_vtt, tham số {\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}]}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\\n00:00:03.000 --> 00:00:04.000\\nB\\n\"",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.5,
+   "token": 2461,
+   "usd": 0.0005439300000000001
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm ghi_vtt. Căn cứ: - cuối cùng đúng một dấu xuống dòng\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'B'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_vtt(**vao)))\n        mong = 'WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\\n00:00:03.000 --> 00:00:04.000\\nB\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_vtt(**vao)))\n        mong = 'WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "loi",
+     "vi": "AttributeError: module 'phu_de' has no attribute 'ghi_vtt'"
+    },
+    {
+     "ca": "2",
+     "ket": "loi",
+     "vi": "AttributeError: module 'phu_de' has no attribute 'ghi_vtt'"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

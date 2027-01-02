@@ -1,0 +1,44 @@
+{
+ "id": "G06",
+ "phieu": "Lọc câu trống rồi mà tệp vẫn còn mấy câu chỉ toàn dấu cách.",
+ "tuyen": "loi",
+ "ham": "loc_trong",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': '   '}]}\n        ra = json.loads(json.dumps(phu_de.loc_trong(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': '\\n'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}]}\n        ra = json.loads(json.dumps(phu_de.loc_trong(**vao)))\n        mong = [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu ghi loc_trong phải bỏ các câu không có chữ, kể cả câu chỉ có dấu cách hoặc xuống dòng. Phiếu báo sau khi lọc vẫn còn câu chỉ toàn dấu cách, nghĩa là hàm đang chỉ bỏ câu rỗng hoàn toàn và bỏ sót câu chỉ có khoảng trắng.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "loc_trong",
+    "ly_do": "Tài liệu ghi loc_trong phải bỏ các câu không có chữ, kể cả câu chỉ có dấu cách hoặc xuống dòng. Phiếu báo sau khi lọc vẫn còn câu chỉ toàn dấu cách, nghĩa là hàm đang chỉ bỏ câu rỗng hoàn toàn và bỏ sót câu chỉ có khoảng trắng.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"   \"}]}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"\\n\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}]}",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Lỗi: loc_trong chưa bỏ các câu chỉ có dấu cách hoặc xuống dòng. Đã viết 2 ca thử: ca đầu là câu chỉ toàn dấu cách phải bị bỏ (kết quả mong đợi là danh sách rỗng); ca hai kiểm tra câu chỉ có xuống dòng bị bỏ và câu có chữ được giữ lại.",
+    "trich": [
+     "loc_trong(cau): bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 6.2,
+   "token": 4520,
+   "usd": 0.00113454
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

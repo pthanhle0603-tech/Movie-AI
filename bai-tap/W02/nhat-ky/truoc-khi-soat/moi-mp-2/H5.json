@@ -1,0 +1,98 @@
+{
+ "thay_doi": "H5",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "dien_mau",
+   "van_de": "Hàm thay lần lượt từng khóa, nên giá trị đã chèn có thể bị thay tiếp bởi khóa đến sau. Mô tả yêu cầu chỉ thay các chỗ {ten} có trong mẫu gốc, không thay chữ trông như {ten} bên trong giá trị đã chèn.",
+   "hau_qua": "Với giá trị chứa chuỗi dạng {khóa khác}, nội dung được chèn bị thay sai, kết quả khác với mô tả. Người nhập có thể điều khiển nội dung thông báo bằng cách chèn placeholder vào giá trị.",
+   "cach_sua": "Thay bằng một lần quét duy nhất trên mẫu gốc, ví dụ dùng re.sub với hàm thay thế tra cứu gia_tri, để giá trị đã chèn không được xử lý lại.",
+   "tham_so_json": "{\"mau\": \"{a} {b}\", \"gia_tri\": {\"a\": \"{b}\", \"b\": \"X\"}}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"{b} X\"",
+   "vao": {
+    "mau": "{a} {b}",
+    "gia_tri": {
+     "a": "{b}",
+     "b": "X"
+    }
+   },
+   "gia_tri": "{b} X",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "rut_gon",
+   "van_de": "Khi cắt chuỗi dài, hàm lấy toi_da ký tự rồi cộng thêm '…', nên kết quả dài toi_da + 1 ký tự, vượt giới hạn toi_da mà mô tả yêu cầu.",
+   "hau_qua": "Chuỗi sau khi rút gọn dài hơn giới hạn cho phép, có thể làm vỡ layout hoặc vượt giới hạn độ dài của trường hiển thị. Test test_dai chỉ kiểm tra đuôi '…' nên không phát hiện lỗi này.",
+   "cach_sua": "Cắt còn toi_da - 1 ký tự rồi thêm '…' khi toi_da >= 1, và trả về chuỗi rỗng khi toi_da <= 0. Bổ sung test kiểm tra len(kết quả) <= toi_da.",
+   "tham_so_json": "{\"chu\": \"abcdef\", \"toi_da\": 3}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"ab…\"",
+   "vao": {
+    "chu": "abcdef",
+    "toi_da": 3
+   },
+   "gia_tri": "ab…",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.95,
+   "tinh_trang": "xong",
+   "token": 5087,
+   "usd": 0.00124257,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dien_mau",
+      "van_de": "Hàm thay lần lượt từng khóa, nên giá trị đã chèn có thể bị thay tiếp bởi khóa đến sau. Mô tả yêu cầu chỉ thay các chỗ {ten} có trong mẫu gốc, không thay chữ trông như {ten} bên trong giá trị đã chèn.",
+      "hau_qua": "Với giá trị chứa chuỗi dạng {khóa khác}, nội dung được chèn bị thay sai, kết quả khác với mô tả. Người nhập có thể điều khiển nội dung thông báo bằng cách chèn placeholder vào giá trị.",
+      "cach_sua": "Thay bằng một lần quét duy nhất trên mẫu gốc, ví dụ dùng re.sub với hàm thay thế tra cứu gia_tri, để giá trị đã chèn không được xử lý lại.",
+      "tham_so_json": "{\"mau\": \"{a} {b}\", \"gia_tri\": {\"a\": \"{b}\", \"b\": \"X\"}}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"{b} X\""
+     },
+     {
+      "ham": "rut_gon",
+      "van_de": "Khi cắt chuỗi dài, hàm lấy toi_da ký tự rồi cộng thêm '…', nên kết quả dài toi_da + 1 ký tự, vượt giới hạn toi_da mà mô tả yêu cầu.",
+      "hau_qua": "Chuỗi sau khi rút gọn dài hơn giới hạn cho phép, có thể làm vỡ layout hoặc vượt giới hạn độ dài của trường hiển thị. Test test_dai chỉ kiểm tra đuôi '…' nên không phát hiện lỗi này.",
+      "cach_sua": "Cắt còn toi_da - 1 ký tự rồi thêm '…' khi toi_da >= 1, và trả về chuỗi rỗng khi toi_da <= 0. Bổ sung test kiểm tra len(kết quả) <= toi_da.",
+      "tham_so_json": "{\"chu\": \"abcdef\", \"toi_da\": 3}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"ab…\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dien_mau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Thay tuần tự từng khóa nên giá trị đã chèn có thể bị thay tiếp, trái với yêu cầu chèn nguyên văn một lần."
+     },
+     {
+      "ham": "rut_gon",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kết quả dài toi_da + 1 ký tự khi cắt, vượt quá giới hạn tổng toi_da ký tự mà mô tả yêu cầu."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 10.95,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "dien_mau",
+   "rut_gon"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

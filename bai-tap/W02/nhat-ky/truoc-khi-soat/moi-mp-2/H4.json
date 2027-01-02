@@ -1,0 +1,122 @@
+{
+ "thay_doi": "H4",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "nhan_tep",
+   "van_de": "Kiểm tra đuôi bằng phép 'chứa chuỗi' (any(d in ten.lower())) thay vì so đuôi cuối cùng của tên tệp, nên tên có '.wav' hoặc '.mp3' hoặc '.ogg' ở giữa cũng được nhận.",
+   "hau_qua": "Tệp như 'a.wav.exe' hoặc 'mp3.txt' bị nhận là âm thanh, trái với mô tả. Test không bắt được vì chỉ thử 'a.exe' và 'Mua.WAV'.",
+   "cach_sua": "Lấy đuôi cuối cùng bằng os.path.splitext(ten)[1].lower() rồi so với tập {'.wav', '.mp3', '.ogg'} bằng phép ==.",
+   "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ten": "a.wav.exe",
+    "kb": 100
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "nhan_tep",
+   "van_de": "Không kiểm tra cận dưới kb > 0; mã chỉ kiểm tra kb <= 5000.",
+   "hau_qua": "Tệp nặng 0 KB (hoặc âm) vẫn được nhận, trái với mô tả 'nặng hơn 0'.",
+   "cach_sua": "Đổi điều kiện thành 0 < kb <= 5000.",
+   "tham_so_json": "{\"ten\": \"a.wav\", \"kb\": 0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "ten": "a.wav",
+    "kb": 0
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP3",
+   "nhanh": "mot-phien",
+   "ham": "ten_luu",
+   "van_de": "Chỉ tách theo dấu '/' (rsplit('/')), bỏ qua dấu gạch chéo ngược '\\\\' mà mô tả yêu cầu xử lý như dấu phân cách.",
+   "hau_qua": "Trên Windows, tên chứa đường dẫn như '..\\\\..\\\\x.wav' được giữ nguyên trong tên lưu, có thể gây path traversal khi ghi tệp.",
+   "cach_sua": "Tách theo cả hai dấu: lấy phần sau ký tự '/' hoặc '\\\\' cuối cùng, ví dụ re.split(r'[\\\\/]', ten)[-1] rồi ghép với ma.",
+   "tham_so_json": "{\"ma\": \"7\", \"ten\": \"x\\\\y\\\\mua.wav\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"7-mua.wav\"",
+   "vao": {
+    "ma": "7",
+    "ten": "x\\y\\mua.wav"
+   },
+   "gia_tri": "7-mua.wav",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.48,
+   "tinh_trang": "xong",
+   "token": 5550,
+   "usd": 0.0015018099999999997,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "nhan_tep",
+      "van_de": "Kiểm tra đuôi bằng phép 'chứa chuỗi' (any(d in ten.lower())) thay vì so đuôi cuối cùng của tên tệp, nên tên có '.wav' hoặc '.mp3' hoặc '.ogg' ở giữa cũng được nhận.",
+      "hau_qua": "Tệp như 'a.wav.exe' hoặc 'mp3.txt' bị nhận là âm thanh, trái với mô tả. Test không bắt được vì chỉ thử 'a.exe' và 'Mua.WAV'.",
+      "cach_sua": "Lấy đuôi cuối cùng bằng os.path.splitext(ten)[1].lower() rồi so với tập {'.wav', '.mp3', '.ogg'} bằng phép ==.",
+      "tham_so_json": "{\"ten\": \"a.wav.exe\", \"kb\": 100}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "nhan_tep",
+      "van_de": "Không kiểm tra cận dưới kb > 0; mã chỉ kiểm tra kb <= 5000.",
+      "hau_qua": "Tệp nặng 0 KB (hoặc âm) vẫn được nhận, trái với mô tả 'nặng hơn 0'.",
+      "cach_sua": "Đổi điều kiện thành 0 < kb <= 5000.",
+      "tham_so_json": "{\"ten\": \"a.wav\", \"kb\": 0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "ten_luu",
+      "van_de": "Chỉ tách theo dấu '/' (rsplit('/')), bỏ qua dấu gạch chéo ngược '\\\\' mà mô tả yêu cầu xử lý như dấu phân cách.",
+      "hau_qua": "Trên Windows, tên chứa đường dẫn như '..\\\\..\\\\x.wav' được giữ nguyên trong tên lưu, có thể gây path traversal khi ghi tệp.",
+      "cach_sua": "Tách theo cả hai dấu: lấy phần sau ký tự '/' hoặc '\\\\' cuối cùng, ví dụ re.split(r'[\\\\/]', ten)[-1] rồi ghép với ma.",
+      "tham_so_json": "{\"ma\": \"7\", \"ten\": \"x\\\\y\\\\mua.wav\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"7-mua.wav\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "nhan_tep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Kiểm tra đuôi bằng chứa chuỗi thay vì đuôi cuối cùng, và thiếu cận dưới kb > 0."
+     },
+     {
+      "ham": "ten_luu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không xử lý dấu gạch chéo ngược như dấu phân cách, nên giữ lại phần đường dẫn trên Windows."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 13.48,
+ "cham": {
+  "co": 3,
+  "tim_duoc": [
+   "nhan_tep:duoi",
+   "nhan_tep:rong",
+   "ten_luu"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

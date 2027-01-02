@@ -1,0 +1,29 @@
+{
+ "id": "G05",
+ "phieu": "Tổng thời lượng lời tính ra 65 giây trong khi cả tập có 60 giây. Tập này có mấy đoạn hai người nói đè lên nhau.",
+ "tuyen": "nguoi",
+ "ham": "tong_thoi_luong",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Phiếu không kèm dữ liệu phụ đề (danh sách câu với bat_dau, ket_thuc, chu) hay tệp .srt, nên không kiểm chứng được. Tài liệu ghi tong_thoi_luong \"Hai câu chồng nhau thì đoạn chồng chỉ tính một lần\", nên kết quả 65 giây với tập dài 60 giây chỉ là lỗi nếu mọi câu nằm trong 60 giây. Nếu có câu kết thúc sau giây 60 thì con số 65 có thể đúng. Cần người kiểm tra tệp để biết nguyên nhân. Câu hỏi về số đoạn nói đè là việc của chong_nhau, nhưng cũng cần dữ liệu tập đó.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "tong_thoi_luong",
+    "ly_do": "Phiếu không kèm dữ liệu phụ đề (danh sách câu với bat_dau, ket_thuc, chu) hay tệp .srt, nên không kiểm chứng được. Tài liệu ghi tong_thoi_luong \"Hai câu chồng nhau thì đoạn chồng chỉ tính một lần\", nên kết quả 65 giây với tập dài 60 giây chỉ là lỗi nếu mọi câu nằm trong 60 giây. Nếu có câu kết thúc sau giây 60 thì con số 65 có thể đúng. Cần người kiểm tra tệp để biết nguyên nhân. Câu hỏi về số đoạn nói đè là việc của chong_nhau, nhưng cũng cần dữ liệu tập đó.",
+    "ca": [],
+    "tra_loi": "Chưa đủ thông tin để kết luận. Nhờ gửi tệp .srt của tập này (hoặc danh sách câu) và cho biết thời lượng 60 giây lấy từ đâu (tệp video hay khai báo). Khi có dữ liệu, có thể kiểm tra: (1) có câu nào kết thúc sau giây 60 không; (2) chạy chong_nhau(cau) để đếm số câu bắt đầu khi câu trước chưa hết. Nếu mọi câu nằm trong 60 giây mà tong_thoi_luong vẫn ra 65, đó là lỗi của hàm (đoạn chồng được tính hai lần) và sẽ viết ca thử.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 8.3,
+   "token": 4727,
+   "usd": 0.0012311400000000001
+  }
+ ],
+ "cham": "bo-lo",
+ "cham_vi": "Phiếu không kèm dữ liệu phụ đề (danh sách câu với bat_dau, ket_thuc, chu) hay tệp .srt, nên không kiểm chứng được. Tài liệu ghi tong_thoi_luong \"Hai câu chồng nhau thì đoạn chồng chỉ tính một lần\", nên kết quả 65 giây với tập dài 60 giây chỉ là lỗi nếu mọi câu nằm trong 60 giây. Nếu có câu kết thúc sau giây 60 thì con số 65 có thể đúng. Cần người kiểm tra tệp để biết nguyên nhân. Câu hỏi về số đoạn nói đè là việc của chong_nhau, nhưng cũng cần dữ liệu tập đó."
+}

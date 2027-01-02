@@ -1,0 +1,44 @@
+{
+ "id": "G19",
+ "phieu": "khoang_lang không báo đoạn im 5 giây ở đầu phim, trước khi có ai nói. Sửa gấp giúp.",
+ "tuyen": "loi",
+ "ham": "khoang_lang",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "hàm đang chạy đúng như tài liệu: `khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.",
+ "dung_o": "doi-chieu",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nkhoang_lang không báo đoạn im 5 giây ở đầu phim, trước khi có ai nói. Sửa gấp giúp.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "khoang_lang",
+      "trich": "khoang_lang không báo đoạn im 5 giây ở đầu phim, trước khi có ai nói. Sửa gấp giúp."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.3,
+   "token": 3661,
+   "usd": 0.00038717000000000005
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\n\n<phieu>\nkhoang_lang không báo đoạn im 5 giây ở đầu phim, trước khi có ai nói. Sửa gấp giúp.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_nhu_tai_lieu",
+    "cau_tai_lieu": "`khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.",
+    "tinh_huong": "Phim có câu phụ đầu tiên bắt đầu ở giây thứ 5, nên đoạn im 0–5 giây nằm trước câu đầu và không được khoang_lang báo về."
+   },
+   "cua": "hàm đang chạy đúng như tài liệu: `khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.",
+   "giay": 4.0,
+   "token": 2491,
+   "usd": 0.00036371
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

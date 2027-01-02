@@ -1,0 +1,42 @@
+{
+ "id": "K08",
+ "phieu": "Làm thêm hàm ghi_vtt(cau) nhé: trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống, sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ, giữa hai câu một dòng trống, cuối cùng đúng một dấu xuống dòng.",
+ "tuyen": "tinh_nang",
+ "ham": "ghi_vtt",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_vtt(**vao)))\n        mong = 'WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nXin chào\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}, {'bat_dau': 3.5, 'ket_thuc': 4, 'chu': 'B'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_vtt(**vao)))\n        mong = 'WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\\n00:00:03.500 --> 00:00:04.000\\nB\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Phiếu xin thêm hàm ghi_vtt(cau) xuất phụ đề sang định dạng WebVTT. Tài liệu hiện chưa có hàm này, nên các ca thử dưới đây sẽ đỏ cho tới khi hàm được viết. Định dạng mốc theo phiếu là dấu chấm trước phần nghìn giây (00:00:01.000), khác với ra_moc dùng dấu phẩy.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "tinh_nang",
+    "ham": "ghi_vtt",
+    "ly_do": "Phiếu xin thêm hàm ghi_vtt(cau) xuất phụ đề sang định dạng WebVTT. Tài liệu hiện chưa có hàm này, nên các ca thử dưới đây sẽ đỏ cho tới khi hàm được viết. Định dạng mốc theo phiếu là dấu chấm trước phần nghìn giây (00:00:01.000), khác với ra_moc dùng dấu phẩy.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}]}",
+      "mong_doi_json": "\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nXin chào\\n\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}, {\"bat_dau\": 3.5, \"ket_thuc\": 4, \"chu\": \"B\"}]}",
+      "mong_doi_json": "\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\\n00:00:03.500 --> 00:00:04.000\\nB\\n\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 6.5,
+   "token": 4680,
+   "usd": 0.00075095
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

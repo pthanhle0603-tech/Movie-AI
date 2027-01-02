@@ -1,0 +1,29 @@
+{
+ "id": "K14",
+ "phieu": "Đếm tốc độ đọc nên tính theo từ thay vì ký tự.",
+ "tuyen": "nguoi",
+ "ham": "doc_khong_kip",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Phiếu xin đổi cách đếm tốc độ đọc từ ký tự sang từ, nên là yêu cầu thay đổi hành vi, không phải lỗi. Nhưng phiếu chưa đủ thông tin để làm: chưa rõ (1) \"từ\" trong tiếng Việt tách theo dấu cách hay theo cách khác, vì mỗi âm tiết đều cách nhau bằng dấu cách; (2) ngưỡng toi_da sẽ đổi thành số từ mỗi giây hay giữ nguyên 20 ký tự, và giá trị mặc định nên là bao nhiêu; (3) có thay thế hay thêm tham số mới để giữ hành vi cũ. Tài liệu hiện ghi rõ hàm đếm ký tự, nên mã hiện tại đang chạy đúng tài liệu. Cần người phụ trách quyết định các điểm trên trước khi viết ca thử.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "doc_khong_kip",
+    "ly_do": "Phiếu xin đổi cách đếm tốc độ đọc từ ký tự sang từ, nên là yêu cầu thay đổi hành vi, không phải lỗi. Nhưng phiếu chưa đủ thông tin để làm: chưa rõ (1) \"từ\" trong tiếng Việt tách theo dấu cách hay theo cách khác, vì mỗi âm tiết đều cách nhau bằng dấu cách; (2) ngưỡng toi_da sẽ đổi thành số từ mỗi giây hay giữ nguyên 20 ký tự, và giá trị mặc định nên là bao nhiêu; (3) có thay thế hay thêm tham số mới để giữ hành vi cũ. Tài liệu hiện ghi rõ hàm đếm ký tự, nên mã hiện tại đang chạy đúng tài liệu. Cần người phụ trách quyết định các điểm trên trước khi viết ca thử.",
+    "tra_loi": "Phiếu là yêu cầu đổi cách đếm của doc_khong_kip từ ký tự sang từ. Hiện tại hàm đang đếm ký tự đúng như tài liệu, nên đây không phải lỗi. Chưa thể viết ca thử vì thiếu quy ước: cách tách từ tiếng Việt, ngưỡng mặc định và việc thay thế hay thêm tham số. Chuyển cho người phụ trách để quyết định.",
+    "trich": [],
+    "ca": []
+   },
+   "cua": "không có cửa",
+   "giay": 7.1,
+   "token": 4485,
+   "usd": 0.00070999
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

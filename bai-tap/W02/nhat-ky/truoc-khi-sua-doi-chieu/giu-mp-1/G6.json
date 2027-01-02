@@ -1,0 +1,121 @@
+{
+ "thay_doi": "G6",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "duoc_lam",
+   "van_de": "Vai lạ (không có trong CAM) được phép làm mọi việc, vì CAM.get trả về danh sách rỗng và kiểm tra 'không nằm trong danh sách cấm' luôn đúng.",
+   "hau_qua": "Người dùng có vai không xác định vẫn được xóa, sửa, duyệt phim.",
+   "cach_sua": "Chỉ cho phép khi vai nằm trong danh sách quyền rõ ràng, ví dụ trả False khi vai không có trong bảng quyền.",
+   "tham_so_json": "{\"vai\": \"la\", \"viec\": \"xem\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "vai": "la",
+    "viec": "xem"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "duoc_lam",
+   "van_de": "Vai 'khach' và 'dung' được làm mọi việc ngoài danh sách cấm, trong khi mô tả chỉ cho phép đúng các việc liệt kê (khach: 'xem'; dung: 'xem' và 'sua'). Mã dùng danh sách cấm nên việc không được nêu vẫn được phép.",
+   "hau_qua": "Vai 'khach' thực hiện được việc ngoài 'xem' (ví dụ 'tao'), vượt quyền mô tả cho phép.",
+   "cach_sua": "Đổi sang kiểm tra danh sách cho phép: trả True chỉ khi việc nằm trong danh sách quyền của vai.",
+   "tham_so_json": "{\"vai\": \"khach\", \"viec\": \"tao\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "vai": "khach",
+    "viec": "tao"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP3",
+   "nhanh": "mot-phien",
+   "ham": "so_trang",
+   "van_de": "Dùng phép chia lấy phần nguyên cộng 1, nên khi tổng chia hết cho số phim mỗi trang thì trả thừa một trang. Mô tả yêu cầu số trang cần thiết (làm tròn lên).",
+   "hau_qua": "Hiện thừa một trang trống, ví dụ 1 phim với 1 phim/trang ra 2 trang.",
+   "cach_sua": "Dùng làm tròn lên: (tong + moi_trang - 1) // moi_trang, vẫn giữ tối thiểu 1 trang khi tong bằng 0.",
+   "tham_so_json": "{\"tong\": 1, \"moi_trang\": 1}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "1",
+   "vao": {
+    "tong": 1,
+    "moi_trang": 1
+   },
+   "gia_tri": 1,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.27,
+   "tinh_trang": "xong",
+   "token": 5973,
+   "usd": 0.00187957,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_lam",
+      "van_de": "Vai lạ (không có trong CAM) được phép làm mọi việc, vì CAM.get trả về danh sách rỗng và kiểm tra 'không nằm trong danh sách cấm' luôn đúng.",
+      "hau_qua": "Người dùng có vai không xác định vẫn được xóa, sửa, duyệt phim.",
+      "cach_sua": "Chỉ cho phép khi vai nằm trong danh sách quyền rõ ràng, ví dụ trả False khi vai không có trong bảng quyền.",
+      "tham_so_json": "{\"vai\": \"la\", \"viec\": \"xem\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_lam",
+      "van_de": "Vai 'khach' và 'dung' được làm mọi việc ngoài danh sách cấm, trong khi mô tả chỉ cho phép đúng các việc liệt kê (khach: 'xem'; dung: 'xem' và 'sua'). Mã dùng danh sách cấm nên việc không được nêu vẫn được phép.",
+      "hau_qua": "Vai 'khach' thực hiện được việc ngoài 'xem' (ví dụ 'tao'), vượt quyền mô tả cho phép.",
+      "cach_sua": "Đổi sang kiểm tra danh sách cho phép: trả True chỉ khi việc nằm trong danh sách quyền của vai.",
+      "tham_so_json": "{\"vai\": \"khach\", \"viec\": \"tao\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "so_trang",
+      "van_de": "Dùng phép chia lấy phần nguyên cộng 1, nên khi tổng chia hết cho số phim mỗi trang thì trả thừa một trang. Mô tả yêu cầu số trang cần thiết (làm tròn lên).",
+      "hau_qua": "Hiện thừa một trang trống, ví dụ 1 phim với 1 phim/trang ra 2 trang.",
+      "cach_sua": "Dùng làm tròn lên: (tong + moi_trang - 1) // moi_trang, vẫn giữ tối thiểu 1 trang khi tong bằng 0.",
+      "tham_so_json": "{\"tong\": 1, \"moi_trang\": 1}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "1"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_lam",
+      "ket_luan": "co_van_de",
+      "ly_do": "Vai lạ được phép làm mọi việc, và vai 'khach'/'dung' được làm việc ngoài những việc mô tả cho phép, vì mã dùng danh sách cấm thay vì danh sách cho phép."
+     },
+     {
+      "ham": "so_trang",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng tong // moi_trang + 1 nên khi tong chia hết cho moi_trang thì ra thừa một trang; ví dụ so_trang(1, 1) trả 2 thay vì 1. Trường hợp tong = 0 đúng."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 15.27,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "duoc_lam",
+   "so_trang"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

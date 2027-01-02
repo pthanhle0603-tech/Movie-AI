@@ -1,0 +1,109 @@
+{
+ "id": "G09",
+ "phieu": "Ngắt lời 10 ký tự một dòng: \"chào các bạn\" ra nguyên một dòng \"chào các bạn\"? Không, ra \"chào các\" rồi \"bạn\", ổn. Nhưng \"một hai ba bốn\" thì dòng đầu là \"một hai ba\" còn \"con mèo đen\" lại ra một dòng 11 ký tự.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm ngat_dong. Căn cứ: `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'con mèo đen', 'toi_da': 10}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'con mèo\\nđen'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'chu': 'abcdefghijkl pq', 'toi_da': 10}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'abcdefghijkl\\npq'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra 'con mèo đen', tài liệu đòi 'con mèo\\nđen'"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nNgắt lời 10 ký tự một dòng: \"chào các bạn\" ra nguyên một dòng \"chào các bạn\"? Không, ra \"chào các\" rồi \"bạn\", ổn. Nhưng \"một hai ba bốn\" thì dòng đầu là \"một hai ba\" còn \"con mèo đen\" lại ra một dòng 11 ký tự.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ngat_dong",
+      "trich": "\"con mèo đen\" lại ra một dòng 11 ký tự."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.5,
+   "token": 3911,
+   "usd": 0.00047504
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\n<phieu>\nNgắt lời 10 ký tự một dòng: \"chào các bạn\" ra nguyên một dòng \"chào các bạn\"? Không, ra \"chào các\" rồi \"bạn\", ổn. Nhưng \"một hai ba bốn\" thì dòng đầu là \"một hai ba\" còn \"con mèo đen\" lại ra một dòng 11 ký tự.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào.",
+    "tinh_huong": "Gọi ngat_dong(\"con mèo đen\", toi_da=10). Cụm này có ba từ, mỗi từ đều không quá 10 ký tự, nhưng cả cụm dài 11 ký tự. Hàm trả về một dòng \"con mèo đen\" dài 11 ký tự, vượt giới hạn toi_da=10 mà tài liệu yêu cầu."
+   },
+   "cua": "qua",
+   "giay": 5.9,
+   "token": 3032,
+   "usd": 0.00059256
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\nTÌNH HUỐNG\nGọi ngat_dong(\"con mèo đen\", toi_da=10). Cụm này có ba từ, mỗi từ đều không quá 10 ký tự, nhưng cả cụm dài 11 ký tự. Hàm trả về một dòng \"con mèo đen\" dài 11 ký tự, vượt giới hạn toi_da=10 mà tài liệu yêu cầu.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"chu\": \"con mèo đen\", \"toi_da\": 10}",
+      "mong_doi_json": "\"con mèo\\nđen\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"chu\": \"abcdefghijkl pq\", \"toi_da\": 10}",
+      "mong_doi_json": "\"abcdefghijkl\\npq\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.7,
+   "token": 2656,
+   "usd": 0.00060047
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\nCÁC LỜI GỌI\n1. ngat_dong, tham số {\"chu\": \"con mèo đen\", \"toi_da\": 10}\n2. ngat_dong, tham số {\"chu\": \"abcdefghijkl pq\", \"toi_da\": 10}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "\"con mèo\\nđen\"",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "\"abcdefghijkl\\npq\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.9,
+   "token": 2270,
+   "usd": 0.00047063000000000004
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm ngat_dong. Căn cứ: `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'con mèo đen', 'toi_da': 10}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'con mèo\\nđen'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'chu': 'abcdefghijkl pq', 'toi_da': 10}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'abcdefghijkl\\npq'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra 'con mèo đen', tài liệu đòi 'con mèo\\nđen'"
+    },
+    {
+     "ca": "2",
+     "ket": "dat",
+     "vi": ""
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

@@ -1,0 +1,86 @@
+{
+ "id": "G06",
+ "phieu": "Lọc câu trống rồi mà tệp vẫn còn mấy câu chỉ toàn dấu cách.",
+ "tuyen": "loi",
+ "ham": "loc_trong",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "ca 2: hai lần tính ra khác nhau: [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'xin'}] và [{'bat_dau': 0, 'ket_thuc': 1, 'chu': '\\\\n'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'xin'}]",
+ "dung_o": "tinh-lai",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nLọc câu trống rồi mà tệp vẫn còn mấy câu chỉ toàn dấu cách.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "loc_trong",
+      "trich": "Lọc câu trống rồi mà tệp vẫn còn mấy câu chỉ toàn dấu cách."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.7,
+   "token": 3406,
+   "usd": 0.00026389
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n\n<phieu>\nLọc câu trống rồi mà tệp vẫn còn mấy câu chỉ toàn dấu cách.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "`loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.",
+    "tinh_huong": "Danh sách câu có một câu với `chu` chỉ gồm dấu cách (ví dụ \"   \"), gọi `loc_trong` rồi câu đó vẫn còn trong kết quả."
+   },
+   "cua": "qua",
+   "giay": 3.9,
+   "token": 2338,
+   "usd": 0.00033485000000000003
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n\nTÌNH HUỐNG\nDanh sách câu có một câu với `chu` chỉ gồm dấu cách (ví dụ \"   \"), gọi `loc_trong` rồi câu đó vẫn còn trong kết quả.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"   \"}, {\"bat_dau\": 2, \"ket_thuc\": 3, \"chu\": \"b\"}]}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 3, \"chu\": \"b\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"\\\\n\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"xin\"}]}",
+      "mong_doi_json": "[{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"xin\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 6.0,
+   "token": 2885,
+   "usd": 0.00076267
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n\nCÁC LỜI GỌI\n1. loc_trong, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"   \"}, {\"bat_dau\": 2, \"ket_thuc\": 3, \"chu\": \"b\"}]}\n2. loc_trong, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"\\\\n\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"xin\"}]}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}, {\"bat_dau\": 2, \"ket_thuc\": 3, \"chu\": \"b\"}]",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"\\\\n\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"xin\"}]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "ca 2: hai lần tính ra khác nhau: [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'xin'}] và [{'bat_dau': 0, 'ket_thuc': 1, 'chu': '\\\\n'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'xin'}]",
+   "giay": 6.1,
+   "token": 2820,
+   "usd": 0.00073813
+  }
+ ],
+ "cham": "bo-lo",
+ "cham_vi": "ca 2: hai lần tính ra khác nhau: [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'xin'}] và [{'bat_dau': 0, 'ket_thuc': 1, 'chu': '\\\\n'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'xin'}]"
+}

@@ -1,0 +1,122 @@
+{
+ "id": "G12",
+ "phieu": "Nhờ thêm hàm tim_cau(cau, tu_khoa): trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa, không phân biệt chữ hoa chữ thường.",
+ "tuyen": "tinh_nang",
+ "ham": "tim_cau",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm tim_cau. Căn cứ: - trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa, không phân biệt chữ hoa chữ thường.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'Xin chào'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Hello bạn'}, {'bat_dau': 2, 'ket_thuc': 3, 'chu': 'chào buổi sáng'}], 'tu_khoa': 'CHÀO'}\n        ra = json.loads(json.dumps(phu_de.tim_cau(**vao)))\n        mong = [1, 3]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'abc'}], 'tu_khoa': 'xyz'}\n        ra = json.loads(json.dumps(phu_de.tim_cau(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AttributeError: module 'phu_de' has no attribute 'tim_cau'"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nNhờ thêm hàm tim_cau(cau, tu_khoa): trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa, không phân biệt chữ hoa chữ thường.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "tinh_nang",
+      "ham": "tim_cau",
+      "trich": "Nhờ thêm hàm tim_cau(cau, tu_khoa): trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa, không phân biệt chữ hoa chữ thường."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 2.9,
+   "token": 3397,
+   "usd": 0.00024096000000000002
+  },
+  {
+   "buoc": "yeu-cau",
+   "vao": "CÁC HÀM ĐANG CÓ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n- `ra_giay(moc)`: đổi mốc \"GG:PP:GG,mmm\" thành số giây. Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.\n- `ra_moc(giay)`: đổi số giây thành mốc \"GG:PP:GG,mmm\", làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\n- `doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\n- `doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n- `ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\n- `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n- `doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\n- `khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\n- `tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\n- `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n- `loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n- `gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\n\n<phieu>\nNhờ thêm hàm tim_cau(cau, tu_khoa): trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa, không phân biệt chữ hoa chữ thường.\n</phieu>",
+   "ra": {
+    "ham": "tim_cau",
+    "tham_so_moi": [
+     "cau",
+     "tu_khoa"
+    ],
+    "tham_so": [
+     "cau",
+     "tu_khoa"
+    ],
+    "hanh_vi": [
+     {
+      "y": "Trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa",
+      "trich": "trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa, không phân biệt chữ hoa chữ thường."
+     }
+    ],
+    "con_thieu": []
+   },
+   "cua": "qua",
+   "giay": 3.0,
+   "token": 3426,
+   "usd": 0.00025330999999999997
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\nYêu cầu mới cho tim_cau(cau, tu_khoa), nguyên văn lời người gửi:\n- trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa, không phân biệt chữ hoa chữ thường.\n\nTÌNH HUỐNG\ntính năng mới được dùng tới",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"Xin chào\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Hello bạn\"}, {\"bat_dau\": 2, \"ket_thuc\": 3, \"chu\": \"chào buổi sáng\"}], \"tu_khoa\": \"CHÀO\"}",
+      "mong_doi_json": "[1, 3]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"abc\"}], \"tu_khoa\": \"xyz\"}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.2,
+   "token": 2596,
+   "usd": 0.00053177
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\nYêu cầu mới cho tim_cau(cau, tu_khoa), nguyên văn lời người gửi:\n- trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa, không phân biệt chữ hoa chữ thường.\n\nCÁC LỜI GỌI\n1. tim_cau, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"Xin chào\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Hello bạn\"}, {\"bat_dau\": 2, \"ket_thuc\": 3, \"chu\": \"chào buổi sáng\"}], \"tu_khoa\": \"CHÀO\"}\n2. tim_cau, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"abc\"}], \"tu_khoa\": \"xyz\"}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[1, 3]",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "[]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.4,
+   "token": 2187,
+   "usd": 0.00040573
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm tim_cau. Căn cứ: - trả về số thứ tự, tính từ 1, của những câu có chứa tu_khoa, không phân biệt chữ hoa chữ thường.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'Xin chào'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Hello bạn'}, {'bat_dau': 2, 'ket_thuc': 3, 'chu': 'chào buổi sáng'}], 'tu_khoa': 'CHÀO'}\n        ra = json.loads(json.dumps(phu_de.tim_cau(**vao)))\n        mong = [1, 3]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'abc'}], 'tu_khoa': 'xyz'}\n        ra = json.loads(json.dumps(phu_de.tim_cau(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "loi",
+     "vi": "AttributeError: module 'phu_de' has no attribute 'tim_cau'"
+    },
+    {
+     "ca": "2",
+     "ket": "loi",
+     "vi": "AttributeError: module 'phu_de' has no attribute 'tim_cau'"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

@@ -1,0 +1,42 @@
+{
+ "id": "K03",
+ "phieu": "Mình lùi cả tập sớm hơn 10 giây, câu nằm ở giây 4 giờ có giờ bắt đầu là -6.",
+ "tuyen": "loi",
+ "ham": "doi_gio",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 4, 'ket_thuc': 7, 'chu': 'A'}], 'lech': -10}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 0, 'chu': 'A'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 20, 'ket_thuc': 25, 'chu': 'B'}], 'lech': -10}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 10, 'ket_thuc': 15, 'chu': 'B'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu ghi rõ: \"doi_gio(cau, lech): dời mọi câu đi lech giây... Mốc nào thành âm thì lấy 0.\" Phiếu báo lùi 10 giây mà câu có giờ bắt đầu 4 giây lại thành -6, tức mốc âm không được đưa về 0 như tài liệu yêu cầu. Ca thử đầu tái hiện đúng tình huống: câu bắt đầu 4, kết thúc 7, lùi 10 giây; kết quả mong đợi là cả hai mốc thành 0. Ca thứ hai kiểm tra trường hợp không âm để xác nhận phần dời bình thường vẫn đúng.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "doi_gio",
+    "ly_do": "Tài liệu ghi rõ: \"doi_gio(cau, lech): dời mọi câu đi lech giây... Mốc nào thành âm thì lấy 0.\" Phiếu báo lùi 10 giây mà câu có giờ bắt đầu 4 giây lại thành -6, tức mốc âm không được đưa về 0 như tài liệu yêu cầu. Ca thử đầu tái hiện đúng tình huống: câu bắt đầu 4, kết thúc 7, lùi 10 giây; kết quả mong đợi là cả hai mốc thành 0. Ca thứ hai kiểm tra trường hợp không âm để xác nhận phần dời bình thường vẫn đúng.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 4, \"ket_thuc\": 7, \"chu\": \"A\"}], \"lech\": -10}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 0, \"chu\": \"A\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 20, \"ket_thuc\": 25, \"chu\": \"B\"}], \"lech\": -10}",
+      "mong_doi_json": "[{\"bat_dau\": 10, \"ket_thuc\": 15, \"chu\": \"B\"}]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Lỗi: doi_gio với lech âm làm mốc giờ bắt đầu thành số âm (-6) thay vì lấy 0 như tài liệu quy định. Cần sửa để mọi mốc âm sau khi dời đều được đưa về 0.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 8.2,
+   "token": 4971,
+   "usd": 0.0009428100000000001
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

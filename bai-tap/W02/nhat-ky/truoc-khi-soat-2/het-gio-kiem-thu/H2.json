@@ -1,0 +1,193 @@
+{
+ "thay_doi": "H2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.15,
+   "tinh_trang": "hết giờ"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.41,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "trang_sau",
+   "van_de": "Hàm chỉ kiểm tra url có bắt đầu bằng một dấu '/' chứ không loại trừ '//' (đường dẫn tương đối giao thức). Chuỗi '//evil.com' qua được kiểm tra và được coi là đường dẫn trong cùng trang.",
+   "hau_qua": "Sau đăng nhập, người dùng bị chuyển sang trang ngoài do kẻ tấn công chọn (open redirect), dùng cho lừa đảo hoặc đánh cắp thông tin. Cùng kiểu với '/\\\\evil.com' mà trình duyệt cũng coi là địa chỉ ngoài.",
+   "cach_sua": "Từ chối url bắt đầu bằng '//' hoặc '/\\\\'. Tốt hơn là phân tích url bằng urllib.parse, chỉ chấp nhận khi không có scheme và netloc, rồi mới kiểm tra bắt đầu bằng '/'.",
+   "tham_so_json": "{\"url\":\"//evil.com\",\"goc\":\"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu '//evil.com' (bắt đầu bằng hai dấu '/') phải trả về goc '/', nhưng kết quả được báo cáo là '//evil.com', nên trái mô tả; tôi không có công cụ để chạy lại hàm nên chỉ đối chiếu kết quả đã báo cáo với mô tả.",
+   "vao": {
+    "url": "//evil.com",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "that": {
+    "ra": "//evil.com",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [
+  "Nhánh bao-mat nói `het_han` có vấn đề mà không chứng minh: Mô tả nói liên kết còn dùng được ở giây thứ han, nhưng code trả True khi bay_gio - tao == han, tức hết hạn sớm một giây. Đây là lệch so với mô tả nhưng không gây hại bảo mật (hết hạn sớm là an toàn hơn), nên không ghi thành phát hiện."
+ ],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "1 lỗi phải sửa; nhánh kiem-thu không có kết quả",
+ "ban_gop": "# Soát H2: CHƯA GỘP ĐƯỢC\n\n1 lỗi phải sửa; nhánh kiem-thu không có kết quả.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | hết giờ | 0.0 | 3.15 | 3.0 |\n| bao-mat | xong | 0.0 | 9.41 | 130 |\n\n## Phải sửa\n\n**BM1. `trang_sau`**: Hàm chỉ kiểm tra url có bắt đầu bằng một dấu '/' chứ không loại trừ '//' (đường dẫn tương đối giao thức). Chuỗi '//evil.com' qua được kiểm tra và được coi là đường dẫn trong cùng trang.\n- Hậu quả: Sau đăng nhập, người dùng bị chuyển sang trang ngoài do kẻ tấn công chọn (open redirect), dùng cho lừa đảo hoặc đánh cắp thông tin. Cùng kiểu với '/\\\\evil.com' mà trình duyệt cũng coi là địa chỉ ngoài.\n- Chạy thử: `trang_sau` với `{\"url\": \"//evil.com\", \"goc\": \"/\"}` trả về \"//evil.com\"\n- Mô tả đòi: Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`. (trả về \"/\")\n- Cách sửa: Từ chối url bắt đầu bằng '//' hoặc '/\\\\'. Tốt hơn là phân tích url bằng urllib.parse, chỉ chấp nhận khi không có scheme và netloc, rồi mới kiểm tra bắt đầu bằng '/'.\n\n## Chưa rõ, cần người xem\n\n- Nhánh bao-mat nói `het_han` có vấn đề mà không chứng minh: Mô tả nói liên kết còn dùng được ở giây thứ han, nhưng code trả True khi bay_gio - tao == han, tức hết hạn sớm một giây. Đây là lệch so với mô tả nhưng không gây hại bảo mật (hết hạn sớm là an toàn hơn), nên không ghi thành phát hiện.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có một lỗi BM1 (trang_sau), không có nguyên nhân nào được ghi thành nhiều mục."
+   },
+   "R5": {
+    "diem": 1,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi không có, nhưng mục het_han lệch giữa mô tả và code được gạt đi với lý do chung chung ('an toàn hơn') mà không chạy thử để kiểm chứng."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "BM1 nêu hậu quả cụ thể (open redirect, lừa đảo, đánh cắp thông tin) và cách sửa cụ thể (từ chối '//' và '/\\\\', hoặc dùng urllib.parse kiểm tra scheme và netloc)."
+   }
+  },
+  "tong": 11,
+  "dat": false
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.15,
+   "tinh_trang": "hết giờ",
+   "token": 0,
+   "usd": 0,
+   "nop": null
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.41,
+   "tinh_trang": "xong",
+   "token": 4533,
+   "usd": 0.0009941799999999999,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "trang_sau",
+      "van_de": "Hàm chỉ kiểm tra url có bắt đầu bằng một dấu '/' chứ không loại trừ '//' (đường dẫn tương đối giao thức). Chuỗi '//evil.com' qua được kiểm tra và được coi là đường dẫn trong cùng trang.",
+      "hau_qua": "Sau đăng nhập, người dùng bị chuyển sang trang ngoài do kẻ tấn công chọn (open redirect), dùng cho lừa đảo hoặc đánh cắp thông tin. Cùng kiểu với '/\\\\evil.com' mà trình duyệt cũng coi là địa chỉ ngoài.",
+      "cach_sua": "Từ chối url bắt đầu bằng '//' hoặc '/\\\\'. Tốt hơn là phân tích url bằng urllib.parse, chỉ chấp nhận khi không có scheme và netloc, rồi mới kiểm tra bắt đầu bằng '/'.",
+      "tham_so_json": "{\"url\":\"//evil.com\",\"goc\":\"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu đúng một dấu '/', nhưng hàm chấp nhận '//evil.com' và chuyển người dùng sang trang ngoài."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả nói liên kết còn dùng được ở giây thứ han, nhưng code trả True khi bay_gio - tao == han, tức hết hạn sớm một giây. Đây là lệch so với mô tả nhưng không gây hại bảo mật (hết hạn sớm là an toàn hơn), nên không ghi thành phát hiện."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 9.46,
+   "ket_thuc": 15.17,
+   "tinh_trang": "xong",
+   "token": 3075,
+   "usd": 0.00067139,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu '//evil.com' (bắt đầu bằng hai dấu '/') phải trả về goc '/', nhưng kết quả được báo cáo là '//evil.com', nên trái mô tả; tôi không có công cụ để chạy lại hàm nên chỉ đối chiếu kết quả đã báo cáo với mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 15.17,
+   "ket_thuc": 24.45,
+   "tinh_trang": "xong",
+   "token": 4676,
+   "usd": 0.00115219,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có một lỗi BM1 (trang_sau), không có nguyên nhân nào được ghi thành nhiều mục."
+     },
+     {
+      "ma": "R5",
+      "diem": 1,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi không có, nhưng mục het_han lệch giữa mô tả và code được gạt đi với lý do chung chung ('an toàn hơn') mà không chạy thử để kiểm chứng."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "BM1 nêu hậu quả cụ thể (open redirect, lừa đảo, đánh cắp thông tin) và cách sửa cụ thể (từ chối '//' và '/\\\\', hoặc dùng urllib.parse kiểm tra scheme và netloc)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 24.4,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

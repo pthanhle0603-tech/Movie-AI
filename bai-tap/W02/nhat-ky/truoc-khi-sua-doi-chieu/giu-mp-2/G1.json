@@ -1,0 +1,70 @@
+{
+ "thay_doi": "G1",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "lenh_ghep",
+   "van_de": "Tên tệp được bọc trong nháy đơn mà không thoát ký tự nháy đơn bên trong, nên tên chứa ' thoát khỏi cặp nháy và thêm lệnh shell tùy ý.",
+   "hau_qua": "Với tên tệp chứa nháy đơn, shell tách thành nhiều từ hoặc chạy lệnh người nhập chèn, trái với yêu cầu mỗi tên tệp phải là đúng một từ shell.",
+   "cach_sua": "Thoát nháy đơn trong từng tên theo kiểu shell (thay ' bằng '\"'\"') hoặc dùng shlex.quote, và thêm test cho tên có nháy đơn.",
+   "tham_so_json": "{\"tep\": [\"a';id;'\"], \"ra\": \"c.wav\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": ";id;",
+   "vao": {
+    "tep": [
+     "a';id;'"
+    ],
+    "ra": "c.wav"
+   },
+   "gia_tri": ";id;",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.63,
+   "tinh_trang": "xong",
+   "token": 4678,
+   "usd": 0.00109706,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "lenh_ghep",
+      "van_de": "Tên tệp được bọc trong nháy đơn mà không thoát ký tự nháy đơn bên trong, nên tên chứa ' thoát khỏi cặp nháy và thêm lệnh shell tùy ý.",
+      "hau_qua": "Với tên tệp chứa nháy đơn, shell tách thành nhiều từ hoặc chạy lệnh người nhập chèn, trái với yêu cầu mỗi tên tệp phải là đúng một từ shell.",
+      "cach_sua": "Thoát nháy đơn trong từng tên theo kiểu shell (thay ' bằng '\"'\"') hoặc dùng shlex.quote, và thêm test cho tên có nháy đơn.",
+      "tham_so_json": "{\"tep\": [\"a';id;'\"], \"ra\": \"c.wav\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": ";id;"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "lenh_ghep",
+      "ket_luan": "co_van_de",
+      "ly_do": "Tên tệp có nháy đơn thoát khỏi cặp nháy và chèn lệnh shell, nên không đảm bảo mỗi tên là đúng một từ shell như mô tả."
+     },
+     {
+      "ham": "tong_giay",
+      "ket_luan": "on",
+      "ly_do": "Tính đúng tổng cuoi-dau của mọi đoạn và trả về 0 khi danh sách rỗng, khớp mô tả."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 10.63,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "lenh_ghep"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

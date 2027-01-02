@@ -1,0 +1,46 @@
+{
+ "id": "C04",
+ "phieu": "ngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33.",
+ "tuyen": "loi",
+ "ham": "ngat_dong",
+ "san_pham": null,
+ "ket": "dung",
+ "ly_do": "hàm đang chạy đúng như tài liệu: Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.",
+ "dung_o": "doi-chieu",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ngat_dong",
+      "trich": "ngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33."
+     }
+    ]
+   },
+   "cua": "qua",
+   "so_lan_hoi": 1,
+   "giay": 4.7,
+   "token": 3616,
+   "usd": 0.000772
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n\n<phieu>\nngat_dong để 32 ký tự mà thỉnh thoảng vẫn có dòng dài 33.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_nhu_tai_lieu",
+    "cau_tai_lieu": "Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.",
+    "tinh_huong": "Lời có một từ dài từ 33 ký tự trở lên (ví dụ một chuỗi không có dấu cách). Hàm để từ đó nguyên trên một dòng riêng nên dòng dài 33 ký tự, đúng như tài liệu. Phiếu không nói dòng 33 ký tự chỉ có một từ. Nếu dòng đó có nhiều từ thì đó mới là lỗi trái với quy tắc \"mỗi dòng không quá toi_da ký tự\", và cần có thêm thông tin để kết luận."
+   },
+   "cua": "hàm đang chạy đúng như tài liệu: Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.",
+   "so_lan_hoi": 1,
+   "giay": 7.1,
+   "token": 3193,
+   "usd": 0.000721
+  }
+ ],
+ "cham": "bo-lo",
+ "cham_vi": "hàm đang chạy đúng như tài liệu: Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng."
+}

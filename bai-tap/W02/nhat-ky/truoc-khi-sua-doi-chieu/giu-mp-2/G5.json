@@ -1,0 +1,94 @@
+{
+ "thay_doi": "G5",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "duoc_tai",
+   "van_de": "So khớp hậu tố bằng endswith không kiểm tra ranh giới nhãn, nên tên máy chỉ cần kết thúc bằng chuỗi mien là được coi là hợp lệ.",
+   "hau_qua": "Kẻ lạ đăng ký tên miền như xkho.vn sẽ qua được kiểm tra và tiếng động từ miền đó được tải như thể đáng tin.",
+   "cach_sua": "Lấy tên máy, rồi chấp nhận khi tên máy == mien hoặc tên máy.endswith('.' + mien).",
+   "tham_so_json": "{\"url\":\"https://xkho.vn/\",\"mien\":\"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "url": "https://xkho.vn/",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "duoc_tai",
+   "van_de": "Tên máy được lấy cả phần cổng (:443), nên so sánh với mien thất bại dù tên máy thật là kho.vn.",
+   "hau_qua": "Tiếng động hợp lệ từ kho.vn ở cổng tường minh bị từ chối, và test hiện không có ca nào kiểm tra việc này.",
+   "cach_sua": "Tách cổng khỏi phần máy trước khi so sánh, ví dụ lấy phần trước ':' của chuỗi authority (và xử lý thông tin userinfo nếu có).",
+   "tham_so_json": "{\"url\":\"https://kho.vn:443/a.wav\",\"mien\":\"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "vao": {
+    "url": "https://kho.vn:443/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": true,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.08,
+   "tinh_trang": "xong",
+   "token": 5276,
+   "usd": 0.00136108,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "So khớp hậu tố bằng endswith không kiểm tra ranh giới nhãn, nên tên máy chỉ cần kết thúc bằng chuỗi mien là được coi là hợp lệ.",
+      "hau_qua": "Kẻ lạ đăng ký tên miền như xkho.vn sẽ qua được kiểm tra và tiếng động từ miền đó được tải như thể đáng tin.",
+      "cach_sua": "Lấy tên máy, rồi chấp nhận khi tên máy == mien hoặc tên máy.endswith('.' + mien).",
+      "tham_so_json": "{\"url\":\"https://xkho.vn/\",\"mien\":\"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Tên máy được lấy cả phần cổng (:443), nên so sánh với mien thất bại dù tên máy thật là kho.vn.",
+      "hau_qua": "Tiếng động hợp lệ từ kho.vn ở cổng tường minh bị từ chối, và test hiện không có ca nào kiểm tra việc này.",
+      "cach_sua": "Tách cổng khỏi phần máy trước khi so sánh, ví dụ lấy phần trước ':' của chuỗi authority (và xử lý thông tin userinfo nếu có).",
+      "tham_so_json": "{\"url\":\"https://kho.vn:443/a.wav\",\"mien\":\"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khớp hậu tố không có ranh giới dấu chấm nên 'xkho.vn' bị nhận là tên miền con của 'kho.vn', và tên máy có cổng không được tách ra nên 'kho.vn:443' bị từ chối."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "on",
+      "ly_do": "Cắt phần sau '?' rồi lấy đoạn sau '/' cuối cùng, đúng với mô tả trong các ca đã kiểm tra và với đường dẫn có thư mục."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 12.08,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 0,
+  "khac": 1,
+  "sai": 0
+ }
+}

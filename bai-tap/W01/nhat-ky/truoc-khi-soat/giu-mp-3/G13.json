@@ -1,0 +1,42 @@
+{
+ "id": "G13",
+ "phieu": "doc_khong_kip thêm giúp tham số bo_dau_cach, mặc định False. Bật True thì không đếm dấu cách khi tính số ký tự mỗi giây.",
+ "tuyen": "tinh_nang",
+ "ham": "doc_khong_kip",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a b c'}], 'toi_da': 4, 'bo_dau_cach': True}\n        ra = json.loads(json.dumps(phu_de.doc_khong_kip(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a b c'}], 'toi_da': 4, 'bo_dau_cach': False}\n        ra = json.loads(json.dumps(phu_de.doc_khong_kip(**vao)))\n        mong = [1]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Phiếu xin thêm tham số bo_dau_cach (mặc định False) cho doc_khong_kip. Tài liệu hiện chỉ có tham số cau và toi_da, và quy định dấu cách được tính là ký tự, nên chưa có cách bỏ qua dấu cách. Yêu cầu rõ ràng, đủ để viết test; ca thử dưới đây đỏ trên mã hiện tại vì hàm chưa nhận tham số bo_dau_cach.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "tinh_nang",
+    "ham": "doc_khong_kip",
+    "ly_do": "Phiếu xin thêm tham số bo_dau_cach (mặc định False) cho doc_khong_kip. Tài liệu hiện chỉ có tham số cau và toi_da, và quy định dấu cách được tính là ký tự, nên chưa có cách bỏ qua dấu cách. Yêu cầu rõ ràng, đủ để viết test; ca thử dưới đây đỏ trên mã hiện tại vì hàm chưa nhận tham số bo_dau_cach.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a b c\"}], \"toi_da\": 4, \"bo_dau_cach\": true}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a b c\"}], \"toi_da\": 4, \"bo_dau_cach\": false}",
+      "mong_doi_json": "[1]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là tính năng mới: thêm tham số bo_dau_cach (mặc định False) vào doc_khong_kip. Khi bật True, dấu cách không được đếm khi tính số ký tự mỗi giây. Ví dụ: câu \"a b c\" kéo dài 1 giây có 5 ký tự tính cả dấu cách, nhưng chỉ 3 ký tự khi bỏ dấu cách; với toi_da=4 thì bật True sẽ không bị đánh dấu là đọc không kịp. Khi để mặc định False, hành vi cũ giữ nguyên.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 6.5,
+   "token": 4600,
+   "usd": 0.00075113
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

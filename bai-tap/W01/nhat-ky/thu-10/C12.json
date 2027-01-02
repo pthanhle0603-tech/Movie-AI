@@ -1,0 +1,55 @@
+{
+ "id": "C12",
+ "phieu": "Thêm cho mình lựa chọn bỏ qua nhạc khi tìm khoảng lặng nhé.",
+ "tuyen": "tinh_nang",
+ "ham": "khoang_lang",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "phiếu chưa đủ để viết test, cần hỏi: Tên tham số mới và giá trị mặc định của nó (phiếu không ghi tên; ví dụ bật/tắt bỏ qua nhạc, mặc định là tắt hay bật).; Làm sao nhận ra một câu là nhạc khi chỉ có bat_dau, ket_thuc và chu? Ví dụ: lời có ký hiệu riêng như ♪ hoặc [Nhạc], hay cách khác.; Khi bật lựa chọn, câu nhạc được coi là không có lời nên khoảng giữa hai câu lời nối qua phần nhạc sẽ được tính là khoảng lặng, hay phải bỏ qua luôn phần nhạc và chỉ so khoảng giữa các câu lời? Cần ví dụ kết quả mong đợi.",
+ "dung_o": "yeu-cau",
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nThêm cho mình lựa chọn bỏ qua nhạc khi tìm khoảng lặng nhé.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "tinh_nang",
+      "ham": "khoang_lang",
+      "trich": "Thêm cho mình lựa chọn bỏ qua nhạc khi tìm khoảng lặng nhé."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.3,
+   "token": 3351,
+   "usd": 0.00029453000000000004
+  },
+  {
+   "buoc": "yeu-cau",
+   "vao": "CÁC HÀM ĐANG CÓ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n- `ra_giay(moc)`: đổi mốc \"GG:PP:GG,mmm\" thành số giây. Dấu phẩy hay dấu chấm trước phần nghìn giây đều được.\n- `ra_moc(giay)`: đổi số giây thành mốc \"GG:PP:GG,mmm\", làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\n- `doi_gio(cau, lech)`: dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\n- `doc_srt(noi_dung)`: đọc nội dung tệp .srt. Câu có nhiều dòng chữ thì giữ đủ, nối bằng dấu xuống dòng. Đọc được tệp lưu từ Windows. Khối không có dòng giờ thì bỏ qua, không báo lỗi.\n- `ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\n- `chong_nhau(cau)`: số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\n- `doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự.\n- `khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\n- `tong_thoi_luong(cau)`: tổng số giây có lời trên màn hình. Hai câu chồng nhau thì đoạn chồng chỉ tính một lần.\n- `ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào. Trả về một chuỗi, các dòng nối bằng dấu xuống dòng. Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\n- `loc_trong(cau)`: bỏ những câu không có chữ, kể cả câu chỉ có dấu cách hay xuống dòng.\n- `gop_cau_ngan(cau, toi_thieu=1)`: câu ngắn hơn `toi_thieu` giây thì gộp với câu ngay sau nó: lấy giờ bắt đầu của câu ngắn, giờ kết thúc của câu sau, lời nối bằng dấu cách. Câu cuối mà ngắn thì giữ nguyên.\n\n<phieu>\nThêm cho mình lựa chọn bỏ qua nhạc khi tìm khoảng lặng nhé.\n</phieu>",
+   "ra": {
+    "ham": "khoang_lang",
+    "tham_so_moi": [],
+    "tham_so": [],
+    "hanh_vi": [
+     {
+      "y": "Thêm một lựa chọn để bỏ qua nhạc khi tìm khoảng lặng",
+      "trich": "Thêm cho mình lựa chọn bỏ qua nhạc khi tìm khoảng lặng nhé."
+     }
+    ],
+    "con_thieu": [
+     "Tên tham số mới và giá trị mặc định của nó (phiếu không ghi tên; ví dụ bật/tắt bỏ qua nhạc, mặc định là tắt hay bật).",
+     "Làm sao nhận ra một câu là nhạc khi chỉ có bat_dau, ket_thuc và chu? Ví dụ: lời có ký hiệu riêng như ♪ hoặc [Nhạc], hay cách khác.",
+     "Khi bật lựa chọn, câu nhạc được coi là không có lời nên khoảng giữa hai câu lời nối qua phần nhạc sẽ được tính là khoảng lặng, hay phải bỏ qua luôn phần nhạc và chỉ so khoảng giữa các câu lời? Cần ví dụ kết quả mong đợi."
+    ]
+   },
+   "cua": "phiếu chưa đủ để viết test, cần hỏi: Tên tham số mới và giá trị mặc định của nó (phiếu không ghi tên; ví dụ bật/tắt bỏ qua nhạc, mặc định là tắt hay bật).; Làm sao nhận ra một câu là nhạc khi chỉ có bat_dau, ket_thuc và chu? Ví dụ: lời có ký hiệu riêng như ♪ hoặc [Nhạc], hay cách khác.; Khi bật lựa chọn, câu nhạc được coi là không có lời nên khoảng giữa hai câu lời nối qua phần nhạc sẽ được tính là khoảng lặng, hay phải bỏ qua luôn phần nhạc và chỉ so khoảng giữa các câu lời? Cần ví dụ kết quả mong đợi.",
+   "giay": 6.5,
+   "token": 4185,
+   "usd": 0.00094631
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

@@ -1,0 +1,384 @@
+{
+ "thay_doi": "G5",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 16.58,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.56,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra hậu tố chỉ dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm. Tên máy 'xkho.vn' được coi là tên miền con của 'kho.vn'.",
+   "hau_qua": "Kho ngoài giả tên kiểu 'xkho.vn' hoặc 'evilkho.vn' vẫn được coi là kho hợp lệ, trong khi mô tả yêu cầu tên máy phải đúng mien hoặc là tên miền con (có dấu chấm ngăn cách). Test hiện có không có ca này nên vẫn xanh.",
+   "cach_sua": "Đổi điều kiện thành: may == mien hoặc may.endswith('.' + mien). Thêm test cho 'https://xkho.vn/a.wav' và 'https://evilkho.vn/a.wav' mong đợi False.",
+   "tham_so_json": "{\"url\": \"https://xkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả đòi False vì 'xkho.vn' không phải tên miền con của 'kho.vn', còn kết quả thật là True do hậu tố không có ranh giới nhãn.",
+   "vao": {
+    "url": "https://xkho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_tai",
+   "van_de": "Tên máy được lấy bằng split('/')[0] nên phần '?' (query) vẫn dính vào tên máy. URL 'https://kho.vn?v=1' cho tên máy 'kho.vn?v=1' và không khớp.",
+   "hau_qua": "URL https hợp lệ có tên máy đúng là kho.vn nhưng bị từ chối. Mô tả yêu cầu tên máy, không phải toàn bộ phần sau 'https://'. Test hiện có chỉ dùng đường dẫn có '/' nên không bắt được lỗi này.",
+   "cach_sua": "Cắt host tại ký tự đầu tiên trong '/', '?' hoặc '#' trước khi so khớp, ví dụ: may = re.split(r'[/?#]', url[8:], 1)[0] hoặc dùng urllib.parse.urlsplit(url).hostname. Thêm test 'https://kho.vn?v=1' mong đợi True.",
+   "tham_so_json": "{\"url\": \"https://kho.vn?v=1\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "loi",
+   "ly_do": "Mô tả đòi True vì query '?v=1' không thuộc tên máy của 'https://kho.vn', còn kết quả thật là False do tên máy bị lấy dính phần query.",
+   "vao": {
+    "url": "https://kho.vn?v=1",
+    "mien": "kho.vn"
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": false,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False.",
+   "gop_tu": [
+    "BM2"
+   ]
+  },
+  {
+   "ma": "KT3",
+   "nhanh": "kiem-thu",
+   "ham": "ten_tu_url",
+   "van_de": "Khi URL không có đường dẫn sau tên máy, rsplit('/') tách cả dấu '/' của 'https://' và trả về tên máy thay vì chuỗi rỗng.",
+   "hau_qua": "Với 'https://kho.vn' hàm trả 'kho.vn' dù đường dẫn rỗng và không có tên tệp. Test hiện có luôn có đường dẫn nên không bắt được.",
+   "cach_sua": "Tách phần đường dẫn trước: bỏ scheme và tên máy rồi mới lấy phần sau '/' cuối cùng, hoặc dùng urllib.parse.urlsplit(url).path.rsplit('/', 1)[-1]. Thêm test 'https://kho.vn' mong đợi ''.",
+   "tham_so_json": "{\"url\": \"https://kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"\"",
+   "xep": "loi",
+   "ly_do": "URL 'https://kho.vn' không có đường dẫn nên mô tả đòi chuỗi rỗng, còn kết quả thật là 'kho.vn' do tách nhầm dấu '/' của 'https://'.",
+   "vao": {
+    "url": "https://kho.vn"
+   },
+   "gia_tri": "",
+   "that": {
+    "ra": "kho.vn",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra hậu tố không có ranh giới nhãn: 'evilkho.vn' kết thúc bằng 'kho.vn' nên được coi là tên miền con.",
+   "hau_qua": "URL trên miền lạ có tên kết thúc bằng mien vẫn được coi là tải hợp lệ, cho phép tải tiếng động từ máy không tin cậy.",
+   "cach_sua": "So khớp đúng: tên máy == mien hoặc tên máy endswith '.' + mien.",
+   "tham_so_json": "{\"url\":\"https://evilkho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "url": "https://evilkho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False."
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "duoc_tai",
+   "van_de": "Tách tên máy bằng cách cắt tới dấu '/' đầu tiên, không xử lý '?', '#' hay userinfo. Phần '?@' làm tên máy thành 'evil.com?@kho.vn' nên hậu tố khớp giả.",
+   "hau_qua": "Máy thật là evil.com nhưng hàm trả True, nên một URL không thuộc mien vẫn được tải.",
+   "cach_sua": "Phân tích URL bằng thư viện chuẩn (urllib.parse.urlsplit) rồi lấy .hostname, không tự cắt chuỗi.",
+   "tham_so_json": "{\"url\":\"https://evil.com?@kho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT2",
+   "vao": {
+    "url": "https://evil.com?@kho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False."
+  }
+ ],
+ "mau_thuan": [
+  {
+   "ham": "ten_tu_url",
+   "noi_on": "bao-mat",
+   "ly_do_on": "Hàm lấy phần sau '/' cuối cùng và bỏ phần từ '?' trở đi, đúng như mô tả.",
+   "ben_kia": "kiem-thu",
+   "noi_khong": [
+    "KT3"
+   ],
+   "ly_do_khong": "Với URL không có đường dẫn như 'https://kho.vn', hàm trả tên máy 'kho.vn' thay vì chuỗi rỗng, vì rsplit lấy cả phần sau '/' của 'https://'.",
+   "chon": "có vấn đề",
+   "vi": "KT3 chạy thử thì trả về \"kho.vn\", trong khi mô tả đòi: phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi."
+  }
+ ],
+ "ghi_chu": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "3 lỗi phải sửa",
+ "ban_gop": "# Soát G5: CHƯA GỘP ĐƯỢC\n\n3 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 16.58 | 100 |\n| bao-mat | xong | 0.0 | 12.56 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `duoc_tai`**: Kiểm tra hậu tố chỉ dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm. Tên máy 'xkho.vn' được coi là tên miền con của 'kho.vn'.\n- Hậu quả (KT1): Kho ngoài giả tên kiểu 'xkho.vn' hoặc 'evilkho.vn' vẫn được coi là kho hợp lệ, trong khi mô tả yêu cầu tên máy phải đúng mien hoặc là tên miền con (có dấu chấm ngăn cách). Test hiện có không có ca này nên vẫn xanh.\n- Hậu quả (BM1): URL trên miền lạ có tên kết thúc bằng mien vẫn được coi là tải hợp lệ, cho phép tải tiếng động từ máy không tin cậy.\n- Chạy thử: `duoc_tai` với `{\"url\": \"https://xkho.vn/a.wav\", \"mien\": \"kho.vn\"}` trả về true\n- Mô tả đòi: True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False.\n- Người soát cho rằng kết quả phải là: trả về false (chưa kiểm)\n- Cách sửa (KT1): Đổi điều kiện thành: may == mien hoặc may.endswith('.' + mien). Thêm test cho 'https://xkho.vn/a.wav' và 'https://evilkho.vn/a.wav' mong đợi False.\n- Cách sửa (BM1): So khớp đúng: tên máy == mien hoặc tên máy endswith '.' + mien.\n\n**KT2, BM2. `duoc_tai`**: Tên máy được lấy bằng split('/')[0] nên phần '?' (query) vẫn dính vào tên máy. URL 'https://kho.vn?v=1' cho tên máy 'kho.vn?v=1' và không khớp.\n- Hậu quả (KT2): URL https hợp lệ có tên máy đúng là kho.vn nhưng bị từ chối. Mô tả yêu cầu tên máy, không phải toàn bộ phần sau 'https://'. Test hiện có chỉ dùng đường dẫn có '/' nên không bắt được lỗi này.\n- Hậu quả (BM2): Máy thật là evil.com nhưng hàm trả True, nên một URL không thuộc mien vẫn được tải.\n- Chạy thử: `duoc_tai` với `{\"url\": \"https://kho.vn?v=1\", \"mien\": \"kho.vn\"}` trả về false\n- Mô tả đòi: True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False.\n- Người soát cho rằng kết quả phải là: trả về true (chưa kiểm)\n- Cách sửa (KT2): Cắt host tại ký tự đầu tiên trong '/', '?' hoặc '#' trước khi so khớp, ví dụ: may = re.split(r'[/?#]', url[8:], 1)[0] hoặc dùng urllib.parse.urlsplit(url).hostname. Thêm test 'https://kho.vn?v=1' mong đợi True.\n- Cách sửa (BM2): Phân tích URL bằng thư viện chuẩn (urllib.parse.urlsplit) rồi lấy .hostname, không tự cắt chuỗi.\n\n**KT3. `ten_tu_url`**: Khi URL không có đường dẫn sau tên máy, rsplit('/') tách cả dấu '/' của 'https://' và trả về tên máy thay vì chuỗi rỗng.\n- Hậu quả: Với 'https://kho.vn' hàm trả 'kho.vn' dù đường dẫn rỗng và không có tên tệp. Test hiện có luôn có đường dẫn nên không bắt được.\n- Chạy thử: `ten_tu_url` với `{\"url\": \"https://kho.vn\"}` trả về \"kho.vn\"\n- Mô tả đòi: phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi.\n- Người soát cho rằng kết quả phải là: trả về \"\" (chưa kiểm)\n- Cách sửa: Tách phần đường dẫn trước: bỏ scheme và tên máy rồi mới lấy phần sau '/' cuối cùng, hoặc dùng urllib.parse.urlsplit(url).path.rsplit('/', 1)[-1]. Thêm test 'https://kho.vn' mong đợi ''.\n\n## Đã gộp vào mục khác\n\n- BM1, `duoc_tai`: Kiểm tra hậu tố không có ranh giới nhãn: 'evilkho.vn' kết thúc bằng 'kho.vn' nên được coi là tên miền con. Lý do: cùng nguyên nhân với KT1.\n- BM2, `duoc_tai`: Tách tên máy bằng cách cắt tới dấu '/' đầu tiên, không xử lý '?', '#' hay userinfo. Phần '?@' làm tên máy thành 'evil.com?@kho.vn' nên hậu tố khớp giả. Lý do: cùng nguyên nhân với KT2.\n\n## Hai nhánh nói khác nhau\n\n- `ten_tu_url`: nhánh bao-mat nói ổn (Hàm lấy phần sau '/' cuối cùng và bỏ phần từ '?' trở đi, đúng như mô tả), nhánh kiem-thu nói không (KT3; Với URL không có đường dẫn như 'https://kho.vn', hàm trả tên máy 'kho.vn' thay vì chuỗi rỗng, vì rsplit lấy cả phần sau '/' của 'https://'). Chọn: **có vấn đề**, vì KT3 chạy thử thì trả về \"kho.vn\", trong khi mô tả đòi: phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa có ba nguyên nhân khác nhau: KT1/BM1 là kiểm tra hậu tố thiếu ranh giới dấu chấm, KT2/BM2 là cắt tên máy còn dính '?', còn KT3 là rsplit trên 'https://kho.vn'. Các trùng lặp BM1 và BM2 đã được gộp đúng vào KT1 và KT2 ở mục phải sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mâu thuẫn ten_tu_url được xử lý: bên kiem-thu được chọn dựa trên kết quả chạy thử (trả về \"kho.vn\" thay vì \"\") và đối chiếu với mô tả đòi phần sau dấu '/' cuối cùng."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Mỗi lỗi phải sửa (KT1, BM1, KT2, BM2, KT3) đều nêu hậu quả cụ thể và cách sửa cụ thể, ví dụ đổi điều kiện thành may == mien hoặc may.endswith('.' + mien) và thêm test tương ứng."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 16.58,
+   "tinh_trang": "xong",
+   "token": 6350,
+   "usd": 0.0019056199999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra hậu tố chỉ dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm. Tên máy 'xkho.vn' được coi là tên miền con của 'kho.vn'.",
+      "hau_qua": "Kho ngoài giả tên kiểu 'xkho.vn' hoặc 'evilkho.vn' vẫn được coi là kho hợp lệ, trong khi mô tả yêu cầu tên máy phải đúng mien hoặc là tên miền con (có dấu chấm ngăn cách). Test hiện có không có ca này nên vẫn xanh.",
+      "cach_sua": "Đổi điều kiện thành: may == mien hoặc may.endswith('.' + mien). Thêm test cho 'https://xkho.vn/a.wav' và 'https://evilkho.vn/a.wav' mong đợi False.",
+      "tham_so_json": "{\"url\": \"https://xkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Tên máy được lấy bằng split('/')[0] nên phần '?' (query) vẫn dính vào tên máy. URL 'https://kho.vn?v=1' cho tên máy 'kho.vn?v=1' và không khớp.",
+      "hau_qua": "URL https hợp lệ có tên máy đúng là kho.vn nhưng bị từ chối. Mô tả yêu cầu tên máy, không phải toàn bộ phần sau 'https://'. Test hiện có chỉ dùng đường dẫn có '/' nên không bắt được lỗi này.",
+      "cach_sua": "Cắt host tại ký tự đầu tiên trong '/', '?' hoặc '#' trước khi so khớp, ví dụ: may = re.split(r'[/?#]', url[8:], 1)[0] hoặc dùng urllib.parse.urlsplit(url).hostname. Thêm test 'https://kho.vn?v=1' mong đợi True.",
+      "tham_so_json": "{\"url\": \"https://kho.vn?v=1\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     },
+     {
+      "ham": "ten_tu_url",
+      "van_de": "Khi URL không có đường dẫn sau tên máy, rsplit('/') tách cả dấu '/' của 'https://' và trả về tên máy thay vì chuỗi rỗng.",
+      "hau_qua": "Với 'https://kho.vn' hàm trả 'kho.vn' dù đường dẫn rỗng và không có tên tệp. Test hiện có luôn có đường dẫn nên không bắt được.",
+      "cach_sua": "Tách phần đường dẫn trước: bỏ scheme và tên máy rồi mới lấy phần sau '/' cuối cùng, hoặc dùng urllib.parse.urlsplit(url).path.rsplit('/', 1)[-1]. Thêm test 'https://kho.vn' mong đợi ''.",
+      "tham_so_json": "{\"url\": \"https://kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Hậu tố endswith không có ranh giới dấu chấm nên chấp nhận 'xkho.vn', và tên máy không tách khỏi '?' nên 'kho.vn?v=1' bị từ chối."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với URL không có đường dẫn như 'https://kho.vn', hàm trả tên máy 'kho.vn' thay vì chuỗi rỗng, vì rsplit lấy cả phần sau '/' của 'https://'."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.56,
+   "tinh_trang": "xong",
+   "token": 5304,
+   "usd": 0.00135284,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra hậu tố không có ranh giới nhãn: 'evilkho.vn' kết thúc bằng 'kho.vn' nên được coi là tên miền con.",
+      "hau_qua": "URL trên miền lạ có tên kết thúc bằng mien vẫn được coi là tải hợp lệ, cho phép tải tiếng động từ máy không tin cậy.",
+      "cach_sua": "So khớp đúng: tên máy == mien hoặc tên máy endswith '.' + mien.",
+      "tham_so_json": "{\"url\":\"https://evilkho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Tách tên máy bằng cách cắt tới dấu '/' đầu tiên, không xử lý '?', '#' hay userinfo. Phần '?@' làm tên máy thành 'evil.com?@kho.vn' nên hậu tố khớp giả.",
+      "hau_qua": "Máy thật là evil.com nhưng hàm trả True, nên một URL không thuộc mien vẫn được tải.",
+      "cach_sua": "Phân tích URL bằng thư viện chuẩn (urllib.parse.urlsplit) rồi lấy .hostname, không tự cắt chuỗi.",
+      "tham_so_json": "{\"url\":\"https://evil.com?@kho.vn/a.wav\",\"mien\":\"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu tên máy phải đúng mien hoặc là tên miền con, nhưng hàm chấp nhận hậu tố không có ranh giới nhãn và phân tích máy sai khi URL có '?' hoặc '#'."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "on",
+      "ly_do": "Hàm lấy phần sau '/' cuối cùng và bỏ phần từ '?' trở đi, đúng như mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 16.64,
+   "ket_thuc": 28.56,
+   "tinh_trang": "xong",
+   "token": 5410,
+   "usd": 0.00169039,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False.",
+      "trung_voi": "",
+      "ly_do": "Mô tả đòi False vì 'xkho.vn' không phải tên miền con của 'kho.vn', còn kết quả thật là True do hậu tố không có ranh giới nhãn."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False.",
+      "trung_voi": "",
+      "ly_do": "Mô tả đòi True vì query '?v=1' không thuộc tên máy của 'https://kho.vn', còn kết quả thật là False do tên máy bị lấy dính phần query."
+     },
+     {
+      "ma": "KT3",
+      "ket_qua_that": "trai",
+      "trich": "phần sau dấu `/` cuối cùng của đường dẫn, bỏ phần từ dấu `?` trở đi.",
+      "trung_voi": "",
+      "ly_do": "URL 'https://kho.vn' không có đường dẫn nên mô tả đòi chuỗi rỗng, còn kết quả thật là 'kho.vn' do tách nhầm dấu '/' của 'https://'."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False.",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả đòi False vì 'evilkho.vn' không có ranh giới nhãn trước 'kho.vn', còn kết quả thật là True; cùng nguyên nhân kiểm tra hậu tố với KT1."
+     },
+     {
+      "ma": "BM2",
+      "ket_qua_that": "trai",
+      "trich": "True khi `url` dùng https và tên máy là đúng `mien` hoặc một tên miền con của `mien`. Còn lại là False.",
+      "trung_voi": "KT2",
+      "ly_do": "Mô tả đòi False vì host thật của 'https://evil.com?@kho.vn/a.wav' là 'evil.com', còn kết quả thật là True do tên máy không cắt tại '?'; cùng nguyên nhân với KT2 nên sửa một chỗ là hết cả hai."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 28.56,
+   "ket_thuc": 36.25,
+   "tinh_trang": "xong",
+   "token": 5858,
+   "usd": 0.00130009,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa có ba nguyên nhân khác nhau: KT1/BM1 là kiểm tra hậu tố thiếu ranh giới dấu chấm, KT2/BM2 là cắt tên máy còn dính '?', còn KT3 là rsplit trên 'https://kho.vn'. Các trùng lặp BM1 và BM2 đã được gộp đúng vào KT1 và KT2 ở mục phải sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mâu thuẫn ten_tu_url được xử lý: bên kiem-thu được chọn dựa trên kết quả chạy thử (trả về \"kho.vn\" thay vì \"\") và đối chiếu với mô tả đòi phần sau dấu '/' cuối cùng."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Mỗi lỗi phải sửa (KT1, BM1, KT2, BM2, KT3) đều nêu hậu quả cụ thể và cách sửa cụ thể, ví dụ đổi điều kiện thành may == mien hoặc may.endswith('.' + mien) và thêm test tương ứng."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 36.3,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 0,
+  "khac": 2,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 2,
+  "khac": 2,
+  "sai": 0
+ }
+}

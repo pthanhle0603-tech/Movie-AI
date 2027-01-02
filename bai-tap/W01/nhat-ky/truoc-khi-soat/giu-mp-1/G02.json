@@ -1,0 +1,44 @@
+{
+ "id": "G02",
+ "phieu": "Ghi srt xong mở bằng trình soạn thảo thấy dòng cuối không xuống dòng, ghép hai tệp lại thì số câu dính vào chữ của câu trước.",
+ "tuyen": "loi",
+ "ham": "ghi_srt",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'A'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:00,000 --> 00:00:01,000\\nA\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'A'}, {'bat_dau': 1, 'ket_thuc': 2, 'chu': 'B'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:00,000 --> 00:00:01,000\\nA\\n\\n2\\n00:00:01,000 --> 00:00:02,000\\nB\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu yêu cầu \"Cuối tệp có đúng một dấu xuống dòng\", nhưng phiếu báo dòng cuối của tệp không xuống dòng. Đây là lỗi của hàm ghi_srt, không phải cách dùng sai. Khi không có dấu xuống dòng cuối, số thứ tự của câu tiếp theo khi ghép tệp bị dính vào chữ của câu trước.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "ghi_srt",
+    "ly_do": "Tài liệu yêu cầu \"Cuối tệp có đúng một dấu xuống dòng\", nhưng phiếu báo dòng cuối của tệp không xuống dòng. Đây là lỗi của hàm ghi_srt, không phải cách dùng sai. Khi không có dấu xuống dòng cuối, số thứ tự của câu tiếp theo khi ghép tệp bị dính vào chữ của câu trước.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"A\"}]}",
+      "mong_doi_json": "\"1\\n00:00:00,000 --> 00:00:01,000\\nA\\n\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"A\"}, {\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"B\"}]}",
+      "mong_doi_json": "\"1\\n00:00:00,000 --> 00:00:01,000\\nA\\n\\n2\\n00:00:01,000 --> 00:00:02,000\\nB\\n\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Lỗi ở ghi_srt: nội dung ghi ra không kết thúc bằng dấu xuống dòng. Cần sửa để cuối tệp luôn có đúng một dấu xuống dòng. Đã viết 2 ca thử: ca đầu là đúng tình huống phiếu (một câu, kiểm tra dấu xuống dòng cuối); ca thứ hai kiểm tra dòng trống giữa hai câu. Cả hai ca sẽ đỏ trên mã hiện tại.",
+    "trich": [
+     "Cuối tệp có đúng một dấu xuống dòng."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 7.5,
+   "token": 4832,
+   "usd": 0.0012824400000000001
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

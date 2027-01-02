@@ -1,0 +1,93 @@
+{
+ "thay_doi": "H1",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "dong_lenh_loc",
+   "van_de": "Không escape dấu gạch chéo ngược: vòng lặp chỉ xử lý nháy đơn, dấu hai chấm và dấu phần trăm, bỏ sót dấu gạch chéo ngược.",
+   "hau_qua": "Với chu = a\\:b (chuỗi thật: a, \\, :, b), mã trả về drawtext=text='a\\:b' thay vì drawtext=text='a\\\\\\:b'. Sau khi ffmpeg giải escape, \\\\ thành một gạch chéo ngược và dấu : không còn được escape, nên nó kết thúc tùy chọn text. Người nhập có thể chèn thêm tùy chọn filter khác.",
+   "cach_sua": "Thêm chr(92) vào danh sách ký tự cần escape và xử lý nó đầu tiên, trước nháy đơn, dấu hai chấm và dấu phần trăm, để không bị escape hai lần. Bổ sung test cho dấu gạch chéo ngược.",
+   "tham_so_json": "{\"chu\": \"a\\\\:b\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"drawtext=text='a\\\\\\\\\\\\:b'\"",
+   "vao": {
+    "chu": "a\\:b"
+   },
+   "gia_tri": "drawtext=text='a\\\\\\:b'",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "moc",
+   "van_de": "Không xử lý mốc từ 3600 giây trở lên. Hàm luôn trả dạng PP:GG nên giờ bị gộp vào phút.",
+   "hau_qua": "moc(3600) trả về 60:00 thay vì 1:00:00, dòng thời gian hiển thị sai khi video từ một giờ trở lên.",
+   "cach_sua": "Khi giay >= 3600, trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\", phần giờ không đệm số 0. Bổ sung test cho 3600.",
+   "tham_so_json": "{\"giay\": 3600}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"1:00:00\"",
+   "vao": {
+    "giay": 3600
+   },
+   "gia_tri": "1:00:00",
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 18.84,
+   "tinh_trang": "xong",
+   "token": 6630,
+   "usd": 0.00234335,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "dong_lenh_loc",
+      "van_de": "Không escape dấu gạch chéo ngược: vòng lặp chỉ xử lý nháy đơn, dấu hai chấm và dấu phần trăm, bỏ sót dấu gạch chéo ngược.",
+      "hau_qua": "Với chu = a\\:b (chuỗi thật: a, \\, :, b), mã trả về drawtext=text='a\\:b' thay vì drawtext=text='a\\\\\\:b'. Sau khi ffmpeg giải escape, \\\\ thành một gạch chéo ngược và dấu : không còn được escape, nên nó kết thúc tùy chọn text. Người nhập có thể chèn thêm tùy chọn filter khác.",
+      "cach_sua": "Thêm chr(92) vào danh sách ký tự cần escape và xử lý nó đầu tiên, trước nháy đơn, dấu hai chấm và dấu phần trăm, để không bị escape hai lần. Bổ sung test cho dấu gạch chéo ngược.",
+      "tham_so_json": "{\"chu\": \"a\\\\:b\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"drawtext=text='a\\\\\\\\\\\\:b'\""
+     },
+     {
+      "ham": "moc",
+      "van_de": "Không xử lý mốc từ 3600 giây trở lên. Hàm luôn trả dạng PP:GG nên giờ bị gộp vào phút.",
+      "hau_qua": "moc(3600) trả về 60:00 thay vì 1:00:00, dòng thời gian hiển thị sai khi video từ một giờ trở lên.",
+      "cach_sua": "Khi giay >= 3600, trả về f\"{giay // 3600}:{(giay % 3600) // 60:02d}:{giay % 60:02d}\", phần giờ không đệm số 0. Bổ sung test cho 3600.",
+      "tham_so_json": "{\"giay\": 3600}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"1:00:00\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "dong_lenh_loc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape dấu gạch chéo ngược, nên mô tả yêu cầu escape mọi gạch chéo ngược nhưng mã bỏ qua, và đầu vào có gạch chéo ngược có thể làm lệch cú pháp filter ffmpeg."
+     },
+     {
+      "ham": "moc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Thiếu nhánh định dạng G:PP:GG cho từ 3600 giây trở lên, nên moc(3600) trả về 60:00 thay vì 1:00:00."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 18.84,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "dong_lenh_loc",
+   "moc"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

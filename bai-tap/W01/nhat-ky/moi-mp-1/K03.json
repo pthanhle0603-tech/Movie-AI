@@ -1,0 +1,44 @@
+{
+ "id": "K03",
+ "phieu": "Mình lùi cả tập sớm hơn 10 giây, câu nằm ở giây 4 giờ có giờ bắt đầu là -6.",
+ "tuyen": "loi",
+ "ham": "doi_gio",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 4, 'ket_thuc': 12, 'chu': 'Xin chào'}], 'lech': -10}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'Xin chào'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 2, 'ket_thuc': 5, 'chu': 'Tạm biệt'}], 'lech': -10}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0, 'ket_thuc': 0, 'chu': 'Tạm biệt'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu ghi rõ: \"doi_gio(cau, lech): dời mọi câu đi lech giây, lech âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\" Phiếu báo lùi cả tập sớm 10 giây và câu ở giây 4 ra giờ bắt đầu -6. Theo tài liệu, mốc 4 - 10 = -6 phải được đưa về 0, nên hàm đang không làm đúng. Các ca dưới đây đỏ trên mã hiện tại vì kết quả thực tế là -6, không phải 0.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "doi_gio",
+    "ly_do": "Tài liệu ghi rõ: \"doi_gio(cau, lech): dời mọi câu đi lech giây, lech âm là dời sớm hơn. Mốc nào thành âm thì lấy 0.\" Phiếu báo lùi cả tập sớm 10 giây và câu ở giây 4 ra giờ bắt đầu -6. Theo tài liệu, mốc 4 - 10 = -6 phải được đưa về 0, nên hàm đang không làm đúng. Các ca dưới đây đỏ trên mã hiện tại vì kết quả thực tế là -6, không phải 0.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 4, \"ket_thuc\": 12, \"chu\": \"Xin chào\"}], \"lech\": -10}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 2, \"ket_thuc\": 5, \"chu\": \"Tạm biệt\"}], \"lech\": -10}",
+      "mong_doi_json": "[{\"bat_dau\": 0, \"ket_thuc\": 0, \"chu\": \"Tạm biệt\"}]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là lỗi ở doi_gio: khi mốc thành âm, hàm phải lấy 0 nhưng đang giữ giá trị âm (-6). Cần sửa để mọi mốc âm sau khi dời đều thành 0. Ca đầu tái hiện đúng tình huống trong phiếu (giây 4, lệch -10); ca thứ hai kiểm tra trường hợp cả giờ bắt đầu và kết thúc đều âm.",
+    "trich": [
+     "Mốc nào thành âm thì lấy 0."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 8.8,
+   "token": 4806,
+   "usd": 0.0014074
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

@@ -1,0 +1,32 @@
+{
+ "id": "G17",
+ "phieu": "ngat_dong bị lỗi rồi, để 20 ký tự mà có một dòng 27 ký tự. Dòng đó chỉ có đúng một từ là đường dẫn trang web.",
+ "tuyen": "nguoi",
+ "ham": "ngat_dong",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Hàm đang chạy đúng tài liệu. Tài liệu ghi: \"Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\" Dòng 27 ký tự chỉ có một đường dẫn trang web, vượt 20 ký tự nhưng là một từ không thể ngắt ở dấu cách, nên được giữ nguyên trên dòng riêng. Không có lỗi trong mã. Nếu nhóm muốn đường dẫn được ngắt cứng theo 20 ký tự, đó là thay đổi quy tắc trong tài liệu, cần người phụ trách quyết định.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "ngat_dong",
+    "ly_do": "Hàm đang chạy đúng tài liệu. Tài liệu ghi: \"Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.\" Dòng 27 ký tự chỉ có một đường dẫn trang web, vượt 20 ký tự nhưng là một từ không thể ngắt ở dấu cách, nên được giữ nguyên trên dòng riêng. Không có lỗi trong mã. Nếu nhóm muốn đường dẫn được ngắt cứng theo 20 ký tự, đó là thay đổi quy tắc trong tài liệu, cần người phụ trách quyết định.",
+    "ca": [],
+    "tra_loi": "Đây không phải lỗi. Theo tài liệu, ngat_dong chỉ ngắt ở dấu cách, và một từ dài hơn toi_da thì được giữ nguyên trên một dòng riêng. Đường dẫn trang web là một từ liền, nên dòng 27 ký tự là đúng quy tắc. Chuyển cho người phụ trách để xác nhận; nếu muốn đổi hành vi (ví dụ cắt đường dẫn cứng theo 20 ký tự) thì cần cập nhật tài liệu và làm tính năng mới.",
+    "trich": [
+     "Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng.",
+     "chỉ ngắt ở dấu cách, không làm mất chữ nào"
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 5.3,
+   "token": 4220,
+   "usd": 0.00055917
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

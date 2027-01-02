@@ -1,0 +1,109 @@
+{
+ "id": "K05",
+ "phieu": "khoang_lang với toi_thieu là 3, giữa hai câu im đúng 3 giây mà kết quả rỗng.",
+ "tuyen": "loi",
+ "ham": "khoang_lang",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm khoang_lang. Căn cứ: `khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 5, 'ket_thuc': 7, 'chu': 'b'}], 'toi_thieu': 3}\n        ra = json.loads(json.dumps(phu_de.khoang_lang(**vao)))\n        mong = [[2, 5]]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 4, 'ket_thuc': 7, 'chu': 'b'}], 'toi_thieu': 3}\n        ra = json.loads(json.dumps(phu_de.khoang_lang(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra [], tài liệu đòi [[2, 5]]"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nkhoang_lang với toi_thieu là 3, giữa hai câu im đúng 3 giây mà kết quả rỗng.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "khoang_lang",
+      "trich": "khoang_lang với toi_thieu là 3, giữa hai câu im đúng 3 giây mà kết quả rỗng."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 4.3,
+   "token": 3390,
+   "usd": 0.00031313
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\n\n<phieu>\nkhoang_lang với toi_thieu là 3, giữa hai câu im đúng 3 giây mà kết quả rỗng.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Khoảng dài đúng bằng `toi_thieu` cũng được tính.",
+    "tinh_huong": "Gọi khoang_lang với toi_thieu=3 trên danh sách có hai câu liền nhau, giữa chúng im đúng 3 giây (câu trước kết thúc lúc t, câu sau bắt đầu lúc t+3), hàm trả về danh sách rỗng."
+   },
+   "cua": "qua",
+   "giay": 3.6,
+   "token": 2393,
+   "usd": 0.00042348
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\n\nTÌNH HUỐNG\nGọi khoang_lang với toi_thieu=3 trên danh sách có hai câu liền nhau, giữa chúng im đúng 3 giây (câu trước kết thúc lúc t, câu sau bắt đầu lúc t+3), hàm trả về danh sách rỗng.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 5, \"ket_thuc\": 7, \"chu\": \"b\"}], \"toi_thieu\": 3}",
+      "mong_doi_json": "[[2, 5]]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 4, \"ket_thuc\": 7, \"chu\": \"b\"}], \"toi_thieu\": 3}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.2,
+   "token": 2740,
+   "usd": 0.00065447
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\n\nCÁC LỜI GỌI\n1. khoang_lang, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 5, \"ket_thuc\": 7, \"chu\": \"b\"}], \"toi_thieu\": 3}\n2. khoang_lang, tham số {\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 2, \"chu\": \"a\"}, {\"bat_dau\": 4, \"ket_thuc\": 7, \"chu\": \"b\"}], \"toi_thieu\": 3}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "[[2, 5]]",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "[]",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.2,
+   "token": 2131,
+   "usd": 0.00037053
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm khoang_lang. Căn cứ: `khoang_lang(cau, toi_thieu=2)`: các khoảng không có lời giữa hai câu liền nhau, dài từ `toi_thieu` giây trở lên, mỗi khoảng là một cặp (từ giây, tới giây). Khoảng dài đúng bằng `toi_thieu` cũng được tính. Lúc trước câu đầu và sau câu cuối không tính.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 5, 'ket_thuc': 7, 'chu': 'b'}], 'toi_thieu': 3}\n        ra = json.loads(json.dumps(phu_de.khoang_lang(**vao)))\n        mong = [[2, 5]]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 2, 'chu': 'a'}, {'bat_dau': 4, 'ket_thuc': 7, 'chu': 'b'}], 'toi_thieu': 3}\n        ra = json.loads(json.dumps(phu_de.khoang_lang(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra [], tài liệu đòi [[2, 5]]"
+    },
+    {
+     "ca": "2",
+     "ket": "dat",
+     "vi": ""
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

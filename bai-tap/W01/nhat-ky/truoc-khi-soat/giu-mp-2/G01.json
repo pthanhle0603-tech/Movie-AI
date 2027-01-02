@@ -1,0 +1,44 @@
+{
+ "id": "G01",
+ "phieu": "ra_moc(59.9996) ra 00:00:59,1000. Phần nghìn giây mà tới bốn chữ số thì trình phát báo lỗi.",
+ "tuyen": "loi",
+ "ham": "ra_moc",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'giay': 59.9996}\n        ra = json.loads(json.dumps(phu_de.ra_moc(**vao)))\n        mong = '00:01:00,000'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'giay': 3599.9996}\n        ra = json.loads(json.dumps(phu_de.ra_moc(**vao)))\n        mong = '01:00:00,000'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Theo tài liệu, ra_moc làm tròn tới phần nghìn giây gần nhất và phải cộng sang giây kế khi phần làm tròn đủ một giây. Với 59.9996, kết quả đúng là 00:01:00,000. Phiếu báo hàm trả về \"00:00:59,1000\", tức phần giây không được cộng sang khi làm tròn lên và phần nghìn giây bị in thành bốn chữ số. Ca thử dưới đây đỏ trên mã hiện tại.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "ra_moc",
+    "ly_do": "Theo tài liệu, ra_moc làm tròn tới phần nghìn giây gần nhất và phải cộng sang giây kế khi phần làm tròn đủ một giây. Với 59.9996, kết quả đúng là 00:01:00,000. Phiếu báo hàm trả về \"00:00:59,1000\", tức phần giây không được cộng sang khi làm tròn lên và phần nghìn giây bị in thành bốn chữ số. Ca thử dưới đây đỏ trên mã hiện tại.",
+    "ca": [
+     {
+      "tham_so_json": "{\"giay\": 59.9996}",
+      "mong_doi_json": "\"00:01:00,000\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"giay\": 3599.9996}",
+      "mong_doi_json": "\"01:00:00,000\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Lỗi làm tròn khi phần nghìn giây tròn lên thành một giây: ra_moc(59.9996) trả về \"00:00:59,1000\" thay vì \"00:01:00,000\". Cần sửa để khi làm tròn đủ một giây thì cộng sang giây kế (và sang phút, giờ nếu cần), đồng thời phần nghìn giây luôn đúng ba chữ số.",
+    "trich": [
+     "làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 7.2,
+   "token": 4713,
+   "usd": 0.00122594
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

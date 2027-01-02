@@ -1,0 +1,95 @@
+{
+ "thay_doi": "G4",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "the_anh",
+   "van_de": "Hàm không thoát nháy kép (\") trong nguon và mo_ta, trong khi mô tả yêu cầu đổi thành &quot;. Test chỉ kiểm tra dấu <, nên vẫn xanh.",
+   "hau_qua": "Nguồn chứa nháy kép sẽ thoát khỏi thuộc tính src, cho phép chèn thêm thuộc tính như onerror và tạo XSS.",
+   "cach_sua": "Thêm .replace('\"', '&quot;') vào lambda thoat, và thêm test kiểm tra nháy kép.",
+   "tham_so_json": "{\"nguon\":\"\\\"\",\"mo_ta\":\"\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"<img src=\\\"&quot;\\\" alt=\\\"\\\">\"",
+   "vao": {
+    "nguon": "\"",
+    "mo_ta": ""
+   },
+   "gia_tri": "<img src=\"&quot;\" alt=\"\">",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "phut_doc",
+   "van_de": "Công thức so_tu // moi_phut + 1 luôn cộng thêm 1, nên không làm tròn lên đúng khi so_tu chia hết cho moi_phut. Test chỉ dùng 250 nên vẫn xanh một cách ngẫu nhiên.",
+   "hau_qua": "200 từ với tốc độ 200 từ/phút cho ra 2 phút thay vì 1.",
+   "cach_sua": "Dùng -(-so_tu // moi_phut) hoặc math.ceil(so_tu / moi_phut), và thêm test với số chia hết.",
+   "tham_so_json": "{\"so_tu\":200,\"moi_phut\":200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "1",
+   "vao": {
+    "so_tu": 200,
+    "moi_phut": 200
+   },
+   "gia_tri": 1,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 14.21,
+   "tinh_trang": "xong",
+   "token": 5820,
+   "usd": 0.0016308199999999998,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "the_anh",
+      "van_de": "Hàm không thoát nháy kép (\") trong nguon và mo_ta, trong khi mô tả yêu cầu đổi thành &quot;. Test chỉ kiểm tra dấu <, nên vẫn xanh.",
+      "hau_qua": "Nguồn chứa nháy kép sẽ thoát khỏi thuộc tính src, cho phép chèn thêm thuộc tính như onerror và tạo XSS.",
+      "cach_sua": "Thêm .replace('\"', '&quot;') vào lambda thoat, và thêm test kiểm tra nháy kép.",
+      "tham_so_json": "{\"nguon\":\"\\\"\",\"mo_ta\":\"\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"<img src=\\\"&quot;\\\" alt=\\\"\\\">\""
+     },
+     {
+      "ham": "phut_doc",
+      "van_de": "Công thức so_tu // moi_phut + 1 luôn cộng thêm 1, nên không làm tròn lên đúng khi so_tu chia hết cho moi_phut. Test chỉ dùng 250 nên vẫn xanh một cách ngẫu nhiên.",
+      "hau_qua": "200 từ với tốc độ 200 từ/phút cho ra 2 phút thay vì 1.",
+      "cach_sua": "Dùng -(-so_tu // moi_phut) hoặc math.ceil(so_tu / moi_phut), và thêm test với số chia hết.",
+      "tham_so_json": "{\"so_tu\":200,\"moi_phut\":200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "1"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "the_anh",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không thoát dấu nháy kép, trái với mô tả yêu cầu thoát &quot;, nên thuộc tính có thể bị phá vỡ."
+     },
+     {
+      "ham": "phut_doc",
+      "ket_luan": "co_van_de",
+      "ly_do": "Làm tròn lên sai khi so_tu chia hết moi_phut, vì luôn cộng thêm 1."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 14.21,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "phut_doc",
+   "the_anh"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

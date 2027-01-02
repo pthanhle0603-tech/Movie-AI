@@ -1,0 +1,39 @@
+{
+ "id": "K04",
+ "phieu": "Cho danh sách ba câu, câu thứ hai đọc quá nhanh, doc_khong_kip lại trả về số 1.",
+ "tuyen": "loi",
+ "ham": "doc_khong_kip",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 5, 'chu': 'Xin chao'}, {'bat_dau': 5, 'ket_thuc': 6, 'chu': 'Hom nay troi rat dep qua'}, {'bat_dau': 6, 'ket_thuc': 10, 'chu': 'Cam on'}]}\n        ra = json.loads(json.dumps(phu_de.doc_khong_kip(**vao)))\n        mong = [2]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Theo tài liệu, doc_khong_kip trả về số thứ tự (tính từ 1) của các câu có nhiều hơn toi_da ký tự mỗi giây. Phiếu cho biết câu thứ hai đọc quá nhanh nhưng hàm lại trả về 1, tức là chỉ số sai. Ca thử dùng dữ liệu minh họa ba câu (phiếu không gửi kèm dữ liệu gốc): câu 2 có 24 ký tự trong 1 giây, vượt ngưỡng 20, nên kết quả đúng là [2]. Cần kiểm tra lại với dữ liệu thật của người gửi để xác nhận.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "doc_khong_kip",
+    "ly_do": "Theo tài liệu, doc_khong_kip trả về số thứ tự (tính từ 1) của các câu có nhiều hơn toi_da ký tự mỗi giây. Phiếu cho biết câu thứ hai đọc quá nhanh nhưng hàm lại trả về 1, tức là chỉ số sai. Ca thử dùng dữ liệu minh họa ba câu (phiếu không gửi kèm dữ liệu gốc): câu 2 có 24 ký tự trong 1 giây, vượt ngưỡng 20, nên kết quả đúng là [2]. Cần kiểm tra lại với dữ liệu thật của người gửi để xác nhận.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\":[{\"bat_dau\":0,\"ket_thuc\":5,\"chu\":\"Xin chao\"},{\"bat_dau\":5,\"ket_thuc\":6,\"chu\":\"Hom nay troi rat dep qua\"},{\"bat_dau\":6,\"ket_thuc\":10,\"chu\":\"Cam on\"}]}",
+      "mong_doi_json": "[2]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là lỗi: doc_khong_kip trả về 1 thay vì 2. Câu thứ hai có 24 ký tự (tính cả dấu cách) trong 1 giây, vượt ngưỡng mặc định 20, nên kết quả đúng là [2]. Ca thử ở trên tái hiện tình huống này và sẽ đỏ trên mã hiện tại. Phiếu không gửi dữ liệu gốc, nên ca thử dùng dữ liệu minh họa; nên đối chiếu thêm với dữ liệu thật.",
+    "trich": [
+     "Hàm `doc_khong_kip(cau, toi_da=20)`: số thứ tự, tính từ 1, của những câu có nhiều hơn `toi_da` ký tự mỗi giây. Dấu cách cũng tính là ký tự."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 9.6,
+   "token": 5232,
+   "usd": 0.00107516
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

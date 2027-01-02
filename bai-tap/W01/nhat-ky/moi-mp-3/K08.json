@@ -1,0 +1,42 @@
+{
+ "id": "K08",
+ "phieu": "Làm thêm hàm ghi_vtt(cau) nhé: trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống, sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ, giữa hai câu một dòng trống, cuối cùng đúng một dấu xuống dòng.",
+ "tuyen": "tinh_nang",
+ "ham": "ghi_vtt",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'Xin chào'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_vtt(**vao)))\n        mong = 'WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nXin chào\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}, {'bat_dau': 3.5, 'ket_thuc': 4, 'chu': 'B'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_vtt(**vao)))\n        mong = 'WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\\n00:00:03.500 --> 00:00:04.000\\nB\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Phiếu xin thêm hàm ghi_vtt(cau) xuất phụ đề dạng WebVTT. Hàm chưa có trong tài liệu nên ca thử sẽ đỏ cho tới khi cài đặt. Khác với ghi_srt, WebVTT bắt đầu bằng dòng WEBVTT, dùng dấu chấm thay vì dấu phẩy trước phần nghìn giây, và không đánh số câu.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "tinh_nang",
+    "ham": "ghi_vtt",
+    "ly_do": "Phiếu xin thêm hàm ghi_vtt(cau) xuất phụ đề dạng WebVTT. Hàm chưa có trong tài liệu nên ca thử sẽ đỏ cho tới khi cài đặt. Khác với ghi_srt, WebVTT bắt đầu bằng dòng WEBVTT, dùng dấu chấm thay vì dấu phẩy trước phần nghìn giây, và không đánh số câu.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"Xin chào\"}]}",
+      "mong_doi_json": "\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nXin chào\\n\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}, {\"bat_dau\": 3.5, \"ket_thuc\": 4, \"chu\": \"B\"}]}",
+      "mong_doi_json": "\"WEBVTT\\n\\n00:00:01.000 --> 00:00:02.000\\nA\\n\\n00:00:03.500 --> 00:00:04.000\\nB\\n\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đã ghi nhận yêu cầu thêm hàm ghi_vtt(cau). Hàm trả về chuỗi WebVTT: dòng WEBVTT, dòng trống, rồi mỗi câu là dòng giờ dạng 00:00:01.000 --> 00:00:02.000 kèm dòng chữ, giữa các câu cách một dòng trống, và kết thúc bằng đúng một dấu xuống dòng. Hai ca thử hiện đỏ vì hàm chưa được cài đặt.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 7.3,
+   "token": 4995,
+   "usd": 0.0009084500000000001
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

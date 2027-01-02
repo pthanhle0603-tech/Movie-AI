@@ -1,0 +1,31 @@
+{
+ "id": "G21",
+ "phieu": "ngat_dong nên ngắt ở dấu phẩy thì đọc hay hơn, giờ nó toàn ngắt giữa cụm từ.",
+ "tuyen": "nguoi",
+ "ham": "ngat_dong",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Hàm đang chạy đúng như tài liệu. Tài liệu quy định rõ ngat_dong chỉ ngắt ở dấu cách, không ngắt ở dấu phẩy. Phiếu yêu cầu đổi hành vi để ngắt ở dấu phẩy, tức là thay đổi quy định của hàm, không phải lỗi. Việc này cần người phụ trách quyết định có đổi thiết kế hay không, nên chuyển cho người.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "ngat_dong",
+    "ly_do": "Hàm đang chạy đúng như tài liệu. Tài liệu quy định rõ ngat_dong chỉ ngắt ở dấu cách, không ngắt ở dấu phẩy. Phiếu yêu cầu đổi hành vi để ngắt ở dấu phẩy, tức là thay đổi quy định của hàm, không phải lỗi. Việc này cần người phụ trách quyết định có đổi thiết kế hay không, nên chuyển cho người.",
+    "ca": [],
+    "tra_loi": "Hiện tại ngat_dong chỉ ngắt ở dấu cách, nên nó có thể ngắt giữa cụm từ. Đây là hành vi đúng theo tài liệu, không phải lỗi. Yêu cầu ngắt ưu tiên ở dấu phẩy là thay đổi thiết kế, cần người phụ trách quyết định. Phiếu đã được chuyển cho người xử lý.",
+    "trich": [
+     "`ngat_dong(chu, toi_da=32)`: ngắt lời thành nhiều dòng, mỗi dòng không quá `toi_da` ký tự, chỉ ngắt ở dấu cách, không làm mất chữ nào."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 5.6,
+   "token": 4280,
+   "usd": 0.00059663
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

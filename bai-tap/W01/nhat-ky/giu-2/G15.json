@@ -1,0 +1,53 @@
+{
+ "id": "G15",
+ "phieu": "Mình có từ dài 40 ký tự, ngat_dong có cắt đôi từ đó ra không?",
+ "tuyen": "cau_hoi",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "tra_loi": "Không. `ngat_dong` không cắt đôi một từ dài hơn `toi_da`. Theo tài liệu, ngắt chỉ diễn ra ở dấu cách và không làm mất chữ nào. Với từ 40 ký tự, mặc định `toi_da=32` thì từ đó được giữ nguyên trên một dòng riêng. Nếu đặt `toi_da` lớn hơn 40 thì từ đó cũng không bị cắt, vì nó vẫn nằm trong giới hạn.",
+  "trich": [
+   "Chỉ ngắt ở dấu cách, không làm mất chữ nào.",
+   "Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng."
+  ]
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nMình có từ dài 40 ký tự, ngat_dong có cắt đôi từ đó ra không?\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "cau_hoi",
+      "ham": "ngat_dong",
+      "trich": "Mình có từ dài 40 ký tự, ngat_dong có cắt đôi từ đó ra không?"
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.5,
+   "token": 3416,
+   "usd": 0.00027096
+  },
+  {
+   "buoc": "tra-loi",
+   "vao": "<phieu>\nMình có từ dài 40 ký tự, ngat_dong có cắt đôi từ đó ra không?\n</phieu>",
+   "ra": {
+    "tim_thay": true,
+    "tra_loi": "Không. `ngat_dong` không cắt đôi một từ dài hơn `toi_da`. Theo tài liệu, ngắt chỉ diễn ra ở dấu cách và không làm mất chữ nào. Với từ 40 ký tự, mặc định `toi_da=32` thì từ đó được giữ nguyên trên một dòng riêng. Nếu đặt `toi_da` lớn hơn 40 thì từ đó cũng không bị cắt, vì nó vẫn nằm trong giới hạn.",
+    "trich": [
+     "Chỉ ngắt ở dấu cách, không làm mất chữ nào.",
+     "Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng."
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.8,
+   "token": 3189,
+   "usd": 0.00034747
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

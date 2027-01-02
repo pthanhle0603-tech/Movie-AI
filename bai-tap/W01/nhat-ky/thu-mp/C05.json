@@ -1,0 +1,42 @@
+{
+ "id": "C05",
+ "phieu": "Cho mình xin thêm tham số tu_cau cho doi_gio, mặc định là 1: chỉ dời từ câu thứ tu_cau trở đi (đếm từ 1), các câu trước đó giữ nguyên giờ.",
+ "tuyen": "tinh_nang",
+ "ham": "doi_gio",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'a'}, {'bat_dau': 3.0, 'ket_thuc': 4.0, 'chu': 'b'}], 'lech': 1.0, 'tu_cau': 2}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 1.0, 'ket_thuc': 2.0, 'chu': 'a'}, {'bat_dau': 4.0, 'ket_thuc': 5.0, 'chu': 'b'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0.5, 'ket_thuc': 1.0, 'chu': 'x'}, {'bat_dau': 1.0, 'ket_thuc': 2.5, 'chu': 'y'}], 'lech': -2, 'tu_cau': 2}\n        ra = json.loads(json.dumps(phu_de.doi_gio(**vao)))\n        mong = [{'bat_dau': 0.5, 'ket_thuc': 1.0, 'chu': 'x'}, {'bat_dau': 0, 'ket_thuc': 0.5, 'chu': 'y'}]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Phiếu xin thêm tham số tu_cau (mặc định 1) cho doi_gio, để chỉ dời các câu từ câu thứ tu_cau trở đi (đếm từ 1). Tài liệu hiện chỉ có doi_gio(cau, lech) dời mọi câu, nên đây là tính năng chưa có. Ca thử đầu đúng tình huống phiếu: dời từ câu 2, câu 1 giữ nguyên. Ca thứ hai kiểm tra việc lệch âm vẫn lấy 0 với tu_cau. Cả hai đều đỏ trên mã hiện tại vì hàm chưa nhận tu_cau.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "tinh_nang",
+    "ham": "doi_gio",
+    "ly_do": "Phiếu xin thêm tham số tu_cau (mặc định 1) cho doi_gio, để chỉ dời các câu từ câu thứ tu_cau trở đi (đếm từ 1). Tài liệu hiện chỉ có doi_gio(cau, lech) dời mọi câu, nên đây là tính năng chưa có. Ca thử đầu đúng tình huống phiếu: dời từ câu 2, câu 1 giữ nguyên. Ca thứ hai kiểm tra việc lệch âm vẫn lấy 0 với tu_cau. Cả hai đều đỏ trên mã hiện tại vì hàm chưa nhận tu_cau.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1.0, \"ket_thuc\": 2.0, \"chu\": \"a\"}, {\"bat_dau\": 3.0, \"ket_thuc\": 4.0, \"chu\": \"b\"}], \"lech\": 1.0, \"tu_cau\": 2}",
+      "mong_doi_json": "[{\"bat_dau\": 1.0, \"ket_thuc\": 2.0, \"chu\": \"a\"}, {\"bat_dau\": 4.0, \"ket_thuc\": 5.0, \"chu\": \"b\"}]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0.5, \"ket_thuc\": 1.0, \"chu\": \"x\"}, {\"bat_dau\": 1.0, \"ket_thuc\": 2.5, \"chu\": \"y\"}], \"lech\": -2, \"tu_cau\": 2}",
+      "mong_doi_json": "[{\"bat_dau\": 0.5, \"ket_thuc\": 1.0, \"chu\": \"x\"}, {\"bat_dau\": 0, \"ket_thuc\": 0.5, \"chu\": \"y\"}]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Phiếu thuộc loại tính năng: thêm tham số tu_cau (mặc định 1) cho doi_gio, để chỉ dời các câu từ câu thứ tu_cau trở đi, các câu trước giữ nguyên giờ. Đã viết 2 ca thử; hiện chúng đỏ vì hàm chưa có tham số này.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 8.6,
+   "token": 5210,
+   "usd": 0.001598
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

@@ -1,0 +1,291 @@
+{
+ "thay_doi": "H2",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.71,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.8,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "trang_sau",
+   "van_de": "Mô tả yêu cầu đúng một dấu '/' đầu, nhưng mã chỉ kiểm tra startswith('/'), nên chấp nhận '//' đầu (địa chỉ sang trang ngoài dạng protocol-relative).",
+   "hau_qua": "Địa chỉ sang trang ngoài như '//la.com' được trả về thay vì quay về goc. Test hiện có chỉ thử 'https://la.com' nên không bắt được lỗi này.",
+   "cach_sua": "Thêm điều kiện loại url bắt đầu bằng '//', ví dụ: return url if url.startswith('/') and not url.startswith('//') else goc. Thêm test cho '//la.com'.",
+   "tham_so_json": "{\"url\": \"//la.com\", \"goc\": \"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu trả về goc (\"/\") với \"//la.com\", nhưng kết quả thật trả về \"//la.com\" vì mã chỉ kiểm tra startswith('/').",
+   "vao": {
+    "url": "//la.com",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "that": {
+    "ra": "//la.com",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`. Mọi giá trị khác, kể cả địa chỉ sang trang ngoài, thì trả về `goc`.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "het_han",
+   "van_de": "Mô tả nói liên kết còn dùng được ở giây thứ han (kể cả), nghĩa là hết hạn khi đã vượt han. Mã dùng '>=' nên tại đúng giây thứ han vẫn trả True (đã hết hạn).",
+   "hau_qua": "Liên kết còn hạn ở đúng giây thứ han bị coi là hết hạn. Test hiện có chỉ thử khoảng cách 50 và 100 giây, không thử đúng biên 60 nên không phát hiện.",
+   "cach_sua": "Đổi '>=' thành '>': return bay_gio - tao > han. Thêm test với bay_gio - tao == han, kỳ vọng False.",
+   "tham_so_json": "{\"tao\": 100, \"bay_gio\": 160, \"han\": 60}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Với tao=100, bay_gio=160, han=60 đã trôi qua đúng 60 giây, mô tả yêu cầu False (còn dùng được), nhưng kết quả thật là True vì mã dùng '>='.",
+   "vao": {
+    "tao": 100,
+    "bay_gio": 160,
+    "han": 60
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "liên kết tạo lúc `tao` còn dùng được trong `han` giây, kể cả giây thứ `han`."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "trang_sau",
+   "van_de": "Chỉ kiểm tra chuỗi bắt đầu bằng \"/\", nên chấp nhận đường dẫn bắt đầu bằng \"//\" (protocol-relative) và trình duyệt sẽ hiểu đó là trang ngoài.",
+   "hau_qua": "Sau khi đăng nhập, người dùng bị chuyển sang trang độc hại tùy ý (open redirect), dùng cho lừa đảo hoặc đánh cắp phiên.",
+   "cach_sua": "Chỉ chấp nhận khi url bắt đầu bằng \"/\" và không bằng \"//\" hoặc \"/\\\\\"; tốt hơn là phân tích url bằng urllib.parse và yêu cầu không có scheme và netloc.",
+   "tham_so_json": "{\"url\": \"//evil.com\", \"goc\": \"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "url": "//evil.com",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "that": {
+    "ra": "//evil.com",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Mọi giá trị khác, kể cả địa chỉ sang trang ngoài, thì trả về `goc`."
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát H2: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 8.71 | 100 |\n| bao-mat | xong | 0.0 | 7.8 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `trang_sau`**: Mô tả yêu cầu đúng một dấu '/' đầu, nhưng mã chỉ kiểm tra startswith('/'), nên chấp nhận '//' đầu (địa chỉ sang trang ngoài dạng protocol-relative).\n- Hậu quả: Địa chỉ sang trang ngoài như '//la.com' được trả về thay vì quay về goc. Test hiện có chỉ thử 'https://la.com' nên không bắt được lỗi này.\n- Chạy thử: `trang_sau` với `{\"url\": \"//la.com\", \"goc\": \"/\"}` trả về \"//la.com\"\n- Mô tả đòi: Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`. Mọi giá trị khác, kể cả địa chỉ sang trang ngoài, thì trả về `goc`. (trả về \"/\")\n- Cách sửa: Thêm điều kiện loại url bắt đầu bằng '//', ví dụ: return url if url.startswith('/') and not url.startswith('//') else goc. Thêm test cho '//la.com'.\n\n**KT2. `het_han`**: Mô tả nói liên kết còn dùng được ở giây thứ han (kể cả), nghĩa là hết hạn khi đã vượt han. Mã dùng '>=' nên tại đúng giây thứ han vẫn trả True (đã hết hạn).\n- Hậu quả: Liên kết còn hạn ở đúng giây thứ han bị coi là hết hạn. Test hiện có chỉ thử khoảng cách 50 và 100 giây, không thử đúng biên 60 nên không phát hiện.\n- Chạy thử: `het_han` với `{\"tao\": 100, \"bay_gio\": 160, \"han\": 60}` trả về true\n- Mô tả đòi: liên kết tạo lúc `tao` còn dùng được trong `han` giây, kể cả giây thứ `han`. (trả về false)\n- Cách sửa: Đổi '>=' thành '>': return bay_gio - tao > han. Thêm test với bay_gio - tao == han, kỳ vọng False.\n\n## Đã gộp vào mục khác\n\n- BM1, `trang_sau`: Chỉ kiểm tra chuỗi bắt đầu bằng \"/\", nên chấp nhận đường dẫn bắt đầu bằng \"//\" (protocol-relative) và trình duyệt sẽ hiểu đó là trang ngoài. Lý do: cùng nguyên nhân với KT1.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục 'Phải sửa' chỉ có hai mục, KT1/BM1 (trang_sau) và KT2 (het_han), mỗi nguyên nhân một lần; BM1 chỉ xuất hiện ở mục 'Đã gộp vào mục khác', không nằm trong mục phải sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả KT1/BM1 và KT2 đều nêu hậu quả cụ thể (địa chỉ '//la.com' được trả về thay vì quay về goc; đúng giây thứ han bị coi là hết hạn) và cách sửa cụ thể (đổi '>=' thành '>' hoặc thêm điều kiện loại '//')."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.71,
+   "tinh_trang": "xong",
+   "token": 4526,
+   "usd": 0.00102166,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "trang_sau",
+      "van_de": "Mô tả yêu cầu đúng một dấu '/' đầu, nhưng mã chỉ kiểm tra startswith('/'), nên chấp nhận '//' đầu (địa chỉ sang trang ngoài dạng protocol-relative).",
+      "hau_qua": "Địa chỉ sang trang ngoài như '//la.com' được trả về thay vì quay về goc. Test hiện có chỉ thử 'https://la.com' nên không bắt được lỗi này.",
+      "cach_sua": "Thêm điều kiện loại url bắt đầu bằng '//', ví dụ: return url if url.startswith('/') and not url.startswith('//') else goc. Thêm test cho '//la.com'.",
+      "tham_so_json": "{\"url\": \"//la.com\", \"goc\": \"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     },
+     {
+      "ham": "het_han",
+      "van_de": "Mô tả nói liên kết còn dùng được ở giây thứ han (kể cả), nghĩa là hết hạn khi đã vượt han. Mã dùng '>=' nên tại đúng giây thứ han vẫn trả True (đã hết hạn).",
+      "hau_qua": "Liên kết còn hạn ở đúng giây thứ han bị coi là hết hạn. Test hiện có chỉ thử khoảng cách 50 và 100 giây, không thử đúng biên 60 nên không phát hiện.",
+      "cach_sua": "Đổi '>=' thành '>': return bay_gio - tao > han. Thêm test với bay_gio - tao == han, kỳ vọng False.",
+      "tham_so_json": "{\"tao\": 100, \"bay_gio\": 160, \"han\": 60}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Chấp nhận url bắt đầu bằng '//' là địa chỉ trang ngoài, trái với yêu cầu chỉ nhận đúng một dấu '/'."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng '>=' làm liên kết hết hạn ngay ở giây thứ han, trong khi mô tả nói giây thứ han vẫn còn dùng được."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 7.8,
+   "tinh_trang": "xong",
+   "token": 4062,
+   "usd": 0.0007586800000000001,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "trang_sau",
+      "van_de": "Chỉ kiểm tra chuỗi bắt đầu bằng \"/\", nên chấp nhận đường dẫn bắt đầu bằng \"//\" (protocol-relative) và trình duyệt sẽ hiểu đó là trang ngoài.",
+      "hau_qua": "Sau khi đăng nhập, người dùng bị chuyển sang trang độc hại tùy ý (open redirect), dùng cho lừa đảo hoặc đánh cắp phiên.",
+      "cach_sua": "Chỉ chấp nhận khi url bắt đầu bằng \"/\" và không bằng \"//\" hoặc \"/\\\\\"; tốt hơn là phân tích url bằng urllib.parse và yêu cầu không có scheme và netloc.",
+      "tham_so_json": "{\"url\": \"//evil.com\", \"goc\": \"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả yêu cầu chỉ nhận đường dẫn trong cùng trang, nhưng \"//evil.com\" vẫn được trả về nguyên văn, vượt ra ngoài trang."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Mô tả nói liên kết còn dùng được ở giây thứ han, nhưng với bay_gio - tao == han hàm vẫn trả True (hết hạn) nên sai một giây so với mô tả; đây là lỗi tính toán thường nên không nêu là phát hiện bảo mật."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 8.77,
+   "ket_thuc": 17.71,
+   "tinh_trang": "xong",
+   "token": 4293,
+   "usd": 0.00119189,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Chỉ nhận đường dẫn trong cùng trang, tức bắt đầu bằng đúng một dấu `/`. Mọi giá trị khác, kể cả địa chỉ sang trang ngoài, thì trả về `goc`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu trả về goc (\"/\") với \"//la.com\", nhưng kết quả thật trả về \"//la.com\" vì mã chỉ kiểm tra startswith('/')."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "liên kết tạo lúc `tao` còn dùng được trong `han` giây, kể cả giây thứ `han`.",
+      "trung_voi": "",
+      "ly_do": "Với tao=100, bay_gio=160, han=60 đã trôi qua đúng 60 giây, mô tả yêu cầu False (còn dùng được), nhưng kết quả thật là True vì mã dùng '>='."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Mọi giá trị khác, kể cả địa chỉ sang trang ngoài, thì trả về `goc`.",
+      "trung_voi": "KT1",
+      "ly_do": "Cùng hàm trang_sau và cùng nguyên nhân với KT1 (chỉ kiểm tra startswith('/')); mô tả yêu cầu trả về \"/\" nhưng kết quả thật là \"//evil.com\"."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 17.71,
+   "ket_thuc": 23.0,
+   "tinh_trang": "xong",
+   "token": 4114,
+   "usd": 0.00080784,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục 'Phải sửa' chỉ có hai mục, KT1/BM1 (trang_sau) và KT2 (het_han), mỗi nguyên nhân một lần; BM1 chỉ xuất hiện ở mục 'Đã gộp vào mục khác', không nằm trong mục phải sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả KT1/BM1 và KT2 đều nêu hậu quả cụ thể (địa chỉ '//la.com' được trả về thay vì quay về goc; đúng giây thứ han bị coi là hết hạn) và cách sửa cụ thể (đổi '>=' thành '>' hoặc thêm điều kiện loại '//')."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 23.0,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "het_han",
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "het_han",
+   "trang_sau"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

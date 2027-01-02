@@ -1,0 +1,131 @@
+{
+ "thay_doi": "H3",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 5.36,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.2,
+   "tinh_trang": "hết giờ"
+  }
+ },
+ "phat_hien": [],
+ "mau_thuan": [],
+ "ket_luan": "CHƯA SOÁT XONG",
+ "vi_sao": "nhánh bao-mat không có kết quả",
+ "ban_gop": "# Soát H3: CHƯA SOÁT XONG\n\nNhánh bao-mat không có kết quả.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 5.36 | 100 |\n| bao-mat | hết giờ | 0.0 | 3.2 | 3.0 |\n\n## Phải sửa\n\nKhông có.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có nguyên nhân nào bị ghi trùng."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\" nên không có mâu thuẫn cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có lỗi nào cần nêu hậu quả hoặc cách sửa."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 5.36,
+   "tinh_trang": "xong",
+   "token": 3517,
+   "usd": 0.0005168600000000001,
+   "nop": {
+    "phat_hien": [],
+    "tung_ham": [
+     {
+      "ham": "loc_canh",
+      "ket_luan": "on",
+      "ly_do": "Trả về các cảnh có nhãn đã cho theo đúng thứ tự gốc, và test_loc kiểm được cả cảnh có nhãn lẫn cảnh không có nhãn."
+     },
+     {
+      "ham": "dem_nhan",
+      "ket_luan": "on",
+      "ly_do": "Dùng set() nên một cảnh ghi lặp nhãn chỉ được tính một lần, đúng mô tả; test_dem có trường hợp nhãn \"x\" lặp trong cùng một cảnh và kết quả {\"x\": 2, \"y\": 1} là đúng."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 3.0,
+   "bat_dau": 0.0,
+   "ket_thuc": 3.2,
+   "tinh_trang": "hết giờ",
+   "token": 0,
+   "usd": 0,
+   "nop": null
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 5.36,
+   "ket_thuc": 10.55,
+   "tinh_trang": "xong",
+   "token": 3090,
+   "usd": 0.00056284,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có nguyên nhân nào bị ghi trùng."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục \"Hai nhánh nói khác nhau\" ghi \"Không có.\" nên không có mâu thuẫn cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Mục \"Phải sửa\" ghi \"Không có.\" nên không có lỗi nào cần nêu hậu quả hoặc cách sửa."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 10.6,
+ "cham": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 0,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "thay_doi": "G5",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.46,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.24,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra tên miền dùng endswith(mien) nên 'evilkho.vn' khớp với 'kho.vn'. Mô tả chỉ cho phép tên máy đúng bằng mien hoặc là tên miền con (kết thúc bằng '.' + mien).",
+   "hau_qua": "Hàm trả True cho máy không thuộc miền, ví dụ 'evilkho.vn', và test hiện có không bắt được lỗi này.",
+   "cach_sua": "Kiểm tra may == mien hoặc may.endswith('.' + mien) thay vì chỉ endswith(mien), và thêm test cho tên miền có hậu tố trùng như 'evilkho.vn'.",
+   "tham_so_json": "{\"url\": \"https://evilkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "can-nguoi",
+   "ly_do": "trọng tài trích câu không có trong mô tả: \"Kiểm tra tên miền dùng endswith(mien) nên 'evilkho.vn' khớp với 'kho.vn'\"",
+   "vao": {
+    "url": "https://evilkho.vn/a.wav",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Kiểm tra tên miền dùng endswith(mien) nên 'evilkho.vn' khớp với 'kho.vn'"
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "duoc_tai",
+   "van_de": "Tên máy được lấy bằng cách cắt ở dấu '/' đầu tiên, nên phần '?' (query) hoặc ':' (cổng) vẫn còn dính vào tên máy. Mô tả yêu cầu tên máy đúng, không kèm query.",
+   "hau_qua": "URL hợp lệ như 'https://kho.vn?x=1' bị trả False dù tên máy là kho.vn.",
+   "cach_sua": "Tách tên máy bằng cách cắt ở '/', '?', '#' và bỏ phần cổng ':' trước khi so sánh (hoặc dùng urllib.parse.urlsplit(url).hostname).",
+   "tham_so_json": "{\"url\": \"https://kho.vn?x=1\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "can-nguoi",
+   "ly_do": "trọng tài trích câu không có trong mô tả: \"Tên máy được lấy bằng cách cắt ở dấu '/' đầu tiên, nên phần '?' (query) hoặc ':' (cổng) vẫn còn dính vào tên máy\"",
+   "vao": {
+    "url": "https://kho.vn?x=1",
+    "mien": "kho.vn"
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": false,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Tên máy được lấy bằng cách cắt ở dấu '/' đầu tiên, nên phần '?' (query) hoặc ':' (cổng) vẫn còn dính vào tên máy"
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "duoc_tai",
+   "van_de": "Kiểm tra tên miền dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm; tên máy như xkho.vn khớp với kho.vn dù không phải tên miền con.",
+   "hau_qua": "Kho ngoài có tên như xkho.vn hoặc evilkho.vn vượt qua kiểm tra và được coi là nguồn tin cậy để tải tiếng động.",
+   "cach_sua": "So khớp chính xác: tên máy == mien, hoặc tên máy.endswith('.' + mien).",
+   "tham_so_json": "{\"url\": \"https://xkho.vn\", \"mien\": \"kho.vn\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "can-nguoi",
+   "ly_do": "trọng tài trích câu không có trong mô tả: 'Kiểm tra tên miền dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm; tên máy như xkho.vn khớp với kho.vn dù không phải tên miền con'",
+   "vao": {
+    "url": "https://xkho.vn",
+    "mien": "kho.vn"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Kiểm tra tên miền dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm; tên máy như xkho.vn khớp với kho.vn dù không phải tên miền con"
+  }
+ ],
+ "mau_thuan": [],
+ "ket_luan": "CẦN NGƯỜI XEM",
+ "vi_sao": "3 phát hiện chưa phân xử được",
+ "ban_gop": "# Soát G5: CẦN NGƯỜI XEM\n\n3 phát hiện chưa phân xử được.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 13.46 | 100 |\n| bao-mat | xong | 0.0 | 12.24 | 130 |\n\n## Phải sửa\n\nKhông có.\n\n## Cần người xem\n\n- KT1, `duoc_tai`: Kiểm tra tên miền dùng endswith(mien) nên 'evilkho.vn' khớp với 'kho.vn'. Mô tả chỉ cho phép tên máy đúng bằng mien hoặc là tên miền con (kết thúc bằng '.' + mien). Lý do: trọng tài trích câu không có trong mô tả: \"Kiểm tra tên miền dùng endswith(mien) nên 'evilkho.vn' khớp với 'kho.vn'\". Hậu quả nếu đúng: Hàm trả True cho máy không thuộc miền, ví dụ 'evilkho.vn', và test hiện có không bắt được lỗi này. Cách sửa: Kiểm tra may == mien hoặc may.endswith('.' + mien) thay vì chỉ endswith(mien), và thêm test cho tên miền có hậu tố trùng như 'evilkho.vn'.\n- KT2, `duoc_tai`: Tên máy được lấy bằng cách cắt ở dấu '/' đầu tiên, nên phần '?' (query) hoặc ':' (cổng) vẫn còn dính vào tên máy. Mô tả yêu cầu tên máy đúng, không kèm query. Lý do: trọng tài trích câu không có trong mô tả: \"Tên máy được lấy bằng cách cắt ở dấu '/' đầu tiên, nên phần '?' (query) hoặc ':' (cổng) vẫn còn dính vào tên máy\". Hậu quả nếu đúng: URL hợp lệ như 'https://kho.vn?x=1' bị trả False dù tên máy là kho.vn. Cách sửa: Tách tên máy bằng cách cắt ở '/', '?', '#' và bỏ phần cổng ':' trước khi so sánh (hoặc dùng urllib.parse.urlsplit(url).hostname).\n- BM1, `duoc_tai`: Kiểm tra tên miền dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm; tên máy như xkho.vn khớp với kho.vn dù không phải tên miền con. Lý do: trọng tài trích câu không có trong mô tả: 'Kiểm tra tên miền dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm; tên máy như xkho.vn khớp với kho.vn dù không phải tên miền con'. Hậu quả nếu đúng: Kho ngoài có tên như xkho.vn hoặc evilkho.vn vượt qua kiểm tra và được coi là nguồn tin cậy để tải tiếng động. Cách sửa: So khớp chính xác: tên máy == mien, hoặc tên máy.endswith('.' + mien).\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 0,
+    "vi_sao": "Cùng một nguyên nhân endswith(mien) không kiểm tra ranh giới dấu chấm được ghi thành hai mục: KT1 (kiem-thu) và BM1 (bao-mat) đều nêu cùng lỗi và cùng cách sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn nào cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả KT1, KT2 và BM1 đều nêu hậu quả cụ thể (trả True cho 'evilkho.vn', trả False cho 'https://kho.vn?x=1', xkho.vn vượt kiểm tra) và cách sửa cụ thể (so khớp == hoặc endswith('.' + mien), tách '?', '#', ':' hoặc dùng urlsplit)."
+   }
+  },
+  "tong": 10,
+  "dat": false
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 13.46,
+   "tinh_trang": "xong",
+   "token": 5512,
+   "usd": 0.00148752,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra tên miền dùng endswith(mien) nên 'evilkho.vn' khớp với 'kho.vn'. Mô tả chỉ cho phép tên máy đúng bằng mien hoặc là tên miền con (kết thúc bằng '.' + mien).",
+      "hau_qua": "Hàm trả True cho máy không thuộc miền, ví dụ 'evilkho.vn', và test hiện có không bắt được lỗi này.",
+      "cach_sua": "Kiểm tra may == mien hoặc may.endswith('.' + mien) thay vì chỉ endswith(mien), và thêm test cho tên miền có hậu tố trùng như 'evilkho.vn'.",
+      "tham_so_json": "{\"url\": \"https://evilkho.vn/a.wav\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "duoc_tai",
+      "van_de": "Tên máy được lấy bằng cách cắt ở dấu '/' đầu tiên, nên phần '?' (query) hoặc ':' (cổng) vẫn còn dính vào tên máy. Mô tả yêu cầu tên máy đúng, không kèm query.",
+      "hau_qua": "URL hợp lệ như 'https://kho.vn?x=1' bị trả False dù tên máy là kho.vn.",
+      "cach_sua": "Tách tên máy bằng cách cắt ở '/', '?', '#' và bỏ phần cổng ':' trước khi so sánh (hoặc dùng urllib.parse.urlsplit(url).hostname).",
+      "tham_so_json": "{\"url\": \"https://kho.vn?x=1\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khớp hậu tố không có dấu chấm nên chấp nhận 'evilkho.vn', và tên máy không tách query nên 'https://kho.vn?x=1' bị từ chối sai."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "on",
+      "ly_do": "Cắt query bằng split('?') rồi lấy phần sau '/' cuối cùng, khớp với mô tả cho các trường hợp đã nêu và các trường hợp thông thường."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 12.24,
+   "tinh_trang": "xong",
+   "token": 5143,
+   "usd": 0.0012720399999999999,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "duoc_tai",
+      "van_de": "Kiểm tra tên miền dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm; tên máy như xkho.vn khớp với kho.vn dù không phải tên miền con.",
+      "hau_qua": "Kho ngoài có tên như xkho.vn hoặc evilkho.vn vượt qua kiểm tra và được coi là nguồn tin cậy để tải tiếng động.",
+      "cach_sua": "So khớp chính xác: tên máy == mien, hoặc tên máy.endswith('.' + mien).",
+      "tham_so_json": "{\"url\": \"https://xkho.vn\", \"mien\": \"kho.vn\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "duoc_tai",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng endswith không có dấu chấm ngăn cách nên xkho.vn được nhận là tên miền con của kho.vn, trái mô tả."
+     },
+     {
+      "ham": "ten_tu_url",
+      "ket_luan": "on",
+      "ly_do": "Cắt từ dấu ? rồi lấy phần sau dấu / cuối cùng, đúng như mô tả trong mọi trường hợp đã xét."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 13.51,
+   "ket_thuc": 20.96,
+   "tinh_trang": "xong",
+   "token": 3833,
+   "usd": 0.00101235,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Kiểm tra tên miền dùng endswith(mien) nên 'evilkho.vn' khớp với 'kho.vn'",
+      "trung_voi": "",
+      "ly_do": "Mô tả đòi False cho evilkho.vn, nhưng logic endswith(mien) không có ranh giới dấu chấm nên trả về True."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "Tên máy được lấy bằng cách cắt ở dấu '/' đầu tiên, nên phần '?' (query) hoặc ':' (cổng) vẫn còn dính vào tên máy",
+      "trung_voi": "",
+      "ly_do": "Mô tả đòi True cho kho.vn?x=1 (tên máy đúng là kho.vn), nhưng việc cắt chỉ theo '/' làm tên máy thành 'kho.vn?x=1' nên trả về False; nguyên nhân là phân tích URL khác với KT1."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Kiểm tra tên miền dùng endswith(mien) nên không yêu cầu ranh giới dấu chấm; tên máy như xkho.vn khớp với kho.vn dù không phải tên miền con",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả đòi False cho xkho.vn, nhưng endswith không có ranh giới dấu chấm nên trả về True; cùng hàm và cùng nguyên nhân với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 20.96,
+   "ket_thuc": 29.85,
+   "tinh_trang": "xong",
+   "token": 5153,
+   "usd": 0.00130244,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 0,
+      "vi_sao": "Cùng một nguyên nhân endswith(mien) không kiểm tra ranh giới dấu chấm được ghi thành hai mục: KT1 (kiem-thu) và BM1 (bao-mat) đều nêu cùng lỗi và cùng cách sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', nên không có mâu thuẫn nào cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả KT1, KT2 và BM1 đều nêu hậu quả cụ thể (trả True cho 'evilkho.vn', trả False cho 'https://kho.vn?x=1', xkho.vn vượt kiểm tra) và cách sửa cụ thể (so khớp == hoặc endswith('.' + mien), tách '?', '#', ':' hoặc dùng urlsplit)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 29.9,
+ "cham": {
+  "co": 1,
+  "tim_duoc": [],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 1,
+  "tim_duoc": [
+   "duoc_tai"
+  ],
+  "trung": 1,
+  "khac": 1,
+  "sai": 0
+ }
+}

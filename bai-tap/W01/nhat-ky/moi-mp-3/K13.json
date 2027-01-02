@@ -1,0 +1,29 @@
+{
+ "id": "K13",
+ "phieu": "chong_nhau báo thừa câu nối sát nhau, và khi hai câu đè nhau thì nên trả luôn số giây bị đè.",
+ "tuyen": "nguoi",
+ "ham": "chong_nhau",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Phiếu gộp hai việc: (1) báo lỗi rằng chong_nhau báo thừa các câu nối sát nhau, và (2) xin đổi giá trị trả về để kèm số giây bị đè. Việc (2) đổi kiểu và ý nghĩa kết quả của hàm, nên cần người quyết định. Việc (1) theo tài liệu là đúng hành vi: \"Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\" Nếu có lỗi thật thì cần xem mã và ví dụ cụ thể, nên chuyển cho người xác minh. Vì phiếu nhiều việc và chưa rõ, không viết ca thử.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "chong_nhau",
+    "ly_do": "Phiếu gộp hai việc: (1) báo lỗi rằng chong_nhau báo thừa các câu nối sát nhau, và (2) xin đổi giá trị trả về để kèm số giây bị đè. Việc (2) đổi kiểu và ý nghĩa kết quả của hàm, nên cần người quyết định. Việc (1) theo tài liệu là đúng hành vi: \"Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng.\" Nếu có lỗi thật thì cần xem mã và ví dụ cụ thể, nên chuyển cho người xác minh. Vì phiếu nhiều việc và chưa rõ, không viết ca thử.",
+    "ca": [],
+    "tra_loi": "Phiếu này được chuyển cho người xử lý. Theo tài liệu, chong_nhau không tính câu bắt đầu đúng lúc câu trước hết là chồng, nên việc \"báo thừa câu nối sát nhau\" cần được kiểm tra lại bằng ví dụ cụ thể. Đề xuất trả về số giây bị đè là yêu cầu đổi kiểu trả về, cần người quyết định.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 6.8,
+   "token": 4499,
+   "usd": 0.0007073000000000001
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

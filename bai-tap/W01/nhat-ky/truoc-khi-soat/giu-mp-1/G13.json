@@ -1,0 +1,42 @@
+{
+ "id": "G13",
+ "phieu": "doc_khong_kip thêm giúp tham số bo_dau_cach, mặc định False. Bật True thì không đếm dấu cách khi tính số ký tự mỗi giây.",
+ "tuyen": "tinh_nang",
+ "ham": "doc_khong_kip",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'ab cd ef'}], 'toi_da': 6, 'bo_dau_cach': True}\n        ra = json.loads(json.dumps(phu_de.doc_khong_kip(**vao)))\n        mong = []\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'ab cd ef'}], 'toi_da': 6, 'bo_dau_cach': False}\n        ra = json.loads(json.dumps(phu_de.doc_khong_kip(**vao)))\n        mong = [1]\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Phiếu xin thêm tham số bo_dau_cach (mặc định False) cho doc_khong_kip. Hàm hiện chưa có tham số này nên gọi với bo_dau_cach=True sẽ lỗi, test ca đầu phải đỏ trên mã hiện tại. Mặc định False giữ nguyên hành vi cũ.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "tinh_nang",
+    "ham": "doc_khong_kip",
+    "ly_do": "Phiếu xin thêm tham số bo_dau_cach (mặc định False) cho doc_khong_kip. Hàm hiện chưa có tham số này nên gọi với bo_dau_cach=True sẽ lỗi, test ca đầu phải đỏ trên mã hiện tại. Mặc định False giữ nguyên hành vi cũ.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"ab cd ef\"}], \"toi_da\": 6, \"bo_dau_cach\": true}",
+      "mong_doi_json": "[]",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"ab cd ef\"}], \"toi_da\": 6, \"bo_dau_cach\": false}",
+      "mong_doi_json": "[1]",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Cần thêm tham số bo_dau_cach=False vào doc_khong_kip. Khi bật True, dấu cách không được tính vào số ký tự mỗi giây. Ví dụ \"ab cd ef\" trong 1 giây có 8 ký tự kể cả dấu cách, 6 ký tự khi bỏ dấu cách; với toi_da=6 thì bật True sẽ không báo câu này, còn mặc định False vẫn báo như cũ.",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 7.8,
+   "token": 4891,
+   "usd": 0.00095944
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

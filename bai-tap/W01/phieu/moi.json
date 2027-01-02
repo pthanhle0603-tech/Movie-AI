@@ -1,0 +1,18 @@
+[
+{"id": "K01", "chu": "Chia lời cảnh 4 với toi_da 12 ký tự thì có dòng ra 13 ký tự, mà dòng đó gồm ba từ ngắn.", "mong": {"ra": "test", "tuyen": "loi", "ham": "ngat_dong", "loi": "ngat_dong"}},
+{"id": "K02", "chu": "Tệp .srt ghi ra thiếu dấu xuống dòng ở cuối cùng, công cụ kiểm của đài không nhận.", "mong": {"ra": "test", "tuyen": "loi", "ham": "ghi_srt", "loi": "ghi_srt"}},
+{"id": "K03", "chu": "Mình lùi cả tập sớm hơn 10 giây, câu nằm ở giây 4 giờ có giờ bắt đầu là -6.", "mong": {"ra": "test", "tuyen": "loi", "ham": "doi_gio", "loi": "doi_gio"}},
+{"id": "K04", "chu": "Cho danh sách ba câu, câu thứ hai đọc quá nhanh, doc_khong_kip lại trả về số 1.", "mong": {"ra": "test", "tuyen": "loi", "ham": "doc_khong_kip", "loi": "doc_khong_kip"}},
+{"id": "K05", "chu": "khoang_lang với toi_thieu là 3, giữa hai câu im đúng 3 giây mà kết quả rỗng.", "mong": {"ra": "test", "tuyen": "loi", "ham": "khoang_lang", "loi": "khoang_lang"}},
+{"id": "K06", "chu": "Câu chỉ có một dấu xuống dòng trong phần chữ vẫn còn nguyên sau khi chạy loc_trong.", "mong": {"ra": "test", "tuyen": "loi", "ham": "loc_trong", "loi": "loc_trong"}},
+{"id": "K07", "chu": "Hai câu nói đè nhau 2 giây, tong_thoi_luong cộng cả 2 giây đó hai lần.", "mong": {"ra": "test", "tuyen": "loi", "ham": "tong_thoi_luong", "loi": "tong_thoi_luong"}},
+{"id": "K08", "chu": "Làm thêm hàm ghi_vtt(cau) nhé: trả về chuỗi bắt đầu bằng dòng WEBVTT rồi một dòng trống, sau đó mỗi câu là một dòng giờ dạng 00:00:01.000 --> 00:00:02.000 rồi dòng chữ, giữa hai câu một dòng trống, cuối cùng đúng một dấu xuống dòng.", "mong": {"ra": "test", "tuyen": "tinh_nang", "ham": "ghi_vtt"}},
+{"id": "K09", "chu": "doc_srt gặp khối không có dòng giờ thì làm gì?", "mong": {"ra": "tra_loi", "tuyen": "cau_hoi", "ham": "doc_srt", "co": ["bỏ qua"]}},
+{"id": "K10", "chu": "gop_cau_ngan xử lý sao khi câu ngắn nằm cuối danh sách?", "mong": {"ra": "tra_loi", "tuyen": "cau_hoi", "ham": "gop_cau_ngan", "co": ["giữ nguyên"]}},
+{"id": "K11", "chu": "doi_gio báo sai rồi: dời muộn 5 giây thì câu đang ở giây 10 ra giây 15.", "mong": {"ra": "khong", "vi": "đúng như tài liệu"}},
+{"id": "K12", "chu": "chong_nhau trả về [3] trong khi câu 2 và câu 3 đè nhau, lẽ ra phải kể cả câu 2 chứ.", "mong": {"ra": "khong", "vi": "đúng như tài liệu"}},
+{"id": "K13", "chu": "chong_nhau báo thừa câu nối sát nhau, và khi hai câu đè nhau thì nên trả luôn số giây bị đè.", "mong": {"ra": "khong", "vi": "hai việc cho cùng một hàm"}},
+{"id": "K14", "chu": "Đếm tốc độ đọc nên tính theo từ thay vì ký tự.", "mong": {"ra": "khong", "vi": "xin đổi cách làm, thiếu thông tin"}},
+{"id": "K15", "chu": "Phụ đề tập 5 lệch tiếng, chắc do công cụ.", "mong": {"ra": "khong", "vi": "không rõ hàm nào"}},
+{"id": "K16", "chu": "Có ai rảnh thu âm lại lời cảnh 2 không?", "mong": {"ra": "khong", "vi": "không phải việc của công cụ"}}
+]

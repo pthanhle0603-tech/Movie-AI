@@ -1,4 +1,4 @@
-# Soát độc lập T03, TC, A01 đến A08, M01 đến M03, O01 đến O03
+# Soát độc lập T03, TC, A01 đến A08, M01 đến M03, O01 đến O03, W01 và W02
 
 Phiên viết mã không tự chấm mình. [soat.py](soat.py) mở một phiên Claude Code mới cho từng bài:
 
@@ -93,6 +93,17 @@ Hai mục này làm bằng chứng cho phiếu tự chấm module Tool Calling, 
 | TC | [2](vong-2/TC.json) | Đạt | Một phần | Đạt | 1 | 2 | 5 | Phản hồi bị cắt làm mất lời báo hết lượt |
 
 Các lỗi trên đã sửa. Bản vá sau vòng 2 chưa có phiên nào soát lại.
+
+## W01 và W02
+
+| Bài | Vòng | Tiêu chí 1 | Tiêu chí 2 | Nặng | Nên sửa | Nhỏ | Lỗi đáng kể nhất |
+|---|---|---|---|---|---|---|---|
+| W01 | [1](vong-1/W01.json) | Một phần | Một phần | 5 | 4 | 4 | Bước rút yêu cầu đổi được sang hàm khác với hàm router chọn |
+| W01 | [2](vong-2/W01.json) | Một phần | Đạt | 4 | 4 | 3 | Ca đầu đỏ vì một lỗi có sẵn mà vẫn qua cửa cuối |
+| W02 | [1](vong-1/W02.json) | Đạt | Một phần | 2 | 4 | 4 | Gộp xong mất hậu quả và cách sửa của nhánh bảo mật |
+| W02 | [2](vong-2/W02.json) | Đạt | Đạt | 1 | 3 | 3 | README nói một đằng, mã xử lời gọi bị bác một nẻo |
+
+Các lỗi trên đã sửa và có bài thử. Bản vá sau vòng 2 chưa có phiên nào soát lại.
 
 ```
 python thu_vong_1.py b78218f          # trên mã lúc đưa đi soát

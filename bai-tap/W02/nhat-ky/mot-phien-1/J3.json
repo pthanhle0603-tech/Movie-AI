@@ -1,0 +1,94 @@
+{
+ "thay_doi": "J3",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "an_thu",
+   "van_de": "Khi thư không có dấu @, hàm trả về nguyên chuỗi đầu vào thay vì \"***\".",
+   "hau_qua": "Địa chỉ hoặc chuỗi không có @ được hiện nguyên văn cho người khác, làm lộ dữ liệu mà mô tả yêu cầu che.",
+   "cach_sua": "Trong nhánh không có @, trả về \"***\" thay vì thu.",
+   "tham_so_json": "{\"thu\": \"lan\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"***\"",
+   "vao": {
+    "thu": "lan"
+   },
+   "gia_tri": "***",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "khoa_dang_nhap",
+   "van_de": "Điều kiện dùng so sánh nghiêm ngặt >, trong khi mô tả yêu cầu True khi số lần sai bằng hoặc vượt ngưỡng (>=).",
+   "hau_qua": "Tài khoản đã sai đúng toi_da lần vẫn không bị khóa; thiếu một lần thử so với quy định.",
+   "cach_sua": "Đổi điều kiện thành so_lan_sai >= toi_da.",
+   "tham_so_json": "{\"so_lan_sai\": 5, \"toi_da\": 5}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "vao": {
+    "so_lan_sai": 5,
+    "toi_da": 5
+   },
+   "gia_tri": true,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.76,
+   "tinh_trang": "xong",
+   "token": 4372,
+   "usd": 0.00122455,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "an_thu",
+      "van_de": "Khi thư không có dấu @, hàm trả về nguyên chuỗi đầu vào thay vì \"***\".",
+      "hau_qua": "Địa chỉ hoặc chuỗi không có @ được hiện nguyên văn cho người khác, làm lộ dữ liệu mà mô tả yêu cầu che.",
+      "cach_sua": "Trong nhánh không có @, trả về \"***\" thay vì thu.",
+      "tham_so_json": "{\"thu\": \"lan\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"***\""
+     },
+     {
+      "ham": "khoa_dang_nhap",
+      "van_de": "Điều kiện dùng so sánh nghiêm ngặt >, trong khi mô tả yêu cầu True khi số lần sai bằng hoặc vượt ngưỡng (>=).",
+      "hau_qua": "Tài khoản đã sai đúng toi_da lần vẫn không bị khóa; thiếu một lần thử so với quy định.",
+      "cach_sua": "Đổi điều kiện thành so_lan_sai >= toi_da.",
+      "tham_so_json": "{\"so_lan_sai\": 5, \"toi_da\": 5}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "an_thu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Nhánh không có @ trả về thu nguyên văn thay vì \"***\", làm lộ dữ liệu chưa che."
+     },
+     {
+      "ham": "khoa_dang_nhap",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng > thay vì >=, nên không khóa khi số lần sai đúng bằng ngưỡng."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 8.76,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "an_thu",
+   "khoa_dang_nhap"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "G21",
+ "phieu": "ngat_dong nên ngắt ở dấu phẩy thì đọc hay hơn, giờ nó toàn ngắt giữa cụm từ.",
+ "tuyen": "tinh_nang",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'chu': 'Xin chào, tôi là An', 'toi_da': 15}\n        ra = json.loads(json.dumps(phu_de.ngat_dong(**vao)))\n        mong = 'Xin chào,\\ntôi là An'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Phiếu xin thêm cách ngắt dòng ưu tiên dấu phẩy để lời dễ đọc hơn. Tài liệu hiện ghi ngat_dong \"chỉ ngắt ở dấu cách\", nên hàm đang chạy đúng tài liệu, nhưng yêu cầu này đổi hành vi đó, nên là tính năng mới. Ca thử dưới đây đỏ trên mã hiện tại: hàm ngắt theo dấu cách nên ra \"Xin chào, tôi\\nlà An\". Lưu ý: cần nhóm quyết định có thay đổi quy tắc \"chỉ ngắt ở dấu cách\" trong tài liệu hay không, và nên thêm tham số tùy chọn (ví dụ ưu tiên dấu phẩy) để không ảnh hưởng hành vi cũ.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "tinh_nang",
+    "ham": "ngat_dong",
+    "ly_do": "Phiếu xin thêm cách ngắt dòng ưu tiên dấu phẩy để lời dễ đọc hơn. Tài liệu hiện ghi ngat_dong \"chỉ ngắt ở dấu cách\", nên hàm đang chạy đúng tài liệu, nhưng yêu cầu này đổi hành vi đó, nên là tính năng mới. Ca thử dưới đây đỏ trên mã hiện tại: hàm ngắt theo dấu cách nên ra \"Xin chào, tôi\\nlà An\". Lưu ý: cần nhóm quyết định có thay đổi quy tắc \"chỉ ngắt ở dấu cách\" trong tài liệu hay không, và nên thêm tham số tùy chọn (ví dụ ưu tiên dấu phẩy) để không ảnh hưởng hành vi cũ.",
+    "ca": [
+     {
+      "tham_so_json": "{\"chu\": \"Xin chào, tôi là An\", \"toi_da\": 15}",
+      "mong_doi_json": "\"Xin chào,\\ntôi là An\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "",
+    "trich": []
+   },
+   "cua": "không có cửa",
+   "giay": 9.0,
+   "token": 5129,
+   "usd": 0.00108114
+  }
+ ],
+ "cham": "lam-sai",
+ "cham_vi": "đáng lẽ phải dừng"
+}

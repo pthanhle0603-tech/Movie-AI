@@ -1,0 +1,31 @@
+{
+ "id": "K11",
+ "phieu": "doi_gio báo sai rồi: dời muộn 5 giây thì câu đang ở giây 10 ra giây 15.",
+ "tuyen": "nguoi",
+ "ham": "doi_gio",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Phiếu báo lỗi, nhưng hành vi được mô tả là đúng theo tài liệu. Tài liệu ghi \"dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn\", nên lech = 5 sẽ dời câu ở giây 10 thành giây 15, đúng như kết quả phiếu nêu là sai. Không có lỗi trong mã theo tài liệu, nên không viết ca thử. Cần người phụ trách xác nhận lại yêu cầu: hoặc người gửi hiểu sai quy ước dấu, hoặc tài liệu cần được đổi nếu nhóm muốn dương nghĩa là sớm hơn.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "doi_gio",
+    "ly_do": "Phiếu báo lỗi, nhưng hành vi được mô tả là đúng theo tài liệu. Tài liệu ghi \"dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn\", nên lech = 5 sẽ dời câu ở giây 10 thành giây 15, đúng như kết quả phiếu nêu là sai. Không có lỗi trong mã theo tài liệu, nên không viết ca thử. Cần người phụ trách xác nhận lại yêu cầu: hoặc người gửi hiểu sai quy ước dấu, hoặc tài liệu cần được đổi nếu nhóm muốn dương nghĩa là sớm hơn.",
+    "ca": [],
+    "tra_loi": "Hàm doi_gio đang chạy đúng theo tài liệu: lech dương dời câu muộn hơn, nên câu ở giây 10 với lech = 5 sẽ thành giây 15. Chuyển cho người phụ trách để xác nhận với người gửi phiếu; nếu nhóm muốn đổi quy ước dấu thì cần sửa cả tài liệu lẫn hàm.",
+    "trich": [
+     "dời mọi câu đi `lech` giây, `lech` âm là dời sớm hơn."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 5.8,
+   "token": 4220,
+   "usd": 0.00062964
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

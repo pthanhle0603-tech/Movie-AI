@@ -1,0 +1,44 @@
+{
+ "id": "K02",
+ "phieu": "Tệp .srt ghi ra thiếu dấu xuống dòng ở cuối cùng, công cụ kiểm của đài không nhận.",
+ "tuyen": "loi",
+ "ham": "ghi_srt",
+ "san_pham": {
+  "test": "\"\"\"Sinh bằng một phiên\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:00,000 --> 00:00:01,000\\na\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 0, 'ket_thuc': 1, 'chu': 'a'}, {'bat_dau': 1.5, 'ket_thuc': 2, 'chu': 'b'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:00,000 --> 00:00:01,000\\na\\n\\n2\\n00:00:01,500 --> 00:00:02,000\\nb\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n"
+ },
+ "ket": "xong",
+ "ly_do": "Tài liệu yêu cầu cuối tệp .srt có đúng một dấu xuống dòng. Phiếu báo tệp ghi ra thiếu dấu xuống dòng cuối, nên hàm đang chạy sai so với tài liệu. Ca thử dưới đây kiểm tra đúng điểm này; trên mã hiện tại chúng sẽ đỏ.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "loi",
+    "ham": "ghi_srt",
+    "ly_do": "Tài liệu yêu cầu cuối tệp .srt có đúng một dấu xuống dòng. Phiếu báo tệp ghi ra thiếu dấu xuống dòng cuối, nên hàm đang chạy sai so với tài liệu. Ca thử dưới đây kiểm tra đúng điểm này; trên mã hiện tại chúng sẽ đỏ.",
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}]}",
+      "mong_doi_json": "\"1\\n00:00:00,000 --> 00:00:01,000\\na\\n\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 0, \"ket_thuc\": 1, \"chu\": \"a\"}, {\"bat_dau\": 1.5, \"ket_thuc\": 2, \"chu\": \"b\"}]}",
+      "mong_doi_json": "\"1\\n00:00:00,000 --> 00:00:01,000\\na\\n\\n2\\n00:00:01,500 --> 00:00:02,000\\nb\\n\"",
+      "nem": ""
+     }
+    ],
+    "tra_loi": "Đây là lỗi: hàm ghi_srt thiếu dấu xuống dòng ở cuối tệp, trong khi tài liệu quy định cuối tệp có đúng một dấu xuống dòng. Đã viết 2 ca thử (một câu và hai câu) kiểm tra đúng điều này; cả hai phải đỏ trên mã hiện tại.",
+    "trich": [
+     "Cuối tệp có đúng một dấu xuống dòng."
+    ]
+   },
+   "cua": "không có cửa",
+   "giay": 8.2,
+   "token": 4750,
+   "usd": 0.0013797
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

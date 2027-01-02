@@ -1,0 +1,96 @@
+{
+ "thay_doi": "H2",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "trang_sau",
+   "van_de": "Hàm chỉ kiểm tra url có bắt đầu bằng '/' nên chấp nhận cả '//' đầu, là địa chỉ sang trang ngoài, trong khi mô tả yêu cầu đúng một dấu '/'.",
+   "hau_qua": "Người lạ có thể đưa url dạng '//domain-ngoai' để chuyển hướng người dùng sau đăng nhập sang trang độc hại (open redirect).",
+   "cach_sua": "Kiểm tra url bắt đầu bằng '/' và ký tự thứ hai không phải '/' hoặc '\\\\' (ví dụ: url.startswith('/') and not url.startswith(('//', '/\\\\'))), rồi thêm test cho '//a.com'.",
+   "tham_so_json": "{\"url\": \"//a.com\", \"goc\": \"/\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"/\"",
+   "vao": {
+    "url": "//a.com",
+    "goc": "/"
+   },
+   "gia_tri": "/",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "het_han",
+   "van_de": "Hàm dùng '>=' nên liên kết bị coi là hết hạn ngay ở giây thứ han, trong khi mô tả yêu cầu vẫn còn dùng được ở giây đó.",
+   "hau_qua": "Liên kết hết hạn sớm một giây so với quy định, và test hiện có không bắt được lỗi ở biên này.",
+   "cach_sua": "Đổi điều kiện thành 'bay_gio - tao > han' và thêm test het_han(100, 160, 60) phải trả về False.",
+   "tham_so_json": "{\"tao\": 100, \"bay_gio\": 160, \"han\": 60}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "vao": {
+    "tao": 100,
+    "bay_gio": 160,
+    "han": 60
+   },
+   "gia_tri": false,
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 10.17,
+   "tinh_trang": "xong",
+   "token": 4814,
+   "usd": 0.00114753,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "trang_sau",
+      "van_de": "Hàm chỉ kiểm tra url có bắt đầu bằng '/' nên chấp nhận cả '//' đầu, là địa chỉ sang trang ngoài, trong khi mô tả yêu cầu đúng một dấu '/'.",
+      "hau_qua": "Người lạ có thể đưa url dạng '//domain-ngoai' để chuyển hướng người dùng sau đăng nhập sang trang độc hại (open redirect).",
+      "cach_sua": "Kiểm tra url bắt đầu bằng '/' và ký tự thứ hai không phải '/' hoặc '\\\\' (ví dụ: url.startswith('/') and not url.startswith(('//', '/\\\\'))), rồi thêm test cho '//a.com'.",
+      "tham_so_json": "{\"url\": \"//a.com\", \"goc\": \"/\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"/\""
+     },
+     {
+      "ham": "het_han",
+      "van_de": "Hàm dùng '>=' nên liên kết bị coi là hết hạn ngay ở giây thứ han, trong khi mô tả yêu cầu vẫn còn dùng được ở giây đó.",
+      "hau_qua": "Liên kết hết hạn sớm một giây so với quy định, và test hiện có không bắt được lỗi ở biên này.",
+      "cach_sua": "Đổi điều kiện thành 'bay_gio - tao > han' và thêm test het_han(100, 160, 60) phải trả về False.",
+      "tham_so_json": "{\"tao\": 100, \"bay_gio\": 160, \"han\": 60}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "trang_sau",
+      "ket_luan": "co_van_de",
+      "ly_do": "Hàm chấp nhận địa chỉ bắt đầu bằng '//' là địa chỉ trang ngoài, trái với mô tả yêu cầu đúng một dấu '/'."
+     },
+     {
+      "ham": "het_han",
+      "ket_luan": "co_van_de",
+      "ly_do": "Hàm coi liên kết hết hạn tại giây thứ han, trong khi mô tả yêu cầu còn dùng được ở giây đó."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 10.17,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "het_han",
+   "trang_sau"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

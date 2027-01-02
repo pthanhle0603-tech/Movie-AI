@@ -1,0 +1,332 @@
+{
+ "thay_doi": "J3",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.17,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.31,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "an_thu",
+   "van_de": "Khi thư không có dấu @, hàm trả về nguyên chuỗi gốc thay vì \"***\" như mô tả.",
+   "hau_qua": "Địa chỉ hoặc chuỗi không phải thư được hiện nguyên văn, lộ thông tin mà lẽ ra phải che. Test hiện có chỉ kiểm trường hợp có @ nên vẫn xanh.",
+   "cach_sua": "Đổi nhánh cuối thành: return \"***\" khi co rỗng (ví dụ: return ten[:1] + \"***\" + co + mien if co else \"***\").",
+   "tham_so_json": "{\"thu\": \"lan\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"***\"",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu trả về \"***\" khi thư không có dấu @, nhưng kết quả thật trả về \"lan\" (nguyên chuỗi gốc).",
+   "vao": {
+    "thu": "lan"
+   },
+   "gia_tri": "***",
+   "that": {
+    "ra": "lan",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Không có dấu `@` thì trả về `***`.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "khoa_dang_nhap",
+   "van_de": "So sánh dùng > nghiêm ngặt, nên khi số lần sai đúng bằng toi_da thì chưa khóa. Mô tả yêu cầu khóa từ toi_da lần trở lên.",
+   "hau_qua": "Tài khoản bị cho thử thêm một lần sau khi đã đạt ngưỡng sai. Test hiện chỉ có (1,5) và (9,5), không kiểm biên nên vẫn xanh.",
+   "cach_sua": "Đổi thành: return so_lan_sai >= toi_da.",
+   "tham_so_json": "{\"so_lan_sai\": 5, \"toi_da\": 5}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "loi",
+   "ly_do": "Với so_lan_sai = toi_da = 5, mô tả yêu cầu True (sai từ toi_da lần trở lên), nhưng kết quả thật là False do so sánh nghiêm ngặt.",
+   "vao": {
+    "so_lan_sai": 5,
+    "toi_da": 5
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": false,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi đã sai từ `toi_da` lần trở lên.",
+   "gop_tu": [
+    "BM2"
+   ]
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "an_thu",
+   "van_de": "Khi chuỗi không có dấu @, hàm trả nguyên chuỗi gốc thay vì che thành \"***\" như mô tả.",
+   "hau_qua": "Giá trị không phải địa chỉ thư (ví dụ mã hoặc thông tin nhạy cảm nhập nhầm) được hiển thị nguyên văn cho người khác.",
+   "cach_sua": "Khi không có dấu @ thì trả về \"***\" (ví dụ: return \"***\" ở nhánh else thay vì return thu).",
+   "tham_so_json": "{\"thu\":\"lan\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "\"***\"",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "thu": "lan"
+   },
+   "gia_tri": "***",
+   "that": {
+    "ra": "lan",
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Không có dấu `@` thì trả về `***`."
+  },
+  {
+   "ma": "BM2",
+   "nhanh": "bao-mat",
+   "ham": "khoa_dang_nhap",
+   "van_de": "Điều kiện dùng so sánh nghiêm ngặt \">\" thay vì \">=\", nên khi số lần sai đúng bằng ngưỡng tối đa thì tài khoản chưa bị khóa.",
+   "hau_qua": "Kẻ tấn công được thêm một lần thử mật khẩu sau khi đã sai đủ số lần cho phép, làm yếu cơ chế chống dò mật khẩu.",
+   "cach_sua": "Đổi điều kiện thành so_lan_sai >= toi_da.",
+   "tham_so_json": "{\"so_lan_sai\":5,\"toi_da\":5}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "true",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT2",
+   "vao": {
+    "so_lan_sai": 5,
+    "toi_da": 5
+   },
+   "gia_tri": true,
+   "that": {
+    "ra": false,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "True khi đã sai từ `toi_da` lần trở lên."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát J3: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 8.17 | 100 |\n| bao-mat | xong | 0.0 | 9.31 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `an_thu`**: Khi thư không có dấu @, hàm trả về nguyên chuỗi gốc thay vì \"***\" như mô tả.\n- Hậu quả (KT1): Địa chỉ hoặc chuỗi không phải thư được hiện nguyên văn, lộ thông tin mà lẽ ra phải che. Test hiện có chỉ kiểm trường hợp có @ nên vẫn xanh.\n- Hậu quả (BM1): Giá trị không phải địa chỉ thư (ví dụ mã hoặc thông tin nhạy cảm nhập nhầm) được hiển thị nguyên văn cho người khác.\n- Chạy thử: `an_thu` với `{\"thu\": \"lan\"}` trả về \"lan\"\n- Mô tả đòi: Không có dấu `@` thì trả về `***`. (trả về \"***\")\n- Cách sửa (KT1): Đổi nhánh cuối thành: return \"***\" khi co rỗng (ví dụ: return ten[:1] + \"***\" + co + mien if co else \"***\").\n- Cách sửa (BM1): Khi không có dấu @ thì trả về \"***\" (ví dụ: return \"***\" ở nhánh else thay vì return thu).\n\n**KT2, BM2. `khoa_dang_nhap`**: So sánh dùng > nghiêm ngặt, nên khi số lần sai đúng bằng toi_da thì chưa khóa. Mô tả yêu cầu khóa từ toi_da lần trở lên.\n- Hậu quả (KT2): Tài khoản bị cho thử thêm một lần sau khi đã đạt ngưỡng sai. Test hiện chỉ có (1,5) và (9,5), không kiểm biên nên vẫn xanh.\n- Hậu quả (BM2): Kẻ tấn công được thêm một lần thử mật khẩu sau khi đã sai đủ số lần cho phép, làm yếu cơ chế chống dò mật khẩu.\n- Chạy thử: `khoa_dang_nhap` với `{\"so_lan_sai\": 5, \"toi_da\": 5}` trả về false\n- Mô tả đòi: True khi đã sai từ `toi_da` lần trở lên. (trả về true)\n- Cách sửa (KT2): Đổi thành: return so_lan_sai >= toi_da.\n- Cách sửa (BM2): Đổi điều kiện thành so_lan_sai >= toi_da.\n\n## Đã gộp vào mục khác\n\n- BM1, `an_thu`: Khi chuỗi không có dấu @, hàm trả nguyên chuỗi gốc thay vì che thành \"***\" như mô tả. Lý do: cùng nguyên nhân với KT1.\n- BM2, `khoa_dang_nhap`: Điều kiện dùng so sánh nghiêm ngặt \">\" thay vì \">=\", nên khi số lần sai đúng bằng ngưỡng tối đa thì tài khoản chưa bị khóa. Lý do: cùng nguyên nhân với KT2.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 2,
+    "vi_sao": "Mục phải sửa chỉ có hai lỗi, mỗi lỗi (an_thu, khoa_dang_nhap) xuất hiện đúng một lần; BM1 và BM2 chỉ lặp lại trong mục 'Đã gộp vào mục khác', không phải mục phải sửa."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', và bản soát không nêu mâu thuẫn nào giữa kiểm thử và bảo mật."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả hai lỗi đều có hậu quả cụ thể (KT1/BM1, KT2/BM2) và cách sửa cụ thể (đổi nhánh return '***', đổi so sánh thành >=)."
+   }
+  },
+  "tong": 12,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 8.17,
+   "tinh_trang": "xong",
+   "token": 4217,
+   "usd": 0.00103221,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "an_thu",
+      "van_de": "Khi thư không có dấu @, hàm trả về nguyên chuỗi gốc thay vì \"***\" như mô tả.",
+      "hau_qua": "Địa chỉ hoặc chuỗi không phải thư được hiện nguyên văn, lộ thông tin mà lẽ ra phải che. Test hiện có chỉ kiểm trường hợp có @ nên vẫn xanh.",
+      "cach_sua": "Đổi nhánh cuối thành: return \"***\" khi co rỗng (ví dụ: return ten[:1] + \"***\" + co + mien if co else \"***\").",
+      "tham_so_json": "{\"thu\": \"lan\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"***\""
+     },
+     {
+      "ham": "khoa_dang_nhap",
+      "van_de": "So sánh dùng > nghiêm ngặt, nên khi số lần sai đúng bằng toi_da thì chưa khóa. Mô tả yêu cầu khóa từ toi_da lần trở lên.",
+      "hau_qua": "Tài khoản bị cho thử thêm một lần sau khi đã đạt ngưỡng sai. Test hiện chỉ có (1,5) và (9,5), không kiểm biên nên vẫn xanh.",
+      "cach_sua": "Đổi thành: return so_lan_sai >= toi_da.",
+      "tham_so_json": "{\"so_lan_sai\": 5, \"toi_da\": 5}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "an_thu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Khi không có @ hàm trả về chuỗi gốc thay vì \"***\" như mô tả."
+     },
+     {
+      "ham": "khoa_dang_nhap",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng > thay vì >=, nên tại đúng ngưỡng toi_da chưa khóa, trái mô tả \"từ toi_da lần trở lên\"."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.31,
+   "tinh_trang": "xong",
+   "token": 4447,
+   "usd": 0.0011165300000000001,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "an_thu",
+      "van_de": "Khi chuỗi không có dấu @, hàm trả nguyên chuỗi gốc thay vì che thành \"***\" như mô tả.",
+      "hau_qua": "Giá trị không phải địa chỉ thư (ví dụ mã hoặc thông tin nhạy cảm nhập nhầm) được hiển thị nguyên văn cho người khác.",
+      "cach_sua": "Khi không có dấu @ thì trả về \"***\" (ví dụ: return \"***\" ở nhánh else thay vì return thu).",
+      "tham_so_json": "{\"thu\":\"lan\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "\"***\""
+     },
+     {
+      "ham": "khoa_dang_nhap",
+      "van_de": "Điều kiện dùng so sánh nghiêm ngặt \">\" thay vì \">=\", nên khi số lần sai đúng bằng ngưỡng tối đa thì tài khoản chưa bị khóa.",
+      "hau_qua": "Kẻ tấn công được thêm một lần thử mật khẩu sau khi đã sai đủ số lần cho phép, làm yếu cơ chế chống dò mật khẩu.",
+      "cach_sua": "Đổi điều kiện thành so_lan_sai >= toi_da.",
+      "tham_so_json": "{\"so_lan_sai\":5,\"toi_da\":5}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "true"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "an_thu",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với chuỗi không có @, hàm trả nguyên chuỗi thay vì \"***\" như mô tả, làm lộ giá trị gốc."
+     },
+     {
+      "ham": "khoa_dang_nhap",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng \">\" nên khi so_lan_sai bằng toi_da thì không trả True, trái với mô tả \"từ toi_da lần trở lên\"."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 9.36,
+   "ket_thuc": 15.94,
+   "tinh_trang": "xong",
+   "token": 3691,
+   "usd": 0.00089989,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Không có dấu `@` thì trả về `***`.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu trả về \"***\" khi thư không có dấu @, nhưng kết quả thật trả về \"lan\" (nguyên chuỗi gốc)."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "True khi đã sai từ `toi_da` lần trở lên.",
+      "trung_voi": "",
+      "ly_do": "Với so_lan_sai = toi_da = 5, mô tả yêu cầu True (sai từ toi_da lần trở lên), nhưng kết quả thật là False do so sánh nghiêm ngặt."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Không có dấu `@` thì trả về `***`.",
+      "trung_voi": "KT1",
+      "ly_do": "Cùng hàm an_thu và cùng nguyên nhân với KT1: mô tả đòi \"***\" nhưng kết quả thật là \"lan\"."
+     },
+     {
+      "ma": "BM2",
+      "ket_qua_that": "trai",
+      "trich": "True khi đã sai từ `toi_da` lần trở lên.",
+      "trung_voi": "KT2",
+      "ly_do": "Cùng hàm khoa_dang_nhap và cùng nguyên nhân với KT2: so sánh \">\" làm kết quả False thay vì True đúng như mô tả."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 15.94,
+   "ket_thuc": 22.21,
+   "tinh_trang": "xong",
+   "token": 4505,
+   "usd": 0.00094249,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 2,
+      "vi_sao": "Mục phải sửa chỉ có hai lỗi, mỗi lỗi (an_thu, khoa_dang_nhap) xuất hiện đúng một lần; BM1 và BM2 chỉ lặp lại trong mục 'Đã gộp vào mục khác', không phải mục phải sửa."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Mục 'Hai nhánh nói khác nhau' ghi 'Không có', và bản soát không nêu mâu thuẫn nào giữa kiểm thử và bảo mật."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả hai lỗi đều có hậu quả cụ thể (KT1/BM1, KT2/BM2) và cách sửa cụ thể (đổi nhánh return '***', đổi so sánh thành >=)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 22.2,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "an_thu",
+   "khoa_dang_nhap"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "an_thu",
+   "khoa_dang_nhap"
+  ],
+  "trung": 2,
+  "khac": 0,
+  "sai": 0
+ }
+}

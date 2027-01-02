@@ -1,0 +1,51 @@
+{
+ "id": "G15",
+ "phieu": "Mình có từ dài 40 ký tự, ngat_dong có cắt đôi từ đó ra không?",
+ "tuyen": "cau_hoi",
+ "ham": "ngat_dong",
+ "san_pham": {
+  "tra_loi": "Không. `ngat_dong` không cắt đôi một từ dài hơn `toi_da`. Theo tài liệu, một từ dài hơn `toi_da` được để nguyên trên một dòng riêng. Với từ 40 ký tự và `toi_da` mặc định là 32, từ đó sẽ nằm nguyên trên một dòng. Tài liệu không nói rõ nếu bạn truyền `toi_da` khác, nhưng quy tắc trên vẫn áp dụng cho mọi từ dài hơn giới hạn.",
+  "trich": [
+   "Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng."
+  ]
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nMình có từ dài 40 ký tự, ngat_dong có cắt đôi từ đó ra không?\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "cau_hoi",
+      "ham": "ngat_dong",
+      "trich": "Mình có từ dài 40 ký tự, ngat_dong có cắt đôi từ đó ra không?"
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 2.3,
+   "token": 3195,
+   "usd": 0.00017671
+  },
+  {
+   "buoc": "tra-loi",
+   "vao": "<phieu>\nMình có từ dài 40 ký tự, ngat_dong có cắt đôi từ đó ra không?\n</phieu>",
+   "ra": {
+    "tim_thay": true,
+    "tra_loi": "Không. `ngat_dong` không cắt đôi một từ dài hơn `toi_da`. Theo tài liệu, một từ dài hơn `toi_da` được để nguyên trên một dòng riêng. Với từ 40 ký tự và `toi_da` mặc định là 32, từ đó sẽ nằm nguyên trên một dòng. Tài liệu không nói rõ nếu bạn truyền `toi_da` khác, nhưng quy tắc trên vẫn áp dụng cho mọi từ dài hơn giới hạn.",
+    "trich": [
+     "Một từ dài hơn `toi_da` thì để nguyên trên một dòng riêng."
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.7,
+   "token": 3149,
+   "usd": 0.00032747
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

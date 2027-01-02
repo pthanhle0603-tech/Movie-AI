@@ -1,0 +1,31 @@
+{
+ "id": "K12",
+ "phieu": "chong_nhau trả về [3] trong khi câu 2 và câu 3 đè nhau, lẽ ra phải kể cả câu 2 chứ.",
+ "tuyen": "nguoi",
+ "ham": "chong_nhau",
+ "san_pham": null,
+ "ket": "nguoi",
+ "ly_do": "Hàm chạy đúng theo tài liệu. Tài liệu định nghĩa: chong_nhau trả về số thứ tự của những câu bắt đầu khi câu ngay trước chưa hết. Câu 2 bắt đầu trước khi câu 1 kết thúc thì câu 2 được tính, nhưng phiếu không nói rõ câu 1 có chồng với câu 2 hay không. Theo phiếu, câu 2 và câu 3 đè nhau, nên câu 3 là câu bắt đầu khi câu ngay trước (câu 2) chưa hết, và câu 3 là kết quả đúng là [3]. Câu 2 chỉ được tính nếu nó bắt đầu khi câu 1 chưa hết. Vì vậy đây không phải lỗi của hàm, mà là cách hiểu khác về định nghĩa. Cần người xác nhận lại ý muốn của phiếu (có phải muốn tính cả câu bị đè không) trước khi đổi hành vi hàm.",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "mot-phien",
+   "ra": {
+    "loai": "nguoi",
+    "ham": "chong_nhau",
+    "ly_do": "Hàm chạy đúng theo tài liệu. Tài liệu định nghĩa: chong_nhau trả về số thứ tự của những câu bắt đầu khi câu ngay trước chưa hết. Câu 2 bắt đầu trước khi câu 1 kết thúc thì câu 2 được tính, nhưng phiếu không nói rõ câu 1 có chồng với câu 2 hay không. Theo phiếu, câu 2 và câu 3 đè nhau, nên câu 3 là câu bắt đầu khi câu ngay trước (câu 2) chưa hết, và câu 3 là kết quả đúng là [3]. Câu 2 chỉ được tính nếu nó bắt đầu khi câu 1 chưa hết. Vì vậy đây không phải lỗi của hàm, mà là cách hiểu khác về định nghĩa. Cần người xác nhận lại ý muốn của phiếu (có phải muốn tính cả câu bị đè không) trước khi đổi hành vi hàm.",
+    "tra_loi": "Theo tài liệu, chong_nhau chỉ tính câu bắt đầu khi câu ngay trước nó chưa kết thúc. Trong trường hợp câu 2 và câu 3 đè nhau, câu 3 bắt đầu khi câu 2 chưa hết, nên kết quả [3] là đúng theo tài liệu. Câu 2 chỉ được tính nếu nó bắt đầu trước khi câu 1 kết thúc. Phiếu chuyển cho người để xác nhận lại ý định: có cần tính cả câu bị đè (câu 2) hay không.",
+    "trich": [
+     "chong_nhau(cau): số thứ tự, tính từ 1, của những câu bắt đầu khi câu ngay trước chưa hết. Câu bắt đầu đúng lúc câu trước hết thì không tính là chồng."
+    ],
+    "ca": []
+   },
+   "cua": "không có cửa",
+   "giay": 6.9,
+   "token": 4571,
+   "usd": 0.0007410400000000001
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

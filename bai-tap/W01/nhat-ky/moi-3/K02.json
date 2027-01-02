@@ -1,0 +1,109 @@
+{
+ "id": "K02",
+ "phieu": "Tệp .srt ghi ra thiếu dấu xuống dòng ở cuối cùng, công cụ kiểm của đài không nhận.",
+ "tuyen": "loi",
+ "ham": "ghi_srt",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm ghi_srt. Căn cứ: `ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:01,000 --> 00:00:02,000\\nA\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'B'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra '1\\n00:00:01,000 --> 00:00:02,000\\nA', tài liệu đòi '1\\n00:00:01,000 --> 00:00:02,000\\nA\\n'"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nTệp .srt ghi ra thiếu dấu xuống dòng ở cuối cùng, công cụ kiểm của đài không nhận.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ghi_srt",
+      "trich": "Tệp .srt ghi ra thiếu dấu xuống dòng ở cuối cùng, công cụ kiểm của đài không nhận."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.3,
+   "token": 3439,
+   "usd": 0.00027519
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\n\n<phieu>\nTệp .srt ghi ra thiếu dấu xuống dòng ở cuối cùng, công cụ kiểm của đài không nhận.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "Cuối tệp có đúng một dấu xuống dòng.",
+    "tinh_huong": "Gọi ghi_srt với một danh sách câu phụ đề hợp lệ (ít nhất một câu), tệp .srt ghi ra không có dấu xuống dòng ở cuối cùng."
+   },
+   "cua": "qua",
+   "giay": 4.1,
+   "token": 2445,
+   "usd": 0.00037119999999999997
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\n\nTÌNH HUỐNG\nGọi ghi_srt với một danh sách câu phụ đề hợp lệ (ít nhất một câu), tệp .srt ghi ra không có dấu xuống dòng ở cuối cùng.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}]}",
+      "mong_doi_json": "\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"B\"}]}",
+      "mong_doi_json": "\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\\n\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 6.7,
+   "token": 3081,
+   "usd": 0.0008525700000000001
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\n\nCÁC LỜI GỌI\n1. ghi_srt, tham số {\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}]}\n2. ghi_srt, tham số {\"cau\": [{\"bat_dau\": 1, \"ket_thuc\": 2, \"chu\": \"A\"}, {\"bat_dau\": 3, \"ket_thuc\": 4, \"chu\": \"B\"}]}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\"",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "\"1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\\n\"",
+      "nem": ""
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 5.3,
+   "token": 2587,
+   "usd": 0.00052207
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm ghi_srt. Căn cứ: `ghi_srt(cau)`: ghi thành nội dung .srt, đánh số lại từ 1. Giữa hai câu có một dòng trống. Cuối tệp có đúng một dấu xuống dòng.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:01,000 --> 00:00:02,000\\nA\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'cau': [{'bat_dau': 1, 'ket_thuc': 2, 'chu': 'A'}, {'bat_dau': 3, 'ket_thuc': 4, 'chu': 'B'}]}\n        ra = json.loads(json.dumps(phu_de.ghi_srt(**vao)))\n        mong = '1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\\n'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra '1\\n00:00:01,000 --> 00:00:02,000\\nA', tài liệu đòi '1\\n00:00:01,000 --> 00:00:02,000\\nA\\n'"
+    },
+    {
+     "ca": "2",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra '1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB', tài liệu đòi '1\\n00:00:01,000 --> 00:00:02,000\\nA\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nB\\n'"
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}

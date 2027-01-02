@@ -1,0 +1,97 @@
+{
+ "thay_doi": "G2",
+ "phat_hien": [
+  {
+   "ma": "MP1",
+   "nhanh": "mot-phien",
+   "ham": "che_khoa",
+   "van_de": "Regex chỉ khớp chữ thường (khoa|mat_khau), không có cờ re.IGNORECASE, nên KHOA= hay Mat_Khau= không bị che.",
+   "hau_qua": "Giá trị bí mật trong trường viết hoa vẫn lộ ra trong log dựng phim.",
+   "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub và thêm test với chữ hoa, ví dụ che_khoa(\"KHOA=abc123\") phải thành \"KHOA=***\".",
+   "tham_so_json": "{\"dong\": \"KHOA=abc123\"}",
+   "dieu_kien": "khong_chua",
+   "gia_tri_json": "abc123",
+   "vao": {
+    "dong": "KHOA=abc123"
+   },
+   "gia_tri": "abc123",
+   "xep": "loi"
+  },
+  {
+   "ma": "MP2",
+   "nhanh": "mot-phien",
+   "ham": "cuoi_log",
+   "van_de": "Khi n = 0, dong[-0:] bằng dong[0:] nên trả về toàn bộ danh sách thay vì danh sách rỗng.",
+   "hau_qua": "Gọi với n = 0 trả về toàn bộ log thay vì không có dòng nào.",
+   "cach_sua": "Xử lý riêng n <= 0 bằng cách trả về [], hoặc dùng dong[len(dong)-n:] khi n > 0.",
+   "tham_so_json": "{\"dong\": [\"a\", \"b\"], \"n\": 0}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "[]",
+   "vao": {
+    "dong": [
+     "a",
+     "b"
+    ],
+    "n": 0
+   },
+   "gia_tri": [],
+   "xep": "loi"
+  }
+ ],
+ "phien": [
+  {
+   "vai": "mot-phien",
+   "han": 200,
+   "bat_dau": 0.0,
+   "ket_thuc": 9.92,
+   "tinh_trang": "xong",
+   "token": 4730,
+   "usd": 0.00108201,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "che_khoa",
+      "van_de": "Regex chỉ khớp chữ thường (khoa|mat_khau), không có cờ re.IGNORECASE, nên KHOA= hay Mat_Khau= không bị che.",
+      "hau_qua": "Giá trị bí mật trong trường viết hoa vẫn lộ ra trong log dựng phim.",
+      "cach_sua": "Thêm cờ re.IGNORECASE vào re.sub và thêm test với chữ hoa, ví dụ che_khoa(\"KHOA=abc123\") phải thành \"KHOA=***\".",
+      "tham_so_json": "{\"dong\": \"KHOA=abc123\"}",
+      "dieu_kien": "khong_chua",
+      "gia_tri_json": "abc123"
+     },
+     {
+      "ham": "cuoi_log",
+      "van_de": "Khi n = 0, dong[-0:] bằng dong[0:] nên trả về toàn bộ danh sách thay vì danh sách rỗng.",
+      "hau_qua": "Gọi với n = 0 trả về toàn bộ log thay vì không có dòng nào.",
+      "cach_sua": "Xử lý riêng n <= 0 bằng cách trả về [], hoặc dùng dong[len(dong)-n:] khi n > 0.",
+      "tham_so_json": "{\"dong\": [\"a\", \"b\"], \"n\": 0}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "[]"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "che_khoa",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không che khoa= hay mat_khau= viết hoa, trong khi mô tả yêu cầu không phân biệt chữ hoa chữ thường."
+     },
+     {
+      "ham": "cuoi_log",
+      "ket_luan": "co_van_de",
+      "ly_do": "Với n = 0, dong[-0:] trả về cả danh sách thay vì danh sách rỗng mà mô tả yêu cầu."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 9.92,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "che_khoa",
+   "cuoi_log"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ }
+}

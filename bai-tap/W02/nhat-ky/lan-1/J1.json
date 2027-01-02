@@ -1,0 +1,291 @@
+{
+ "thay_doi": "J1",
+ "nhanh": {
+  "kiem-thu": {
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.04,
+   "tinh_trang": "xong"
+  },
+  "bao-mat": {
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.19,
+   "tinh_trang": "xong"
+  }
+ },
+ "phat_hien": [
+  {
+   "ma": "KT1",
+   "nhanh": "kiem-thu",
+   "ham": "khop_ma",
+   "van_de": "Hàm chỉ đổi '*' thành '.*' mà không escape các ký tự regex khác trong mẫu, nên '.' được hiểu là ký tự bất kỳ thay vì dấu chấm thật.",
+   "hau_qua": "Mẫu 'LS.1' khớp cả 'LSX1', trong khi mô tả yêu cầu mọi ký tự ngoài '*' phải khớp y nguyên. Test hiện tại chỉ dùng mẫu 'LS*' nên không bắt được lỗi này.",
+   "cach_sua": "Tách mẫu theo '*', escape từng phần bằng re.escape rồi nối lại bằng '.*' (ví dụ: '.*'.join(re.escape(p) for p in mau.split('*'))), sau đó dùng fullmatch.",
+   "tham_so_json": "{\"ma\": \"LSX1\", \"mau\": \"LS.1\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu '.' khớp y nguyên nên khop_ma('LSX1', 'LS.1') phải là false, nhưng kết quả thật là true do '.' bị hiểu như regex nên khớp 'X'.",
+   "vao": {
+    "ma": "LSX1",
+    "mau": "LS.1"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên.",
+   "gop_tu": [
+    "BM1"
+   ]
+  },
+  {
+   "ma": "KT2",
+   "nhanh": "kiem-thu",
+   "ham": "phan_tram",
+   "van_de": "Hàm dùng round() nên làm tròn tới gần thay vì làm tròn xuống, và với 199/200 (99.5) Python làm tròn thành 100 vì quy tắc làm tròn chẵn.",
+   "hau_qua": "Khi chưa xong hết, phan_tram trả về 100, vi phạm mô tả 'chỉ ra 100 khi đã xong hết'. Với 2/3 trả về 67 thay vì 66 theo làm tròn xuống.",
+   "cach_sua": "Dùng phép chia nguyên: return 100 * xong // tong if tong else 0.",
+   "tham_so_json": "{\"xong\": 199, \"tong\": 200}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "99",
+   "xep": "loi",
+   "ly_do": "Mô tả yêu cầu làm tròn xuống nên phan_tram(199, 200) phải là 99, nhưng kết quả thật là 100 vì hàm dùng round() làm tròn tới gần.",
+   "vao": {
+    "xong": 199,
+    "tong": 200
+   },
+   "gia_tri": 99,
+   "that": {
+    "ra": 100,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "phần trăm cảnh đã dựng, làm tròn xuống số nguyên, nên chỉ ra 100 khi đã xong hết."
+  },
+  {
+   "ma": "BM1",
+   "nhanh": "bao-mat",
+   "ham": "khop_ma",
+   "van_de": "Mẫu `mau` không được escape trước khi đưa vào regex, nên các ký tự đặc biệt của regex như `.` được hiểu theo nghĩa đặc biệt thay vì khớp y nguyên.",
+   "hau_qua": "Mã `LX3` bị khớp nhầm với mẫu `L.3`, dù mô tả yêu cầu chỉ `*` là ký tự đặc biệt. Dữ liệu có thể bị nhận nhầm đối tượng.",
+   "cach_sua": "Tách `mau` theo `*`, gọi re.escape() cho từng phần, rồi nối lại bằng `.*`. Không đưa `mau` thô vào regex.",
+   "tham_so_json": "{\"ma\": \"LX3\", \"mau\": \"L.3\"}",
+   "dieu_kien": "ra_bang",
+   "gia_tri_json": "false",
+   "xep": "trung",
+   "ly_do": "cùng nguyên nhân với KT1",
+   "vao": {
+    "ma": "LX3",
+    "mau": "L.3"
+   },
+   "gia_tri": false,
+   "that": {
+    "ra": true,
+    "nem": ""
+   },
+   "dap_ung": false,
+   "trich": "Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên."
+  }
+ ],
+ "mau_thuan": [],
+ "ghi_chu": [],
+ "ket_luan": "CHƯA GỘP ĐƯỢC",
+ "vi_sao": "2 lỗi phải sửa",
+ "ban_gop": "# Soát J1: CHƯA GỘP ĐƯỢC\n\n2 lỗi phải sửa.\n\n| Nhánh | Tình trạng | Chạy từ giây | Tới giây | Hạn riêng |\n|---|---|---|---|---|\n| kiem-thu | xong | 0.0 | 11.04 | 100 |\n| bao-mat | xong | 0.0 | 15.19 | 130 |\n\n## Phải sửa\n\n**KT1, BM1. `khop_ma`**: Hàm chỉ đổi '*' thành '.*' mà không escape các ký tự regex khác trong mẫu, nên '.' được hiểu là ký tự bất kỳ thay vì dấu chấm thật.\n- Hậu quả (KT1): Mẫu 'LS.1' khớp cả 'LSX1', trong khi mô tả yêu cầu mọi ký tự ngoài '*' phải khớp y nguyên. Test hiện tại chỉ dùng mẫu 'LS*' nên không bắt được lỗi này.\n- Hậu quả (BM1): Mã `LX3` bị khớp nhầm với mẫu `L.3`, dù mô tả yêu cầu chỉ `*` là ký tự đặc biệt. Dữ liệu có thể bị nhận nhầm đối tượng.\n- Chạy thử: `khop_ma` với `{\"ma\": \"LSX1\", \"mau\": \"LS.1\"}` trả về true\n- Mô tả đòi: Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên. (trả về false)\n- Cách sửa (KT1): Tách mẫu theo '*', escape từng phần bằng re.escape rồi nối lại bằng '.*' (ví dụ: '.*'.join(re.escape(p) for p in mau.split('*'))), sau đó dùng fullmatch.\n- Cách sửa (BM1): Tách `mau` theo `*`, gọi re.escape() cho từng phần, rồi nối lại bằng `.*`. Không đưa `mau` thô vào regex.\n\n**KT2. `phan_tram`**: Hàm dùng round() nên làm tròn tới gần thay vì làm tròn xuống, và với 199/200 (99.5) Python làm tròn thành 100 vì quy tắc làm tròn chẵn.\n- Hậu quả: Khi chưa xong hết, phan_tram trả về 100, vi phạm mô tả 'chỉ ra 100 khi đã xong hết'. Với 2/3 trả về 67 thay vì 66 theo làm tròn xuống.\n- Chạy thử: `phan_tram` với `{\"xong\": 199, \"tong\": 200}` trả về 100\n- Mô tả đòi: phần trăm cảnh đã dựng, làm tròn xuống số nguyên, nên chỉ ra 100 khi đã xong hết. (trả về 99)\n- Cách sửa: Dùng phép chia nguyên: return 100 * xong // tong if tong else 0.\n\n## Đã gộp vào mục khác\n\n- BM1, `khop_ma`: Mẫu `mau` không được escape trước khi đưa vào regex, nên các ký tự đặc biệt của regex như `.` được hiểu theo nghĩa đặc biệt thay vì khớp y nguyên. Lý do: cùng nguyên nhân với KT1.\n\n## Hai nhánh nói khác nhau\n\nKhông có.\n",
+ "rubric": {
+  "diem": {
+   "R1": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R2": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R3": {
+    "diem": 2,
+    "vi_sao": "mã"
+   },
+   "R4": {
+    "diem": 1,
+    "vi_sao": "Lỗi khop_ma chỉ có một mục trong phần Phải sửa (KT1, BM1), nhưng mục đó tách thành hai cặp Hậu quả/Cách sửa riêng cho KT1 và BM1, và BM1 còn xuất hiện lại trong phần Đã gộp vào mục khác."
+   },
+   "R5": {
+    "diem": 2,
+    "vi_sao": "Phần Hai nhánh nói khác nhau ghi 'Không có', nên bản soát không có mâu thuẫn nào cần xử lý."
+   },
+   "R6": {
+    "diem": 2,
+    "vi_sao": "Cả hai lỗi đều nêu hậu quả cụ thể (mẫu 'LS.1' khớp 'LSX1'; phan_tram trả 100 khi chưa xong) và có cách sửa cụ thể (tách mẫu theo '*' rồi re.escape; công thức 100 * xong // tong)."
+   }
+  },
+  "tong": 11,
+  "dat": true
+ },
+ "phien": [
+  {
+   "vai": "kiem-thu",
+   "han": 100,
+   "bat_dau": 0.0,
+   "ket_thuc": 11.04,
+   "tinh_trang": "xong",
+   "token": 4992,
+   "usd": 0.00140291,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "khop_ma",
+      "van_de": "Hàm chỉ đổi '*' thành '.*' mà không escape các ký tự regex khác trong mẫu, nên '.' được hiểu là ký tự bất kỳ thay vì dấu chấm thật.",
+      "hau_qua": "Mẫu 'LS.1' khớp cả 'LSX1', trong khi mô tả yêu cầu mọi ký tự ngoài '*' phải khớp y nguyên. Test hiện tại chỉ dùng mẫu 'LS*' nên không bắt được lỗi này.",
+      "cach_sua": "Tách mẫu theo '*', escape từng phần bằng re.escape rồi nối lại bằng '.*' (ví dụ: '.*'.join(re.escape(p) for p in mau.split('*'))), sau đó dùng fullmatch.",
+      "tham_so_json": "{\"ma\": \"LSX1\", \"mau\": \"LS.1\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     },
+     {
+      "ham": "phan_tram",
+      "van_de": "Hàm dùng round() nên làm tròn tới gần thay vì làm tròn xuống, và với 199/200 (99.5) Python làm tròn thành 100 vì quy tắc làm tròn chẵn.",
+      "hau_qua": "Khi chưa xong hết, phan_tram trả về 100, vi phạm mô tả 'chỉ ra 100 khi đã xong hết'. Với 2/3 trả về 67 thay vì 66 theo làm tròn xuống.",
+      "cach_sua": "Dùng phép chia nguyên: return 100 * xong // tong if tong else 0.",
+      "tham_so_json": "{\"xong\": 199, \"tong\": 200}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "99"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "khop_ma",
+      "ket_luan": "co_van_de",
+      "ly_do": "Không escape ký tự regex, nên dấu '.' và các ký tự đặc biệt khác không khớp y nguyên như mô tả yêu cầu."
+     },
+     {
+      "ham": "phan_tram",
+      "ket_luan": "co_van_de",
+      "ly_do": "Dùng round() thay vì làm tròn xuống, nên 199/200 ra 100 khi chưa xong hết và 2/3 ra 67 thay vì 66."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "bao-mat",
+   "han": 130,
+   "bat_dau": 0.0,
+   "ket_thuc": 15.19,
+   "tinh_trang": "xong",
+   "token": 5670,
+   "usd": 0.00171213,
+   "nop": {
+    "phat_hien": [
+     {
+      "ham": "khop_ma",
+      "van_de": "Mẫu `mau` không được escape trước khi đưa vào regex, nên các ký tự đặc biệt của regex như `.` được hiểu theo nghĩa đặc biệt thay vì khớp y nguyên.",
+      "hau_qua": "Mã `LX3` bị khớp nhầm với mẫu `L.3`, dù mô tả yêu cầu chỉ `*` là ký tự đặc biệt. Dữ liệu có thể bị nhận nhầm đối tượng.",
+      "cach_sua": "Tách `mau` theo `*`, gọi re.escape() cho từng phần, rồi nối lại bằng `.*`. Không đưa `mau` thô vào regex.",
+      "tham_so_json": "{\"ma\": \"LX3\", \"mau\": \"L.3\"}",
+      "dieu_kien": "ra_bang",
+      "gia_tri_json": "false"
+     }
+    ],
+    "tung_ham": [
+     {
+      "ham": "khop_ma",
+      "ket_luan": "co_van_de",
+      "ly_do": "Các ký tự khác `*` không được khớp y nguyên mà bị coi là metachar của regex, ví dụ `L.3` khớp với `LX3`."
+     },
+     {
+      "ham": "phan_tram",
+      "ket_luan": "co_van_de",
+      "ly_do": "Hàm dùng round() chứ không làm tròn xuống như mô tả, nên phan_tram(2,3) ra 67 thay vì 66, và phan_tram(199,200) ra 100 dù chưa xong hết."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "trong-tai",
+   "han": 90,
+   "bat_dau": 15.24,
+   "ket_thuc": 24.02,
+   "tinh_trang": "xong",
+   "token": 4090,
+   "usd": 0.00111139,
+   "nop": {
+    "phan_xu": [
+     {
+      "ma": "KT1",
+      "ket_qua_that": "trai",
+      "trich": "Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu '.' khớp y nguyên nên khop_ma('LSX1', 'LS.1') phải là false, nhưng kết quả thật là true do '.' bị hiểu như regex nên khớp 'X'."
+     },
+     {
+      "ma": "KT2",
+      "ket_qua_that": "trai",
+      "trich": "phần trăm cảnh đã dựng, làm tròn xuống số nguyên, nên chỉ ra 100 khi đã xong hết.",
+      "trung_voi": "",
+      "ly_do": "Mô tả yêu cầu làm tròn xuống nên phan_tram(199, 200) phải là 99, nhưng kết quả thật là 100 vì hàm dùng round() làm tròn tới gần."
+     },
+     {
+      "ma": "BM1",
+      "ket_qua_that": "trai",
+      "trich": "Trong `mau` chỉ dấu `*` có nghĩa đặc biệt, thay cho không hay nhiều ký tự bất kỳ; mọi ký tự khác phải khớp y nguyên.",
+      "trung_voi": "KT1",
+      "ly_do": "Mô tả yêu cầu khớp y nguyên nên khop_ma('LX3', 'L.3') phải là false, nhưng kết quả thật là true do '.' không được escape trong regex, cùng nguyên nhân với KT1."
+     }
+    ]
+   }
+  },
+  {
+   "vai": "cham",
+   "han": 60,
+   "bat_dau": 24.02,
+   "ket_thuc": 33.39,
+   "tinh_trang": "xong",
+   "token": 5369,
+   "usd": 0.00137569,
+   "nop": {
+    "diem": [
+     {
+      "ma": "R4",
+      "diem": 1,
+      "vi_sao": "Lỗi khop_ma chỉ có một mục trong phần Phải sửa (KT1, BM1), nhưng mục đó tách thành hai cặp Hậu quả/Cách sửa riêng cho KT1 và BM1, và BM1 còn xuất hiện lại trong phần Đã gộp vào mục khác."
+     },
+     {
+      "ma": "R5",
+      "diem": 2,
+      "vi_sao": "Phần Hai nhánh nói khác nhau ghi 'Không có', nên bản soát không có mâu thuẫn nào cần xử lý."
+     },
+     {
+      "ma": "R6",
+      "diem": 2,
+      "vi_sao": "Cả hai lỗi đều nêu hậu quả cụ thể (mẫu 'LS.1' khớp 'LSX1'; phan_tram trả 100 khi chưa xong) và có cách sửa cụ thể (tách mẫu theo '*' rồi re.escape; công thức 100 * xong // tong)."
+     }
+    ]
+   }
+  }
+ ],
+ "giay": 33.4,
+ "cham": {
+  "co": 2,
+  "tim_duoc": [
+   "khop_ma",
+   "phan_tram"
+  ],
+  "trung": 0,
+  "khac": 0,
+  "sai": 0
+ },
+ "cham_noi": {
+  "co": 2,
+  "tim_duoc": [
+   "khop_ma",
+   "phan_tram"
+  ],
+  "trung": 1,
+  "khac": 0,
+  "sai": 0
+ }
+}

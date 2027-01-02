@@ -1,0 +1,109 @@
+{
+ "id": "G01",
+ "phieu": "ra_moc(59.9996) ra 00:00:59,1000. Phần nghìn giây mà tới bốn chữ số thì trình phát báo lỗi.",
+ "tuyen": "loi",
+ "ham": "ra_moc",
+ "san_pham": {
+  "test": "\"\"\"Sinh từ phiếu, hàm ra_moc. Căn cứ: `ra_moc(giay)`: đổi số giây thành mốc 'GG:PP:GG,mmm', làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'giay': 59.9996}\n        ra = json.loads(json.dumps(phu_de.ra_moc(**vao)))\n        mong = '00:01:00,000'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'giay': -1}\n        with self.assertRaises(ValueError): phu_de.ra_moc(**vao)\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+  "do_vi": "AssertionError: False is not true : ra '00:00:59,1000', tài liệu đòi '00:01:00,000'"
+ },
+ "ket": "xong",
+ "ly_do": "",
+ "dung_o": null,
+ "buoc": [
+  {
+   "buoc": "phan-loai",
+   "vao": "<phieu>\nra_moc(59.9996) ra 00:00:59,1000. Phần nghìn giây mà tới bốn chữ số thì trình phát báo lỗi.\n</phieu>",
+   "ra": {
+    "cach_hieu": [
+     {
+      "loai": "loi",
+      "ham": "ra_moc",
+      "trich": "ra_moc(59.9996) ra 00:00:59,1000. Phần nghìn giây mà tới bốn chữ số thì trình phát báo lỗi."
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.6,
+   "token": 3460,
+   "usd": 0.00036168
+  },
+  {
+   "buoc": "doi-chieu",
+   "vao": "TÀI LIỆU\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ra_moc(giay)`: đổi số giây thành mốc \"GG:PP:GG,mmm\", làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\n\n<phieu>\nra_moc(59.9996) ra 00:00:59,1000. Phần nghìn giây mà tới bốn chữ số thì trình phát báo lỗi.\n</phieu>",
+   "ra": {
+    "ket_luan": "dung_la_loi",
+    "cau_tai_lieu": "`ra_moc(giay)`: đổi số giây thành mốc \"GG:PP:GG,mmm\", làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.",
+    "tinh_huong": "Gọi ra_moc(59.9996). Số này làm tròn tới nghìn giây thành 60.000 giây, tròn đủ một giây nên phải cộng sang giây kế, cho mốc 00:01:00,000. Hàm lại trả về 00:00:59,1000, nên kết quả sai và có bốn chữ số phần nghìn giây."
+   },
+   "cua": "qua",
+   "giay": 5.9,
+   "token": 3034,
+   "usd": 0.00065266
+  },
+  {
+   "buoc": "sinh-ca",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ra_moc(giay)`: đổi số giây thành mốc \"GG:PP:GG,mmm\", làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\n\nTÌNH HUỐNG\nGọi ra_moc(59.9996). Số này làm tròn tới nghìn giây thành 60.000 giây, tròn đủ một giây nên phải cộng sang giây kế, cho mốc 00:01:00,000. Hàm lại trả về 00:00:59,1000, nên kết quả sai và có bốn chữ số phần nghìn giây.",
+   "ra": {
+    "ca": [
+     {
+      "tham_so_json": "{\"giay\": 59.9996}",
+      "mong_doi_json": "\"00:01:00,000\"",
+      "nem": ""
+     },
+     {
+      "tham_so_json": "{\"giay\": -1}",
+      "mong_doi_json": "null",
+      "nem": "ValueError"
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.6,
+   "token": 2311,
+   "usd": 0.00044537000000000005
+  },
+  {
+   "buoc": "tinh-lai",
+   "vao": "MÔ TẢ\nMột câu phụ đề là một dict: `bat_dau` và `ket_thuc` tính bằng giây, `chu` là lời. Danh sách câu xếp theo giờ bắt đầu. Mọi hàm trả về danh sách mới, không sửa danh sách đưa vào.\n`ra_moc(giay)`: đổi số giây thành mốc \"GG:PP:GG,mmm\", làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\n\nCÁC LỜI GỌI\n1. ra_moc, tham số {\"giay\": 59.9996}\n2. ra_moc, tham số {\"giay\": -1}",
+   "ra": {
+    "ket_qua": [
+     {
+      "mong_doi_json": "\"00:01:00,000\"",
+      "nem": ""
+     },
+     {
+      "mong_doi_json": "null",
+      "nem": "ValueError"
+     }
+    ]
+   },
+   "cua": "qua",
+   "giay": 3.8,
+   "token": 2161,
+   "usd": 0.00034336999999999996
+  },
+  {
+   "buoc": "chay",
+   "vao": "\"\"\"Sinh từ phiếu, hàm ra_moc. Căn cứ: `ra_moc(giay)`: đổi số giây thành mốc 'GG:PP:GG,mmm', làm tròn tới nghìn giây gần nhất. Tròn lên đủ một giây thì cộng sang giây kế. Số âm thì ném `ValueError`.\"\"\"\nimport json, unittest\nimport phu_de\n\n\ndef giong(a, b):\n    if type(a) in (int, float) and type(b) in (int, float): return abs(a - b) < 1e-6\n    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(map(giong, a, b))\n    if isinstance(a, dict) and isinstance(b, dict): return a.keys() == b.keys() and all(giong(a[k], b[k]) for k in a)\n    return type(a) is type(b) and a == b\n\n\nclass Thu(unittest.TestCase):\n    def test_1(self):\n        vao = {'giay': 59.9996}\n        ra = json.loads(json.dumps(phu_de.ra_moc(**vao)))\n        mong = '00:01:00,000'\n        self.assertTrue(giong(ra, mong), f\"ra {ra!r}, tài liệu đòi {mong!r}\")\n\n    def test_2(self):\n        vao = {'giay': -1}\n        with self.assertRaises(ValueError): phu_de.ra_moc(**vao)\n\n\nif __name__ == \"__main__\": unittest.main()\n",
+   "ra": [
+    {
+     "ca": "1",
+     "ket": "sai",
+     "vi": "AssertionError: False is not true : ra '00:00:59,1000', tài liệu đòi '00:01:00,000'"
+    },
+    {
+     "ca": "2",
+     "ket": "dat",
+     "vi": ""
+    }
+   ],
+   "cua": "qua",
+   "token": 0,
+   "usd": 0,
+   "giay": 0.1
+  }
+ ],
+ "cham": "dung",
+ "cham_vi": ""
+}
