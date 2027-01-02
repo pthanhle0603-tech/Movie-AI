@@ -5,7 +5,7 @@ from pathlib import Path
 O = Path(__file__).resolve().parent; KEM = ("A01",); C, Q, H = "cua.py", "quy_trinh.py", "cham.py"
 PHA = [
     (C, 'if len(gon(trich)) < 8:', 'if False:'),
-    (C, '    if not truoc: return f"câu trích không có', '    if not truoc: return None\n    if False: return f"câu trích không có'),
+    (C, '    if not bo: return f"câu trích không có', '    if not bo: return None\n    if False: return f"câu trích không có'),
     (C, 'set(c) ==', 'set(c) >='),
     (C, 'if c["nem"] not in NEM:', 'if False:'),
     (C, 'if not isinstance(vao, dict):', 'if False:'),
@@ -46,12 +46,9 @@ PHA = [
     (Q, "{json.dumps(c['vao'], ensure_ascii=False)}", '{json.dumps(c, ensure_ascii=False)}'),
     (H, 'if not chay(sp["test"], DUNG):', 'if False:'),
     (H, 'if chay(sp["test"], ban_loi', 'if False and chay(sp["test"], ban_loi'),
-    (Q, 'if r.get("loi_api") or r["ly_do"] in CHET:', 'if False:'),
     (H, 'if k.get("ket") == "hong":', 'if False:'),
     (H, 'if m["ra"] == "khong":', 'if False:'),
     (H, 'any(C.gon(t) in C.gon(C.MUC[m["ham"]][1]) for t in sp["trich"]) and', 'True and'),
-    (C, 'if all(len(x) == 2 and', 'if False and all(len(x) == 2 and'),
-    (C, 'if all(len(x) == 2', 'if any(len(x) == 2'),
     (C, '(?<!\\w)', '(?<![a-z_])'),
     (C, '(?!\\w)', '(?![a-z_])'),
     (C, 'parse_constant=la, parse_float=so', 'parse_constant=la'),
@@ -63,6 +60,13 @@ PHA = [
     (Q, 'or not r["tra_loi"].strip()', ''),
     (Q, 're.sub(r"(?m)^#.*$", "", C.TAI_LIEU)', 'C.TAI_LIEU'),
     (Q, 'if v := C.trich_that(ds[0]["trich"], phieu, "phiếu"):', 'if v := None:'),
+    (C, 'if all(set(x.split()) & PHU_DINH for x in bo) else None', 'if False else None'),
+    (C, 'if all(set(x.split())', 'if any(set(x.split())'),
+    (C, ' + " " + re.split(r"[.,;:!?()]", n[m.end():])[0]', ''),
+    (Q, 'if chet(r): g', 'if False: g'),
+    (Q, ' and not str(r["ly_do"]).startswith("error_max")', ''),
+    (Q, 'if co and t in moi and t in C.ten_ts(ham):', 'if False:'),
+    (Q, 'C.bat_buoc(ham) if co else ts,', 'C.bat_buoc(ham) if co else r["tham_so"],'),
 ]
 
 

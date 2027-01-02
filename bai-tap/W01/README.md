@@ -22,7 +22,7 @@ phiếu → phân loại ─┬─ lỗi ───────→ đối chiếu
 | phân loại | mô hình | Câu trích có nguyên văn trong phiếu. Đúng một cách hiểu, thuộc loại xử lý được, lỗi thì phải rõ hàm nào |
 | đối chiếu | mô hình | Tài liệu đòi khác điều người gửi thấy, câu căn cứ có nguyên văn trong tài liệu của đúng hàm đó |
 | rút yêu cầu | mô hình | Không còn điều phải hỏi lại. Đúng hàm mà router đã chọn. Tên tham số và từng yêu cầu đều có trong phiếu |
-| sinh ca | mô hình | Ca thử là dữ liệu JSON, đúng tên và kiểu tham số, có dùng tham số mới |
+| sinh ca | mô hình | Ca thử là dữ liệu JSON, đủ và đúng tên tham số, đúng kiểu với tham số đã có. Ca đầu có dùng tham số mới |
 | tính lại | mô hình, phiên khác | Không được thấy đáp án của bước trước, và phải ra đúng đáp án đó |
 | chạy | mã | Ca đầu, ca đúng tình huống của phiếu, phải đỏ trên mã hiện tại. Với tính năng mới, đỏ phải vì thiếu tính năng |
 
@@ -62,16 +62,17 @@ Trên bộ phiếu dùng để chỉnh thì đã có một lần đưa ra test s
 - **Test đỏ vì lỗi khác.** Phiếu báo lỗi đọc tệp Windows, ca đúng tình huống lại xanh, ca thêm vô tình chạm một lỗi khác của cùng hàm nên đỏ, và cửa cuối cho qua. Giờ ca đầu phải đỏ.
 - **Phiên chết vẫn được chấm là dừng đúng.** Hết hạn mức giữa chừng, phiên không chạy, mà phiếu đáng lẽ phải dừng lại được tính điểm. Giờ xếp riêng là `hong` và không tính. Tôi đã quét: không lượt nào trong bảng trên bị vậy.
 
-Một phiên độc lập soát lại tìm ra thêm: bước rút yêu cầu đổi được sang hàm khác với hàm router chọn, router gộp mất việc thứ hai của cùng một hàm, tên bịa là mảnh của tên thật vẫn qua cửa. Vòng soát 2 tìm thêm vài kiểu đầu ra sai vẫn lọt: ca đầu đỏ vì một lỗi có sẵn chứ không vì thiếu tính năng, câu trích cắt mất chữ "không", tên bịa là mảnh của một từ có dấu. Đã sửa, có bài thử.
+Một phiên độc lập soát lại tìm ra thêm: bước rút yêu cầu đổi được sang hàm khác với hàm router chọn, router gộp mất việc thứ hai của cùng một hàm, tên bịa là mảnh của tên thật vẫn qua cửa. Vòng soát 2 tìm thêm vài kiểu đầu ra sai vẫn lọt: ca đầu đỏ vì một lỗi có sẵn chứ không vì thiếu tính năng, câu trích cắt mất chữ "không", tên bịa là mảnh của một từ có dấu. Vòng 3 tìm thêm hai kiểu: hàm mới mà ca thử thiếu tham số, và tham số đã có bị khai là mới. Đã sửa, có bài thử.
 
-Lần sửa sau vòng 2 chỉ đụng vào mã của các cửa, lời dặn mô hình giữ nguyên. Tôi đưa lại đúng những gì mô hình đã nộp trong 180 lượt của bộ mới và bộ cũ qua mã đã sửa: kết cục, sản phẩm và điểm đều không đổi, nên số trong bảng vẫn dùng được. `thu.py` làm lại phép này mỗi lần chạy. Chi tiết ở [soat-doc-lap](../soat-doc-lap).
+Hai lần sửa sau vòng 2 và vòng 3 chỉ đụng vào mã của các cửa, lời dặn mô hình giữ nguyên. Tôi đưa lại đúng những gì mô hình đã nộp trong 180 lượt của bộ mới và bộ cũ qua mã đã sửa: kết cục, sản phẩm và điểm đều không đổi, nên số trong bảng vẫn dùng được. `thu.py` làm lại phép này mỗi lần chạy. Chi tiết ở [soat-doc-lap](../soat-doc-lap).
 
 ## Còn hạn chế
 
 - Router cẩn thận quá mức: phiếu G05 lần nào cũng bị chuyển cho người dù làm được. Phiếu G10 tôi viết thiếu: nó kể hiện tượng mà không nói đó là sai.
 - Trong các lượt đo trên mã hiện tại, cửa tính lại chặn một lần, cửa chạy chưa chặn lần nào. Cửa chạy đã chặn thật trên bộ dùng để chỉnh.
 - Hai phiên cùng mô hình có thể cùng hiểu sai một câu tài liệu. Cửa tính lại không bắt được trường hợp đó.
-- Câu trả lời ở nhánh câu hỏi chỉ được kiểm phần trích dẫn. Lời diễn giải có khớp câu trích hay không thì mã không biết.
+- Kiểu của tham số mới không được kiểm. Mô hình đưa chữ "2" thay cho số 2 thì test vẫn ra, và sẽ đỏ cả trên mã đúng. Chưa gặp trong các lượt đo.
+- Câu trả lời ở nhánh câu hỏi chỉ được kiểm phần trích dẫn, cả lúc chạy lẫn lúc chấm. Lời diễn giải nói ngược câu trích thì mã không biết. Tôi đã đọc cả 14 câu trả lời của quy trình trong các lượt đo trên mã hiện tại, không câu nào sai.
 - Mô hình bỏ sót hẳn một yêu cầu trong phiếu xin tính năng thì không cửa nào biết.
 - Phiếu xin đổi cách chạy của hàm đã có mà không thêm tham số thì chuyển người, quy trình chưa viết test cho loại này.
 - Công cụ phụ đề, phiếu và lỗi đều do tôi soạn, chưa phải phiếu của người dùng thật.

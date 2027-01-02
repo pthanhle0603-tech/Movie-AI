@@ -100,10 +100,11 @@ Các lỗi trên đã sửa. Bản vá sau vòng 2 chưa có phiên nào soát l
 |---|---|---|---|---|---|---|---|
 | W01 | [1](vong-1/W01.json) | Một phần | Một phần | 5 | 4 | 4 | Bước rút yêu cầu đổi được sang hàm khác với hàm router chọn |
 | W01 | [2](vong-2/W01.json) | Một phần | Đạt | 4 | 4 | 3 | Ca đầu đỏ vì một lỗi có sẵn mà vẫn qua cửa cuối |
+| W01 | [3](vong-3/W01.json) | Một phần | Đạt | 3 | 2 | 1 | Hàm mới mà ca thử thiếu tham số vẫn qua cửa |
 | W02 | [1](vong-1/W02.json) | Đạt | Một phần | 2 | 4 | 4 | Gộp xong mất hậu quả và cách sửa của nhánh bảo mật |
 | W02 | [2](vong-2/W02.json) | Đạt | Đạt | 1 | 3 | 3 | README nói một đằng, mã xử lời gọi bị bác một nẻo |
 
-Các lỗi trên đã sửa và có bài thử. Bản vá sau vòng 2 chưa có phiên nào soát lại.
+Các lỗi trên đã sửa và có bài thử, trừ một lỗi nặng ở W01 vòng 3: kiểu của tham số mới chưa kiểm được, README của bài ghi ở phần hạn chế. Bản vá sau vòng cuối của mỗi bài chưa có phiên nào soát lại.
 
 ```
 python thu_vong_1.py b78218f          # trên mã lúc đưa đi soát

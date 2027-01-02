@@ -73,7 +73,12 @@ class DungNgay(unittest.TestCase):
         g = lambda *a: {"nop": None, "ly_do": "khong_bao_ket_qua", "loi_api": None}; s.assertEqual((Q.QuyTrinh(g).chay(P)["ket"], M.mot_phien(g, P)["ket"]), ("hong", "hong"))
     def test_trich_mat_chu_khong(s):
         p = PN + " Tìm không phân biệt chữ hoa chữ thường."; y = MOI["yeu-cau"]; s.ktra(MOI, p, "yeu-cau", "phủ định", yeu_cau=y | {"hanh_vi": [{"y": "", "trich": "phân biệt chữ hoa chữ thường"}]}); s.assertEqual(chay(MOI, p, yeu_cau=y | {"hanh_vi": [{"y": "", "trich": "không phân biệt chữ hoa chữ thường"}]})[0]["ket"], "xong")
+        for them in (" Không được phân biệt chữ hoa chữ thường.", " Phân biệt chữ hoa chữ thường thì đừng."): s.ktra(MOI, PN + them, "yeu-cau", "phủ định", yeu_cau=y | {"hanh_vi": [{"y": "", "trich": "phân biệt chữ hoa chữ thường"}]})
         s.assertIsNone(C.trich_that("dời cả tệp", "không dời cả tệp. Nhờ dời cả tệp", "x"))
+    def test_ham_moi_ghi_nham_o_tham_so(s): s.ktra(MOI, PN, "sinh-ca", "thiếu tham số cau", yeu_cau=MOI["yeu-cau"] | {"tham_so": [], "tham_so_moi": ["cau", "tu_khoa"]}, sinh_ca={"ca": [ca({"tu_khoa": "b"}, [2])]})
+    def test_tham_so_da_co_khong_phai_moi(s): s.ktra(THEM, PT, "yeu-cau", "đã có", yeu_cau=THEM["yeu-cau"] | {"tham_so_moi": ["lech"]})
+    def test_het_luot_khong_phai_phien_chet(s):
+        g = lambda *a: {"nop": None, "ly_do": "error_max_structured_output_retries", "loi_api": {"chu": "x"}}; s.assertEqual((Q.QuyTrinh(g).chay(P)["ket"], M.mot_phien(g, P)["ket"]), ("dung", "nguoi"))
     def test_so_tran(s): s.ktra(LOI, P, "sinh-ca", "JSON hỏng", sinh_ca={"ca": [{"tham_so_json": '{"cau": [], "toi_da": 1e999}', "mong_doi_json": "[]", "nem": ""}]})
     def test_khong_noi_tinh_huong(s): s.ktra(LOI, P, "doi-chieu", "tình huống", doi_chieu=LOI["doi-chieu"] | {"tinh_huong": " "})
     def test_khong_dung_tham_so_moi(s): s.ktra(THEM, PT, "sinh-ca", "tham số mới", sinh_ca={"ca": [ca({"cau": CAU, "lech": 1}, [])]})

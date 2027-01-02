@@ -16,12 +16,12 @@ def trich_that(trich, nguon, ten):
     """Câu trích phải có nguyên văn trong nguồn. Trích quá ngắn thì không chứng minh được gì."""
     if len(gon(trich)) < 8: return f"câu trích quá ngắn: {trich!r}"
     if re.search(r"\.\.\.|…", trich) and trich.strip() not in nguon: return f"câu trích bị lược bớt: {trich!r}"
-    t, n = gon(trich), gon(nguon); truoc = [n[:m.start()].split(" ")[-2:] for m in re.finditer(re.escape(t), n)]
-    if not truoc: return f"câu trích không có trong {ten}: {trich!r}"
-    return f"câu trích cắt mất chữ phủ định đứng ngay trước: {trich!r}" if all(len(x) == 2 and x[1] == "" and x[0] in PHU_DINH for x in truoc) else None
+    t, n = gon(trich), gon(nguon); bo = [re.split(r"[.,;:!?()]", n[:m.start()])[-1] + " " + re.split(r"[.,;:!?()]", n[m.end():])[0] for m in re.finditer(re.escape(t), n)]      # phần còn lại của mệnh đề mà câu trích bỏ ra
+    if not bo: return f"câu trích không có trong {ten}: {trich!r}"
+    return f"câu trích cắt mất chữ phủ định trong cùng mệnh đề: {trich!r}" if all(set(x.split()) & PHU_DINH for x in bo) else None
 
 
-PHU_DINH = ("không", "chưa", "đừng", "chẳng")
+PHU_DINH = {"không", "chưa", "đừng", "chẳng"}
 
 
 co_ten = lambda ten, chu: bool(re.search(rf"(?<!\w){re.escape(ten)}(?!\w)", unicodedata.normalize("NFC", chu)))      # "tim" không phải là "tim_cau", "tr" không phải là "trả"

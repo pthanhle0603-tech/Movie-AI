@@ -45,6 +45,7 @@ TÀI LIỆU
 }
 
 CHET = ("het_gio", "khong_bao_ket_qua")      # phiên không chạy tới nơi, khác với phiên chạy xong mà nộp sai
+chet = lambda r: r["ly_do"] in CHET or bool(r.get("loi_api")) and not str(r["ly_do"]).startswith("error_max")      # error_max_*: phiên có chạy, hết lượt mà không nộp được
 
 
 class Dung(Exception):
@@ -58,7 +59,7 @@ class QuyTrinh:
     def buoc(s, ten, tin, cua):
         """Một bước: gọi mô hình, ghi lại, qua cửa. Cửa chặn thì ném Dung nên không dòng nào phía sau được chạy."""
         he, khuon = BUOC[ten]; r = s.goi(ten, he, tin, khuon); g = {"buoc": ten, "vao": tin, "ra": r["nop"], "cua": "", **{k: r.get(k) or 0 for k in ("giay", "token", "usd")}}; s.vet.append(g)
-        if r.get("loi_api") or r["ly_do"] in CHET: g["cua"] = f"phiên không chạy được: {(r.get('loi_api') or {}).get('chu') or r['ly_do']}"; raise Dung("hong", g["cua"])      # hết hạn mức, mất mạng, hết giờ: chưa có ý kiến nào về phiếu, chạy lại sau
+        if chet(r): g["cua"] = f"phiên không chạy được: {(r.get('loi_api') or {}).get('chu') or r['ly_do']}"; raise Dung("hong", g["cua"])      # hết hạn mức, mất mạng, hết giờ: chưa có ý kiến nào về phiếu, chạy lại sau
         if r["nop"] is None: g["cua"] = f"mô hình không nộp được: {r['ly_do']}"; raise Dung("dung", g["cua"])
         try: kq = cua(r["nop"])
         except Dung as e: g["cua"] = str(e); raise
@@ -100,13 +101,14 @@ class QuyTrinh:
             if co and not moi: raise Dung("nguoi", f"đổi cách chạy của {ham} mà không thêm tham số: quy trình chưa viết được test cho loại này")
             for t in moi + r["tham_so"]:
                 if not C.ten_hop_le(t): raise Dung("dung", f"tên tham số không dùng được: {t!r}")
+                if co and t in moi and t in C.ten_ts(ham): raise Dung("dung", f"{t!r} là tham số đã có, không phải tham số mới")
                 if not C.co_ten(t, phieu) and not (co and t in C.ten_ts(ham)): raise Dung("dung", f"tên tham số không có trong phiếu: {t!r}")
             for h in r["hanh_vi"]:
                 if v := C.trich_that(h["trich"], phieu, "phiếu"): raise Dung("dung", v)
             return r
         r = s.buoc("yeu-cau", f"CÁC HÀM ĐANG CÓ\n{C.CHUNG}\n" + "\n".join("- " + v[1] for v in C.MUC.values()) + f"\n\n<phieu>\n{phieu}\n</phieu>", cua); ham, co = r["ham"], r["ham"] in C.MUC
         ts = list(dict.fromkeys((C.ten_ts(ham) if co else r["tham_so"]) + r["tham_so_moi"])); doi = "\n".join(f"- {h['trich']}" for h in r["hanh_vi"])
-        return s.test(ham, f"{C.CHUNG}\n" + (C.MUC[ham][1] + "\n" if co else "") + f"Yêu cầu mới cho {ham}({', '.join(ts)}), nguyên văn lời người gửi:\n{doi}", "tính năng mới được dùng tới", ts, C.bat_buoc(ham) if co else r["tham_so"], r["tham_so_moi"] if co else [], True)
+        return s.test(ham, f"{C.CHUNG}\n" + (C.MUC[ham][1] + "\n" if co else "") + f"Yêu cầu mới cho {ham}({', '.join(ts)}), nguyên văn lời người gửi:\n{doi}", "tính năng mới được dùng tới", ts, C.bat_buoc(ham) if co else ts, r["tham_so_moi"] if co else [], True)
 
     def test(s, ham, mo_ta, tinh_huong, ts, can, moi, xin_them=False):
         def cua(r):
