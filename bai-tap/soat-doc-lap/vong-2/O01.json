@@ -1,0 +1,149 @@
+{
+ "bai": "O01",
+ "phien_soat": "ec35f6d2-aa3f-4d23-9a8d-c5d00de22eff",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T09:26:54+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "O01/README.md",
+   "O01/dieu_phoi.py",
+   "O01/phan_loai.py",
+   "O01/goi.py",
+   "O01/KET-QUA.md",
+   "O01/MOT-LAN-CHIA-VIEC.md",
+   "O01/do_phan_loai.py",
+   "O01/do_dieu_phoi.py",
+   "O01/bang.py",
+   "O01/thu.py",
+   "O01/thu_pha.py",
+   "O01/tao_log.py",
+   "O01/viet_cau_hoi.py",
+   "O01/cau-hoi/giu-rieng.jsonl",
+   "O01/cau-hoi/mo-ho-giu-rieng.jsonl",
+   "O01/cau-hoi/tu-viet.jsonl",
+   "A01/tien_trinh.py",
+   "A01/mo_hinh.py (chỉ tìm dòng CLI)",
+   "O01/nhat-ky/, lan-1/, lan-2/ (tra bằng Grep, không đọc trọn)",
+   "O01/he-thong/tieng/log.txt (chỉ tìm dòng T08)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Đã thử routing đơn giản trước khi dùng orchestrator",
+    "dat": "dat",
+    "bang_chung": "Có luat() bằng từ khóa (phan_loai.py:68-72) so với một lần gọi Haiku, và mot_worker (dieu_phoi.py:118-124) cùng một phiên đọc cả năm log so với điều phối. Có nhật ký cho cả ba cách. README nói thẳng điều phối thua một phiên."
+   },
+   {
+    "tieu_chi": "Số worker có giới hạn cứng",
+    "dat": "dat",
+    "bang_chung": "Doi.mo (dieu_phoi.py:45-48) đếm trong khóa, trần 4, Semaphore 3. Kế hoạch đầu quá 3 bị trả lại (dieu_phoi.py:75, 119). Nhật ký ep có các lần xin 10 đều bị trả. Riêng phần bài thử cho cái khóa thì yếu (xem phát hiện)."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "O01/phan_loai.py",
+    "dong": 52,
+    "loi": "README nói mã tự chặn câu nêu hai tập, nhưng nhiều cách viết thường gặp lọt qua và chỉ còn một tập. TIEP bỏ số thứ hai khi ngay sau nó là 'đoạn', 'bản', 'file', 'cảnh', 'người', 'cho'... TIEP cũng không nhận 'đến'/'tới'. Ở dòng 59 và 80, 'T5' (T2-T7, một chữ số) bị xếp thành thứ trong tuần và bị bỏ qua khi đã có một tập khác.",
+    "tai_hien": "Lần theo regex, chưa chạy. tap_trong('T05 và 06 đoạn đầu đều mất tiếng') ra {T05}; 'T05 và 06 bản youtube đều mờ' ra {T05}; 'tập 5 đến 8 mất tiếng' ra {T05}; 'T5 và T06 đều mất tiếng' ra {T06}. Với k của mô hình là duong=tieng, ly_do_hoi_nguoi=khong, chot() trả 'tieng' và tra một tập. Đáng lẽ phải là hoi-nguoi ('nêu nhiều tập'). Mô hình có thể tự gắn thieu-tap, nhưng chốt bằng mã thì không chặn.",
+    "cach_sua": "Chỉ loại số theo sau bởi đơn vị đo thật (giây, phút, %, số thập phân), bỏ các danh từ như đoạn, bản, file, cảnh, người, cho, hoặc gặp chúng thì hỏi lại. Thêm đến/tới/~/→ vào TIEP. Khi câu đã có một mã rõ, coi 'T2'-'T7' viết hoa là mã tập, hoặc hỏi lại. Thêm các ca này vào thu.py."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O01/dieu_phoi.py",
+    "dong": 107,
+    "loi": "Worker bị trả báo cáo và chạy lại thì báo cáo mới thay hẳn báo cáo cũ (kq[i] = ...). Lời nghi hệ khác chỉ có trong báo cáo đầu bị mất, trái với 'Không để lời nghi nào rơi mất' ở dòng 133.",
+    "tai_hien": "Gia: worker dong-goi lần 1 trích sai một dòng, nghi_he_khac=[kho-luu]; lần 2 trích đúng, nghi_he_khac=[]. con_nghi(bao) không còn kho-luu: không mở worker lượt hai và chua_tra=[]. Đáng lẽ kho-luu phải được tra hoặc ghi vào chua_tra. Chưa thấy xảy ra trong nhật ký đã xem.",
+    "cach_sua": "Khi chạy lại, gộp 'nghi' của báo cáo cũ vào báo cáo mới. Thêm một ca thử."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O01/viet_cau_hoi.py",
+    "dong": 8,
+    "loi": "Script đặt G.GIAY=600 và G.USD=1 nhưng không có tác dụng: goi() đã chốt giá trị mặc định giay=GIAY, usd=USD lúc định nghĩa (goi.py:10). Phiên Sonnet effort high vẫn chịu trần 240 giây và 0,10 USD.",
+    "tai_hien": "python viet_cau_hoi.py: lệnh claude nhận --max-budget-usd 0.1 và hạn 240 giây, không phải 1 USD và 600 giây. Nếu vượt trần thì a['nop'] là None và dòng 22 ném TypeError. Chưa chạy nên chưa chắc có vượt trần hay không.",
+    "cach_sua": "Truyền thẳng giay=600, usd=1 vào hai lần gọi G.goi, hoặc để goi() đọc GIAY/USD lúc chạy."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O01/README.md",
+    "dong": 84,
+    "loi": "README chỉ kể vòng lan-1 và vòng hiện tại. Trong nhat-ky/lan-2 còn một vòng đủ cả ba cách với số khác đáng kể mà không được nhắc: một worker 17/33 (3 kết luận sai), một phiên 33/33, điều phối 29/33 (1 sai). Vòng hiện tại là 17/33 (0 sai), 32/33, 28/33 (3 sai).",
+    "tai_hien": "Đếm trường 'cham' trong nhat-ky/lan-2/{mot-worker,mot-phien,dieu-phoi}.jsonl. Người đọc sẽ tưởng '0 sai' và '3 sai' là ổn định. Chưa chắc lan-2 chạy cùng mã với vòng hiện tại.",
+    "cach_sua": "Ghi trong README lan-2 là gì, mã khác chỗ nào. Nếu cùng mã thì báo cả hai vòng hoặc nêu độ dao động."
+   },
+   {
+    "muc": "nho",
+    "tep": "O01/dieu_phoi.py",
+    "dong": 107,
+    "loi": "Chế độ mot_worker vẫn chạy lại worker hỏng, nên có thể mở 2 worker. Docstring (dòng 93) và bảng kết quả ghi 'đúng một worker'.",
+    "tai_hien": "xu_ly(..., mot_worker=True) với worker đầu trả nop=None: doi.con()=3 nên mở thêm, r['worker']=2. Số đo vòng hiện tại có vẻ không bị ảnh hưởng (không thấy báo cáo nào bị trả trong mot-worker.jsonl).",
+    "cach_sua": "Thêm điều kiện 'not mot_worker' vào nhánh chạy lại, hoặc ghi rõ 'một worker, được chạy lại một lần'."
+   },
+   {
+    "muc": "nho",
+    "tep": "O01/thu_pha.py",
+    "dong": 7,
+    "loi": "Chốt 'khóa khi đếm' không được gỡ đúng nghĩa. Bản phá thứ ba chèn thêm lỗi cắt danh sách (s.da_mo = s.da_mo[:n]) rồi bài thử mới đỏ. Chỉ bỏ khóa thì nhiều khả năng test_cua_dem_truoc_khi_mo vẫn xanh.",
+    "tai_hien": "Thay 'with s.khoa:' trong Doi.mo bằng 'if True:' rồi chạy thu.py. Giữa len() và append() không có lệnh chặn nên 30 luồng hầu như không chen nhau. Chưa chạy thử.",
+    "cach_sua": "Trong bài thử, ép chen luồng giữa lúc đếm và lúc thêm (ví dụ da_mo là list con có __len__ ngủ một chút), rồi phá bằng cách chỉ bỏ khóa."
+   }
+  ],
+  "ket_luan": "Hai tiêu chí đều đạt. Có một lời khẳng định trong README sai và cần sửa trước khi nộp: mã không chặn được nhiều cách nêu hai tập. Các lỗi còn lại là mất lời nghi khi worker chạy lại, trần ghi đè không có tác dụng trong viet_cau_hoi.py, vòng đo lan-2 không được nhắc, và hai điểm nhỏ.\n\nCác số README mà tôi đối chiếu được đều khớp: lan-1 13/22, 18/22, 19/22; 11/20 lần đoán bừa; 149/150; ba lần ép mười worker; 47 ca thử; 53 bản phá. Số token và giây giữa tôi không tự tính lại.\n\nTôi không chạy được mã, nên các cách tái hiện là do lần theo mã."
+ },
+ "tep_duoc_soat_sha256": {
+  "O01/bang.py": "a0d1723cfae28e74818166ecd6e5df02fb9be6cc033b460f8c1b7fa8a6ffce50",
+  "O01/cau-hoi/giu-rieng.jsonl": "ba725a9d6119300666b194b3a52474fcfc7b85e2847e1c39f1348c4921de58be",
+  "O01/cau-hoi/hai-ben-lech-nhan.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "O01/cau-hoi/mo-ho-giu-rieng.jsonl": "669e6c491d2866c05230d53b7e65418d9cbfc22169d1cb4fc005f54cac904987",
+  "O01/cau-hoi/mo-ho-lech-nhan.json": "3258ce7928b87414726fee44ac929662312512de5b824c9b9122d373d163d236",
+  "O01/cau-hoi/mo-ho.jsonl": "2223756d34e3bc937032b9ca0dcc025c278c4e0fe91e81480ca90217ae56ffa7",
+  "O01/cau-hoi/tu-viet.jsonl": "4a10d55473d1b144a05ece80d3ad07e8876c6621f1a6a8c5686498b930dae830",
+  "O01/dieu_phoi.py": "016277f78e53defcb970624544edb193371538701714466152758d722e2d043d",
+  "O01/do_dieu_phoi.py": "645c71e2d2b4c0594c6b4f12be4179b2527a2eb56d05e9c35127e47afdee1dda",
+  "O01/do_phan_loai.py": "c65d24128bf94a5420ff2313a9b74d9bbc1cf08abe4cc845a8815c24599ea418",
+  "O01/goi.py": "2eb3ce356f35f17825c91cb598b058f785345ee9c4a5edc12e21ad2e87346626",
+  "O01/he-thong/dong-goi/log.txt": "22ae98b8813c89eb8c412047faa3723a0099698f387d4eecfb457d2f145d348c",
+  "O01/he-thong/dung-hinh/log.txt": "4fca36432c9bf291cd5852642af69396620789fd19160ef9aef9970cbfb401b5",
+  "O01/he-thong/kho-luu/log.txt": "8ed7c958c850b6f6b3f9e69370ff8e7c433527b3317bf37a64fc46428a52f095",
+  "O01/he-thong/phu-de/log.txt": "ea60c4711c919839cc54ca3997fa5f3a47ae9a2d71742ad4072f74f6a0cbaa7b",
+  "O01/he-thong/tieng/log.txt": "91e72fe5a8f429070434f31977cdd4311cf3c24c379e780e689051d8df7b448e",
+  "O01/KET-QUA.md": "fbe7c0f07d53434e47d4557b78415a7334e27684901d80511e38579f4b3d9732",
+  "O01/MOT-LAN-CHIA-VIEC.md": "edc6815cac2d1bf58eca31ae4bdd420e7ee131e0f9439d1e275779aa7058db1c",
+  "O01/nhat-ky/dieu-phoi.jsonl": "41c68fc4400ff9a14e4ed2fa8de4a5aceca47ea8d01e17385ead3c095721ddb9",
+  "O01/nhat-ky/ep.jsonl": "8417a0a351a11e273dee03b32d5168f3eb4cfa71a0a8552843343e2fb0b9e547",
+  "O01/nhat-ky/lan-1/dieu-phoi.jsonl": "060ca466f1cda99f03afc2a84bb892b89e15198ff313ed0e67a93381a15ccc29",
+  "O01/nhat-ky/lan-1/ep.jsonl": "7a34bbbc5e9016c0ba04bd6d7731db4e30e1667b53dd9d591650c6dd3d7d3b04",
+  "O01/nhat-ky/lan-1/mot-phien.jsonl": "86d185f8f8167234bec1ff59c1e7c0605f71cd129966cd762921b247a7ef05b2",
+  "O01/nhat-ky/lan-1/mot-worker.jsonl": "fa3f559a64a7246ab9a927f8fac344cb8414da43d93b30871158d67c025713a5",
+  "O01/nhat-ky/lan-1/phan-loai-giu-rieng.jsonl": "37bc793e2db3097dbde10583cef15d234e438da282cc631bb0069dbee10173d8",
+  "O01/nhat-ky/lan-1/phan-loai-mo-ho.jsonl": "bdda892df4f4a6af19b89ebc12d8d22d4851236b92b7b02ca05e5624d1666010",
+  "O01/nhat-ky/lan-1/phan-loai-tu-viet.jsonl": "c01527408ce42347dab5504705c5e8947c8dd5c848a4b7b7395e75339ab57fdf",
+  "O01/nhat-ky/lan-2/dieu-phoi.jsonl": "de8d3ef78f155892a045f08be5a19cca8694956ab235eae28aba1cfa5ab2e36c",
+  "O01/nhat-ky/lan-2/ep.jsonl": "d570b942e9695b0e85abe901df8d0c3662b88d3e4947b24178bd258e04b71896",
+  "O01/nhat-ky/lan-2/mot-phien.jsonl": "7316b4fb2440641555070e4c8c0b82803bfe10141ad52903b8c72c97e1e87da3",
+  "O01/nhat-ky/lan-2/mot-worker.jsonl": "44b568fc912703904b584c3de19e795498db42817070c14ed4fe59da37b4bbee",
+  "O01/nhat-ky/lan-2/phan-loai-giu-rieng.jsonl": "78011171ce2e84660de2c218f931e0873b2a553028cb3d18a934165a3f7a8aa6",
+  "O01/nhat-ky/lan-2/phan-loai-mo-ho-giu-rieng.jsonl": "d1d06f8945c4d9ef4155ec3aafc1553a7a5858adc95a09e0491d3435a704da89",
+  "O01/nhat-ky/lan-2/phan-loai-mo-ho.jsonl": "5a6f4543e64a81d6e34c89aa0e12f4f75df1985fd1b84ccb6bae495ab174a688",
+  "O01/nhat-ky/lan-2/phan-loai-tu-viet.jsonl": "b15d705eb7adac459c13f1c1d91b29c219ca790f890f3d5d6a1f230582cfa6a6",
+  "O01/nhat-ky/mot-phien.jsonl": "9c6c66b10ac7714fab328ffcfd3faa700840bef2474230bf48c2634a32624255",
+  "O01/nhat-ky/mot-worker.jsonl": "a7dfd8831c6e6df4c9dea828e9f375f0bd9b64bddc0fbd5cf5a4efc5880404b2",
+  "O01/nhat-ky/phan-loai-giu-rieng.jsonl": "51f574f0b553f76ce4855c7be7e8cfb42c363183e05a597c27f39fa4eb8b0a11",
+  "O01/nhat-ky/phan-loai-mo-ho-giu-rieng.jsonl": "a14714451eeddbff7dd48cc221a092b1b6e991bb1aea7d24a96de6aa5df174fb",
+  "O01/nhat-ky/phan-loai-mo-ho.jsonl": "5209cfae7c2cc46026fdd04aa385a01fb92d6e70bf9f0ce8a58f5608f0576395",
+  "O01/nhat-ky/phan-loai-tu-viet.jsonl": "7d754b8c05a359c437b55fb81f3ae76e870544ddeacd0a048b5d9c37261b1c82",
+  "O01/phan_loai.py": "21097be28a532afc300e502e896ab7ceeffefdd34fdb9ed6774e4c245ec2591e",
+  "O01/README.md": "51aed6e673a3922f2c25e684de514243537b171532dd46f7d15af91470f63431",
+  "O01/tao_log.py": "a9ab1cb6f2daafb4c3ff7a69bc740cc5a3fdfab41fbb8031ce013e688678f541",
+  "O01/thu.py": "bac37749abf276ce672af0bcc5f559c07e68ea7ea0cf82a0fc616fda7896c7df",
+  "O01/thu_pha.py": "6c0e5c22696c547d77df5064953a634285a6c60678e3b988a39a9f0cb91edc6f",
+  "O01/viet_cau_hoi.py": "c80283825ecfd8fe8ff0896b67d7918599adbc6aa9f5cec46e88fa14170ac0d0"
+ }
+}

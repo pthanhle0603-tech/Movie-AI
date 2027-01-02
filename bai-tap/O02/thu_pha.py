@@ -1,0 +1,34 @@
+"""Gỡ từng chốt trong bản chép: bài thử phải đỏ.  python thu_pha.py"""
+import shutil, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+O = Path(__file__).resolve().parent; B, X, M = "ben.py", "dieu_phoi_ben.py", "may_chu.py"
+PHA = [(B, 'if r["ly_do"] == "success" and r.get("loi_api"): return', "if False: return"), (B, 'return Loi(TAM, "mô hình đứt kết nối") if NOI.search(chu) else', "return"), (B, "t.join(giay)", "t.join()"), (B, 'if d["dang_giu"] else 0)', "if False else 0)"), (B, "max(0.0, time.time() - d[\"luc\"]), phien)", "max(0.0, time.time() - d[\"luc\"]), 9e9)"), (X, "s.lay_log(h, GIAY_PHIEU + DE_DANH_GIAY)", "s.lay_log(h)"), (X, 'if r["nop"] is None and r["ly_do"] == "error_max_budget_usd" and giu < USD[vai]:', "if False:"), (X, "and giu < USD[vai]:", ":"), (X, "try: b.decode(\"utf-8\"); return b", "try: return b"), (X, "except Exception as e: b.hong", "except KeyError as e: b.hong"), (X, ', "thoi": True}', "}"),
+       (X, 'if h not in than["he_da_tra"]], {})', 'if h not in than["he_da_tra"]], than["he_chua_tra"])'), (X, "b.goi, b.ghi) if viet else", "b.goi, b.ghi) if False else"), (X, "kho=t, ", ""), (X, 'b.hong.get("mo-hinh") or (', "("), (X, '>= D.TRAN_WORKER else', ">= 99 else"), (X, 'if tt == "can-nguoi" else ""', ""), (X, '"ngan_sach": cu["ngan_sach"]', '"ngan_sach": {"usd": 0}'),
+       (X, '"khong_bao_ket_qua"): that', '"x"): that'), (B, 'if r["ly_do"] == "khong_bao_ket_qua": return Loi(TAM', 'if r["ly_do"] == "khong_bao_ket_qua": return Loi(VINH'), (B, 'if api.get("loai") == "no_credential": return', "if False: return"), (B, '"chưa đăng nhập", chung=True', '"chưa đăng nhập"'), (B, "chung=ma in CHET_CHUNG", "chung=ma < 500"), (B, "chung=ma in CHET_CHUNG", "chung=False"),
+       (B, "return max(0.0, (email", "return 0.0 * max(0.0, (email"), (B, "if isinstance(e, socket.gaierror) or", "if"), (B, "and e.errno in MANG_TAM", "and False"), (B, "and e.errno in MANG_TAM", ""), (B, 'not l.ma.startswith("HTTP 4") and', ""), (B, 'and "Refused" not in l.ma;', ";"), (B, "l.khong_ro = not lap_an_toan and", "l.khong_ro = False and"), (B, "l.khong_ro = not lap_an_toan and", "l.khong_ro ="), (B, 'except HetNganSach: so("dừng, hết lượt thử lại"); raise', 'except HetNganSach: so("chờ"); raise'), (B, '"usd": s.tieu + s.giu,', '"usd": s.tieu,'), (B, "; s.dau -= d[\"giay\"]", ""), (B, "s.da_thu_lai += 1; s.so()", "s.da_thu_lai += 1"),
+       (X, "if so_chi.is_file() and not tep.is_file():", "if False:"), (X, "so_chi.unlink(missing_ok=True); ", ""), (X, 'except (ValueError, KeyError, TypeError): raise Loi(TAM', 'except (ValueError, KeyError, TypeError): raise Loi(VINH'), (X, 'if not k.get("so_phieu"): ra', "if True: ra"), (X, '"giam-khao": .005}', '"giam-khao": .001}'), (X, 'if tt != "can-nguoi" and not any(', 'if False and not any('),
+       (B, "TAM if e.code in HTTP_TAM else VINH", "TAM"), (B, "TAM if e.code in HTTP_TAM else VINH", "VINH"), (B, "return Loi(VINH, f\"lỗi lạ: {type(e).__name__}\")", "return Loi(TAM, 'x')"), (B, "if HET_HAN_MUC.search(chu): return", "if False: return"), (B, 'if r["ly_do"] == "het_gio": return Loi(TAM', 'if r["ly_do"] == "het_gio": return Loi(VINH'), (B, "if ma: return Loi(TAM if ma in HTTP_TAM else VINH", "if ma: return Loi(TAM"),
+       (B, 'if r.get("nop") is not None: return None', 'if r["ly_do"] == "success" and r.get("nop") is not None: return None'), (B, "l.loai == VINH or not lap", "not lap"), (B, "or not lap_an_toan or", "or"), (B, "or lan == TRAN_THU", ""), (B, "* 2 ** (lan - 1)", ""), (B, "* (.5 + rd() / 2)", ""), (B, "max(l.cho, min(", "max(0, min("), (B, 'if cho >= ns.con_giay() - de_danh: so("dừng, không đủ giờ để chờ"); ns._het("giờ")', "pass"), (B, "        if quy_chung:", "        if False:"), (B, "        if quy_chung:", "        if True:"), (X, 'and not D.soat_tong_hop(n, ph) else None', "else None"), (X, "    if not ph: return None", "    if False: return None"), (X, 'if than["trang_thai"] in ("het-ngan-sach", "loi-tool"): than', "if False: than"), (B, "if s.da_thu_lai >= s.thu_lai:", "if s.da_thu_lai > s.thu_lai:"),
+       (B, "- s.giu - de_danh", "- de_danh"), (B, "- s.giu - de_danh", "- s.giu"), (B, "if duoc < it_nhat:", "if False:"), (B, "s.giu -= da_giu; s.tieu += that", "s.tieu += that"), (B, "s.giu -= da_giu; s.tieu += that", "s.giu -= da_giu"), (B, "<= con() + s.giu and", "and"), (B, "and s.con_giay() > 0", ""), (B, "s.khoa.wait(.5)", "break"), (B, "if con < it_nhat:", "if False:"), (B, "!= hashlib.sha256(b).hexdigest()", "== 'x'"), (B, 'if isinstance(e, TimeoutError): return Loi(TAM', 'if isinstance(e, TimeoutError): return Loi(VINH'),
+       (X, 'if (cu := s.hong.get("mo-hinh") or s.hong.get(viec)):', 'if (cu := s.hong.get("mo-hinh")):'), (X, 'if (cu := s.hong.get("mo-hinh") or s.hong.get(viec)):', "if (cu := s.hong.get(viec)):"), (X, "s.ns.xin(USD[vai],", "s.ns.xin(9,"), (X, 'if r["ly_do"] not in ("het_gio", "khong_bao_ket_qua"): that', "if True: that"), (X, "if l := loi_mo_hinh(r): raise l", "pass"), (X, "giay=min(4.0, s.ns.can_giay(.5, de_giay))", "giay=99"), (X, "giay = min(GIAY_PHIEN, s.ns.can_giay(GIAY_IT_NHAT, de_giay))", "giay = GIAY_PHIEN"),
+       (X, '{"Idempotency-Key": khoa}', "{}"), (X, '        if tep.is_file(): cu', '        if False: cu'), (X, 'if k.get("so_phieu"): return', "if False: return"), (X, 'tt = "het-ngan-sach" if b.ns.het else', "tt ="), (X, '"loi-tool" if b.hong else', ""), (X, 'for h in {*r.get("worker_hong", ()), *r.get("chua_tra", ())}', "for h in ()"), (X, "DE_DANH_USD if la_worker else 0", "0"),
+       (X, "that if da_goi else 0", "that"), (M, 'if khoa and khoa in s.khoa_phieu:', "if False:"), (M, 'if cu["than"] == than else (409', 'if True else (409')]
+
+
+def mot(x):
+    tep, cu, moi = x
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        for b in ("A01", "O01", "O02"): shutil.copytree(O.parent / b, Path(d, b), ignore=shutil.ignore_patterns("__pycache__", "nhat-ky", "viec", "truoc-khi-va"))
+        p = Path(d, "O02", tep); s = p.read_text(encoding="utf-8")
+        if s.count(cu) != 1: return x, f"chỗ gỡ xuất hiện {s.count(cu)} lần"
+        p.write_text(s.replace(cu, moi), encoding="utf-8", newline="\n")
+        try: r = subprocess.run([sys.executable, "-X", "utf8", "-B", "thu.py", "-f"], cwd=p.parent, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=80)
+        except subprocess.TimeoutExpired: return x, "bắt được"      # treo cũng là hỏng
+    return x, "LỌT" if not r.returncode else "bắt được" if "Ran " in r.stderr else "không chạy được: " + r.stderr[-200:]
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    with ThreadPoolExecutor(8) as ex: kq = list(ex.map(mot, PHA))
+    [print(k, "|", x[1][:90], "->", x[2][:60]) for x, k in kq if k != "bắt được"]; print(f"{sum(k == 'bắt được' for _, k in kq)}/{len(PHA)} chốt bị gỡ thì bài thử đỏ"); sys.exit(any(k != "bắt được" for _, k in kq))

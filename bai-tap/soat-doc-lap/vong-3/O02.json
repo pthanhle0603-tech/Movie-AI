@@ -1,0 +1,133 @@
+{
+ "bai": "O02",
+ "phien_soat": "001d6791-96ca-476c-9155-5e5f30b9cc98",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T10:16:56+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "O02/README.md",
+   "O02/ben.py",
+   "O02/dieu_phoi_ben.py",
+   "O02/may_chu.py",
+   "O02/doi_chung.py",
+   "O02/thu.py",
+   "O02/thu_pha.py",
+   "O02/bang.py",
+   "O02/do_loi.py",
+   "O02/KET-QUA.md",
+   "O02/LOG-TOOL-LOI.md",
+   "O02/nhat-ky/*.jsonl và lan-1 (tìm theo trường, không đọc trọn từng dòng)",
+   "O01/dieu_phoi.py",
+   "O01/goi.py",
+   "O01/phan_loai.py",
+   "A01/mo_hinh.py",
+   "A01/tien_trinh.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1. Phân biệt lỗi tạm thời và lỗi vĩnh viễn",
+    "dat": "dat",
+    "bang_chung": "ben.py:33-55 khớp bảng trong README; lỗi lạ coi là vĩnh viễn; lỗi chung cho mọi vai có cờ chung. Chỉ thấy một sơ hở nhỏ ở cờ khong_ro (ben.py:94)."
+   },
+   {
+    "tieu_chi": "2. Retry có giới hạn, có backoff và không lặp tác dụng phụ",
+    "dat": "dat",
+    "bang_chung": "ben.py:89-101 có trần 3 lần, quỹ 6 lượt, chờ lâu dần có xê dịch; phiếu lưu đĩa rồi gửi kèm khóa chống lặp (dieu_phoi_ben.py:70-77). Riêng câu README nói lần giao lại worker nằm trong quỹ 6 lượt là sai."
+   },
+   {
+    "tieu_chi": "3. Hết ngân sách thì trả kết quả tốt nhất kèm trạng thái",
+    "dat": "mot-phan",
+    "bang_chung": "Có trạng thái, phát hiện đã kiểm và tam_ket. Nhưng log hỏng mã hóa làm chương trình sập không trả gì; lần giao lại bị từ chối vẫn chiếm suất worker; một phiên chạm trần riêng bị báo là sự cố hết tiền."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 31,
+    "loi": "Log tải về không được kiểm là đọc được. Chỉ cần một byte không phải UTF-8 là chay() ném ngoại lệ: không có trạng thái, không có phiếu, không lưu kết quả. Điều này trái lời README 'việc luôn kết thúc bằng một kết quả có trạng thái'.",
+    "tai_hien": "Chép O01/he-thong, thêm dòng chứa byte \\xff vào dung-hinh/log.txt, chạy với MayChu(goc=bản chép). Máy chủ tính X-SHA256 trên chính các byte đó nên mã băm khớp, lay_log ghi nguyên xuống đĩa. Worker nộp báo cáo bất kỳ, rồi O01/dieu_phoi.py:53 gọi soat_bao_cao, và dong_log (dòng 57) read_text utf-8 ném UnicodeDecodeError. Dòng 53 nằm ngoài try nên lỗi đi qua ex.map, xu_ly và ra khỏi chay(). Đáng lẽ: loi-tool, hệ dung-hinh nằm trong he_chua_tra, vẫn có một phiếu. Lần theo mã, chưa chạy.",
+    "cach_sua": "Trong mot() của lay_log, thử b.decode('utf-8'); hỏng thì ném Loi(VINH, 'log không đọc được'). Đồng thời bọc xu_ly trong chay() để mọi ngoại lệ lạ vẫn ra loi-tool."
+   },
+   {
+    "muc": "chan",
+    "tep": "O02/README.md",
+    "dong": 47,
+    "loi": "README nói lần O01 giao lại worker nộp báo cáo sai 'vẫn trong quỹ 6 lượt đó'. Mã không trừ quỹ: xin_thu_lai chỉ được gọi khi thu_lai gặp lỗi (ben.py:97-98). Lần giao lại ở O01/dieu_phoi.py:108 là một lượt thu_lai mới, lần gọi đầu không tính và không có backoff. Hỏi lại chia-viec và tong-hop cũng vậy.",
+    "tai_hien": "Dùng Gia cho worker dung-hinh lần đầu nộp nguyen_van sai, lần sau nộp đúng. Worker được gọi 2 lần nhưng r['ngan_sach']['thu_lai'] == 0. Với thu_lai=0, lần giao lại vẫn chạy. Theo README phải là 1, và quỹ 0 thì không được giao lại. Lần theo mã, chưa chạy.",
+    "cach_sua": "Gọi ns.xin_thu_lai() khi Ben.goi nhận lại cùng một việc worker, hoặc sửa README: lần giao lại chỉ bị chặn bởi TRAN_WORKER."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 52,
+    "loi": "Worker đã hỏng hẳn thì Ben từ chối lần giao lại, nhưng Doi.mo đã đếm nó vào 4 suất (O01/dieu_phoi.py:48, 108). Một lần không chạy gì vẫn lấy mất suất của hệ đang bị nghi, nên kết quả tốt nhất bị thiếu. Lý do ghi ra lại là 'chưa tới lượt'.",
+    "tai_hien": "Câu nhiều hệ, kế hoạch [tieng, dong-goi, dung-hinh], /log/tieng trả luon:403, dung-hinh nghi kho-luu, tiền và giờ còn thừa. Lần giao lại tieng chiếm suất 4, không có GET /log/kho-luu nào, he_chua_tra['kho-luu']='chưa tới lượt'. Đáng lẽ kho-luu được tra. Nhật ký thật đã có dấu hiệu: nhat-ky/het-tien.jsonl lượt 1, so=3 là dong-goi bị 'không gọi lại', sau đó tieng rơi vào het_suat (lần đó tiền cũng gần cạn).",
+    "cach_sua": "Cho dieu_phoi biết việc nào không gọi lại được, để bỏ qua lần giao lại mà không tốn suất. Ghi đúng lý do 'hết suất worker'."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 44,
+    "loi": "Một phiên chạm trần tiền riêng của vai (worker 0,02; phan-loai 0,004; tong-hop 0,006) bị ghi thành cả sự cố hết tiền, dù ngân sách sự cố còn nhiều. Người đọc thấy trang_thai=het-ngan-sach, vi='hết tiền' và hiểu sai. Bộ thử đang chấp nhận hành vi này (thu.py:118).",
+    "tai_hien": "usd=0.10, worker kho-luu trả error_max_budget_usd với usd=.02. Kết quả: het-ngan-sach, 'hết tiền', trong khi ngan_sach.usd khoảng 0,026 trên 0,10. Đáng lẽ: loi-tool với lý do 'phiên kho-luu chạm trần của phiên'. Chỉ báo hết tiền khi phần được cấp bị cắt vì ngân sách sự cố không đủ.",
+    "cach_sua": "Chỉ gọi ns._het('tiền') khi giu < USD[vai]. Còn lại để loi_mo_hinh trả lỗi vĩnh viễn của riêng phiên đó."
+   },
+   {
+    "muc": "nho",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 118,
+    "loi": "he_chua_tra chỉ gồm hệ worker hỏng và hệ bị nghi. Hệ chưa từng được chọn hay nghi thì không có trong đó, dù README nói trường này cho biết 'hệ nào chưa tra, vì sao'.",
+    "tai_hien": "LOG-TOOL-LOI.md, ca hết tiền: he_da_tra chỉ có dung-hinh, he_chua_tra có tieng, phu-de, dong-goi, thiếu kho-luu. Đáng lẽ có cả kho-luu, ghi 'chưa được chọn'. Câu một hệ bị dừng ở tong-hop thì he_chua_tra rỗng.",
+    "cach_sua": "Điền đủ mọi hệ trong D.HE không thuộc he_da_tra, hoặc sửa README thành 'hệ đã chọn hay bị nghi mà chưa tra'."
+   },
+   {
+    "muc": "nho",
+    "tep": "O02/ben.py",
+    "dong": 94,
+    "loi": "Với lap_an_toan=False, khong_ro chỉ bật khi lỗi là tạm thời. Lỗi lạ xảy ra sau khi bên kia đã ghi được coi là vĩnh viễn và khong_ro=False, tức báo là biết rõ. Đường này hiện chỉ có doi_chung.py và bài thử dùng.",
+    "tai_hien": "ham = json.loads(http_goi(POST /phieu)), máy chủ ghi phiếu rồi trả 200 với thân rác. JSONDecodeError thành 'lỗi lạ', khong_ro=False, dù phiếu đã tạo. Đáng lẽ khong_ro=True.",
+    "cach_sua": "Đặt khong_ro=True cho mọi lỗi, trừ những lỗi chắc chắn chưa ghi (ví dụ 4xx từ chối, không nối được)."
+   }
+  ],
+  "ket_luan": "Tiêu chí 1 và 2 đạt. Tiêu chí 3 mới đạt một phần. Hai lời khẳng định trong README bị sai: 'luôn kết thúc bằng một kết quả có trạng thái' (log không phải UTF-8 làm chương trình sập) và 'lần giao lại vẫn trong quỹ 6 lượt'. Nên sửa thêm: lần giao lại bị từ chối vẫn chiếm suất worker, và một phiên chạm trần riêng bị báo là sự cố hết tiền.\n\nTôi chỉ đọc và tìm trong tệp, không chạy được mã, nên các cách tái hiện là lần theo mã. Số 59 ca đếm trong thu.py khớp; 83 chốt và số đo của O03 tôi chưa kiểm."
+ },
+ "tep_duoc_soat_sha256": {
+  "O02/bang.py": "c8abdacc9d053e20b95630f8e2d26e8c4e34413f279224d4080d5c94011e028d",
+  "O02/ben.py": "411d3346962ed79eb6a452090e3434ca53ad3525c2943e7ae5d37711d19688d4",
+  "O02/dieu_phoi_ben.py": "22ef474ef47c75dcd3c36ce13738aac74801a4a9dba436192428e6f899f143a7",
+  "O02/do_loi.py": "e2fe3c0ab8be2787c35a029ad5606962dc87f4108e3a9ff491ff6ef16fc4cb31",
+  "O02/doi_chung.py": "e909b3c7ea6057b48e3164f173debb08fd5190169b6ebd6a7fb2dfcbb6ba8381",
+  "O02/KET-QUA.md": "c201dfd7a0ac512677495165bc962072be881c68adebb880dee55b4c28ef5314",
+  "O02/LOG-TOOL-LOI.md": "184cd8e5d0234e69742c80d9ff0c778906d621e1bda78b8d04731ca011a8589b",
+  "O02/may_chu.py": "1d8f6540d4933e9c2f7f19429636751fee118e88334b6bc6156342db9d3d0bb1",
+  "O02/nhat-ky/het-gio.jsonl": "7d10d1bf8a03e12208520885b4826b5d8e26cb410ad3f22c33981234c07a295e",
+  "O02/nhat-ky/het-tien.jsonl": "67935cf197c648c2b5233dd686947a9a6df401abb61f39c5dabbe945d093d45a",
+  "O02/nhat-ky/hong-mai.jsonl": "ae8d829b7006f7bccba4e21ada1bd7fbb02fc43f9d2807bce78a5316c6a4351d",
+  "O02/nhat-ky/khong-loi.jsonl": "8f7c5a51356975a6ad3cad571820adc53a435d4ee42f32c78f1115f49ed2948b",
+  "O02/nhat-ky/lan-1/het-gio.jsonl": "515ce0ba6ca002ba1139e1507946c2f7943608e20774614366a6f32824a0fa15",
+  "O02/nhat-ky/lan-1/het-tien.jsonl": "0997be32d62e63b0101e21319639c8f50806ef1f8434322d10e8bd415bf6853e",
+  "O02/nhat-ky/lan-1/hong-mai.jsonl": "3201d2b3475f0b7b381f7e5083e97e1e810df61f2c6e7d31701c8255b810933e",
+  "O02/nhat-ky/lan-1/khong-loi.jsonl": "be164c78bc9413eb0cd771f9240a824e3163cc906baf4bc2eb6641d4d00f4ebf",
+  "O02/nhat-ky/lan-1/phien-bi-tat.jsonl": "2a52fdf334e48cd08ee2f6ca7e3952aa53a8660b4ade89eaa03599176dc5f892",
+  "O02/nhat-ky/lan-1/phieu-chet.jsonl": "4d317c993e38646798a99256dc32af49fcd052843fd40b2201bab88b61ff39b1",
+  "O02/nhat-ky/lan-1/sai-mo-hinh.jsonl": "7524ee44315350f279463f699aecbf8c7ebb9391837f76490d4b36a74287a735",
+  "O02/nhat-ky/lan-1/tam-thoi.jsonl": "0f73c22eb43e939ad8601f04117d6e9c9e29886456d5dd889926ea6dcbd4afd0",
+  "O02/nhat-ky/lan-1/vinh-vien.jsonl": "608f415f91eb9aeae20c752a5684edc160fac5d9d81a7b13e1aee3efbae1887a",
+  "O02/nhat-ky/phien-bi-tat.jsonl": "8fb288109ed0fde4e268cd3f61602241f3c97521cc799df7108573b3acb2b71e",
+  "O02/nhat-ky/phieu-chet.jsonl": "229d5d7a55cd4c30cb392ec608f02b1207ddd8b8d6cba970d07ba139f36f4c65",
+  "O02/nhat-ky/sai-mo-hinh.jsonl": "224172c349e7d24aa731a1f8f3db27bfb0c9424f4e15faf1633845d3795f5399",
+  "O02/nhat-ky/tam-thoi.jsonl": "533815f8efc058d6cdf027cd9cb0f2c33d0e4e72bd59ef1c8ad31d358d2150fb",
+  "O02/nhat-ky/vinh-vien.jsonl": "41f30bbc09dcac8e6c212817b7c091f89baf754e30675890c1fb4f34d920ee46",
+  "O02/README.md": "a050ae90e0b22aa451ebf0424f29eb2212610a3d81837e541c64edd7b2c697ce",
+  "O02/thu.py": "af94f67ea3f89475c720170ec23477eabd564d3e3a7847a90a41371358fabd7e",
+  "O02/thu_pha.py": "cfdbbc824b9778717b820b39a03599428312049d40a50a6eaaecb966c0824f94"
+ }
+}

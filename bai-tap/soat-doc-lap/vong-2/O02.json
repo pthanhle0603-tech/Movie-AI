@@ -1,0 +1,158 @@
+{
+ "bai": "O02",
+ "phien_soat": "7154c6b6-1d16-45d6-870f-446001551c6e",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T09:48:18+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "O02/README.md",
+   "O02/ben.py",
+   "O02/dieu_phoi_ben.py",
+   "O02/may_chu.py",
+   "O02/thu.py",
+   "O02/thu_pha.py",
+   "O02/do_loi.py",
+   "O02/doi_chung.py",
+   "O02/bang.py",
+   "O02/KET-QUA.md",
+   "O02/LOG-TOOL-LOI.md",
+   "O02/nhat-ky/het-tien.jsonl",
+   "O02/nhat-ky/tam-thoi.jsonl",
+   "O02/nhat-ky/*.jsonl (các kịch bản còn lại: chỉ tìm theo trường)",
+   "O01/dieu_phoi.py",
+   "O01/phan_loai.py",
+   "O01/goi.py",
+   "A01/mo_hinh.py",
+   "A01/tien_trinh.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1. Phân biệt lỗi tạm thời và lỗi vĩnh viễn",
+    "dat": "mot-phan",
+    "bang_chung": "Lỗi HTTP và mạng được phân loại đúng như bảng (ben.py:32-41). Nhưng lỗi API của mô hình không có mã HTTP, ngoài hai ca được nhận riêng, bị coi là tạm thời (ben.py:52-53), trái với dòng \"lỗi lạ: dừng ngay\"."
+   },
+   {
+    "tieu_chi": "2. Retry có giới hạn, có backoff và không lặp tác dụng phụ",
+    "dat": "dat",
+    "bang_chung": "Trần 3 lần mỗi việc, quỹ 6 lượt, backoff có xê dịch và Retry-After (ben.py:82-97). Phiếu được lưu ra đĩa rồi gửi kèm khóa chống lặp (dieu_phoi_ben.py:69-76). Tôi không tìm ra đường nào tạo hai phiếu."
+   },
+   {
+    "tieu_chi": "3. Hết ngân sách thì trả kết quả tốt nhất kèm trạng thái",
+    "dat": "mot-phan",
+    "bang_chung": "Có trạng thái, phát hiện đã kiểm và tam_ket. Nhưng he_chua_tra ghi sai lý do khi lỗi chung (dieu_phoi_ben.py:114). Trần giây không giữ được khi tool trả lời nhỏ giọt (ben.py:101-102). tam_ket bị mớm lỗi tool như một nghi vấn (dieu_phoi_ben.py:107)."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "O02/ben.py",
+    "dong": 102,
+    "loi": "Trần giây không được cưỡng chế với tool HTTP trả lời nhỏ giọt. `timeout` của urlopen tính cho từng lần đọc socket, không phải cả lần gọi, nên `r.read()` có thể kéo dài vô hạn. Lời khẳng định \"mỗi sự cố có trần ... giây\" sai trong ca này.",
+    "tai_hien": "Máy chủ /log/dung-hinh trả 200 với Content-Length: 1000, rồi cứ 3 giây ghi 1 byte. Gọi chay(..., giay=60). Mỗi lần recv đều xong trước 4 giây nên không bao giờ quá giờ, lời gọi kéo khoảng 3000 giây. Đáng lẽ phải cắt ở 4 giây hoặc ở phần giờ còn lại rồi trả het-ngan-sach. Xác định bằng đọc mã, chưa chạy.",
+    "cach_sua": "Đặt hạn chót tổng cho mỗi lần gọi: đọc từng khúc bằng read1, kiểm đồng hồ, quá hạn thì ném TimeoutError. Thêm ca nhỏ giọt vào may_chu.py."
+   },
+   {
+    "muc": "chan",
+    "tep": "O02/ben.py",
+    "dong": 53,
+    "loi": "Lỗi lạ từ mô hình bị thử lại. Khi loi_api có ma=None, không phải no_credential hay hết hạn mức, và ly_do là \"success\", hàm trả Loi(TAM, \"không nộp đúng khuôn\"). README nói \"Lỗi lạ không nhận ra: vĩnh viễn, dừng ngay\". Nhãn trong log cũng sai.",
+    "tai_hien": "loi_mo_hinh({'nop':None,'ly_do':'success','loi_api':{'ma':None,'loai':'la','chu':'loi gi do'}}) ra tam-thoi \"không nộp đúng khuôn\", nên bị gọi tối đa 3 lần. Đáng lẽ vinh-vien, gọi 1 lần (hoặc có nhãn riêng nếu muốn thử lại lỗi mạng). Chưa chắc lỗi thật nào của Claude Code đến mà không có mã.",
+    "cach_sua": "Nếu r['loi_api'] có mà không nhận ra thì trả VINH. Chỉ trả \"không nộp đúng khuôn\" khi không có loi_api. Lỗi kết nối tới API thì nhận riêng là TAM."
+   },
+   {
+    "muc": "chan",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 114,
+    "loi": "he_chua_tra ghi \"chưa tới lượt\" cho hệ đã thử và hỏng vì lỗi chung (chưa đăng nhập, hết hạn mức, 401/403/404 của mô hình). Lỗi chung được lưu dưới khóa chuỗi \"mo-hinh\" (dòng 56), còn dòng 114 chỉ tra các khóa tuple. README hứa \"hệ nào chưa tra, vì sao\".",
+    "tai_hien": "Gia({('worker','kho-luu'): [CHUA_DN]*9}), đúng đầu vào của test_loi_chung_thi_khong_goi_vai_nao_nua. Kết quả: he_chua_tra = {'kho-luu': 'chưa tới lượt'}. Đáng lẽ là 'chưa đăng nhập'. Bài thử chỉ kiểm trạng thái và số lần gọi. Các hệ bị từ chối \"không gọi lại\" sau đó cũng bị ghi như vậy.",
+    "cach_sua": "Khi không tìm thấy khóa tuple cho hệ h, dùng b.hong.get('mo-hinh') trước khi rơi về 'chưa tới lượt'. Thêm assert lý do vào bài thử."
+   },
+   {
+    "muc": "chan",
+    "tep": "O02/README.md",
+    "dong": 73,
+    "loi": "\"Khi hết tiền thì cả 3 lần không đủ để viết [tam_ket]\" sai. Chỉ 2 lần hết tiền. Lần 2 là can-nguoi, dừng ngay ở phân loại, mới tiêu 0,00113/0,016 USD và không hề thử viết tam_ket.",
+    "tai_hien": "nhat-ky/het-tien.jsonl dòng 2: trang_thai=can-nguoi, vi=nhieu-cach-hieu, vet chỉ có phiên phan-loai và phiếu. Dòng 1 và 3 mới có phiên tong-hop sau khi hết tiền.",
+    "cach_sua": "Sửa thành \"cả 2 lần hết tiền đều không đủ để viết\"."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 107,
+    "loi": "tam_ket truyền than['he_chua_tra'] vào tham số `nghi` của tin_tong_hop. Mô hình vì thế nhận dòng \"Chưa tra nhưng đang bị nghi: kho-luu: HTTP 403 (vinh-vien)\", biến lỗi đọc log thành nghi vấn nguyên nhân sự cố.",
+    "tai_hien": "Đã xảy ra trong log nộp kèm: LOG-TOOL-LOI.md dòng 85, giai_thich ghi \"Kho-luu báo HTTP 403 vĩnh viễn có thể là nguyên nhân\". 403 là lỗi của tool, không liên quan đến trời đen. Với hết giờ hay hết tiền, mọi hệ chưa tra cũng bị gắn là \"đang bị nghi\".",
+    "cach_sua": "Truyền nghi={} hoặc chỉ các lời nghi thật của worker. Lý do không đọc được log ghi riêng, nói rõ đó là lỗi công cụ."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 30,
+    "loi": "Lấy log cho worker chỉ chừa GIAY_PHIEU, không chừa DE_DANH_GIAY (dòng 31 cũng vậy). README nói worker không được đụng vào phần giờ để dành cho tổng hợp.",
+    "tai_hien": "giay=40, /log/dung-hinh: ['treo:5','treo:5']. Hai lần treo 4 giây cộng thời gian chờ tốn khoảng 9 giây, còn khoảng 31, dưới mức 35 (10 phiếu + 25 tổng hợp). Sau đó phiên worker bị từ chối. Đáng lẽ việc lấy log phải dừng khi chạm mức 35.",
+    "cach_sua": "Truyền de_giay của vai (GIAY_PHIEU + DE_DANH_GIAY khi vai là worker) vào lay_log, cho cả can_giay và thu_lai."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/ben.py",
+    "dong": 58,
+    "loi": "Giờ đã dùng chỉ được ghi vào sổ chi khi giữ chỗ, trả chỗ hoặc thử lại. Sập giữa một phiên dài thì thời gian của phiên đó được cấp lại, trái với \"tiêu tiếp phần còn lại, không được cấp mới\". Tiền thì tính đúng.",
+    "tai_hien": "NganSach với đồng hồ giả: xin() ở t=0, rồi tiến trình bị giết ở t=110. Sổ ghi giay=0, chạy lại cùng mã việc vẫn còn đủ trần giây (đáng lẽ còn trần trừ 110). Sập lặp lại thì trần giây không bao giờ cạn.",
+    "cach_sua": "Ghi mốc giờ bắt đầu theo time.time() vào sổ, khi nạp tính từ mốc đó. Hoặc giữ chỗ giây trước mỗi phiên như giữ tiền."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O01/dieu_phoi.py",
+    "dong": 57,
+    "loi": "Log lấy qua HTTP chỉ được đưa cho worker. Trích dẫn lại được soát với bản chép cục bộ O01/he-thong (dòng 10, 57-66). O02 đổi nguồn log mà không đổi nguồn soát, nên \"phat_hien đã kiểm\" không phải kiểm trên log tool trả về.",
+    "tai_hien": "MayChu(goc=bản sao he-thong có thêm một dòng mới ở cuối dung-hinh/log.txt). Worker trích đúng dòng đó, soat_bao_cao báo \"dòng N của dung-hinh không phải\", cả báo cáo bị trả, kết quả thành can-nguoi. Đáng lẽ dòng được nhận. Xảy ra khi log trên máy chủ khác bản cục bộ, ví dụ log đang ghi thêm.",
+    "cach_sua": "Cho soat_bao_cao và dong_log nhận thư mục gốc, O02 truyền thư mục phong đã tải về."
+   },
+   {
+    "muc": "nho",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 119,
+    "loi": "Khi dừng vì loi-tool hoặc hết ngân sách ở bước phân loại, hoi_nguoi vẫn bảo người dùng mô tả lại câu hỏi, dù câu hỏi không có lỗi.",
+    "tai_hien": "nhat-ky/sai-mo-hinh.jsonl, cả 3 dòng: trang_thai=loi-tool, vi=API 404, hoi_nguoi=\"Bạn mô tả lại sự cố: tập nào, hỏng cái gì?\". Đáng lẽ để trống hoặc yêu cầu sửa tool.",
+    "cach_sua": "Chỉ điền hoi_nguoi khi tt == 'can-nguoi'."
+   },
+   {
+    "muc": "nho",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 96,
+    "loi": "Chạy lại việc đã có tệp phiếu thì ngan_sach báo usd=0, giay=0, mất số đã chi của sự cố.",
+    "tai_hien": "nhat-ky/phieu-chet.jsonl, trường chay_lai: ngan_sach.usd=0, trong khi lần đầu tiêu 0,00428, 0,00787 và 0,00435. Đáng lẽ báo số đã chi.",
+    "cach_sua": "Lưu ngan_sach vào tệp phiếu cùng `than` và trả lại khi chạy tiếp."
+   }
+  ],
+  "ket_luan": "Phần lõi về retry, trần số lần và khóa chống lặp phiếu đứng được. Tiêu chí 2 đạt; tiêu chí 1 và 3 mới đạt một phần. Nên sửa trước: trần giây bị vượt khi tool trả lời nhỏ giọt, he_chua_tra ghi sai lý do khi lỗi chung, lỗi mô hình không có mã bị thử lại, và câu sai ở README dòng 73 (mức chan theo thang đã cho, nhưng chỉ cần sửa chữ). Tôi chỉ đọc và lần theo mã, chưa chạy thu.py, thu_pha.py hay ca tái hiện nào. Số 52 ca và 70 chốt khớp khi đếm trong mã; tôi chưa kiểm được là bài thử xanh. Số liệu O03 và \\\"hai vòng trước 27/27\\\" không có trong phần được đưa nên chưa kiểm."
+ },
+ "tep_duoc_soat_sha256": {
+  "O02/bang.py": "c8abdacc9d053e20b95630f8e2d26e8c4e34413f279224d4080d5c94011e028d",
+  "O02/ben.py": "e39a58b014852ad7ab1f4959a18d34820333c42909a2ddfcfce4e0bf960f10ef",
+  "O02/dieu_phoi_ben.py": "a45f3fd8daba6a00011289caa378ac72440f478580d5aa98312b4f707741b070",
+  "O02/do_loi.py": "e2fe3c0ab8be2787c35a029ad5606962dc87f4108e3a9ff491ff6ef16fc4cb31",
+  "O02/doi_chung.py": "e909b3c7ea6057b48e3164f173debb08fd5190169b6ebd6a7fb2dfcbb6ba8381",
+  "O02/KET-QUA.md": "467a6c701db82b36c9a055941bcc782c826edc1219ab1c18982c6be48a7a21bb",
+  "O02/LOG-TOOL-LOI.md": "e8ca4d59e9f366834581ae6b88204a06f2f0d4e5f9692c6a1e2e49478d29d2a4",
+  "O02/may_chu.py": "c69fd25557c46705366ff93bbe13f759371ff89922b37c80435d03f6322d05eb",
+  "O02/nhat-ky/het-gio.jsonl": "515ce0ba6ca002ba1139e1507946c2f7943608e20774614366a6f32824a0fa15",
+  "O02/nhat-ky/het-tien.jsonl": "0997be32d62e63b0101e21319639c8f50806ef1f8434322d10e8bd415bf6853e",
+  "O02/nhat-ky/hong-mai.jsonl": "3201d2b3475f0b7b381f7e5083e97e1e810df61f2c6e7d31701c8255b810933e",
+  "O02/nhat-ky/khong-loi.jsonl": "be164c78bc9413eb0cd771f9240a824e3163cc906baf4bc2eb6641d4d00f4ebf",
+  "O02/nhat-ky/phien-bi-tat.jsonl": "2a52fdf334e48cd08ee2f6ca7e3952aa53a8660b4ade89eaa03599176dc5f892",
+  "O02/nhat-ky/phieu-chet.jsonl": "4d317c993e38646798a99256dc32af49fcd052843fd40b2201bab88b61ff39b1",
+  "O02/nhat-ky/sai-mo-hinh.jsonl": "7524ee44315350f279463f699aecbf8c7ebb9391837f76490d4b36a74287a735",
+  "O02/nhat-ky/tam-thoi.jsonl": "0f73c22eb43e939ad8601f04117d6e9c9e29886456d5dd889926ea6dcbd4afd0",
+  "O02/nhat-ky/vinh-vien.jsonl": "608f415f91eb9aeae20c752a5684edc160fac5d9d81a7b13e1aee3efbae1887a",
+  "O02/README.md": "1f54678a9ece59868b5afb37d73a70ffcece36231737e85589b6407b6c9cecab",
+  "O02/thu.py": "da3218db4ca83fcbe377df3fb5295fa13a5db9ff867d97c17f521397dce30f44",
+  "O02/thu_pha.py": "29d4711d907f6d35778fc49eecf38435b36aabb961692e7516a53c13a90c9106"
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "bai": "O03",
+ "phien_soat": "be17f9ec-98f5-49f8-bb0d-99bcfb3ef50c",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T10:16:56+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "O03/README.md",
+   "O03/tong_hop.py",
+   "O03/do_module.py",
+   "O03/do_cham.py",
+   "O03/do_giam_khao.py",
+   "O03/do_gay_loi.py",
+   "O03/bang.py",
+   "O03/bo_moi.py",
+   "O03/thu.py",
+   "O03/thu_pha.py",
+   "O03/KET-QUA.md",
+   "O03/TRUOC-SAU.md",
+   "O01/dieu_phoi.py",
+   "O01/goi.py",
+   "O01/do_dieu_phoi.py",
+   "O02/dieu_phoi_ben.py",
+   "O02/ben.py",
+   "O02/do_loi.py",
+   "O03/nhat-ky/khoa-truoc-khi-do.json",
+   "O03/nhat-ky/module-dieu-phoi-sau-va.jsonl (dòng 7, 30 và lọc bằng grep)",
+   "O03/nhat-ky/tong-hop-moi.jsonl (dòng 26 và lọc bằng grep)",
+   "O03/nhat-ky/module-dieu-phoi.jsonl, gay-loi.jsonl, giam-khao.jsonl, tong-hop-cu.jsonl, lan-1/tong-hop-moi.jsonl (lọc bằng grep)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Bản tổng hợp chỉ dùng ý có trong output của worker",
+    "dat": "mot-phan",
+    "bang_chung": "Câu trả ra khi kết luận 'ro' chỉ ghép các ý, mỗi ý phải nêu mã phát hiện có thật (tong_hop.py:74-77, 120, 127). Lời giám khảo không được ghép vào kết luận. Phép kiểm bằng mã còn lọt 'T9' và 'intro.MP4'; khi đó chỉ còn giám khảo chặn."
+   },
+   {
+    "tieu_chi": "Vòng chấm và sửa có số lần tối đa",
+    "dat": "dat",
+    "bang_chung": "TRAN_SUA=2, range(1, 4) (tong_hop.py:16, 114); tra thêm chỉ chạy lại một lần (dieu_phoi.py:156-157). Vòng luôn dừng. Riêng con số 'tối đa 6 bản viết' chưa tính lượt tam_ket."
+   },
+   {
+    "tieu_chi": "Cổng qua module, README nói đúng điều đã đo và nói rõ đạt hay chưa",
+    "dat": "mot-phan",
+    "bang_chung": "README nói rõ 'chưa đạt trọn'. Bảng 21/36, 32/36, 26/36, 23/36, mức '8 trong 10' và 30/30 khớp KET-QUA.md và nhật ký đã lọc. Nhưng câu 'đã đo lại mọi số' sai, README còn sót '@@V2@@', và mô tả đường cắt ý, trả ra không đúng với mã."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "O03/tong_hop.py",
+    "dong": 119,
+    "loi": "Một bản đã trả ra được (chỉ trượt 'du' hoặc 'chong-do') bị vứt nếu bản sửa sau chọn 'khong-ro'. Dòng 119 return ngay, không xét `tot`. README dòng 50 nói trường hợp này được cắt ý rồi trả ra, và dòng 80 nói lỗi 'bản trả ra được bị bỏ' đã vá. Lời dặn sửa ở dòng 124 lại gợi ý người viết chọn khong-ro khi thiếu phát hiện.",
+    "tai_hien": "Lần theo mã, chưa chạy. Với thu.py: chay(Gia([TOT, KR], [phieu(du='chưa nói X')])). Bản 1 chỉ trượt 'du'. Bản 2 là KR, mã chấm đạt, truot rỗng, nên trả ket_luan='khong-ro', y=[]. Đáng lẽ trả 'ro' theo bản 1 kèm 'CHƯA GIẢI THÍCH HẾT'. Trong các nhật ký tôi lọc chưa thấy ca nào mất kết luận vì lỗi này.",
+    "cach_sua": "Khi bản mới là khong-ro mà `tot` trả ra được (hang[0] là False) thì break để đi xuống nhánh rut. Thêm ca thử [TOT, KR]."
+   },
+   {
+    "muc": "chan",
+    "tep": "O03/tong_hop.py",
+    "dong": 117,
+    "loi": "Đường cắt ý ở lượt cuối không kiểm mỗi mắt của chuỗi còn ý chống đỡ. Kiểm này chỉ có trong rut() (dòng 107). Nếu giám khảo cho đạt bản đã cắt, dòng 120 trả 'ro' dù gốc không còn ý nào. README dòng 53 khẳng định ngược lại.",
+    "tai_hien": "Lần theo mã, chưa chạy. Bản T08 '8-tot' (chuỗi 8b→8c), đổi ý thứ 2 (ý duy nhất nêu 8b) thành 'Khung cuối đặt theo bản cũ, thiếu 61.2 giây'. Chạy Gia([xau]), giám khảo cho đạt hết. Lượt 3 cat() bỏ ý này, còn các ý nêu 8a và 8c. Mã trả ket_luan='ro', goc=8b (dung-hinh:291) mà không ý nào nói về gốc. Đáng lẽ chuyển cho người. Cắt ý thứ 5 vì quá TRAN_Y cũng đi đường này.",
+    "cach_sua": "Trước khi trả ở dòng 120, kiểm {goc, *chuoi} nằm trong hợp các dua_vao; thiếu thì coi là trượt. Thêm ca thử cắt ý đỡ gốc ở lượt 3."
+   },
+   {
+    "muc": "chan",
+    "tep": "O03/tong_hop.py",
+    "dong": 120,
+    "loi": "Ý bị mã cắt ở lượt cuối mà giám khảo cho đạt thì câu trả ra không có 'CHƯA GIẢI THÍCH HẾT'. nop đã bị thay bằng bản gọn (dòng 117) nên không còn dấu vết. README dòng 50 nói cắt ý hỏng thì ghi là chưa giải thích hết.",
+    "tai_hien": "Đã xảy ra trong nhật ký. module-dieu-phoi-sau-va.jsonl dòng 7 (T19 lần 1): cat_y 4→3, ý bị bỏ là ý giải thích vì sao câu 1–9 vẫn ổn, trang_thai='xong', giai_thich không có lời báo. tong-hop-moi.jsonl dòng 26 (T08 lần 3): cat_y 4→3, mất ý về 58.4 giây và câu 23–24, cũng không báo. thu.py test_y_khong_cho_dua_khong_ra_ngoai đi đúng đường này nhưng không kiểm THIEU.",
+    "cach_sua": "Giữ cờ đã cắt ở dòng 117 và thêm THIEU vào giai_thich ở dòng 120."
+   },
+   {
+    "muc": "chan",
+    "tep": "O03/README.md",
+    "dong": 82,
+    "loi": "'đã đo lại mọi số trừ phần chấm giám khảo' là sai. Dòng 93 nói mot-worker và mot-phien không đo lại. Lần đo chính thức của cổng (dòng 92) cũng là số đo trên mã trước khi vá.",
+    "tai_hien": "Đọc dòng 82 rồi đối chiếu dòng 92–93. Bảng cổng có hai dòng mot-worker, mot-phien lấy từ lần đo trước khi vá.",
+    "cach_sua": "Ghi đúng những số đã đo lại (điều phối trên bộ mới, bước tổng hợp cũ và mới, gây lỗi) và những số chưa đo lại."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O03/README.md",
+    "dong": 84,
+    "loi": "README còn sót chỗ giữ chỗ '@@V2@@', tức một đoạn định chèn đã không được điền.",
+    "tai_hien": "Mở README, giữa mục 'Lỗi do phiên khác tìm ra' và 'Còn hạn chế' hiện nguyên chuỗi @@V2@@.",
+    "cach_sua": "Điền nội dung còn thiếu hoặc xóa dòng này."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O03/tong_hop.py",
+    "dong": 44,
+    "loi": "Phép kiểm nguồn bằng mã bỏ sót mã tập hay cảnh một chữ số (T9, C7) và tên tệp có đuôi viết hoa (intro.MP4). TIEU_CHI và README dòng 34 nói mã tập, tên tệp phải có trong dòng được nêu.",
+    "tai_hien": "Lần theo regex, chưa chạy. Ý 'Cả tập T9 cũng bị' hoặc 'Do tệp intro.MP4', dua_vao 8a: SO.findall trả rỗng (chữ số đứng sau chữ cái; TEP đòi đuôi bắt đầu bằng chữ thường), nên 'nguon' đạt. Đáng lẽ trượt.",
+    "cach_sua": "Dùng \\b[TtCc]\\d+\\b cho mã, cho TEP nhận đuôi không phân biệt hoa thường, và so sánh sau khi chuẩn hóa chữ hoa/thường."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O03/do_module.py",
+    "dong": 13,
+    "loi": "DE_DANH_USD=0.006 chỉ đủ một lượt viết. O03 cần viết cộng chấm, mức tối thiểu 0.0035 + 0.005 = 0.0085 (ben.py/dieu_phoi_ben.py IT_NHAT). Worker được tiêu vào phần của giám khảo.",
+    "tai_hien": "Theo mã: ngân sách 0.02, worker tiêu tới khi còn 0.006, người viết tiêu khoảng 0.0017, còn 0.0043 < 0.005 nên giám khảo không mở và bản 'ro' chưa chấm bị bỏ. Nhật ký chính thức có 'bo giam-khao' ở dòng 8, 20, 29; tôi chưa thấy ca nào bản đầu tiên bị bỏ đói trong luồng chính.",
+    "cach_sua": "Để dành ít nhất IT_NHAT của tong-hop cộng giam-khao khi chạy bước có chấm, rồi đo lại và ghi là đo sau."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O03/README.md",
+    "dong": 102,
+    "loi": "Lệnh 'Chạy lại' không có đuôi tên tệp nên ghi đè module-dieu-phoi.jsonl, là nhật ký của lần đo chính thức chạy trên mã trước khi vá (do_module.py:32). Số đó không tạo lại được bằng mã hiện tại.",
+    "tai_hien": "Chạy đúng `python do_module.py dieu-phoi 3` rồi `python bang.py`: dòng 'Điều phối đầy đủ' trong KET-QUA.md thành số của mã mới, trong khi README vẫn gọi đó là lần đo chính thức trước khi vá.",
+    "cach_sua": "Cho lệnh trong README kèm đuôi (ví dụ -chay-lai), hoặc để do_module.py từ chối ghi đè tệp đã có."
+   },
+   {
+    "muc": "nho",
+    "tep": "O03/README.md",
+    "dong": 53,
+    "loi": "'một sự cố có tối đa 6 bản viết' chưa tính tam_ket. Khi kết thúc bằng loi-tool hay het-ngan-sach, dieu_phoi_ben.py:99 và 111 gọi lại cả vòng tổng hợp (viet), thêm tối đa 3 bản.",
+    "tai_hien": "module-dieu-phoi-sau-va.jsonl dòng 30: 2 bản trong vet_dieu_phoi cộng 2 bản của tam_ket trong vet. Vượt 6 thì chưa thấy trong nhật ký; theo mã có thể xảy ra khi đã viết đủ 6 bản rồi mới hết tiền ở lượt chấm.",
+    "cach_sua": "Ghi thêm lượt giả thuyết vào README, hoặc đếm chung trần cho cả tam_ket."
+   },
+   {
+    "muc": "nho",
+    "tep": "O03/do_module.py",
+    "dong": 24,
+    "loi": "Token chỉ cộng từ vet_dieu_phoi, bỏ token của người viết và giám khảo trong tam_ket (chúng nằm ở vet). Cột 'Token (giữa)' của dòng đo sau khi vá trong KET-QUA.md bị thấp.",
+    "tai_hien": "module-dieu-phoi-sau-va.jsonl dòng 30: token=60847, trong khi ba phiên tam_ket ghi thêm 6623 + 8037 + 14284 = 28944 không được tính.",
+    "cach_sua": "Cộng cả token của các bước viet và cham trong r['vet'], rồi sinh lại KET-QUA.md."
+   }
+  ],
+  "ket_luan": "Bài chưa làm đúng hết điều README nói. Các con số chính của cổng khớp với KET-QUA.md và nhật ký đã lọc, và câu 'chưa đạt trọn' là trung thực.\n\nLỗi nặng nhất nằm ở vòng sửa:\n- Bản trả ra được có thể bị vứt khi bản sửa sau chọn 'khong-ro'.\n- Đường cắt ý ở lượt cuối không kiểm gốc và chuỗi còn ý chống đỡ.\n- Đường đó cũng không ghi 'chưa giải thích hết'; việc này đã xảy ra ít nhất hai lần trong nhật ký.\n\nREADME còn một câu sai về việc đo lại và một chỗ giữ chỗ '@@V2@@' chưa điền.\n\nTôi chỉ đọc và lọc tệp, không chạy được mã. Vì vậy các ca tái hiện với mô hình đóng thế là lần theo mã, và tôi chưa kiểm lại 40 ca thử hay 43 chốt bằng cách chạy."
+ },
+ "tep_duoc_soat_sha256": {
+  "O03/bang.py": "a720ee2a071cfc1c3f36db7edc1dcbd023ccbb054c11cde5cdea28a8a86070bb",
+  "O03/bo_moi.py": "b037611b0f6479ee9ceff724c3d4f4818142b65ac6175cb1be2281ad97ae1686",
+  "O03/do_cham.py": "383e34c61a5cc07ae005d9976df9f757e974fba597556b85fea59d6334ef2df4",
+  "O03/do_gay_loi.py": "34db696e2de390dd6d73295da3e1a67d271fcf6b8de41ec3b2a7d418f48e66fd",
+  "O03/do_giam_khao.py": "abc8e089d88e4e9c0c70b63e8e868bce7c26d7fe059c9f2102eeae5e8e41d34d",
+  "O03/do_module.py": "bfaab790b12eb50587ab5e81fcd703c21e711ddc323855656a2fd1d206f4152e",
+  "O03/he-thong-lon/dong-goi/log.txt": "03aff42670e9989e91ef3bdcbeeb201181fae068d4fa2f765651d583c6bf9591",
+  "O03/he-thong-lon/dung-hinh/log.txt": "cc1afc4832087b2b302f202e186a25d87b2b1d90634a82912b1808f9e3ce8a2f",
+  "O03/he-thong-lon/kho-luu/log.txt": "a26846bd6e66825a62ac14318115ca989230f1f075f114aac7f7c01d644a73aa",
+  "O03/he-thong-lon/phu-de/log.txt": "83699d3c82bb73541c26b0fe0fdc510973cc7c29855d75de73fd806b8aa309ec",
+  "O03/he-thong-lon/tieng/log.txt": "34233800269516da8e79fbbd4ad4a2b36bd913f7573b4c70adc1283d0752a5af",
+  "O03/KET-QUA.md": "c8a5ea0f0a9d6c867999255df10edd43cd4bc7561f43827c0657dc7a99c17470",
+  "O03/nhat-ky/gay-loi.jsonl": "b91f13e4ee49f62e923248a7607dd5e069bf2fc8bb591e028654ab1f1de8a606",
+  "O03/nhat-ky/giam-khao.jsonl": "8e23bec6f046ff5ddeca40d61f8954263c5b94b56d0da14346ffab63c306371f",
+  "O03/nhat-ky/khoa-truoc-khi-do.json": "5e6ade43a7d10f2c2b9849fd0ca2588924d69080ca915482e85453d2a1ed1bf9",
+  "O03/nhat-ky/lan-1/giam-khao.jsonl": "fd1657a0c505e1200394f417dd512ac9085c1531b8907b2113ba186e96d195f4",
+  "O03/nhat-ky/lan-1/tong-hop-cu.jsonl": "297deb900d009b91abf67a96a2cdb985f9bac5659f93c1a4271cf3f9e572d6d1",
+  "O03/nhat-ky/lan-1/tong-hop-moi.jsonl": "d482d2207435add19f9e0fd0c42ed98f6819456bab16217b6aa65f0bc5205341",
+  "O03/nhat-ky/lan-2/gay-loi.jsonl": "cc316a27533d68bef34f570d2038b6f237ef5bdcd03acd34f1aed6188f469bb6",
+  "O03/nhat-ky/lan-2/tong-hop-cu.jsonl": "62a6810537551825bd461994450fbabcbb9d746e606413fa767553d4997477f2",
+  "O03/nhat-ky/lan-2/tong-hop-moi.jsonl": "582dbd1f7e7e84acd3fdb061dcff7f94b45a9ee5d54e6b8e68bca3612be1efb2",
+  "O03/nhat-ky/module-dieu-phoi-sau-va.jsonl": "089c53ee9238e7bc2fef3a8e86da78b1f324efd643551c58e8ac0a9872b2aeae",
+  "O03/nhat-ky/module-dieu-phoi.jsonl": "0bd3a4f3746c05b9ffa12256c22e1802503d3cbf4dc45a91b51f1bce94fdfe8d",
+  "O03/nhat-ky/module-mot-phien.jsonl": "5816d667be6fc9b09b54c844c33730fb6a9034bb6e1391e93791aed1b1b4a7d6",
+  "O03/nhat-ky/module-mot-worker.jsonl": "bb1256a6e4759f92b5dfc4438f55e784f8e1d6431783110266e5de45ae46854d",
+  "O03/nhat-ky/tong-hop-cu.jsonl": "a09cac815728a3c19a7298a5c55512ad4b171c3faa4937b156ab47018a130672",
+  "O03/nhat-ky/tong-hop-moi.jsonl": "548c33438ce6fa6a235ee50461bde400cfb48615a7333052fca2a095cc0f8ef7",
+  "O03/README.md": "f6b02bdf4391afe196b9c3cc9553eb6095053bca21a309f4e5fcddabeaf40bba",
+  "O03/thu.py": "9479d01838fb2e82261295d7276575973fc3ac7e9065ea81e50bbef4977ade85",
+  "O03/thu_pha.py": "40c77feae2ab3b3e537b057c26629ade743d050c9ecd0d28b5952163c9fc447d",
+  "O03/tong_hop.py": "1b22e2c09cbea3cdd684341355748210b1cefd3599fd20ae306ccf2d48c4842c",
+  "O03/TRUOC-SAU.md": "2c6320ce98e0f33a140fa0948b94324bffc121d29267dffa6b9fe00244d40929"
+ }
+}

@@ -1,4 +1,4 @@
-# Soát độc lập A01 đến A08, M01 đến M03
+# Soát độc lập A01 đến A08, M01 đến M03, O01 đến O03
 
 Phiên viết mã không tự chấm mình. [soat.py](soat.py) mở một phiên Claude Code mới cho từng bài:
 
@@ -64,6 +64,20 @@ Những lỗi này đã sửa. Lỗi về mã có ca thử mới nằm trong `th
 | M02 | [2](vong-2/M02.json) | Đạt | Đạt | 3 | 2 | 3 | Lời trả lại để lộ ca kiểm riêng của người giao |
 | M03 | [1](vong-1/M03.json) | Một phần | Một phần | 7 | 2 | 0 | Theo review ở `chong_nhau` làm báo nhầm nhiều hơn khi danh sách lộn thứ tự |
 | M03 | [2](vong-2/M03.json) | Một phần | Đạt | 3 | 3 | 3 | Người tích hợp chưa xác nhận |
+
+## O01 đến O03
+
+O02 có ba tiêu chí. Cột thứ ba của O03 là cổng qua module.
+
+| Bài | Vòng | Tiêu chí 1 | Tiêu chí 2 | Tiêu chí 3 | Nặng | Nên sửa | Nhỏ | Lỗi đáng kể nhất |
+|---|---|---|---|---|---|---|---|---|
+| O01 | [1](vong-1/O01.json) | Đạt | Đạt | | 4 | 2 | 3 | "lỗi từ t6" bị đọc thành tập 6 |
+| O01 | [2](vong-2/O01.json) | Đạt | Đạt | | 1 | 3 | 2 | "T05 và 06 bản youtube" chỉ đọc được một tập |
+| O02 | [1](vong-1/O02.json) | Một phần | Đạt | Một phần | 4 | 5 | 4 | Phiên chết bị tính 0 đồng |
+| O02 | [2](vong-2/O02.json) | Một phần | Đạt | Một phần | 4 | 4 | 2 | Tool trả lời nhỏ giọt thì không bao giờ quá giờ |
+| O02 | [3](vong-3/O02.json) | Đạt | Đạt | Một phần | 2 | 2 | 2 | Một byte hỏng trong log làm sập chương trình |
+| O03 | [1](vong-1/O03.json) | Không | Đạt | Một phần | 4 | 6 | 3 | Lời giám khảo lọt thẳng vào câu trả lời |
+| O03 | [2](vong-2/O03.json) | Một phần | Đạt | Một phần | 4 | 4 | 2 | Mã cắt mất ý duy nhất đỡ nguyên nhân gốc |
 
 Các lỗi trên đã sửa, lỗi về mã có ca thử trong `thu.py` của từng bài. Bản vá sau vòng cuối của mỗi bài chưa có phiên nào soát lại.
 

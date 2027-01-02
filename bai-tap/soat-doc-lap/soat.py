@@ -1,4 +1,4 @@
-"""Mở một phiên Claude Code MỚI để soát một bài trong A01-A08, M01-M03. Phiên này không phải phiên đã viết mã:
+"""Mở một phiên Claude Code MỚI để soát một bài trong A01-A08, M01-M03, O01-O03. Phiên này không phải phiên đã viết mã:
   - làm việc trên bản sao chỉ có bài đó và các bài nó dùng lại; không có lịch sử git, lời nhắn của phiên viết, hay kết quả soát trước
   - không nạp cấu hình, CLAUDE.md, trí nhớ; chỉ có Read, Grep, Glob nên không sửa được gì
   python soat.py <vòng> <bài> [<bài> ...]     ghi vong-<vòng>/<bài>.json (kết quả) và <bài>.jsonl (bản ghi cả phiên)"""
@@ -17,8 +17,11 @@ DE = {
     "M01": ("Agent multiplexing: chạy 2 đến 4 phiên agent song song với ngữ cảnh tách biệt; nộp branch của từng phiên và kết quả sau khi gộp", "Mỗi phiên có worktree hoặc branch riêng", "Không có hai phiên cùng sửa một file"),
     "M02": ("Delegation contracts: giao việc bằng một bản mô tả đủ để agent con tự làm; nộp bản giao việc và kết quả agent con trả về", "Bản giao việc có mục tiêu, phạm vi, input, tool, output và điều kiện dừng", "Agent con trả kết quả kèm bằng chứng"),
     "M03": ("Result reconciliation: gộp kết quả song song khi chúng mâu thuẫn; nộp hai kết quả mâu thuẫn, quyết định cuối và bằng chứng", "Có một người chịu trách nhiệm tích hợp", "Mâu thuẫn được xử lý bằng test hoặc bằng chứng, có ghi lý do"),
+    "O01": ("Routing & worker orchestration: điều phối viên chọn worker, chia việc và tổng hợp; có bước phân loại từ câu hỏi thật sang đường đi, kèm vài ca mơ hồ phải chuyển cho người; nộp code điều phối, kèm log một lần chia việc cho nhiều worker", "Đã thử routing đơn giản trước khi dùng orchestrator", "Số worker có giới hạn cứng"),
+    "O02": ("Retries & budgets: việc phải dừng hoặc phục hồi an toàn khi tool lỗi hoặc tốn quá nhiều; nộp phần xử lý retry và ngân sách, kèm log lúc tool lỗi", "Phân biệt lỗi tạm thời và lỗi vĩnh viễn", "Retry có giới hạn, có backoff và không lặp tác dụng phụ", "Hết ngân sách thì trả kết quả tốt nhất kèm trạng thái"),
+    "O03": ("Evaluator & aggregation: tổng hợp kết quả của các worker và chấm lại trước khi trả ra; nộp bước tổng hợp và tiêu chí chấm, kèm một kết quả trước và sau khi sửa", "Bản tổng hợp chỉ dùng ý có trong output của worker", "Vòng chấm và sửa có số lần tối đa", "Qua module khi: hệ điều phối thắng phương án đơn giản hơn trên bộ đánh giá trong cùng ngân sách, và thử gây lỗi thì fallback đúng. Chấm theo việc README có nói đúng điều đã đo hay không, và nói rõ cổng này đạt hay chưa"),
 }
-KEM = {"A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"], "M01": ["A01"], "M02": ["A01", "M01"], "M03": ["A01", "M01"]}
+KEM = {"A02": ["A01"], "A03": ["A01", "T03"], "A04": ["A01", "A03", "T03"], "A05": ["A01", "A03", "T03"], "A06": ["A01"], "A07": ["A01"], "A08": ["A01", "A03", "T03"], "M01": ["A01"], "M02": ["A01", "M01"], "M03": ["A01", "M01"], "O01": ["A01"], "O02": ["A01", "O01"], "O03": ["A01", "O01", "O02"]}
 CHU = {"type": "string"}
 KHUON = {"type": "object", "additionalProperties": False, "required": ["tep_da_doc", "tieu_chi", "phat_hien", "ket_luan"], "properties": {
     "tep_da_doc": {"type": "array", "items": CHU},
@@ -32,8 +35,7 @@ def de_bai(b):
     return f"""Bạn là người soát độc lập một bài tập, thư mục {b}/. Các thư mục khác là bài nó dùng lại, chỉ soát khi nó ảnh hưởng tới {b}. Bạn không viết mã này.
 
 Đề: {b} {ten}
-Tiêu chí 1: {tc[0]}
-Tiêu chí 2: {tc[1]}
+{chr(10).join(f'Tiêu chí {i}: {x}' for i, x in enumerate(tc, 1))}
 
 Việc của bạn: tìm chỗ bài này KHÔNG làm được điều nó nói. Đọc README rồi đọc hết mã, đối chiếu từng lời khẳng định và từng con số trong README với mã và nhật ký. Đừng tin bộ thử có sẵn: nó do người viết mã soạn. Nghĩ ra đầu vào hay tình huống mà bộ thử bỏ sót, và lần theo mã để chắc là nó hỏng thật.
 Mỗi phát hiện phải có tệp, số dòng, và cách tái hiện cụ thể: đầu vào nào, mã ra gì, đáng lẽ phải ra gì. Không chắc thì ghi rõ trong tai_hien là chưa chắc. Không ghi góp ý về văn phong hay sở thích. Không có lỗi thì để trống, đừng cố bịa cho đủ.

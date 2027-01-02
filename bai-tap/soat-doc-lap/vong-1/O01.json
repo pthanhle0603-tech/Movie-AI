@@ -1,0 +1,166 @@
+{
+ "bai": "O01",
+ "phien_soat": "fa1d3173-b723-4e9d-864a-3b68c04f4708",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T01:00:24+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "O01/README.md",
+   "O01/dieu_phoi.py",
+   "O01/phan_loai.py",
+   "O01/goi.py",
+   "O01/KET-QUA.md",
+   "O01/MOT-LAN-CHIA-VIEC.md",
+   "O01/bang.py",
+   "O01/tao_log.py",
+   "O01/do_dieu_phoi.py",
+   "O01/do_phan_loai.py",
+   "O01/viet_cau_hoi.py",
+   "O01/thu.py",
+   "O01/thu_pha.py",
+   "O01/cau-hoi/giu-rieng.jsonl",
+   "O01/cau-hoi/mo-ho-giu-rieng.jsonl",
+   "O01/nhat-ky/ep.jsonl",
+   "O01/nhat-ky/dieu-phoi.jsonl (chỉ tìm theo mẫu)",
+   "O01/nhat-ky/mot-worker.jsonl (chỉ tìm theo mẫu)",
+   "O01/nhat-ky/lan-1/ (chỉ tìm theo mẫu)",
+   "A01/tien_trinh.py",
+   "A01/mo_hinh.py"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "Đã thử routing đơn giản trước khi dùng orchestrator",
+    "dat": "dat",
+    "bang_chung": "Có đo luật từ khóa so với một lần gọi Haiku, và một worker, một phiên so với điều phối, kèm nhật ký. README nói thẳng là một phiên hơn điều phối. Thứ tự \"trước\" thì tệp được đưa không chứng minh được. Cách một worker có một điểm chưa nói ra (xem phát hiện về dieu_phoi.py:121)."
+   },
+   {
+    "tieu_chi": "Số worker có giới hạn cứng",
+    "dat": "dat",
+    "bang_chung": "Doi.mo (dieu_phoi.py:45-48) đếm trong khóa, TRAN_WORKER=4, semaphore 3. Tôi không tìm thấy đường nào khác mở worker. ep.jsonl: số worker mở là 0, 0, 4."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "O01/phan_loai.py",
+    "dong": 51,
+    "loi": "README nói mã tự chặn câu không có mã tập. tap_trong lại đọc \"t2\", \"t6\" (cách viết tắt rất thường của thứ Hai, thứ Sáu) thành T02, T06.",
+    "tai_hien": "chot(\"hôm t2 xem phim thấy mất tiếng đoạn giữa\", K), với K là đề xuất duong=tieng, ly_do_hoi_nguoi=khong như PhanLoai.K trong thu.py. Mã ra (\"tieng\", None, \"\") và tra cho T02. Đáng lẽ hỏi người: không rõ tập nào. Chiều ngược lại, \"T05 mất tiếng, t6 phải gửi khách\" bị coi là nêu nhiều tập. Đã lần theo regex, chưa chạy. Mô hình có thể tự ghi thieu-tap, nhưng chốt bằng mã thì không chặn.",
+    "cach_sua": "Không nhận \"t<2-7>\" viết thường, không có số 0, là mã tập khi nó mang nghĩa thứ trong tuần; gặp dạng mơ hồ này thì hỏi lại. Thêm ca thử."
+   },
+   {
+    "muc": "chan",
+    "tep": "O01/phan_loai.py",
+    "dong": 51,
+    "loi": "README nói mã tự chặn câu nêu hai tập. Tập thứ hai viết không lặp chữ T hay \"tập\" thì bị bỏ qua.",
+    "tai_hien": "tap_trong(\"tập 5 và 6 đều mất tiếng\") và tap_trong(\"T05 và 06 đều mất tiếng\") đều ra {\"T05\"}. chot(...) với PhanLoai.K ra (\"tieng\", None, \"\"). Đáng lẽ hỏi người vì nêu nhiều tập. Đã lần theo regex, chưa chạy.",
+    "cach_sua": "Bắt thêm dãy số nối bằng \"và\", \"hay\", \",\", \"/\", \"-\" sau một mã tập. Thêm ca thử."
+   },
+   {
+    "muc": "chan",
+    "tep": "O01/dieu_phoi.py",
+    "dong": 149,
+    "loi": "README nói hết suất mà còn hệ bị nghi thì ghi vào chua_tra. Hệ do bước tổng hợp xin tra thêm mà hết suất thì bị cắt bởi [:doi.con()] và biến mất: chua_tra chỉ lấy lời nghi của worker (dòng 143), vết cũng không ghi.",
+    "tai_hien": "Đúng kịch bản test_tra_them_khong_vuot_tran: kế hoạch phu-de và dong-goi, tổng hợp xin tieng, dung-hinh, kho-luu. Mã mở tieng và dung-hinh, đủ 4 worker. kho-luu bị bỏ, kết quả chua_tra=[]. Đáng lẽ chua_tra=[\"kho-luu\"]. Bài thử chỉ đếm số worker nên không thấy. Lần theo mã, chưa chạy.",
+    "cach_sua": "Gộp các hệ trong th[\"tra_them\"] chưa tra được vào chua_tra và ghi vào vết. Thêm assert chua_tra vào ca thử đó."
+   },
+   {
+    "muc": "chan",
+    "tep": "O01/dieu_phoi.py",
+    "dong": 88,
+    "loi": "README nói nguyên nhân phải xảy ra trước hậu quả. Mã chỉ so từng mắt xích với goc, không so các mắt xích liền nhau.",
+    "tai_hien": "ph gồm a lúc 09:00, b lúc 10:00, c lúc 12:00; bản tổng hợp có goc=\"a\", chuoi=[\"a\",\"c\",\"b\"]. soat_tong_hop trả [] (chấp nhận), dù c đứng làm nguyên nhân của b mà xảy ra sau b 2 giờ. Đáng lẽ trả lại.",
+    "cach_sua": "Kiểm giờ trong chuoi không giảm: ma[chuoi[i]][\"gio\"] <= ma[chuoi[i+1]][\"gio\"]. Thêm ca thử chuỗi ba mắt."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O01/phan_loai.py",
+    "dong": 71,
+    "loi": "Chốt nhiều cách hiểu bị bỏ qua khi mô hình chọn nhieu-he. Mã lấy chính duong của mô hình làm bằng chứng rằng câu hỏi kể nhiều thứ cùng hỏng.",
+    "tai_hien": "chot(\"T09 sao nhỏ xíu vậy trời\", k) với cach_hieu thuộc tieng và phu-de, doi_chieu=khong, ly_do_hoi_nguoi=khong, duong=nhieu-he. Mã ra (\"nhieu-he\", None, \"\") và mở điều phối. Theo README (dòng 42) đáng lẽ hỏi người. Nhật ký hiện tại tôi không thấy ca nào rơi vào đường này ở các bộ đo.",
+    "cach_sua": "Khi len(he)>1 và doi_chieu=\"khong\" thì hỏi người, kể cả duong=nhieu-he. Đo lại phân loại. Hoặc ghi rõ trong README giới hạn này."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O01/goi.py",
+    "dong": 16,
+    "loi": "README nói worker chỉ thấy bản chép log của đúng một hệ. Nhưng allow có \"Grep\" trần, không giới hạn đường dẫn (chỉ Read bị giới hạn ./**). Worker có thể Grep ra ngoài: thư mục tạm của worker khác, he-thong/ gốc, hay tao_log.py chứa đáp án.",
+    "tai_hien": "CHƯA CHẮC, chưa chạy thử. Trong một phiên worker tieng, gọi Grep với path là đường tuyệt đối tới O01/tao_log.py (hoặc \"../..\"). Theo luật quyền, allow trần khớp mọi lần gọi Grep nên sẽ được chạy; đáng lẽ bị từ chối. Trong nhật ký tôi tìm, không thấy worker nào đã đi ra ngoài. Ca thử test_moi_worker_chi_thay_mot_he chỉ kiểm tham số thu_muc, không kiểm quyền thật.",
+    "cach_sua": "Bỏ \"Grep\" khỏi allow, để quyền đọc trong ./** chi phối. Rồi chạy thật một lần Grep ra ngoài thư mục và xác nhận bị từ chối."
+   },
+   {
+    "muc": "nho",
+    "tep": "O01/dieu_phoi.py",
+    "dong": 121,
+    "loi": "Ở cách \"một worker\", câu nhiều hệ luôn bị đưa vào dong-goi. README không nói, trong khi 17/33 được dùng để kết luận điều phối hơn hẳn một worker.",
+    "tai_hien": "mot-worker.jsonl: T03 và T08 được phân là nhieu-he cả 3 lượt nên tra dong-goi, còn gốc nằm ở tieng và dung-hinh. Cả 6 lượt này không thể ra đúng gốc.",
+    "cach_sua": "Ghi quy ước này cạnh bảng trong README."
+   },
+   {
+    "muc": "nho",
+    "tep": "O01/README.md",
+    "dong": 53,
+    "loi": "Phần \"Sau khi sửa\" chỉ nêu mặt tốt. Trên bộ 50 câu, bản sửa làm kết quả tụt từ 149/150 xuống 146/150, và câu tự mâu thuẫn g50 từ sai 1/3 thành sai 3/3. Dòng 91 không nói đây là tụt lùi.",
+    "tai_hien": "So nhat-ky/lan-1/phan-loai-giu-rieng.jsonl (chỉ dòng 50 sai) với KET-QUA.md (g50 sai 3 lần, g41 sai 1 lần).",
+    "cach_sua": "Thêm một câu nói rõ bản sửa đánh đổi 3 lần đúng trên bộ 50 câu."
+   },
+   {
+    "muc": "nho",
+    "tep": "O01/phan_loai.py",
+    "dong": 51,
+    "loi": "tap_trong không chuẩn hóa Unicode, nên chữ \"tập\" gõ dạng tổ hợp (NFD) không được nhận.",
+    "tai_hien": "tap_trong(unicodedata.normalize(\"NFD\", \"tập 7 mất tiếng\")) ra set(), nên hỏi lại \"không rõ tập nào\". Đáng lẽ ra {\"T07\"}. Đã lần theo regex, chưa chạy.",
+    "cach_sua": "cau = unicodedata.normalize(\"NFC\", cau) trước khi tìm."
+   }
+  ],
+  "ket_luan": "Hai tiêu chí đều đạt. Trần worker giữ được, và đã có routing đơn giản để so, kết quả bất lợi cho điều phối cũng được nói thẳng.\n\nCó bốn lời khẳng định trong README không đúng với mã:\n- Chặn câu không có mã tập: \"t2\" bị đọc thành T02.\n- Chặn câu nêu hai tập: \"tập 5 và 6\" lọt.\n- Hết suất thì ghi vào chua_tra: hệ do bước tổng hợp xin tra thêm bị mất.\n- Nguyên nhân trước hậu quả: chỉ so với gốc.\n\nViệc cô lập worker còn đáng ngờ vì \"Grep\" được cho phép không giới hạn, cần chạy thử để xác nhận.\n\nTôi chỉ đọc và tìm, không chạy được mã, nên chưa chạy thu.py, thu_pha.py, bang.py. Các số đã đối chiếu và khớp: 29/33 và 17/33; vòng đầu 13/22, 18/22, 19/22; 11/20; 149/150; 44 ca; 47 chốt; khoảng 1.800 dòng log; kết quả ép mười worker. Tôi không tính lại token và giây trung vị."
+ },
+ "tep_duoc_soat_sha256": {
+  "O01/bang.py": "a0d1723cfae28e74818166ecd6e5df02fb9be6cc033b460f8c1b7fa8a6ffce50",
+  "O01/cau-hoi/giu-rieng.jsonl": "ba725a9d6119300666b194b3a52474fcfc7b85e2847e1c39f1348c4921de58be",
+  "O01/cau-hoi/hai-ben-lech-nhan.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "O01/cau-hoi/mo-ho-giu-rieng.jsonl": "669e6c491d2866c05230d53b7e65418d9cbfc22169d1cb4fc005f54cac904987",
+  "O01/cau-hoi/mo-ho-lech-nhan.json": "3258ce7928b87414726fee44ac929662312512de5b824c9b9122d373d163d236",
+  "O01/cau-hoi/mo-ho.jsonl": "2223756d34e3bc937032b9ca0dcc025c278c4e0fe91e81480ca90217ae56ffa7",
+  "O01/cau-hoi/tu-viet.jsonl": "4a10d55473d1b144a05ece80d3ad07e8876c6621f1a6a8c5686498b930dae830",
+  "O01/dieu_phoi.py": "d08f75140d41b14cc6ccde93caa774dd7947efab3a1eed5d95fa99d529589bdd",
+  "O01/do_dieu_phoi.py": "dfc08283089435d6856676cd19d68f5d1b73c22c4c1e7365405bb824ddb17a21",
+  "O01/do_phan_loai.py": "c65d24128bf94a5420ff2313a9b74d9bbc1cf08abe4cc845a8815c24599ea418",
+  "O01/goi.py": "01e2f5b2b128b5fe1f761a2c8bee384c2d0a9678f56d99e25a68a80e507f7eff",
+  "O01/he-thong/dong-goi/log.txt": "22ae98b8813c89eb8c412047faa3723a0099698f387d4eecfb457d2f145d348c",
+  "O01/he-thong/dung-hinh/log.txt": "4fca36432c9bf291cd5852642af69396620789fd19160ef9aef9970cbfb401b5",
+  "O01/he-thong/kho-luu/log.txt": "8ed7c958c850b6f6b3f9e69370ff8e7c433527b3317bf37a64fc46428a52f095",
+  "O01/he-thong/phu-de/log.txt": "ea60c4711c919839cc54ca3997fa5f3a47ae9a2d71742ad4072f74f6a0cbaa7b",
+  "O01/he-thong/tieng/log.txt": "91e72fe5a8f429070434f31977cdd4311cf3c24c379e780e689051d8df7b448e",
+  "O01/KET-QUA.md": "a03c3fe7f11b7e33a24709e83b8ae277bbcfc749b3426f5a1d9717dab3ea2c27",
+  "O01/MOT-LAN-CHIA-VIEC.md": "83e0a9298cac99c1da3a950fe9fc9e7346590d72c0f26463a64887a1178dfb8f",
+  "O01/nhat-ky/dieu-phoi.jsonl": "de8d3ef78f155892a045f08be5a19cca8694956ab235eae28aba1cfa5ab2e36c",
+  "O01/nhat-ky/ep.jsonl": "d570b942e9695b0e85abe901df8d0c3662b88d3e4947b24178bd258e04b71896",
+  "O01/nhat-ky/lan-1/dieu-phoi.jsonl": "9b843e4312ced730f50d906d7245f366795ef65c700241e6a1b3b52602f04d6a",
+  "O01/nhat-ky/lan-1/ep.jsonl": "7a34bbbc5e9016c0ba04bd6d7731db4e30e1667b53dd9d591650c6dd3d7d3b04",
+  "O01/nhat-ky/lan-1/mot-phien.jsonl": "86d185f8f8167234bec1ff59c1e7c0605f71cd129966cd762921b247a7ef05b2",
+  "O01/nhat-ky/lan-1/mot-worker.jsonl": "fa3f559a64a7246ab9a927f8fac344cb8414da43d93b30871158d67c025713a5",
+  "O01/nhat-ky/lan-1/phan-loai-giu-rieng.jsonl": "37bc793e2db3097dbde10583cef15d234e438da282cc631bb0069dbee10173d8",
+  "O01/nhat-ky/lan-1/phan-loai-mo-ho.jsonl": "bdda892df4f4a6af19b89ebc12d8d22d4851236b92b7b02ca05e5624d1666010",
+  "O01/nhat-ky/lan-1/phan-loai-tu-viet.jsonl": "c01527408ce42347dab5504705c5e8947c8dd5c848a4b7b7395e75339ab57fdf",
+  "O01/nhat-ky/mot-phien.jsonl": "7316b4fb2440641555070e4c8c0b82803bfe10141ad52903b8c72c97e1e87da3",
+  "O01/nhat-ky/mot-worker.jsonl": "44b568fc912703904b584c3de19e795498db42817070c14ed4fe59da37b4bbee",
+  "O01/nhat-ky/phan-loai-giu-rieng.jsonl": "78011171ce2e84660de2c218f931e0873b2a553028cb3d18a934165a3f7a8aa6",
+  "O01/nhat-ky/phan-loai-mo-ho-giu-rieng.jsonl": "d1d06f8945c4d9ef4155ec3aafc1553a7a5858adc95a09e0491d3435a704da89",
+  "O01/nhat-ky/phan-loai-mo-ho.jsonl": "5a6f4543e64a81d6e34c89aa0e12f4f75df1985fd1b84ccb6bae495ab174a688",
+  "O01/nhat-ky/phan-loai-tu-viet.jsonl": "b15d705eb7adac459c13f1c1d91b29c219ca790f890f3d5d6a1f230582cfa6a6",
+  "O01/phan_loai.py": "7135c3926aca18dad216646b83fa2768334e1a4c4846df18a15b5c9e57c87cea",
+  "O01/README.md": "76ea4c6a61f54c4672466fb1f50d7d410b373156f7cb46362d61dd1f54b3c55d",
+  "O01/tao_log.py": "a9ab1cb6f2daafb4c3ff7a69bc740cc5a3fdfab41fbb8031ce013e688678f541",
+  "O01/thu.py": "1df322703766c66616df906ef2050dc2b1577049e1d8f065dcf66ec1e36008b5",
+  "O01/thu_pha.py": "f99893af028c7ae1be90b76fa2d92f32d53bc4c1dae2562797c979821d96c175",
+  "O01/viet_cau_hoi.py": "c80283825ecfd8fe8ff0896b67d7918599adbc6aa9f5cec46e88fa14170ac0d0"
+ }
+}

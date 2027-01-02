@@ -1,0 +1,184 @@
+{
+ "bai": "O02",
+ "phien_soat": "04cb43a5-02a8-4fc3-9508-f7467e29c272",
+ "model": "claude-sonnet-5-6",
+ "luc": "2027-01-02T09:26:54+07:00",
+ "cong_cu": [
+  "Glob",
+  "Grep",
+  "Read",
+  "StructuredOutput"
+ ],
+ "tep_y_nguyen_sau_khi_soat": true,
+ "ket_qua": {
+  "tep_da_doc": [
+   "O02/README.md",
+   "O02/ben.py",
+   "O02/dieu_phoi_ben.py",
+   "O02/may_chu.py",
+   "O02/thu.py",
+   "O02/thu_pha.py",
+   "O02/do_loi.py",
+   "O02/doi_chung.py",
+   "O02/bang.py",
+   "O02/KET-QUA.md",
+   "O02/LOG-TOOL-LOI.md",
+   "O02/nhat-ky/het-gio.jsonl",
+   "O02/nhat-ky/het-tien.jsonl",
+   "O02/nhat-ky/phien-bi-tat.jsonl",
+   "O02/nhat-ky/ (6 tệp còn lại: chỉ tìm các trường tóm tắt)",
+   "O01/goi.py",
+   "O01/dieu_phoi.py",
+   "O01/phan_loai.py",
+   "A01/mo_hinh.py",
+   "A01/tien_trinh.py",
+   "A01/thu_dao_loi.py (dòng 55-101)"
+  ],
+  "tieu_chi": [
+   {
+    "tieu_chi": "1. Phân biệt lỗi tạm thời và lỗi vĩnh viễn",
+    "dat": "mot-phan",
+    "bang_chung": "Mã HTTP và lỗi đứt nối, quá giờ được phân loại đúng. Nhưng lỗi chưa đăng nhập bị coi là tạm thời và thử lại. Phiên chết bất thường và lỗi DNS hay mạng không tới được bị coi là vĩnh viễn. 429 kéo dài bị nhớ như lỗi hỏng hẳn cho cả việc."
+   },
+   {
+    "tieu_chi": "2. Retry có giới hạn, có backoff và không lặp tác dụng phụ",
+    "dat": "dat",
+    "bang_chung": "TRAN_THU=3, TRAN_THU_LAI=6, chờ tăng dần có xê dịch. Phiếu gửi kèm Idempotency-Key, nội dung lưu trước khi gửi. Còn các lỗ nhỏ: Retry-After dạng ngày giờ bị bỏ qua, và dieu_phoi.py chạy lại có thể vượt 3 lần cho một vai."
+   },
+   {
+    "tieu_chi": "3. Hết ngân sách thì trả kết quả tốt nhất kèm trạng thái",
+    "dat": "mot-phan",
+    "bang_chung": "Có trang_thai, vi, phat_hien. Nhưng he_chua_tra rỗng khi dừng sớm, tam_ket bị bỏ qua sau lượt tra thêm, phiên chết không báo kết quả bị tính 0 USD, và chạy lại sau sự cố thì ngân sách được cấp mới."
+   }
+  ],
+  "phat_hien": [
+   {
+    "muc": "chan",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 39,
+    "loi": "README nói phiên bị tắt không báo số thì tính đủ phần đã giữ. Mã chỉ làm vậy khi ly_do == \"het_gio\". Phiên chết vì lý do khác (bị hệ điều hành hay người dùng kill, CLI sập, không in dòng result) có ly_do = \"khong_bao_ket_qua\" và usd = 0 (O01/goi.py:29-30), nên bị tính 0 USD. Ngân sách vì thế bị đếm thiếu. Phiên đó còn bị xếp là vĩnh viễn (ben.py:41).",
+    "tai_hien": "Mô hình đóng thế trả {nop:None, ly_do:\"khong_bao_ket_qua\", usd:0, loi_api:None} cho worker. Mã ra: s.ns.tra(giu, 0), nhật ký ghi usd=0.0. Đáng lẽ usd = duoc_phep (0,02).",
+    "cach_sua": "Chỉ tin r[\"usd\"] khi phiên có dòng result. Với het_gio và khong_bao_ket_qua thì tính đủ giu."
+   },
+   {
+    "muc": "chan",
+    "tep": "O02/ben.py",
+    "dong": 41,
+    "loi": "Lỗi vĩnh viễn \"chưa đăng nhập\" (no_credential, không có mã HTTP) bị xếp là tạm thời \"không nộp đúng khuôn\" và thử lại. O01/goi.py:30 không chuyển trường api_error, dù A01/mo_hinh.py:35 đã coi no_credential là vĩnh viễn. Lỗi này cũng không bật cờ chặn chung \"mo-hinh\", nên vai nào cũng lại thử.",
+    "tai_hien": "Claude Code báo is_error, result=\"Not logged in · Please run /login\", api_error=no_credential, api_error_status=null (mẫu ở A01/thu_dao_loi.py:76). loi_mo_hinh nhận ly_do=\"success\" và ma=None, trả Loi(TAM), phiên phân loại bị gọi 3 lần. Đáng lẽ dừng sau 1 lần. Giả định subtype là success như các lỗi API khác, chưa chạy thật. Nếu subtype khác thì vẫn dừng nhưng do rơi vào nhánh lỗi lạ.",
+    "cach_sua": "Chuyển api_error qua goi(). no_credential thì VINH và đặt cờ chặn cả mô hình."
+   },
+   {
+    "muc": "chan",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 69,
+    "loi": "README dòng 3 nói việc luôn kết thúc bằng đúng một phiếu, kể cả khi hỏng giữa chừng. Khi máy chủ phiếu hỏng quá 3 lần hoặc trả 4xx, việc kết thúc không có phiếu nào mà trang_thai vẫn là \"xong\". Mã không có gì tự gửi lại. Kịch bản phieu-chet chỉ \"đạt\" vì do_loi.py:30 tự gọi chay lần hai.",
+    "tai_hien": "chay() với máy chủ {\"/phieu\":[\"503\",\"503\",\"503\"]} hoặc [\"luon:403\"]: trang_thai=\"xong\", phieu=None, máy chủ có 0 phiếu. Đáng lẽ có trạng thái báo phiếu chưa gửi (ví dụ cho-gui-phieu), và README nói rõ phải chạy lại. Với 403 thì chạy lại cũng không bao giờ ra phiếu.",
+    "cach_sua": "Đưa việc gửi phiếu hỏng vào trạng thái trả ra, có hàng đợi hoặc lệnh gửi lại, và sửa câu khẳng định trong README."
+   },
+   {
+    "muc": "chan",
+    "tep": "O02/ben.py",
+    "dong": 77,
+    "loi": "README nói thu_lai(..., lap_an_toan=False) dừng sau lần đầu \"và báo là không biết bên kia đã ghi hay chưa\". thu_lai chỉ ném lại đúng lỗi gốc và ghi \"dừng\", không báo gì thêm. Câu \"không biết đã ghi hay chưa\" là do doi_chung.py:12 tự viết.",
+    "tai_hien": "thu_lai(\"x\", ham, ns, ghi, lap_an_toan=False) với ham ném Loi(TAM,\"đứt kết nối\"): nhận \"đứt kết nối (tam-thoi)\", nhật ký lam=\"dừng\". Không có dấu hiệu nào phân biệt với lỗi đã hết lượt. Đáng lẽ lỗi hoặc nhật ký ghi rõ kết cục không xác định.",
+    "cach_sua": "Khi not lap_an_toan và lỗi không chắc chưa ghi, ném lỗi hoặc ghi cờ khong_ro_da_ghi. Hoặc sửa README."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 56,
+    "loi": "Mọi mã bắt đầu bằng \"API 4\" đều chặn cả mô hình cho phần còn lại của việc, kể cả 429, 408, 425 là các mã README xếp tạm thời. Một worker gặp 429 đủ 3 lần (chỉ cách nhau khoảng 1,5 giây) thì mọi vai khác, kể cả tong-hop viết tam_ket, bị \"không gọi lại\". Lỗi 400 riêng của một phiên cũng chặn cả việc. README dòng 76 nói 429 đã thử bằng kết quả giả, nhưng thu.py chỉ có ca 429 dạng hết hạn mức.",
+    "tai_hien": "Gia({(\"worker\",\"dung-hinh\"):[ra(None,0,\"success\",{\"ma\":429,\"chu\":\"rate limit\"})]*3}): s.hong[\"mo-hinh\"] được đặt, không gọi thêm phiên nào, trang_thai=\"loi-tool\". Đáng lẽ chỉ việc đó hỏng, các vai khác vẫn được gọi khi giới hạn đã qua.",
+    "cach_sua": "Chỉ chặn chung khi lỗi có nhãn VINH (401, 403, 404, hết hạn mức), không dựa vào tiền tố \"API 4\"."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 88,
+    "loi": "tam_ket trả None nếu vết đã có bất kỳ bước \"tong-hop\" nào. Khi tổng hợp lần 1 ra khong-ro và xin tra thêm, rồi lượt tra thêm hỏng vì tool hoặc hết ngân sách, thì không viết giả thuyết, dù đã có phát hiện và còn tiền để dành.",
+    "tai_hien": "Gia(tong={**TH,\"ket_luan\":\"khong-ro\",\"goc\":\"\",\"chuoi\":[],\"can_hoi_nguoi\":\"x\",\"tra_them\":[{\"he\":\"tieng\",\"hoi\":\"x\"}]}) với {\"/log/tieng\":[\"luon:403\"]}: trang_thai=\"loi-tool\", có 2 phat_hien, tam_ket=None, tong-hop chỉ gọi 1 lần. Đáng lẽ thử viết tam_ket từ phần đã có.",
+    "cach_sua": "Chỉ bỏ qua khi tong-hop đã thất bại vì tool hoặc tiền. Một bản khong-ro trước lượt tra thêm không nên chặn tam_ket."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 96,
+    "loi": "Dừng trước khi mở worker (hết tiền hoặc mô hình hỏng ở phan-loai hay chia-viec) thì he_chua_tra = {}, đọc như không còn hệ nào chưa tra. README hứa trả về hệ nào chưa tra và vì sao.",
+    "tai_hien": "chay(..., usd=.0005): trang_thai=\"het-ngan-sach\", he_da_tra=[], he_chua_tra={}. Nhật ký sai-mo-hinh.jsonl cũng ra {}. Đáng lẽ liệt kê đủ 5 hệ kèm lý do.",
+    "cach_sua": "Khi trang_thai khác xong và chưa mở worker nào, điền he_chua_tra bằng các hệ trong D.HE kèm lý do dừng."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 75,
+    "loi": "Ngân sách chỉ nằm trong bộ nhớ. Nếu tiến trình chết trước ghi_tep (dòng 81), chạy lại cùng ma_viec được cấp mới đủ tiền, giây và lượt thử lại. Trần \"mỗi sự cố\" vì thế không giữ được khi phục hồi sau sập.",
+    "tai_hien": "Cho goi ném KeyboardInterrupt ở phiên tong-hop, rồi gọi chay lại cùng ma_viec và noi_luu: NganSach(usd, giay) mới, mọi worker chạy và tốn tiền lại. Tổng chi có thể gần 2 lần usd. Đáng lẽ trừ phần đã tiêu.",
+    "cach_sua": "Ghi sổ chi tiêu ra đĩa theo ma_viec mỗi lần xin và tra, rồi đọc lại khi khởi động."
+   },
+   {
+    "muc": "nen-sua",
+    "tep": "O02/dieu_phoi_ben.py",
+    "dong": 68,
+    "loi": "Máy chủ phiếu trả 2xx nhưng thân không đúng (rỗng, HTML, thiếu \"so\") thì json.loads(...)[\"so\"] ném JSONDecodeError hoặc KeyError. Lỗi này không được bắt (chỉ bắt Loi và HetNganSach), chay sập và không trả kết quả có trạng thái.",
+    "tai_hien": "chay() với máy chủ {\"/phieu\":[\"200\"]}: may_chu trả 200 thân {}, gây KeyError 'so'. Đáng lẽ trả kết quả với phieu=None và ghi phieu_cho_gui.",
+    "cach_sua": "Phân tích phản hồi bên trong ham của thu_lai và đổi lỗi định dạng thành Loi."
+   },
+   {
+    "muc": "nho",
+    "tep": "O02/ben.py",
+    "dong": 31,
+    "loi": "Lỗi mạng thường chỉ tạm thời nhưng không phải ConnectionError (socket.gaierror khi DNS trục trặc, OSError ENETUNREACH) bị xếp vĩnh viễn, không thử lại lần nào.",
+    "tai_hien": "phan_loai_loi(urllib.error.URLError(socket.gaierror(socket.EAI_AGAIN,\"x\"))) ra loai=\"vinh-vien\", \"lỗi lạ: gaierror\". Đáng lẽ tạm thời. Máy chủ thử chạy trên 127.0.0.1 nên không gặp.",
+    "cach_sua": "Xếp EAI_AGAIN, ENETUNREACH, EHOSTUNREACH vào tạm thời."
+   },
+   {
+    "muc": "nho",
+    "tep": "O02/ben.py",
+    "dong": 27,
+    "loi": "Retry-After dạng ngày giờ HTTP (hợp chuẩn) bị bỏ qua vì chỉ nhận chuỗi số. README nói máy chủ gửi Retry-After lâu hơn thì theo máy chủ.",
+    "tai_hien": "HTTPError 503 có Retry-After = ngày giờ HTTP sau 60 giây: cho=0.0, thử lại sau khoảng 0,5 giây. Đáng lẽ chờ khoảng 60 giây.",
+    "cach_sua": "Dùng email.utils.parsedate_to_datetime khi không phải số."
+   },
+   {
+    "muc": "nho",
+    "tep": "O02/ben.py",
+    "dong": 76,
+    "loi": "Nhật ký ghi \"chờ X giây rồi thử lại\" trước khi kiểm giờ và quỹ thử lại, nên log ghi những lần thử lại không hề xảy ra.",
+    "tai_hien": "nhat-ky/het-gio.jsonl lần 1, giây 40.2: \"phiên worker phu-de ... chờ 0.43 giây rồi thử lại\", ngay sau đó \"bỏ: hết ngân sách giờ\". Đáng lẽ ghi \"dừng: hết giờ\".",
+    "cach_sua": "Kiểm giờ và xin lượt thử lại trước rồi mới ghi."
+   },
+   {
+    "muc": "nho",
+    "tep": "O01/dieu_phoi.py",
+    "dong": 107,
+    "loi": "README nói mỗi việc gọi tối đa 3 lần. dieu_phoi.py còn chạy lại worker có trích dẫn sai (dòng 107) và hỏi lại tong-hop hay chia-viec (dòng 112), mỗi lần lại có 3 lượt mới trong thu_lai. Một vai cho một hệ có thể bị gọi tới 6 lần. Con số \"nhiều nhất 3\" ở KET-QUA chỉ đếm trong một lần thu_lai.",
+    "tai_hien": "worker dung-hinh: 2 lần không nộp, lần 3 nộp trích dẫn sai, rồi lại 2 lần không nộp và 1 lần đúng: 6 phiên, trong đó 4 lượt thử lại vẫn nằm trong quỹ 6. Đáng lẽ README nói rõ trần 3 là cho một lần gọi, không phải cho cả việc.",
+    "cach_sua": "Đếm số lần theo (vai, hệ) trong Ben, hoặc sửa câu trong README."
+   }
+  ],
+  "ket_luan": "Khung chính có và chạy được: phân loại lỗi HTTP, retry có trần và backoff, khóa chống lặp, trạng thái khi hết ngân sách. Có bốn chỗ README nói mà mã không làm được: phiên chết không báo giá bị tính 0 USD, lỗi chưa đăng nhập bị thử lại như lỗi tạm thời, không phải lúc nào cũng có đúng một phiếu, và lap_an_toan=False không báo là kết cục không xác định. Nên sửa thêm: 429 kéo dài chặn cả việc, tam_ket và he_chua_tra bị thiếu, ngân sách không giữ qua lần chạy lại, và sập khi máy chủ phiếu trả thân lạ. Các phát hiện này rút từ việc đọc mã, tôi không chạy được mã. Tôi đối chiếu số 39 ca và 48 chốt bằng cách đếm, cả hai khớp."
+ },
+ "tep_duoc_soat_sha256": {
+  "O02/bang.py": "c8abdacc9d053e20b95630f8e2d26e8c4e34413f279224d4080d5c94011e028d",
+  "O02/ben.py": "be2620de9681a4e6abca3bd6a40a6681a9626bb4c1fe446bcca450c6ae3f1547",
+  "O02/dieu_phoi_ben.py": "f7aadf23e52d1a4b9cebc2598c8111711506ecd52089d3e0253f55eac4d3dbbf",
+  "O02/do_loi.py": "e2fe3c0ab8be2787c35a029ad5606962dc87f4108e3a9ff491ff6ef16fc4cb31",
+  "O02/doi_chung.py": "da780a7fd9fd3d3252c44e48338bcdd431230c41517ebde77a1aee02f8b8f66f",
+  "O02/KET-QUA.md": "7da373db23fb79e67066fce0979153b8d5fa56291b9f240f1fc353d45768c37b",
+  "O02/LOG-TOOL-LOI.md": "e0806575089d11323ca663974216c57abef7d48cb791f19a5fb7aa09a12a7e3d",
+  "O02/may_chu.py": "c69fd25557c46705366ff93bbe13f759371ff89922b37c80435d03f6322d05eb",
+  "O02/nhat-ky/het-gio.jsonl": "065d4a08ff501c05c60e346f3f8d682b82a69c515eec1145e73ab97c0267e570",
+  "O02/nhat-ky/het-tien.jsonl": "f75aa1ed2a5f828ceb83942a83c3ec4fd6862b7496d9f125ef25384dca3ed45b",
+  "O02/nhat-ky/hong-mai.jsonl": "2db2f8b132edba0196d7957b7526dd5f529cb91216fc2ada2ba2163d0eff54d9",
+  "O02/nhat-ky/khong-loi.jsonl": "0c43ad9658ef967544e7bfa3d4dc8c6b206c59c19dc24690343efd3fc1cb2ec8",
+  "O02/nhat-ky/phien-bi-tat.jsonl": "f444293e660880aaf12c9474165869a98b905ff6812e04695dbe91eda7c8d1ef",
+  "O02/nhat-ky/phieu-chet.jsonl": "e648886364b057b89bbfe5621c062093aefb13146317f5ba7f9c376f42ec1caa",
+  "O02/nhat-ky/sai-mo-hinh.jsonl": "81086cc9e51a399c8db1ee6423802a3d8f1674354b7865cad6bf16dfd1e334f4",
+  "O02/nhat-ky/tam-thoi.jsonl": "a328fb72d255816236baa9ae7560777173ccfa24efce721aa44c62040b4856fc",
+  "O02/nhat-ky/vinh-vien.jsonl": "9d630b735822b9e357d40f1d06655d7c46ac907c90f6141aae9bb7f97cc9b8c1",
+  "O02/README.md": "c24b3d844045478df422ddfdb29708f21c3e8de6e01664536544941050bbb136",
+  "O02/thu.py": "31ea62055ab255505c6e2f20368bd38a36bb2785b9fbba0d8a42cf51bfb61688",
+  "O02/thu_pha.py": "b44263ca263938a971e57bb7c9de19d19552eba2b154765bd8a9100e0a2b9b95"
+ }
+}
