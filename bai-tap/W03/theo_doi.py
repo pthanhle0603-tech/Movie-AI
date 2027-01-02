@@ -37,14 +37,17 @@ def soat_ban(goc=O, co_git=True):
 def gop_y():
     """Góp ý đang mở trên GitHub Issues. Chỉ đếm và lấy số, không đưa lời người lạ vào báo cáo. None là không hỏi được."""
     try:
-        q = urllib.request.Request("https://api.github.com/repos/pthanhle0603-tech/Movie-AI/issues?state=all&per_page=100", headers={"User-Agent": "ghi-chu", "Accept": "application/vnd.github+json"} | ({"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.environ.get("GITHUB_TOKEN") else {}))
-        ds = [x for x in json.load(urllib.request.urlopen(q, timeout=15)) if "pull_request" not in x and x["title"].lower().startswith("[ghi-chu]")]; return {"tong": len(ds), "mo": [x["number"] for x in ds if x["state"] == "open"]}
+        dau = {"User-Agent": "ghi-chu", "Accept": "application/vnd.github+json"} | ({"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.environ.get("GITHUB_TOKEN") else {}); het = []
+        for trang in range(1, 51):
+            m = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/pthanhle0603-tech/Movie-AI/issues?state=all&per_page=100&page={trang}", headers=dau), timeout=15)); het += m
+            if len(m) < 100: break
+        ds = [x for x in het if "pull_request" not in x and x["title"].lower().startswith("[ghi-chu]")]; return {"tong": len(ds), "mo": [x["number"] for x in ds if x["state"] == "open"]}
     except (OSError, ValueError, KeyError): return None
 
 
 def tre(goc, slo):
     """Commit trên nhánh chính chưa có ghi chú quá số ngày cho phép."""
-    ban = sorted((G.doc(t) for t in (goc / "phat-hanh").glob("*.json")), key=lambda k: k["luc"]); cm = T.thu_thap(ban[-1]["den"] if ban else "", "HEAD")["commit"]; cu = min((c["ngay"] for c in cm), default="")
+    cm = T.thu_thap(G.moc([G.doc(t)["den"] for t in (goc / "phat-hanh").glob("*.json")], "HEAD"), "HEAD")["commit"]; cu = min((c["ngay"] for c in cm), default="")
     qua = cu and (datetime.date.today() - datetime.date.fromisoformat(cu)).days; return f"{len(cm)} commit chưa có ghi chú, cũ nhất {cu}" if cm and qua > slo["ngay_cham_tre"] else ""
 
 

@@ -21,6 +21,7 @@ jobs:
       - name: Bài thử
         run: python -B bai-tap/W03/thu.py
       - name: Theo dõi (đỏ là có báo động, GitHub gửi thư cho người phụ trách)
+        if: ${{ !cancelled() }}
         env: {GITHUB_TOKEN: "${{ github.token }}"}
         run: |
           set -o pipefail

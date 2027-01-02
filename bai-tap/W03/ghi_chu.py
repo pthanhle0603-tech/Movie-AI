@@ -29,13 +29,27 @@ def nap(ban, goc=O):
     return ch | {"viet": (d / "viet.md").read_text(encoding="utf-8"), "doi_chieu": (d / "doi-chieu.md").read_text(encoding="utf-8")}
 
 
+class LechBan(Exception): pass
+
+
 def cong_tac(goc=O):
     """Công tắc nằm trong kho. Tắt ở máy này hoặc tắt trên GitHub đều có tác dụng, nên tắt được bằng điện thoại."""
     o = [("máy này", doc(goc / "dang-dung.json"))]
-    try: T.git("fetch", "-q", "origin", "main"); o.append(("GitHub", json.loads(T.git("show", "origin/main:bai-tap/W03/dang-dung.json"))))
-    except (RuntimeError, ValueError, OSError, T.subprocess.SubprocessError): pass      # mất mạng, hoặc bản trên GitHub chưa có tệp này: dùng bản ở máy
+    try: T.git("fetch", "-q", "origin", "main")
+    except (RuntimeError, OSError, T.subprocess.SubprocessError): print("CẢNH BÁO: không hỏi được GitHub, dùng trạng thái lấy về lần trước", file=sys.stderr)
+    try: xa = T.git("show", "origin/main:bai-tap/W03/dang-dung.json")
+    except (RuntimeError, OSError, T.subprocess.SubprocessError): xa = None
+    if xa is not None:
+        try: x = json.loads(xa); o.append(("GitHub", x if isinstance(x, dict) else {"ly_do": "tệp công tắc hỏng"}))
+        except ValueError: o.append(("GitHub", {"ly_do": "tệp công tắc hỏng"}))      # không đọc được công tắc thì coi là tắt
     tat = [f"công tắc đang tắt ({n}): {x.get('ly_do') or 'không ghi lý do'}" for n, x in o if x.get("bat") is not True]
+    if not tat and len({x.get("phien_ban") for _, x in o}) > 1: raise LechBan(f"máy này đang đặt phiên bản {o[0][1]['phien_ban']}, GitHub đặt {o[1][1].get('phien_ban')}. Kéo về hoặc đẩy lên cho khớp rồi chạy lại")
     return o[0][1]["phien_ban"], tat[0] if tat else ""
+
+
+def moc(dens, dich):
+    """Trong các điểm cuối đã ghi chú, điểm gần dich nhất. Không dựa vào giờ ghi: ghi lại một bản cũ không được kéo mốc lùi về."""
+    return min(dens, key=lambda d: int(T.git("rev-list", "--count", f"{d}..{dich}")), default="")
 
 
 def lam_doan(ds, hoi, ch):
@@ -65,8 +79,8 @@ def lam(du, ch, goi=goi_that, tat=""):
     ly = tat or ("" if dua else "không có commit nào đưa được cho mô hình" if cm else "không có commit nào") or (f"{len(cm)} commit, quá trần {ch['commit_toi_da']} của một bản" if len(cm) > ch["commit_toi_da"] else ""); kq = []
     if not ly:
         with cf.ThreadPoolExecutor(ch["song_song"]) as ex: kq = list(ex.map(lambda d: lam_doan(d, hoi, ch), doan))
-    muc = [m for x in kq for m in x[0]]; chan = [c for x in kq for c in x[2]]; hong = [x[3] for x in kq if x[3]]; co = {x for m in muc for x in m["commit"]}; qua = {a: b for x in kq for a, b in x[1].items() if a not in co}; ly = ly or "; ".join(dict.fromkeys(hong))
-    return {**du, "phien_ban": ch["phien_ban"], "model": ch["model"], "muc": muc, "bo_qua": [{"commit": x, "ly_do": l} for x, l in qua.items()], "tho": [c["ma"] for c in cm if c["ma"] not in co and c["ma"] not in qua],
+    muc = [m for x in kq for m in x[0]]; chan = [c for x in kq for c in x[2]]; bi_chan = {x for c in chan for x in c["commit"]}; hong = [x[3] for x in kq if x[3]]; co = {x for m in muc for x in m["commit"]}; qua = {a: b for x in kq for a, b in x[1].items() if a not in co}; ly = ly or "; ".join(dict.fromkeys(hong))
+    return {**du, "phien_ban": ch["phien_ban"], "model": ch["model"], "muc": muc, "bo_qua": [{"commit": x, "ly_do": l} for x, l in qua.items()], "tho": [c["ma"] for c in cm if c["ma"] not in co and c["ma"] not in qua or c["ma"] in bi_chan],
             "ket": "tho" if ly and len(hong) == len(kq) else "mot-phan" if chan or hong or la else "ai", "ly_do": ly, "doan": len(kq), "doan_hong": len(hong), "chan": chan, "khong_dua": sorted(la), "phien": phien, "giay": round(time.monotonic() - dau, 1)}
 
 
@@ -91,7 +105,7 @@ def in_ra(k, ten):
 
 
 def muc_luc(ph=PH):
-    ds = sorted((doc(t) | {"ten": t.stem} for t in ph.glob("*.json")), key=lambda k: k["luc"], reverse=True); tt = {"ai": "AI viết, qua hết cửa kiểm", "mot-phan": "AI viết, có câu bị thay", "tho": "nguyên lời commit"}
+    ds = sorted((doc(t) | {"ten": t.stem} for t in ph.glob("*.json")), key=lambda k: k["luc"], reverse=True); tt = {"ai": "AI viết, qua hết cửa kiểm", "mot-phan": "AI viết, có chỗ thay bằng nguyên lời commit", "tho": "nguyên lời commit"}
     return "# Ghi chú phát hành của kho\n\n| Bản | Commit | Cách viết |\n|---|---|---|\n" + "".join(f"| [{k['ten']}]({k['ten']}.md) | {len(k['commit'])} | {tt[k['ket']]}{' (đã rút bản AI)' if k.get('rut') else ''} |\n" for k in ds)
 
 
@@ -108,13 +122,16 @@ def nhat_ky(ten, k, cli, goc=O):
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8"); ban, tat = cong_tac(); ch = nap(ban)
+    sys.stdout.reconfigure(encoding="utf-8"); 
+    try: ban, tat = cong_tac(); ch = nap(ban)
+    except (LechBan, ValueError, OSError) as e: sys.exit(f"KHÔNG CHẠY: {e}")
     if len(sys.argv) == 4: ten, tu, den = sys.argv[1:]; tu = "" if tu == "-" else tu
     elif len(sys.argv) == 1:
-        cu = sorted((doc(t) for t in PH.glob("*.json")), key=lambda k: k["luc"]); tu, den = cu[-1]["den"] if cu else "", "origin/main"; ten = datetime.date.today().isoformat()
-        while (PH / f"{ten}.json").exists(): a, _, b = ten.partition("."); ten = f"{a}.{int(b or 1) + 1}"
+        den = T.git("rev-parse", "--short=7", "origin/main").strip(); tu = moc([doc(t)["den"] for t in PH.glob("*.json")], den); ten = datetime.date.today().isoformat()
     else: sys.exit(__doc__)
-    du = T.thu_thap(tu, den)
-    if not du["commit"]: sys.exit("Không có gì mới để ghi chú.")
-    k = dang(ten, lam(du, ch, tat=tat)); d = nhat_ky(ten, k, ban_cli()); print(in_ra(k, ten)); print(json.dumps(d, ensure_ascii=False))
-    for x in k["chan"]: print(f"ĐÃ CHẶN ({x['boi']}): {x['cau']}\n   vì {x['vi']}")
+    khoang = [x for a, b in T.chia(tu, den, ch["commit_toi_da"]) if (x := T.thu_thap(a, b))["commit"]]
+    if not khoang: sys.exit("Không có gì mới để ghi chú.")
+    for i, du in enumerate(khoang):      # dài quá trần thì thành nhiều bản liền nhau
+        while (i or len(sys.argv) == 1) and (PH / f"{ten}.json").exists(): a, _, b = ten.partition("."); ten = f"{a}.{int(b or 1) + 1}"
+        k = dang(ten, lam(du, ch, tat=tat)); d = nhat_ky(ten, k, ban_cli()); print(in_ra(k, ten)); print(json.dumps(d, ensure_ascii=False))
+        for x in k["chan"]: print(f"ĐÃ CHẶN ({x['boi']}): {x['cau']}\n   vì {x['vi']}")
