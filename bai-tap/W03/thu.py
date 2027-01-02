@@ -26,7 +26,7 @@ def lam(viet=TOT, dc=None, du=DU, loi={}, ch=CH, **kw):
 
 class Viet(unittest.TestCase):
     def test_duong_thang(s):
-        k = lam(); s.assertEqual((k["ket"], len(k["muc"]), k["tho"], k["chan"]), ("ai", 2, [], [])); s.assertEqual(k["muc"][1]["khu"], ["K02", "skill doc-sach"]); md = G.in_ra(k, "b"); s.assertIn("**Đã có, nay thay đổi:** K01, skill doc-sach.", md); s.assertIn("**Mới:** K02.", md); s.assertIn("commit/aaaaaaa", md); s.assertIn("không kể 1 commit gộp", md); s.assertIn("chung: lời ghi quá ngắn", md); s.assertEqual([(x["model"], x["muc"]) for x in k["goi"]], [(CH["model"], CH["muc"]), (CH["model"], CH["muc_doi_chieu"])])
+        k = lam(); s.assertEqual((k["ket"], len(k["muc"]), k["tho"], k["chan"]), ("ai", 2, [], [])); s.assertEqual(k["muc"][1]["khu"], ["K02", "skill doc-sach"]); md = G.in_ra(k, "b"); s.assertIn("**Đã có, nay thay đổi:** K01, skill doc-sach.", md); s.assertIn("**Mới:** K02.", md); s.assertIn("commit/aaaaaaa", md); s.assertIn("không kể 1 commit gộp", md); s.assertIn("## Lược bớt", md); s.assertIn("- chung: wip", md); s.assertNotIn("lời ghi quá ngắn", md); s.assertEqual([(x["model"], x["muc"]) for x in k["goi"]], [(CH["model"], CH["muc"]), (CH["model"], CH["muc_doi_chieu"])])
     def test_cau_hong_thay_bang_nguyen_loi_commit(s):
         for cau, vi in (("Sửa tất cả lỗi cộng.", "khẳng định"), ("Sửa 7 lỗi cộng thiếu dòng.", "số hoặc mã"), ("Sửa ba lỗi cộng thiếu dòng.", "số đếm"), ("Sửa xong, xem http://a.test nhé", "ký tự"), ("Cảm ơn @ai-do đã sửa lỗi", "ký tự"), ("Sửa", "quá ngắn"), ("Sửa [lỗi](x) cộng", "ký tự"), ("x" * 301, "quá dài")):
             with s.subTest(cau[:30]): k = lam({"muc": [muc(cau, "aaaaaaa"), TOT["muc"][1]], "bo_qua": TOT["bo_qua"]}); s.assertEqual((k["ket"], k["tho"], k["chan"][0]["boi"]), ("mot-phan", ["aaaaaaa"], "mã")); s.assertIn(vi, k["chan"][0]["vi"]); s.assertNotIn(cau, G.in_ra(k, "b")); s.assertIn("K01: sửa lỗi cộng thiếu dòng cuối", G.in_ra(k, "b"))
@@ -123,9 +123,22 @@ class VanHanh(unittest.TestCase):
     def test_sua_loi_dan_sau_khi_khoa(s): (s.g / "phien-ban/1.0.0/viet.md").write_text("khác", encoding="utf-8"); s.assertRaisesRegex(ValueError, "sau khi khóa", G.nap, "1.0.0", s.g); s.assertRaises(ValueError, G.nap, "../1.0.0", s.g)
     def dang(s, ten="2026-11-01", **kw): k = lam(**kw); k.pop("goi"); k = G.dang(ten, k, s.g); G.nhat_ky(ten, k, "9.9", s.g); return k
     def test_rut(s):
-        s.dang(); V.chay("rut", "2026-11-01", "nói sai", goc=s.g); md = (s.g / "phat-hanh/2026-11-01.md").read_text(encoding="utf-8"); s.assertNotIn("Thêm skill doc-sach, đo được 18/30.", md); s.assertIn("K02: thêm skill doc-sach", md); s.assertIn("nói sai", md); s.assertIn("đã rút", (s.g / "phat-hanh/README.md").read_text(encoding="utf-8")); s.assertEqual(TD.soat_ban(s.g, False), []); s.assertRaises(V.Loi, V.chay, "rut", "2026-11-01", "x", goc=s.g); s.assertRaises(V.Loi, V.chay, "rut", "khong-co", "x", goc=s.g)
+        s.dang(); V.chay("rut", "2026-11-01", "nói sai", goc=s.g); md = (s.g / "phat-hanh/2026-11-01.md").read_text(encoding="utf-8"); s.assertNotIn("Thêm skill doc-sach, đo được 18/30.", md); s.assertIn("K02: thêm skill doc-sach", md); s.assertIn("nói sai", md); s.assertIn("đã rút", (s.g / "phat-hanh/README.md").read_text(encoding="utf-8")); s.assertEqual(TD.soat_ban(s.g, False), []); s.assertRaises(V.Loi, V.chay, "rut", "khong-co", "x", goc=s.g)
     def test_rut_cau(s):
         s.dang(); V.chay("rut-cau", "2026-11-01", "bbbbbbb", "nói sai", goc=s.g); k = G.doc(s.g / "phat-hanh/2026-11-01.json"); s.assertEqual(([m["commit"] for m in k["muc"]], k["tho"], k["ket"], k["chan"][0]["boi"]), ([["aaaaaaa"]], ["bbbbbbb"], "mot-phan", "rút sau khi đăng")); s.assertEqual(TD.soat_ban(s.g, False), []); s.assertRaisesRegex(V.Loi, "không có câu nào", V.chay, "rut-cau", "2026-11-01", "bbbbbbb", "x", goc=s.g); V.chay("rut-cau", "2026-11-01", "aaaaaaa", "x", goc=s.g); s.assertEqual(G.doc(s.g / "phat-hanh/2026-11-01.json")["ket"], "tho")
+    def test_rut_cau_giu_nguyen_loi_dang_hien(s):
+        s.dang(viet={"muc": [*TOT["muc"], muc("Sửa tất cả lỗi cộng.", "aaaaaaa")], "bo_qua": TOT["bo_qua"]}); V.chay("rut-cau", "2026-11-01", "bbbbbbb", "x", goc=s.g); s.assertEqual(G.doc(s.g / "phat-hanh/2026-11-01.json")["tho"], ["aaaaaaa", "bbbbbbb"])
+    def test_cong_tac_o_may_hong(s):
+        V.chay("tat", "x", goc=s.g); V.chay("bat", "x", goc=s.g); G.ghi(s.g / "dang-dung.json", '{"bat": true,}')
+        with mock.patch.object(T, "git", side_effect=RuntimeError()), contextlib.redirect_stderr(io.StringIO()): s.assertEqual(G.cong_tac(s.g), ("1.0.0", "công tắc đang tắt (máy này): tệp công tắc hoặc phiên bản hỏng (JSONDecodeError)"))
+        with mock.patch.object(TD, "tre", return_value=""): chu, do = TD.bao_cao(s.g, False); s.assertTrue(do); s.assertIn("dang-dung.json hỏng", chu)
+        V.chay("bat", "đã sửa", goc=s.g); s.assertEqual(s.dung(), {"bat": True, "phien_ban": "1.0.0", "ly_do": ""})
+    def test_ban_that_lui_duoc(s):
+        """Trạng thái đang nộp phải lùi được ngay, không chỉ lúc diễn tập."""
+        for x in ("phien-ban", "danh-gia"): shutil.copytree(O / x, s.g / x, dirs_exist_ok=True)
+        (s.g / "nhat-ky").mkdir(); shutil.copy(O / "nhat-ky/van-hanh.jsonl", s.g / "nhat-ky"); shutil.copy(O / "dang-dung.json", s.g); cu = s.dung()["phien_ban"]; V.chay("lui", "x", goc=s.g); moi = s.dung()["phien_ban"]; s.assertNotEqual(cu, moi); s.assertEqual(V.dat_chua(moi, s.g, False), "")
+    def test_muc_luc_theo_ngay_commit(s):
+        s.dang("2026-11-02"); s.dang("2026-11-01"); s.dang("2026-11-02.2"); md = (s.g / "phat-hanh/README.md").read_text(encoding="utf-8"); s.assertEqual([x[3:].split("]")[0] for x in md.splitlines() if x.startswith("| [")], ["2026-11-02.2", "2026-11-02", "2026-11-01"])
     def test_ten_ban(s):
         for x in ("../a", "a/b", "A b", "x"): s.assertRaises(ValueError, G.dang, x, lam(), s.g)
     def test_soat_ban(s):
@@ -136,10 +149,11 @@ class VanHanh(unittest.TestCase):
     def test_slo(s):
         slo = G.doc(O / "slo.json"); ok = {"ten": "a", "phien": 2, "giay": 30, "usd": .005, "ket": "ai", "doan": 1, "doan_hong": 0, "muc": 5, "chan": 0, "model": "m", "model_chay": ["m"]}; s.assertEqual(TD.so_slo([ok] * 5, slo)[2], []); s.assertEqual(TD.so_slo([], slo)[1:], (0, []))
         for doi, vi in (({"giay": 999}, "giay"), ({"usd": 1}, "usd"), ({"doan_hong": 1}, "tho"), ({"muc": 0, "chan": 9}, "chan"), ({"model_chay": ["khac"]}, "model")): s.assertTrue(any(vi in x for x in TD.so_slo([ok] * 5 + [ok | doi], slo)[2]), vi)
+        s.assertTrue(any("lượt gần nhất" in x for x in TD.so_slo([ok | {"doan": 2}] * 19 + [ok | {"doan": 1, "doan_hong": 1}], slo)[2])); s.assertEqual(TD.so_slo([ok | {"doan": 2, "doan_hong": 1}] + [ok | {"doan": 2}] * 9, slo)[2], [])
         s.assertEqual(TD.so_slo([ok | {"phien": 0, "ket": "tho"}] * 5, slo)[1], 0); s.assertEqual(TD.so_slo([ok | {"usd": 1}] + [ok] * slo["cua_so"], slo)[2], []); s.assertEqual(TD.p95([1] * 95 + [9] * 5), 1); s.assertEqual(TD.p95([1] * 94 + [9] * 6), 9)
     def test_bao_cao(s):
         s.dang(); du = {"commit": []}
-        with mock.patch.object(T, "thu_thap", return_value={"commit": DU["commit"]}), mock.patch.object(TD, "tre", return_value=""): chu, do = TD.bao_cao(s.g, False); s.assertIn("BÌNH THƯỜNG", chu); s.assertFalse(do); V.chay("tat", "thử", goc=s.g); chu, do = TD.bao_cao(s.g, False); s.assertIn("công tắc đang tắt", chu); s.assertFalse(do); (s.g / "phien-ban/1.0.0/viet.md").write_text("khác", encoding="utf-8"); s.assertTrue(TD.bao_cao(s.g, False)[1])
+        with mock.patch.object(T, "thu_thap", return_value={"commit": DU["commit"]}), mock.patch.object(TD, "tre", return_value=""): chu, do = TD.bao_cao(s.g, False); s.assertIn("BÌNH THƯỜNG", chu); s.assertFalse(do); V.chay("tat", "thử", goc=s.g); chu, do = TD.bao_cao(s.g, False); s.assertIn("công tắc đang tắt", chu); s.assertFalse(do); (s.g / "phien-ban/1.0.0/viet.md").write_text("khác", encoding="utf-8"); chu, do = TD.bao_cao(s.g, False); s.assertTrue(do); s.assertIn("không nạp được", chu)
     def test_tre(s):
         with mock.patch.object(T, "thu_thap", return_value={"commit": DU["commit"]}), mock.patch.object(G, "moc", return_value=""): s.assertIn("3 commit", TD.tre(s.g, {"ngay_cham_tre": 7})); s.assertEqual(TD.tre(s.g, {"ngay_cham_tre": 10 ** 6}), "")
     def test_lech_phien_ban_thi_dung(s):
@@ -156,7 +170,7 @@ class VanHanh(unittest.TestCase):
         for b in ("1.0.0", "2.0.0", "3.0.0"): s.dg(b)
         V.chay("doi", "2.0.0", "x", goc=s.g); V.chay("doi", "3.0.0", "x", goc=s.g); V.chay("lui", "x", goc=s.g); s.assertEqual(s.dung()["phien_ban"], "2.0.0"); V.chay("lui", "x", goc=s.g); s.assertEqual(s.dung()["phien_ban"], "1.0.0"); s.assertRaises(V.Loi, V.chay, "lui", "x", goc=s.g)
     def test_rut_che_lai(s):
-        du = copy.deepcopy(DU); du["commit"][0]["tieu_de"] = "K01: đặt khóa xx-bimat-9"; s.dang(du=du, tat="x")
+        du = copy.deepcopy(DU); du["commit"][0]["tieu_de"] = "K01: đặt khóa xx-bimat-9"; du["commit"][0]["tep"] = ["xx-bimat-9.py"]; s.dang(du=du, tat="x")
         with mock.patch.object(T, "BI_MAT", __import__("re").compile("xx-bimat-9")): V.chay("rut", "2026-11-01", "lộ khóa", goc=s.g)
         for d in ("json", "md"): s.assertNotIn("bimat", (s.g / f"phat-hanh/2026-11-01.{d}").read_text(encoding="utf-8"))
         s.assertEqual(TD.soat_ban(s.g, False), [])

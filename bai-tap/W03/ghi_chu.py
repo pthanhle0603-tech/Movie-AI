@@ -32,9 +32,18 @@ def nap(ban, goc=O):
 class LechBan(Exception): pass
 
 
+def trang_thai(goc=O):
+    """Đọc tệp công tắc ở máy. Hỏng thì coi là tắt, phiên bản lấy từ nhật ký vận hành."""
+    try: d = doc(goc / "dang-dung.json"); nap(d["phien_ban"], goc); return d
+    except (ValueError, KeyError, TypeError, OSError) as e:
+        p = goc / "nhat-ky/van-hanh.jsonl"; cu = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
+        if not cu: raise ValueError("tệp công tắc hỏng và chưa có nhật ký vận hành")
+        return {"bat": False, "phien_ban": cu[-1]["sau"], "ly_do": f"tệp công tắc hoặc phiên bản hỏng ({type(e).__name__})", "hong": True}
+
+
 def cong_tac(goc=O):
     """Công tắc nằm trong kho. Tắt ở máy này hoặc tắt trên GitHub đều có tác dụng, nên tắt được bằng điện thoại."""
-    o = [("máy này", doc(goc / "dang-dung.json"))]
+    o = [("máy này", trang_thai(goc))]
     try: T.git("fetch", "-q", "origin", "main")
     except (RuntimeError, OSError, T.subprocess.SubprocessError): print("CẢNH BÁO: không hỏi được GitHub, dùng trạng thái lấy về lần trước", file=sys.stderr)
     try: xa = T.git("show", "origin/main:bai-tap/W03/dang-dung.json")
@@ -100,12 +109,12 @@ def in_ra(k, ten):
     cu = [m for m in k["muc"] if set(m["khu"]) - moi - {"chung"}]; them = [m for m in k["muc"] if m not in cu and set(m["khu"]) & moi]; chung = [m for m in k["muc"] if m not in cu and m not in them]
     for de, ds in (("Phần đã có, nay thay đổi: nên xem lại", cu), ("Phần mới", them), ("Việc chung của kho", chung)): ra += [f"## {de}", "", *map(dong, ds), ""] if ds else []
     if k["tho"]: ra += ["## Nguyên lời commit", "", *([f"{'Bản này không có câu nào do mô hình viết' if k['ket'] == 'tho' else 'Có phần mô hình không viết được'}. Lý do: {C.an(k['ly_do'])}.", ""] if k["ly_do"] else []), *([f"{len(k['khong_dua'])} commit không đưa cho mô hình: không phải tiếng Việt, hoặc có dáng mệnh lệnh.", ""] if k["khong_dua"] else []), *(f"- {C.an(theo[x]['tieu_de'])} ({phan(theo[x]['khu'])}) {lk([x])}" for x in k["tho"]), ""]
-    if k["bo_qua"]: ra += ["## Lược bớt", "", *(f"- {phan(theo[x['commit']]['khu'])}: {C.an(x['ly_do'])} {lk([x['commit']])}" for x in k["bo_qua"]), ""]
+    if k["bo_qua"]: ra += ["## Lược bớt", "", "Mô hình xếp các commit này vào việc lặt vặt. Dưới đây là nguyên lời commit.", "", *(f"- {phan(theo[x['commit']]['khu'])}: {C.an(theo[x['commit']]['tieu_de'])} {lk([x['commit']])}" for x in k["bo_qua"]), ""]
     return "\n".join(ra + ["---", "", ("Câu chữ do AI viết" if k["muc"] else "Ghi bằng mã") + f", phiên bản {k['phien_ban']}" + (f", model `{k['model']}`" if k["muc"] else "") + f". [Ghi chú sai hay khó hiểu? Góp ý ở đây]({KHO}/issues/new?template=gop-y-ghi-chu.yml&title=%5Bghi-chu%5D+{ten}).", ""])
 
 
 def muc_luc(ph=PH):
-    ds = sorted((doc(t) | {"ten": t.stem} for t in ph.glob("*.json")), key=lambda k: k["luc"], reverse=True); tt = {"ai": "AI viết, qua hết cửa kiểm", "mot-phan": "AI viết, có chỗ thay bằng nguyên lời commit", "tho": "nguyên lời commit"}
+    ds = sorted((doc(t) | {"ten": t.stem} for t in ph.glob("*.json")), key=lambda k: (max(c["ngay"] for c in k["commit"]), [int(x) if x.isdigit() else 0 for x in re.split(r"[-.]", k["ten"])]), reverse=True); tt = {"ai": "AI viết, qua hết cửa kiểm", "mot-phan": "AI viết, có chỗ thay bằng nguyên lời commit", "tho": "nguyên lời commit"}
     return "# Ghi chú phát hành của kho\n\n| Bản | Commit | Cách viết |\n|---|---|---|\n" + "".join(f"| [{k['ten']}]({k['ten']}.md) | {len(k['commit'])} | {tt[k['ket']]}{' (đã rút bản AI)' if k.get('rut') else ''} |\n" for k in ds)
 
 
@@ -123,8 +132,11 @@ def nhat_ky(ten, k, cli, goc=O):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); 
-    try: ban, tat = cong_tac(); ch = nap(ban)
-    except (LechBan, ValueError, OSError) as e: sys.exit(f"KHÔNG CHẠY: {e}")
+    from van_hanh import dat_chua
+    def xem():
+        try: ban, tat = cong_tac(); return nap(ban), tat or dat_chua(ban, O, False)      # bản chưa đạt mà bị đặt tay thì không gọi mô hình
+        except (LechBan, ValueError, OSError) as e: sys.exit(f"KHÔNG CHẠY: {e}")
+    ch, tat = xem()
     if len(sys.argv) == 4: ten, tu, den = sys.argv[1:]; tu = "" if tu == "-" else tu
     elif len(sys.argv) == 1:
         den = T.git("rev-parse", "--short=7", "origin/main").strip(); tu = moc([doc(t)["den"] for t in PH.glob("*.json")], den); ten = datetime.date.today().isoformat()
@@ -133,5 +145,6 @@ if __name__ == "__main__":
     if not khoang: sys.exit("Không có gì mới để ghi chú.")
     for i, du in enumerate(khoang):      # dài quá trần thì thành nhiều bản liền nhau
         while (i or len(sys.argv) == 1) and (PH / f"{ten}.json").exists(): a, _, b = ten.partition("."); ten = f"{a}.{int(b or 1) + 1}"
+        if i: ch, tat = xem()      # công tắc có thể vừa bị tắt trong lúc viết bản trước
         k = dang(ten, lam(du, ch, tat=tat)); d = nhat_ky(ten, k, ban_cli()); print(in_ra(k, ten)); print(json.dumps(d, ensure_ascii=False))
         for x in k["chan"]: print(f"ĐÃ CHẶN ({x['boi']}): {x['cau']}\n   vì {x['vi']}")

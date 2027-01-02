@@ -15,7 +15,7 @@ def so_slo(chay, slo):
     """Chỉ tính các lần có gọi mô hình: tắt công tắc là việc cố ý, không phải hỏng."""
     ds = [x for x in chay if x["phien"]][-slo["cua_so"]:]; n = len(ds); cau = sum(x["muc"] + x["chan"] for x in ds)
     do = {"giay_p95": p95([x["giay"] for x in ds]), "usd_moi_ban": max([x["usd"] for x in ds], default=0), "ti_le_tho": sum(x["doan_hong"] for x in ds) / max(1, sum(x["doan"] for x in ds)), "ti_le_cau_bi_chan": sum(x["chan"] for x in ds) / cau if cau else 0}
-    dong = [f"{t}: {do[t]:.3g}, vượt ngưỡng {slo[t]}" for t in do if do[t] > slo[t]] + [f"bản {x['ten']} chạy bằng {', '.join(x['model_chay'])}, không phải model đã ghim {x['model']}" for x in ds if set(x["model_chay"]) - {x["model"]}]
+    dong = [f"{t}: {do[t]:.3g}, vượt ngưỡng {slo[t]}" for t in do if do[t] > slo[t]] + [f"bản {x['ten']} chạy bằng {', '.join(x['model_chay'])}, không phải model đã ghim {x['model']}" for x in ds if set(x["model_chay"]) - {x["model"]}] + [f"lượt gần nhất ({x['ten']}) có {x['doan_hong']}/{x['doan']} đoạn mô hình không viết được: {x.get('ly_do', '')}" for x in ds[-1:] if x["doan_hong"]]
     return do, n, dong
 
 
@@ -52,7 +52,8 @@ def tre(goc, slo):
 
 
 def bao_cao(goc=O, mang=True):
-    slo = G.doc(goc / "slo.json"); p = goc / "nhat-ky/chay.jsonl"; chay = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []; do, n, dong = so_slo(chay, slo); d = G.doc(goc / "dang-dung.json"); nhac = []
+    slo = G.doc(goc / "slo.json"); p = goc / "nhat-ky/chay.jsonl"; chay = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []; do, n, dong = so_slo(chay, slo); d = G.trang_thai(goc); nhac = []
+    if d.get("hong"): dong.append("dang-dung.json hỏng hoặc trỏ tới phiên bản hỏng, đang coi là tắt")
     try: G.nap(d["phien_ban"], goc)
     except (ValueError, OSError) as e: dong.append(f"phiên bản đang dùng không nạp được: {e}")
     dong += soat_ban(goc)

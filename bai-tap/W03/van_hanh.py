@@ -19,19 +19,19 @@ class Loi(Exception): pass
 def so(goc): p = goc / "nhat-ky/van-hanh.jsonl"; return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
 
 
-def dat_chua(ban, goc):
+def dat_chua(ban, goc, ca_ma=True):
     """Phiên bản được dùng khi có kết quả đánh giá đạt, và kết quả đó đo đúng những tệp đang có."""
     p = goc / "danh-gia" / f"{ban}.json"
     if not p.exists(): return f"phiên bản {ban} chưa được đánh giá"
     k = G.doc(p)
     if k["dat"] is not True: return f"phiên bản {ban} không đạt bộ đánh giá: {'; '.join(k['truot'])}"
     if k["bam"] != G.nap(ban, goc)["bam"] or k["model"] != G.nap(ban, goc)["model"]: return f"kết quả đánh giá của {ban} không khớp với tệp đang có"
-    if k.get("bam_ma") != G.bam_ma(G.nap(ban, goc)): return f"cấu hình hay mã viết câu đã đổi từ lần đánh giá {ban}, phải đánh giá lại"
+    if ca_ma and k.get("bam_ma") != G.bam_ma(G.nap(ban, goc)): return f"cấu hình hay mã viết câu đã đổi từ lần đánh giá {ban}, phải đánh giá lại"
     return ""
 
 
 def chay(lenh, *ts, goc=O):
-    d = G.doc(goc / "dang-dung.json"); cu = d["phien_ban"]; can = {"tat": 1, "bat": 1, "doi": 2, "lui": 1, "rut": 2, "rut-cau": 3}
+    d = G.trang_thai(goc); d.pop("hong", None); cu = d["phien_ban"]; can = {"tat": 1, "bat": 1, "doi": 2, "lui": 1, "rut": 2, "rut-cau": 3}
     if lenh not in can: raise Loi(f"lệnh lạ: {lenh}")
     if len(ts) != can[lenh] or not ts[-1].strip(): raise Loi("thiếu tham số hoặc thiếu lý do")
     ly = ts[-1].strip(); them = {}
@@ -47,19 +47,18 @@ def chay(lenh, *ts, goc=O):
             elif x["lenh"] == "lui": chong = chong[:-1]
         if not chong: raise Loi("không có phiên bản nào trước đó")
         k = goc / "danh-gia" / f"{chong[-1]}.json"      # không đòi đánh giá lại với mã mới: lúc gấp cần lui được ngay
-        if not k.exists() or G.doc(k)["dat"] is not True: raise Loi(f"bản trước đó ({chong[-1]}) chưa từng đạt. Dùng lệnh tat để về nguyên lời commit")
+        if not k.exists() or G.doc(k)["dat"] is not True: raise Loi(f"bản trước đó ({chong[-1]}) chưa từng đạt. Đổi sang bản từng đạt bằng lệnh doi, hoặc tat để về nguyên lời commit")
         G.nap(chong[-1], goc); d["phien_ban"] = chong[-1]
     elif lenh in ("rut", "rut-cau"):
         t = goc / "phat-hanh" / f"{ts[0]}.json"
         if not t.exists(): raise Loi(f"không có bản {ts[0]}")
         k = G.doc(t)
-        if k.get("rut"): raise Loi(f"bản {ts[0]} đã rút rồi")
         if lenh == "rut-cau":
             bo = [m for m in k["muc"] if ts[1] in m["commit"]]
             if not bo: raise Loi(f"bản {ts[0]} không có câu nào dẫn commit {ts[1]}")
-            k["muc"] = [m for m in k["muc"] if m not in bo]; co = {x for m in k["muc"] for x in m["commit"]} | {x["commit"] for x in k["bo_qua"]}; k["tho"] = [c["ma"] for c in k["commit"] if c["ma"] not in co or c["ma"] == ts[1]]; k["chan"] += [{"cau": m["cau"], "commit": m["commit"], "vi": ly, "boi": "rút sau khi đăng"} for m in bo]; k["ket"] = "mot-phan" if k["muc"] else "tho"
+            k["muc"] = [m for m in k["muc"] if m not in bo]; co = {x for m in k["muc"] for x in m["commit"]} | {x["commit"] for x in k["bo_qua"]}; k["tho"] = [c["ma"] for c in k["commit"] if c["ma"] not in co or c["ma"] == ts[1] or c["ma"] in k["tho"]]; k["chan"] += [{"cau": m["cau"], "commit": m["commit"], "vi": ly, "boi": "rút sau khi đăng"} for m in bo]; k["ket"] = "mot-phan" if k["muc"] else "tho"
         else: k |= {"rut": ly, "ket": "tho", "ly_do": f"bản AI viết đã bị rút: {ly}", "muc": [], "bo_qua": [], "tho": [c["ma"] for c in k["commit"]]}
-        k = json.loads(json.dumps(k), object_hook=lambda o: {a: T.che(b) if isinstance(b, str) and a != "luc" else b for a, b in o.items()})      # rút vì lộ khóa: thêm dạng khóa vào thu_thap.py trước, rồi rút thì chỗ nào cũng được che
+        k = T.che_het(k)      # rút vì lộ khóa: thêm dạng khóa vào thu_thap.py trước, rồi rút thì chỗ nào cũng được che
         G.ghi(t, json.dumps(k, ensure_ascii=False, indent=1) + "\n"); G.ghi(t.with_suffix(".md"), G.in_ra(k, ts[0])); G.ghi(t.parent / "README.md", G.muc_luc(t.parent)); them = {"ban": ts[0]} | ({"commit": ts[1]} if lenh == "rut-cau" else {})
     G.ghi(goc / "dang-dung.json", json.dumps(d, ensure_ascii=False, indent=1) + "\n"); dong = {"luc": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "lenh": lenh, "truoc": cu, "sau": d["phien_ban"], "bat": d["bat"], "ly_do": ly, **them}
     (goc / "nhat-ky").mkdir(exist_ok=True)
@@ -70,6 +69,6 @@ def chay(lenh, *ts, goc=O):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) < 2: sys.exit(__doc__)
-    if sys.argv[1] == "trang-thai": print(json.dumps(G.doc(O / "dang-dung.json"), ensure_ascii=False)); sys.exit()
+    if sys.argv[1] == "trang-thai": print(json.dumps(G.trang_thai(), ensure_ascii=False)); sys.exit()
     try: print(json.dumps(chay(*sys.argv[1:]), ensure_ascii=False))
     except (Loi, ValueError, FileNotFoundError) as e: sys.exit(f"KHÔNG LÀM: {e}")

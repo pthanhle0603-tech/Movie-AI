@@ -24,21 +24,21 @@ Thư báo lỗi của GitHub gửi tới tài khoản sở hữu lịch chạy, 
 | Không có máy bên cạnh | Trên GitHub, sửa [dang-dung.json](dang-dung.json): `"bat": false` | Viết sai cú pháp cũng tính là tắt. Máy nào chạy sau đó cũng dừng gọi mô hình |
 | Lộ khóa hay mật khẩu | **Đổi khóa ngay**, tắt mô hình. Thêm dạng khóa đó vào `BI_MAT` trong `thu_thap.py` rồi mới `rut`, để lời commit in lại cũng được che | Git còn giữ bản cũ và commit gốc, nên che thôi chưa đủ. Mã đổi thì phải đánh giá lại |
 | Đỏ: vượt ngưỡng thời gian, chi phí | Xem `nhat-ky/chay.jsonl` để biết bản nào. Mô hình chậm chung thì đợi, chậm mãi thì tắt | |
-| Đỏ: đoạn mô hình không viết được | Cột `ly_do` nói vì sao. Thường là hết lượt của gói, chạy lại sau | |
+| Đỏ: đoạn mô hình không viết được | Cột `ly_do` nói vì sao. Thường là hết lượt của gói. Đợi rồi ghi lại đúng bản đó: `python ghi_chu.py <bản> <từ> <đến>`, với `tu` và `den` có trong tệp `.json` | Chạy không tham số sẽ không ghi lại, vì khoảng đó đã có bản |
 | Đỏ: sai model | Bản đó đã tự dùng nguyên lời commit. Model bị ngừng thì ra phiên bản mới | |
-| Đỏ: bản đã đăng khác dữ liệu | Có người sửa tay. `git checkout` lại tệp đó | |
+| Đỏ: bản đã đăng khác dữ liệu | Có người sửa tay. `git log -- <tệp>` để tìm lần đúng, `git checkout <commit đó> -- <tệp>`, rồi commit và đẩy lên | |
 | Nhắc: Claude Code vừa đổi bản | `python danh_gia.py chay <phiên bản> chinh 1` rồi `cham`, so với lần trước | Câu sai tăng rõ thì tắt |
 
-Kill switch có hiệu lực từ lần chạy sau. Nó không dừng lượt đang chạy; lượt đang chạy tự dừng sau tối đa 150 giây.
+Kill switch có hiệu lực từ bản kế tiếp, kể cả khi một lệnh đang viết nhiều bản. Bản đang viết dở tự dừng sau tối đa 150 giây.
 
 ## Đổi phiên bản
 
 1. Chép `phien-ban/<cũ>` thành số mới, sửa lời dặn, ghi lại mã băm trong `cau-hinh.json`.
-2. Soạn bộ ca **mới**, commit trước khi đo.
+2. Soạn bộ ca **mới**, ghi tên bộ vào [quyet-dinh.json](danh-gia/quyet-dinh.json), commit trước khi đo.
 3. `python danh_gia.py chay <mới> <bộ> <1, 2, 3>` rồi `cham`.
 4. `python van_hanh.py doi <mới> "<lý do>"`, commit và đẩy lên. Bản chưa đạt, hoặc mã đã đổi từ lúc đo, thì lệnh này từ chối.
 
-`lui` chỉ lùi về bản từng đạt. Không có bản nào thì dùng `tat`.
+`lui` lùi về bản dùng ngay trước đó, nếu bản đó từng đạt. Lúc này là 1.6.1. Lùi hết rồi thì `doi` sang bản đạt khác, hoặc `tat`.
 
 ## Góp ý của người dùng
 

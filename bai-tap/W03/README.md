@@ -20,11 +20,11 @@ Mô hình tắt, hỏng hay hết giờ thì vẫn có ghi chú, chỉ là toàn
 
 - **Người phụ trách:** ghi trong [RUNBOOK.md](RUNBOOK.md).
 - **Theo dõi:** [theo_doi.py](theo_doi.py) so nhật ký với [ngưỡng](slo.json), rồi soát lại mọi bản đã đăng: có bị sửa tay không, có khớp git không. GitHub chạy nó mỗi sáng và sau mỗi lần đẩy. Có báo động thì lượt chạy đỏ.
-- **Rollback:** tắt mô hình, lùi phiên bản, rút cả bản hoặc rút một câu. Mỗi việc một lệnh.
+- **Rollback:** tắt mô hình, lùi phiên bản (hiện lùi về 1.6.1), rút cả bản hoặc rút một câu. Mỗi việc một lệnh.
 
 ## Tiêu chí 2: ghim model và nhận góp ý
 
-- **Ghim:** mỗi phiên bản ghi rõ tên model, mức nghĩ và mã băm của lời dặn, như [1.6.0](phien-ban/1.6.0/cau-hinh.json). Sửa lời dặn sau khi khóa thì không chạy. Máy trả lời bằng model khác thì bỏ câu trả lời đó. `claude-haiku-5-5` là tên đầy đủ nhất mà nhà cung cấp đưa ra.
+- **Ghim:** mỗi phiên bản ghi rõ tên model, mức nghĩ và mã băm của lời dặn, như [1.6.0](phien-ban/1.6.0/cau-hinh.json). Bản chưa đạt đánh giá thì không được gọi mô hình. Sửa lời dặn sau khi khóa thì không chạy. Máy trả lời bằng model khác thì bỏ câu trả lời đó. `claude-haiku-5-5` là tên đầy đủ nhất mà nhà cung cấp đưa ra.
 - **Góp ý:** cuối mỗi bản có đường dẫn mở sẵn [phiếu góp ý](https://github.com/pthanhle0603-tech/Movie-AI/issues/new?template=gop-y-ghi-chu.yml). Theo dõi đếm phiếu đang mở. **Tới lúc nộp chưa có góp ý nào từ người dùng.**
 
 ## Kết quả đánh giá
@@ -47,7 +47,7 @@ Ngưỡng đặt trước lần đo đầu và không đổi: câu sai tối đa
 
 "Đo lại" là sau khi vá mã theo phiên soát độc lập: mã kiểm câu đổi thì kết quả cũ hết hiệu lực, lệnh đổi phiên bản sẽ từ chối.
 
-Cho 1.6.0 chạy một lượt trên năm bộ cũ, trước khi vá: 2/253 câu sai. Trên ghi chú thật, lượt chấm đầu thấy 1/141 câu sai, đã rút bằng lệnh `rut-cau`. Lượt chấm sau, khi đủ 9 bản: 0/148.
+Cho 1.6.0 chạy một lượt trên năm bộ cũ, trước khi vá: 2/253 câu sai. Trên ghi chú thật, lượt chấm đầu thấy [1/141 câu sai](nhat-ky/danh-gia/ban-dang-lan-1.json), đã rút bằng lệnh `rut-cau`. [Lượt sau](nhat-ky/danh-gia/ban-dang.json), khi đủ 9 bản: 0/148. Cùng câu đã rút đó, lượt sau giám khảo lại chấm là đúng, nên giám khảo cũng có lúc không nhất quán.
 
 **Nên đọc số này thế nào:** tới phiên bản thứ bảy mới có bản đạt hai bộ liền, nên kết quả có phần may. 1.7.0 dùng chung lời dặn người viết với 1.6.0 mà vẫn sai 4/155. Tỉ lệ thật tôi đoán là khoảng 1%, không phải 0. Vì vậy câu nào cũng có liên kết tới commit để đối chiếu.
 
