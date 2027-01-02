@@ -5,7 +5,7 @@ Ngày xét: 2027-01-02. Phiên bản 1.6.0, model `claude-haiku-5-5`.
 | Mục | Có gì | Kết quả | Còn thiếu |
 |---|---|---|---|
 | **Bộ đánh giá** | 7 bộ ca trong [danh-gia/ca](danh-gia/ca), ngưỡng chốt trước. Bản không đạt thì lệnh đổi phiên bản từ chối | Trên hai bộ giữ riêng: 0/282 câu sai lần đầu, 2/291 và 1/289 ở hai lần đo lại sau khi vá. Đủ mọi điều phải có | Giám khảo là mô hình, chưa có người chấm lại |
-| **SLO độ trễ và chi phí** | p95 tối đa 90 giây, tối đa 0,02 USD một bản ([slo.json](slo.json)) | 11 lần chạy thật: p95 49,2 giây, bản đắt nhất 0,0171 USD | Mới 11 lần. Chi phí là giá quy đổi, thực tế chạy trong gói |
+| **SLO độ trễ và chi phí** | p95 tối đa 90 giây, tối đa 0,02 USD một bản ([slo.json](slo.json)) | 12 lần chạy thật: p95 49,2 giây, bản đắt nhất 0,0171 USD | Mới 12 lần. Chi phí là giá quy đổi, thực tế chạy trong gói |
 | **Monitoring** | [theo_doi.py](theo_doi.py) chạy trên GitHub mỗi ngày và sau mỗi lần đẩy | Diễn tập mô hình hỏng và sửa tay: đều báo động | Lịch hằng ngày mới bật |
 | **Runbook** | [RUNBOOK.md](RUNBOOK.md) | Năm tình huống đã diễn tập | Chưa có người thay khi vắng |
 | **Kill switch** | `van_hanh.py tat`, hoặc sửa một tệp trên GitHub | Thử cả hai cách: 0 phiên mô hình, vẫn ra ghi chú | Không dừng bản đang viết dở, bản đó tự hết sau 150 giây |

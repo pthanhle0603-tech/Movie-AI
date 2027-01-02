@@ -1,6 +1,6 @@
 # Tình trạng
 
-**BÌNH THƯỜNG.** Phiên bản 1.6.0, mô hình đang bật. Tính trên 11 lần gọi mô hình gần nhất, tối đa 20.
+**BÌNH THƯỜNG.** Phiên bản 1.6.0, mô hình đang bật. Tính trên 12 lần gọi mô hình gần nhất, tối đa 20.
 
 | Chỉ số | Đang là | Ngưỡng | |
 |---|---|---|---|

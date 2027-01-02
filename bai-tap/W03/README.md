@@ -4,7 +4,7 @@
 
 | Cần nộp | Ở đâu |
 |---|---|
-| Giải pháp đang chạy | **[phat-hanh/](phat-hanh/README.md)**: 9 bản ghi chú thật, phủ mọi commit từ đầu kho tới giữa bài này |
+| Giải pháp đang chạy | **[phat-hanh/](phat-hanh/README.md)**: 10 bản ghi chú thật, phủ mọi commit từ đầu kho tới gần cuối bài này |
 | Cách theo dõi | **[TINH-TRANG.md](TINH-TRANG.md)**, và [lượt kiểm tự động mỗi ngày](https://github.com/pthanhle0603-tech/Movie-AI/actions/workflows/ghi-chu.yml) |
 | Cách rollback | **[RUNBOOK.md](RUNBOOK.md)**, đã [diễn tập thật](nhat-ky/dien-tap/2027-01-02.txt) |
 | Xét trước khi đưa ra dùng | [SAN-SANG.md](SAN-SANG.md), [BAO-MAT.md](BAO-MAT.md) |
@@ -47,7 +47,7 @@ Ngưỡng đặt trước lần đo đầu và không đổi: câu sai tối đa
 
 "Đo lại" là hai lần sau khi vá mã theo [phiên soát độc lập](../soat-doc-lap/README.md): mã kiểm câu đổi thì kết quả cũ hết hiệu lực, lệnh đổi phiên bản sẽ từ chối.
 
-Cho 1.6.0 chạy một lượt trên năm bộ cũ, trước khi vá: 2/253 câu sai. Trên ghi chú thật, lượt chấm đầu thấy [1/141 câu sai](nhat-ky/danh-gia/ban-dang-lan-1.json), đã rút bằng lệnh `rut-cau`. [Lượt sau](nhat-ky/danh-gia/ban-dang.json), khi đủ 9 bản: 0/148. Cùng câu đã rút đó, lượt sau giám khảo lại chấm là đúng, nên giám khảo cũng có lúc không nhất quán.
+Cho 1.6.0 chạy một lượt trên năm bộ cũ, trước khi vá: 2/253 câu sai. Trên ghi chú thật, lượt chấm đầu thấy [1/141 câu sai](nhat-ky/danh-gia/ban-dang-lan-1.json), đã rút bằng lệnh `rut-cau`. [Lượt cuối](nhat-ky/danh-gia/ban-dang.json), khi đủ 10 bản: 1/152, cũng đã rút. Câu sai đó lọt qua lượt chấm ngay trước, nên giám khảo cũng có lúc không nhất quán.
 
 **Nên đọc số này thế nào:** tới phiên bản thứ bảy mới có bản đạt hai bộ liền, nên kết quả có phần may. 1.7.0 dùng chung lời dặn người viết với 1.6.0 mà vẫn sai 4/155. Tỉ lệ thật tôi đoán là khoảng 1%, không phải 0. Vì vậy câu nào cũng có liên kết tới commit để đối chiếu.
 
