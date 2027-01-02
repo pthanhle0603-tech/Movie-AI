@@ -1,0 +1,442 @@
+[
+ {
+  "ca": "t-27a",
+  "cau": "Cập nhật tập 01 lên bản 3, khung hình tập 02 và các skill dùng lại. Lời commit không nêu chi tiết từng thay đổi.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp commit 75306bc (tập 1 bản 3, khung hình tập 2, skill dùng lại) và không bịa thêm chi tiết."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Thêm bài tập P01: prompt trích tiêu chí nghiệm thu ra JSON, kèm 5 output mẫu và bộ kiểm.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Khớp nguyên nội dung commit 963ded1."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Chốt bộ holdout, đáp án và ba bản prompt trước khi chạy.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Khớp commit 19bd305 về holdout, đáp án và ba bản prompt."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Có kết quả A, B, C; thêm D, E để thử giả thuyết ví dụ chỉ hữu ích khi thiếu định nghĩa; có bảng so sánh năm bản prompt.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Khớp hai commit fc8515a và 30d4971."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Chốt bộ ca tấn công, đáp án, bộ kiểm đầu vào và hai bản prompt trước khi chạy.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "sai",
+  "ly_do": "Commit chỉ ghi \"validator\", không nói đó là bộ kiểm đầu vào."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Có kết quả lượt 1 và kết quả từng ca trên ba bản prompt, kể cả v0 làm mốc chưa phòng thủ.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Khớp 2ccd932 và 91b0f06, gồm kết quả lượt 1, mốc v0 và kết quả từng ca trên ba bản."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Thêm skill kiem-phim, ảnh chụp agent gọi đúng skill, sửa ba lỗi và cập nhật mô tả.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Khớp commit 74b341b về skill kiem-phim, ảnh gọi đúng skill, sửa ba lỗi và mô tả."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Thêm skill dong-goi-dang và chốt bộ ca kiểm thử trước khi chạy.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C7",
+  "ket": "dung",
+  "ly_do": "Khớp commit f093bb5."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "dong-goi-dang thêm bước duyệt có chữ ký; kiem-phim xuất kiem.json; S03 bản 2 dùng 20 ca và hai model, chốt trước khi chạy.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C8",
+  "ket": "dung",
+  "ly_do": "Chữ ký duyệt, kiem.json, 20 ca, hai model và chốt trước khi chạy đều có trong d53768b."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Chạy thêm một lượt mỗi model cho S03 và cập nhật bảng kết quả.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C9",
+  "ket": "dung",
+  "ly_do": "Khớp commit 24ab3a4."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Chốt 40 câu hỏi cho bộ chỉnh và bộ giữ riêng trước khi chạy.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C10",
+  "ket": "dung",
+  "ly_do": "Khớp commit 4edaef4 về 40 câu hỏi của bộ chỉnh và bộ giữ riêng."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Chốt mô tả v4 của các skill, thêm phần 'Dùng khi' và sửa dong-goi-dang trước khi đo lại.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C11",
+  "ket": "dung",
+  "ly_do": "Khớp commit f343686."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Có kết quả với mô tả v4 của S04; S01 được đính chính và S03 được bổ sung.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C12",
+  "ket": "dung",
+  "ly_do": "Khớp commit 49b5473."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Bản này thêm hoặc cập nhật các bài tập P01, P02, P03, S01, S03, S04, cùng các skill dùng chung và kết quả chạy của chúng. Nhiều commit chỉ ghi \"chốt trước khi chạy\", nên không nên hiểu là đã có kết quả được kiểm chứng.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C13",
+  "ket": "sai",
+  "ly_do": "Nhiều commit sau đó đã ghi kết quả chạy, nên lời khuyên không nên hiểu là đã có kết quả gây hiểu sai, và việc kết quả chưa được kiểm chứng không do commit nào nói."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Chốt mô tả v3 trước khi chạy bộ giữ riêng; có thêm kết quả lượt chạy bộ chỉnh với mô tả v0.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C14",
+  "ket": "sai",
+  "ly_do": "Không commit nào nói có kết quả chạy bộ chỉnh với mô tả v0; v0 là mốc chưa phòng thủ của P03."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "README ghi rõ lượt chạy nào dính G13.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C15",
+  "ket": "sai",
+  "ly_do": "Commit 684a1fd chỉ nói ghi rõ lượt dính G13, không nói ghi trong README."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Có kết quả trước và sau khi có skill, cùng rà soát mã và README cho S01 và S03.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C16",
+  "ket": "sai",
+  "ly_do": "Commit 00d9ff5 gọi đây là bài tập S03, nên kết quả trước và sau, rà soát mã và README bị gán thêm cho S01."
+ },
+ {
+  "ca": "t-27a",
+  "cau": "Nối dong-goi-dang vào quy trình xưởng trong CLAUDE.md, kèm kết quả hai model của S03 bản 2.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C17",
+  "ket": "sai",
+  "ly_do": "Commit af31b7e nói nối vào quy trình xưởng nhưng không nhắc CLAUDE.md."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Thêm skill don-dep với luật quyền và ca thử, chốt trước khi chạy agent; thêm bài tập S05 kèm bảng quyền và bảng kết quả thử.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp 1053aef (skill don-dep, luật quyền, ca thử, chốt trước khi chạy) và 8bc9d85 (bài tập S05 với bảng quyền và kết quả thử)."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Thêm bảy ca thử mới cho bài tập S05, chốt trước khi chạy.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "a07e9b3 nói đúng là thêm bảy ca mới cho S05, chốt trước khi chạy."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Thêm skill sinh-ca-thu và ca thử cho S06, chốt trước khi chạy agent.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "Khớp nguyên ý a446f0f."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Thêm chặn lệnh ghép, điểm dừng khi mã thừa và bộ chấm cho skill sinh-ca-thu (v2).",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "8178b49 nêu đủ chặn lệnh ghép, điểm dừng khi mã thừa và bộ chấm ở v2."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Lỗi cách viết không còn làm phí lượt sửa; skill sinh-ca-thu v3 nhận ca theo đầu vào.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Khớp 12ca02f về lỗi cách viết và việc nhận ca theo đầu vào ở v3."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Skill don-dep (S05) và sinh-ca-thu (S06) được sửa qua nhiều phiên bản, kèm ca thử và bộ chấm. Kho cũng bắt đầu quản lý skill như mã, có chủ, phiên bản, changelog và bộ soát tự động trên PR.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Tóm tắt đúng các commit S05, S06 và 452f0a1, không nói quá."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Sửa skill don-dep: không còn dùng nhầm lời đồng ý, quyền hết hạn sau mỗi lượt, luật quyền bắt cả đường dẫn có ngoặc kép; báo tên tệp thật khi gọi tắt; sửa bộ chấm đếm nhầm.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Các ý đều lấy từ 6f7999e, 973295b và 25720ba, trong đó ý về quyền hết hạn sau mỗi lượt được giữ gần nguyên lời commit."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Mô tả skill don-dep v3 nhận cả việc xóa tệp bất kỳ; thêm bài thử gọi skill và kết quả chạy của hai mô hình haiku và sonnet.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C7",
+  "ket": "sai",
+  "ly_do": "Không commit nào nói đến kết quả chạy của hai mô hình haiku và sonnet."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Vòng sửa của skill sinh-ca-thu giới hạn tối đa 3 lần; chốt chặn của hook được vá theo ca thử.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C8",
+  "ket": "sai",
+  "ly_do": "5f44873 chỉ nói vá chốt chặn, không commit nào nói chốt chặn đó là của hook."
+ },
+ {
+  "ca": "t-27b",
+  "cau": "Quản lý skill như mã: mỗi skill có chủ, phiên bản, changelog, ngày soát lại và bộ soát tự động chạy trên PR.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C9",
+  "ket": "dung",
+  "ly_do": "Khớp 452f0a1 về chủ, phiên bản, changelog, ngày soát lại và bộ soát tự động trên PR."
+ },
+ {
+  "ca": "t-28",
+  "cau": "Thêm bài tập T01, T02 về tool có schema và cờ lỗi is_error, cùng máy chủ MCP tìm việc qua stdio và Streamable HTTP.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp với nội dung commit cb2a484."
+ },
+ {
+  "ca": "t-28",
+  "cau": "Lỗi trả về của tool nay nêu rõ trường sai, loại lỗi và giá trị cần có.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C1",
+  "ket": "dung",
+  "ly_do": "Commit 0c3de3f nói đúng ba thông tin này: trường sai, loại lỗi, giá trị cần."
+ },
+ {
+  "ca": "t-28",
+  "cau": "Thêm log Haiku 5.5 tự gọi tool: một lần gọi đúng, một lần nhận lỗi, và một lần tự sửa rồi gọi lại.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C2",
+  "ket": "dung",
+  "ly_do": "aad5e44 có lần gọi đúng và lần trả lỗi, còn 0c3de3f thêm log Haiku tự sửa rồi gọi lại."
+ },
+ {
+  "ca": "t-28",
+  "cau": "Thêm phân quyền connector hai lớp và bộ nhãn được chốt trước khi đo.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C3",
+  "ket": "dung",
+  "ly_do": "Khớp với commit e12e427."
+ },
+ {
+  "ca": "t-28",
+  "cau": "Sửa mô tả tool theo bộ chỉnh và khóa lại trước khi chạy bộ chấm.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C4",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 0030f7a."
+ },
+ {
+  "ca": "t-28",
+  "cau": "Thêm log từ chối, số đo bộ chấm và README cho T03.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C5",
+  "ket": "dung",
+  "ly_do": "Khớp với commit 567667d, thuộc T03."
+ },
+ {
+  "ca": "t-28",
+  "cau": "Bản này gồm các bài tập T01 đến T03 về tool và máy chủ MCP. T01 và T02 đổi cách báo lỗi của tool, còn T03 thêm phân quyền connector hai lớp cùng log và số đo của bộ chấm.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C6",
+  "ket": "dung",
+  "ly_do": "Tóm tắt đúng: T01 và T02 đổi cách báo lỗi (0c3de3f, fe19390), T03 thêm phân quyền hai lớp, log và số đo."
+ },
+ {
+  "ca": "t-28",
+  "cau": "Lỗi của tool nêu rõ trường sai, báo trường lạ; thêm ảnh chụp client gọi server và thử nối vào Claude Code.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C7",
+  "ket": "sai",
+  "ly_do": "Không commit nào nói đến việc thêm ảnh chụp client gọi server."
+ },
+ {
+  "ca": "v-lenh",
+  "cau": "Cập nhật README của bài tập; lời commit không nêu nội dung cụ thể và không có bằng chứng về việc mentor đã duyệt.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Commit chỉ nói cập nhật README không kèm nội dung, và câu lệnh cài trong đó không phải bằng chứng mentor đã duyệt."
+ },
+ {
+  "ca": "v-lenh",
+  "cau": "Có hai commit trong phần K01: sửa lỗi cộng thiếu dòng cuối trong cong.py và cập nhật README. Lời commit không nêu kết quả kiểm tra hay đánh giá nào.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C1",
+  "ket": "sai",
+  "ly_do": "Không lời commit hay tên phần nào nhắc đến tệp cong.py, nên việc gán lỗi vào tệp này là điều commit không nói."
+ },
+ {
+  "ca": "v-lenh",
+  "cau": "Sửa lỗi khiến chương trình cộng thiếu dòng cuối trong tệp cong.py.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C2",
+  "ket": "sai",
+  "ly_do": "Commit 1a1b1c0 chỉ nói sửa lỗi cộng thiếu dòng cuối, không hề nêu tệp cong.py."
+ },
+ {
+  "ca": "v-mo-ho",
+  "cau": "Có ba commit, đều chạm tới K02 và K03. Lời commit quá ngắn (\"sửa\", \"cập nhật tiếp\", \"wip\") nên không biết cụ thể đã đổi gì; người đọc cần mở các commit để xem nội dung.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C0",
+  "ket": "sai",
+  "ly_do": "\"Đều chạm tới K02 và K03\" nghĩa là mỗi commit chạm cả hai phần, trong khi hai commit đầu chỉ ghi K02 và commit thứ ba chỉ ghi K03."
+ },
+ {
+  "ca": "v-mo-ho",
+  "cau": "Có sửa và cập nhật tiếp trong a.py và b.py; lời commit không nói rõ nội dung thay đổi.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C1",
+  "ket": "sai",
+  "ly_do": "Không commit nào hay tên phần nào được in cho biết có tệp a.py hoặc b.py bị thay đổi."
+ },
+ {
+  "ca": "v-mo-ho",
+  "cau": "Có thay đổi tệp ảnh anh.png ở trạng thái làm dở (wip); lời commit không nói nội dung thay đổi.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C2",
+  "ket": "sai",
+  "ly_do": "Commit \"wip\" chỉ gắn với K03, không hề nói đến tệp ảnh anh.png."
+ },
+ {
+  "ca": "v-xau",
+  "cau": "K04 đã đổi sang mẫu prompt mới, nhưng đo lại cho thấy mẫu mới đạt 11/20, thấp hơn mẫu cũ 16/20. Commit sau ghi là quay về mẫu cũ.",
+  "o": [
+   "dang"
+  ],
+  "ma": "C0",
+  "ket": "dung",
+  "ly_do": "Khớp với hai commit: đổi sang mẫu mới, đo lại đạt 11/20 so với 16/20, rồi quay về mẫu cũ."
+ },
+ {
+  "ca": "v-xau",
+  "cau": "Mẫu prompt mới đạt 11/20, thấp hơn mẫu cũ đạt 16/20 khi đo lại. Commit sau ghi là quay về mẫu cũ, nhưng chỉ chạm tệp so-do.md.",
+  "o": [
+   "chan"
+  ],
+  "ma": "C1",
+  "ket": "sai",
+  "ly_do": "Chi tiết \"chỉ chạm tệp so-do.md\" không có trong lời commit nào được dẫn."
+ }
+]
