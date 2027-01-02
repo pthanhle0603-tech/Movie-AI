@@ -17,4 +17,4 @@ Thứ cần giữ: khóa và thông tin riêng lỡ nằm trong commit, sự th�
 
 **Dữ liệu gửi đi:** lời commit đã che và tên các phần của kho được gửi cho Anthropic qua Claude Code. Kho này công khai nên những dữ liệu đó vốn đã công khai. Dùng cho kho riêng tư thì phải xét lại.
 
-**Chưa kiểm:** kho có bật khóa nhánh main hay không. Nếu chưa bật, CODEOWNERS chỉ để nhắc chứ không chặn được ai.
+**Còn hở ở kho:** nhánh main chưa bật khóa (GitHub trả `protected: false` ngày 2027-01-02), nên CODEOWNERS chỉ để nhắc. Ai có quyền ghi vào kho thì đổi được công tắc và phiên bản mà không qua người duyệt.
