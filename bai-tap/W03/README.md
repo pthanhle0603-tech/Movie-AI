@@ -40,12 +40,12 @@ Ngưỡng đặt trước lần đo đầu và không đổi: câu sai tối đa
 | | 1.4.0 | 2/217 | Đạt, nhưng trượt ở bộ sau |
 | giu-4 | 1.4.0 | 3/158 | Trượt: chỉ đủ 77/87 điều phải có |
 | | 1.5.0 | 3/124 | Trượt |
-| giu-5 | **1.6.0** | **0/151**, đo lại 2/149 | **Đạt** |
+| giu-5 | **1.6.0** | **0/151**, đo lại 2/149 và 1/152 | **Đạt** |
 | | 1.7.0 | 4/155 | Trượt |
-| giu-6 | **1.6.0** | **0/131**, đo lại 0/142 | **Đạt, đang dùng** |
-| | 1.6.1 | 0/142, đo lại 0/139 | Đạt, để dự phòng |
+| giu-6 | **1.6.0** | **0/131**, đo lại 0/142 và 0/137 | **Đạt, đang dùng** |
+| | 1.6.1 | 0/142, đo lại 0/139 và 0/132 | Đạt, để dự phòng |
 
-"Đo lại" là sau khi vá mã theo phiên soát độc lập: mã kiểm câu đổi thì kết quả cũ hết hiệu lực, lệnh đổi phiên bản sẽ từ chối.
+"Đo lại" là hai lần sau khi vá mã theo [phiên soát độc lập](../soat-doc-lap/README.md): mã kiểm câu đổi thì kết quả cũ hết hiệu lực, lệnh đổi phiên bản sẽ từ chối.
 
 Cho 1.6.0 chạy một lượt trên năm bộ cũ, trước khi vá: 2/253 câu sai. Trên ghi chú thật, lượt chấm đầu thấy [1/141 câu sai](nhat-ky/danh-gia/ban-dang-lan-1.json), đã rút bằng lệnh `rut-cau`. [Lượt sau](nhat-ky/danh-gia/ban-dang.json), khi đủ 9 bản: 0/148. Cùng câu đã rút đó, lượt sau giám khảo lại chấm là đúng, nên giám khảo cũng có lúc không nhất quán.
 
@@ -56,6 +56,7 @@ Cho 1.6.0 chạy một lượt trên năm bộ cũ, trước khi vá: 2/253 câu
 - **Chưa có người dùng thật nào góp ý.** Kênh đã mở nhưng chưa được thử bằng một phiếu thật.
 - **Ghi chú không tự ra.** Người phụ trách chạy lệnh trên máy của họ, vì mô hình chạy bằng gói Claude Code của máy đó. Quá 7 ngày chưa ghi thì theo dõi nhắc.
 - **Chỉ viết từ commit tiếng Việt.** Commit tiếng khác được in nguyên lời, vì các bản trước dịch sai nhiều.
+- **Ba vòng soát độc lập tìm ra 36 chỗ**, tôi đã vá. Vòng 3 chấm đạt cả ba tiêu chí. Phần vá sau vòng 3 chưa có phiên nào soát lại.
 - **Câu đúng nhưng thiếu ngữ cảnh.** Lời commit khó hiểu thì câu của trợ lý cũng khó hiểu theo.
 - **Giám khảo là mô hình.** Chưa có người chấm lại một mẫu để biết giám khảo đúng tới đâu.
 - **Ca thử phần lớn do AI soạn** theo giọng commit của kho. Commit thật nằm ở các bộ chinh, giu, giu-3 và giu-6.
@@ -69,4 +70,4 @@ python theo_doi.py       # tình trạng lúc này
 python ghi_chu.py        # viết ghi chú cho phần mới, cần Claude Code
 ```
 
-Đã dùng khoảng 1.300 phiên Haiku và 250 phiên Sonnet, đều trong gói, không tốn thêm tiền.
+Đã dùng khoảng 1.450 phiên Haiku và 280 phiên Sonnet, đều trong gói, không tốn thêm tiền.

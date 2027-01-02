@@ -17,7 +17,7 @@ Thư báo lỗi của GitHub gửi tới tài khoản sở hữu lịch chạy, 
 
 | Thấy gì | Làm gì ngay | Rồi sao |
 |---|---|---|
-| **Một câu nói sai** | `python van_hanh.py rut-cau <bản> <mã commit> "<lý do>"` | Thêm câu đó vào bộ ca đánh giá |
+| **Một câu nói sai** | `python van_hanh.py rut-cau <bản> "<một đoạn của câu>" "<lý do>"` | Thêm câu đó vào bộ ca đánh giá |
 | **Cả bản nói sai** | `python van_hanh.py rut <bản> "<lý do>"` | Xem các bản khác cùng phiên bản |
 | **Nhiều bản sai từ khi đổi phiên bản** | `python van_hanh.py lui "<lý do>"` | Commit, đẩy lên, rồi ghi lại bằng `python ghi_chu.py <bản> <từ> <đến>` |
 | **Mô hình viết bậy, lộ tin, hay chưa rõ chuyện gì** | **Kill switch:** `python van_hanh.py tat "<lý do>"` | Tìm ra nguyên nhân rồi mới `bat` |
@@ -27,7 +27,7 @@ Thư báo lỗi của GitHub gửi tới tài khoản sở hữu lịch chạy, 
 | Đỏ: đoạn mô hình không viết được | Cột `ly_do` nói vì sao. Thường là hết lượt của gói. Đợi rồi ghi lại đúng bản đó: `python ghi_chu.py <bản> <từ> <đến>`, với `tu` và `den` có trong tệp `.json` | Chạy không tham số sẽ không ghi lại, vì khoảng đó đã có bản |
 | Đỏ: sai model | Bản đó đã tự dùng nguyên lời commit. Model bị ngừng thì ra phiên bản mới | |
 | Đỏ: bản đã đăng khác dữ liệu | Có người sửa tay. `git log -- <tệp>` để tìm lần đúng, `git checkout <commit đó> -- <tệp>`, rồi commit và đẩy lên | |
-| Nhắc: Claude Code vừa đổi bản | `python danh_gia.py chay <phiên bản> chinh 1` rồi `cham`, so với lần trước | Câu sai tăng rõ thì tắt |
+| Nhắc: Claude Code đã đổi bản | Chạy lại bộ quyết định 3 lần rồi `cham`, như mục Đổi phiên bản | Không đạt thì tắt |
 
 Kill switch có hiệu lực từ bản kế tiếp, kể cả khi một lệnh đang viết nhiều bản. Bản đang viết dở tự dừng sau tối đa 150 giây.
 
@@ -35,10 +35,11 @@ Kill switch có hiệu lực từ bản kế tiếp, kể cả khi một lệnh 
 
 1. Chép `phien-ban/<cũ>` thành số mới, sửa lời dặn, ghi lại mã băm trong `cau-hinh.json`.
 2. Soạn bộ ca **mới**, ghi tên bộ vào [quyet-dinh.json](danh-gia/quyet-dinh.json), commit trước khi đo.
-3. `python danh_gia.py chay <mới> <bộ> <1, 2, 3>` rồi `cham`.
-4. `python van_hanh.py doi <mới> "<lý do>"`, commit và đẩy lên. Bản chưa đạt, hoặc mã đã đổi từ lúc đo, thì lệnh này từ chối.
+3. Đổi mã kiểm câu hay luật che thì cũng đánh giá lại, **cả bản đang dùng lẫn bản để lùi**. Chưa đánh giá thì trợ lý chỉ in nguyên lời commit.
+4. `python danh_gia.py chay <mới> <bộ> <1, 2, 3>` rồi `cham`.
+5. `python van_hanh.py doi <mới> "<lý do>"`, commit và đẩy lên. Bản chưa đạt, hoặc mã đã đổi từ lúc đo, thì lệnh này từ chối.
 
-`lui` lùi về bản dùng ngay trước đó, nếu bản đó từng đạt. Lúc này là 1.6.1. Lùi hết rồi thì `doi` sang bản đạt khác, hoặc `tat`.
+`lui` lùi về bản dùng ngay trước đó, nếu bản đó từng đạt. Lúc này là 1.6.1. Bản đã bị lùi bỏ thì `lui` không quay lại nữa. Lùi hết rồi thì `doi` sang bản đạt khác, hoặc `tat`.
 
 ## Góp ý của người dùng
 

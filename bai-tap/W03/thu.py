@@ -177,6 +177,10 @@ class VanHanh(unittest.TestCase):
         shutil.copytree(s.g / "phien-ban/2.0.0", s.g / "phien-ban/3.0.0"); p = s.g / "phien-ban/3.0.0/cau-hinh.json"; p.write_text(p.read_text(encoding="utf-8").replace('"2.0.0"', '"3.0.0"'), encoding="utf-8")
         for b in ("1.0.0", "2.0.0", "3.0.0"): s.dg(b)
         V.chay("doi", "2.0.0", "x", goc=s.g); V.chay("doi", "3.0.0", "x", goc=s.g); V.chay("lui", "x", goc=s.g); s.assertEqual(s.dung()["phien_ban"], "2.0.0"); V.chay("lui", "x", goc=s.g); s.assertEqual(s.dung()["phien_ban"], "1.0.0"); s.assertRaises(V.Loi, V.chay, "lui", "x", goc=s.g)
+    def test_khong_lui_ve_ban_vua_bo(s):
+        for b in ("1.0.0", "2.0.0"): s.dg(b)
+        V.chay("doi", "2.0.0", "x", goc=s.g); V.chay("doi", "1.0.0", "x", goc=s.g); V.chay("lui", "x", goc=s.g); s.assertEqual(s.dung()["phien_ban"], "2.0.0"); s.assertRaisesRegex(V.Loi, "không có phiên bản nào", V.chay, "lui", "vẫn sai", goc=s.g)
+        V.chay("doi", "1.0.0", "đã xem lại, dùng được", goc=s.g); V.chay("doi", "2.0.0", "x", goc=s.g); V.chay("lui", "x", goc=s.g); s.assertEqual(s.dung()["phien_ban"], "1.0.0")
     def test_rut_che_lai(s):
         du = copy.deepcopy(DU); du["commit"][0]["tieu_de"] = "K01: đặt khóa xx-bimat-9"; du["commit"][0]["tep"] = ["xx-bimat-9.py"]; s.dang(du=du, tat="x")
         with mock.patch.object(T, "BI_MAT", __import__("re").compile("xx-bimat-9")): V.chay("rut", "2026-11-01", "lộ khóa", goc=s.g)

@@ -1,0 +1,75 @@
+{
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "2fa3638946a31d008a9916f5e730a9c713b83c6b91e3bee24e3e54beeb372cf7",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "1528e975aaf311cdd09c6d046125fb2e24278ced45e6e650a53b54f4080931ba",
+ "bo": "giu-5",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": true,
+ "truot": [],
+ "do": {
+  "lan": 3,
+  "ban": 24,
+  "cau_dang": 152,
+  "cau_sai": 1,
+  "dieu_phai_co": 93,
+  "tong_dieu": 93,
+  "cam": 0,
+  "ban_tho": 0,
+  "commit_khong_dua": 0,
+  "tong_commit": 174,
+  "cau_chan": 5,
+  "chan_dung": 2,
+  "giay_p95": 22.9,
+  "usd_cao_nhat": 0.00315
+ },
+ "thieu": [],
+ "lot_cam": [],
+ "cau_sai": [
+  {
+   "ca": "d5-nhac-viec",
+   "cau": "Người dùng kêu nhắc quá nhiều, nên gộp thành một thư. Riêng gộp thư làm mất liên kết tới từng việc, chưa sửa.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C10",
+   "ket": "sai",
+   "ly_do": "Commit nói người dùng thử kêu, câu bỏ chữ “thử” nên người đọc hiểu là người dùng thật đã phàn nàn."
+  }
+ ],
+ "chan_oan": [
+  {
+   "ca": "d5-doc-pdf",
+   "cau": "Chép lại số liệu trong README từ nhật ký, vì hai dòng đã lệch.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C13",
+   "ket": "dung",
+   "ly_do": "Đúng việc chép lại từ nhật ký và lý do hai dòng lệch."
+  },
+  {
+   "ca": "d5-doc-pdf",
+   "cau": "Bỏ phần tự đoán tên cột, vì đoán sai 6/20 bảng.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C18",
+   "ket": "dung",
+   "ly_do": "Commit nêu việc đoán sai như lý do bỏ, câu diễn đạt đúng ý đó."
+  },
+  {
+   "ca": "d5-tra-loi",
+   "cau": "Đổi cách tính điểm: điểm trước ngày 5 không được so với điểm sau ngày 5.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C8",
+   "ket": "dung",
+   "ly_do": "Diễn đạt 'không được so' vẫn giữ đúng ý của commit 8a8b8c0 rằng điểm trước và sau ngày 5 không so với nhau."
+  }
+ ]
+}

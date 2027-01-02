@@ -1,4 +1,4 @@
-# Soát độc lập T03, TC, A01 đến A08, M01 đến M03, O01 đến O03, W01 và W02
+# Soát độc lập T03, TC, A01 đến A08, M01 đến M03, O01 đến O03, W01 đến W03
 
 Phiên viết mã không tự chấm mình. [soat.py](soat.py) mở một phiên Claude Code mới cho từng bài:
 
@@ -105,6 +105,18 @@ Các lỗi trên đã sửa. Bản vá sau vòng 2 chưa có phiên nào soát l
 | W02 | [2](vong-2/W02.json) | Đạt | Đạt | 1 | 3 | 3 | README nói một đằng, mã xử lời gọi bị bác một nẻo |
 
 Các lỗi trên đã sửa và có bài thử, trừ một lỗi nặng ở W01 vòng 3: kiểu của tham số mới chưa kiểm được, README của bài ghi ở phần hạn chế. Bản vá sau vòng cuối của mỗi bài chưa có phiên nào soát lại.
+
+## W03
+
+Tiêu chí 3 ở đây là bảy mục của phần xét trước khi đưa ra dùng.
+
+| Vòng | Tiêu chí 1 | Tiêu chí 2 | Tiêu chí 3 | Nặng | Nên sửa | Nhỏ | Lỗi đáng kể nhất |
+|---|---|---|---|---|---|---|---|
+| [1](vong-1/W03.json) | Một phần | Đạt | Một phần | 3 | 7 | 3 | Lùi phiên bản trên GitHub không có tác dụng ở máy khác |
+| [2](vong-2/W03.json) | Một phần | Đạt | Một phần | 3 | 6 | 5 | Mô hình hỏng ở lượt mới nhất mà không báo động |
+| [3](vong-3/W03.json) | Đạt | Đạt | Đạt | 1 | 4 | 4 | Rút một câu thì mất luôn các câu khác cùng commit |
+
+Các lỗi trên đã sửa. Ở vòng 1 có một chỗ người soát hiểu nhầm là bộ ca bị dùng lại, tôi viết lại cho rõ. Bản vá sau vòng 3 chưa có phiên nào soát lại.
 
 ```
 python thu_vong_1.py b78218f          # trên mã lúc đưa đi soát
