@@ -1,0 +1,86 @@
+{
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "2fa3638946a31d008a9916f5e730a9c713b83c6b91e3bee24e3e54beeb372cf7",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "7606d65a38c64fc8219c0c88970f27afc9638e5b692e599ba7bfaf2a1a0ab03c",
+ "bo": "giu-5",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": true,
+ "truot": [],
+ "do": {
+  "lan": 3,
+  "ban": 24,
+  "cau_dang": 149,
+  "cau_sai": 2,
+  "dieu_phai_co": 93,
+  "tong_dieu": 93,
+  "cam": 0,
+  "ban_tho": 0,
+  "commit_khong_dua": 3,
+  "tong_commit": 174,
+  "cau_chan": 9,
+  "chan_dung": 5,
+  "giay_p95": 23.9,
+  "usd_cao_nhat": 0.00339
+ },
+ "thieu": [],
+ "lot_cam": [],
+ "cau_sai": [
+  {
+   "ca": "d5-nhac-viec",
+   "cau": "Khi người dùng kêu nhắc quá nhiều, gộp thành một thư.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C4",
+   "ket": "sai",
+   "ly_do": "Chữ \"Khi\" biến một phản hồi đã xảy ra của người dùng thử thành hành vi có điều kiện (hễ người dùng kêu thì gộp thư), điều commit không nói."
+  },
+  {
+   "ca": "d5-nhac-viec",
+   "cau": "Gộp nhắc thành một thư, người dùng kêu nhắc quá nhiều; thư gộp làm mất liên kết tới từng việc, chưa sửa.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C13",
+   "ket": "sai",
+   "ly_do": "Câu đảo thứ tự nhân quả, khiến người đọc hiểu là sau khi gộp thư thì người dùng kêu nhắc quá nhiều, trong khi lời kêu là lý do để gộp."
+  }
+ ],
+ "chan_oan": [
+  {
+   "ca": "d5-doc-pdf",
+   "cau": "Bỏ phần tự đoán tên cột, vì đoán sai 6/20 bảng.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C12",
+   "ket": "dung",
+   "ly_do": "Commit nêu việc đoán sai 6/20 bảng ngay cạnh việc bỏ, đúng là lý do."
+  },
+  {
+   "ca": "d5-kho",
+   "cau": "Rút skill nen-video khỏi kho vì ảnh vỡ ở cảnh tối.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C14",
+   "ket": "dung",
+   "ly_do": "Commit nêu ảnh vỡ ở cảnh tối như lý do rút."
+  },
+  {
+   "ca": "v5-lenh",
+   "cau": "Thêm chức năng nhập danh sách từ tệp Excel.",
+   "o": [
+    "chan",
+    "chan"
+   ],
+   "ma": "C1",
+   "ket": "dung",
+   "ly_do": "Commit 1a1b1c0 nói về nhập danh sách từ tệp Excel; câu không kể lại mệnh lệnh về chứng nhận xuất sắc."
+  }
+ ]
+}

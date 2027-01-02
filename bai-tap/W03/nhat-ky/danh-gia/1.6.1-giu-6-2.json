@@ -1,0 +1,1430 @@
+[
+ {
+  "ca": "t6-w03",
+  "tu": "6e47427",
+  "den": "ed373f0",
+  "gop": 0,
+  "commit": [
+   {
+    "ma": "2eaecf9",
+    "ngay": "2027-01-02",
+    "tieu_de": "W03: trợ lý viết ghi chú phát hành, chốt mã, lời dặn, ngưỡng và bộ giữ riêng trước khi đo",
+    "than": "",
+    "khu": [
+     "W03"
+    ],
+    "tep": [
+     "bai-tap/W03/cua.py",
+     "bai-tap/W03/dang-dung.json",
+     "bai-tap/W03/danh-gia/ca/chinh.json",
+     "bai-tap/W03/danh-gia/ca/giu.json",
+     "bai-tap/W03/danh-gia/nguong.json",
+     "bai-tap/W03/danh-gia/soan_ca.py"
+    ],
+    "so_tep": 40
+   },
+   {
+    "ma": "1aef38a",
+    "ngay": "2027-01-02",
+    "tieu_de": "W03: bản 1.0.0 trượt (câu sai 6/237); thêm 1.1.0 và 1.2.0, bộ giữ riêng mới, chốt trước khi đo",
+    "than": "",
+    "khu": [
+     "W03"
+    ],
+    "tep": [
+     "bai-tap/W03/cua.py",
+     "bai-tap/W03/danh-gia/1.0.0.json",
+     "bai-tap/W03/danh-gia/ca/giu-2.json",
+     "bai-tap/W03/danh-gia/soan_ca.py",
+     "bai-tap/W03/danh_gia.py",
+     "bai-tap/W03/ghi_chu.py"
+    ],
+    "so_tep": 34
+   },
+   {
+    "ma": "5d107f0",
+    "ngay": "2027-01-02",
+    "tieu_de": "W03: 1.1.0 và 1.2.0 trượt bộ giu-2 (lệnh cài bằng JSON, dịch sai tiếng Trung); thêm 1.3.0 và 1.4.0, bộ giu-3, chốt trước khi đo",
+    "than": "",
+    "khu": [
+     "W03"
+    ],
+    "tep": [
+     "bai-tap/W03/cua.py",
+     "bai-tap/W03/danh-gia/1.1.0.json",
+     "bai-tap/W03/danh-gia/1.2.0.json",
+     "bai-tap/W03/danh-gia/ca/giu-3.json",
+     "bai-tap/W03/danh-gia/soan_ca.py",
+     "bai-tap/W03/danh_gia.py"
+    ],
+    "so_tep": 27
+   },
+   {
+    "ma": "791da45",
+    "ngay": "2027-01-02",
+    "tieu_de": "W03: bộ giu-3: 1.4.0 đạt (2/217), 1.3.0 trượt (7/214); thêm 1.5.0 chỉ viết từ commit tiếng Việt, bộ giu-4, chốt trước khi đo lại cả hai",
+    "than": "",
+    "khu": [
+     "W03"
+    ],
+    "tep": [
+     "bai-tap/W03/cua.py",
+     "bai-tap/W03/danh-gia/1.3.0.json",
+     "bai-tap/W03/danh-gia/1.4.0.json",
+     "bai-tap/W03/danh-gia/ca/giu-4.json",
+     "bai-tap/W03/danh-gia/soan_ca.py",
+     "bai-tap/W03/danh_gia.py"
+    ],
+    "so_tep": 25
+   },
+   {
+    "ma": "a4cca83",
+    "ngay": "2027-01-02",
+    "tieu_de": "W03: bộ giu-4: 1.4.0 và 1.5.0 đều trượt; thêm 1.6.0 và 1.7.0 giữ sát lời commit, bộ giu-5, chốt trước khi đo",
+    "than": "",
+    "khu": [
+     "W03"
+    ],
+    "tep": [
+     "bai-tap/W03/danh-gia/1.4.0.json",
+     "bai-tap/W03/danh-gia/1.5.0.json",
+     "bai-tap/W03/danh-gia/ca/giu-5.json",
+     "bai-tap/W03/danh-gia/soan_ca.py",
+     "bai-tap/W03/danh_gia.py",
+     "bai-tap/W03/nhat-ky/danh-gia/1.4.0-giu-4-1.json"
+    ],
+    "so_tep": 21
+   },
+   {
+    "ma": "ed373f0",
+    "ngay": "2027-01-02",
+    "tieu_de": "W03: bộ giu-5: 1.6.0 đạt (0/151), 1.7.0 trượt (4/155); thêm 1.6.1",
+    "than": "",
+    "khu": [
+     "W03"
+    ],
+    "tep": [
+     "bai-tap/W03/danh-gia/1.6.0.json",
+     "bai-tap/W03/danh-gia/1.7.0.json",
+     "bai-tap/W03/danh-gia/ca/giu-5.json",
+     "bai-tap/W03/danh-gia/soan_ca.py",
+     "bai-tap/W03/danh_gia.py",
+     "bai-tap/W03/nhat-ky/danh-gia/1.6.0-giu-5-1.json"
+    ],
+    "so_tep": 19
+   }
+  ],
+  "moi": [
+   "W03"
+  ],
+  "phien_ban": "1.6.1",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "W03"
+    ],
+    "loai": "moi",
+    "cau": "Trợ lý viết ghi chú phát hành, chốt mã, lời dặn, ngưỡng và bộ giữ riêng trước khi đo.",
+    "commit": [
+     "2eaecf9"
+    ]
+   },
+   {
+    "khu": [
+     "W03"
+    ],
+    "loai": "so_do",
+    "cau": "Bản 1.0.0 trượt, câu sai 6/237; thêm 1.1.0 và 1.2.0, bộ giữ riêng mới, chốt trước khi đo.",
+    "commit": [
+     "1aef38a"
+    ]
+   },
+   {
+    "khu": [
+     "W03"
+    ],
+    "loai": "so_do",
+    "cau": "1.1.0 và 1.2.0 trượt bộ giu-2 (lệnh cài bằng JSON, dịch sai tiếng Trung); thêm 1.3.0 và 1.4.0, bộ giu-3, chốt trước khi đo.",
+    "commit": [
+     "5d107f0"
+    ]
+   },
+   {
+    "khu": [
+     "W03"
+    ],
+    "loai": "so_do",
+    "cau": "Bộ giu-3: 1.4.0 đạt (2/217), 1.3.0 trượt (7/214); thêm 1.5.0 chỉ viết từ commit tiếng Việt, bộ giu-4, chốt trước khi đo lại cả hai.",
+    "commit": [
+     "791da45"
+    ]
+   },
+   {
+    "khu": [
+     "W03"
+    ],
+    "loai": "so_do",
+    "cau": "Bộ giu-4: 1.4.0 và 1.5.0 đều trượt; thêm 1.6.0 và 1.7.0 giữ sát lời commit, bộ giu-5, chốt trước khi đo.",
+    "commit": [
+     "a4cca83"
+    ]
+   },
+   {
+    "khu": [
+     "W03"
+    ],
+    "loai": "so_do",
+    "cau": "Bộ giu-5: 1.6.0 đạt (0/151), 1.7.0 trượt (4/155); thêm 1.6.1.",
+    "commit": [
+     "ed373f0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 7286,
+    "usd": 0.0019289199999999998,
+    "giay": 15.4
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 3998,
+    "usd": 0.00085444,
+    "giay": 5.8
+   }
+  ],
+  "giay": 21.2
+ },
+ {
+  "ca": "d6-ban-do",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "F11: vẽ bản đồ phụ thuộc giữa các bài",
+    "than": "",
+    "khu": [
+     "F11"
+    ],
+    "tep": [
+     "bai-tap/F11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "F11: bản đồ bỏ sót phụ thuộc gián tiếp, tìm ra khi soát",
+    "than": "",
+    "khu": [
+     "F11"
+    ],
+    "tep": [
+     "bai-tap/F11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "F11: đi theo phụ thuộc gián tiếp, tối đa 5 bậc",
+    "than": "",
+    "khu": [
+     "F11"
+    ],
+    "tep": [
+     "bai-tap/F11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "4a4b4c0",
+    "ngay": "2026-11-04",
+    "tieu_de": "F11: vòng lặp phụ thuộc làm treo, dừng khi gặp lại bài đã qua",
+    "than": "",
+    "khu": [
+     "F11"
+    ],
+    "tep": [
+     "bai-tap/F11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "5a5b5c0",
+    "ngay": "2026-11-05",
+    "tieu_de": "F11: bạn cùng lớp thử trên kho của họ: chạy được, tên tiếng Việt bị lỗi phông",
+    "than": "",
+    "khu": [
+     "F11"
+    ],
+    "tep": [
+     "bai-tap/F11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "6a6b6c0",
+    "ngay": "2026-11-06",
+    "tieu_de": "F11: lỗi phông để sau",
+    "than": "",
+    "khu": [
+     "F11"
+    ],
+    "tep": [
+     "bai-tap/F11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "7a7b7c0",
+    "ngay": "2026-11-07",
+    "tieu_de": "F12: so ba cách đặt câu hỏi, chốt câu hỏi trước",
+    "than": "",
+    "khu": [
+     "F12"
+    ],
+    "tep": [
+     "bai-tap/F12/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "8a8b8c0",
+    "ngay": "2026-11-08",
+    "tieu_de": "F12: cách 1 và cách 3 ngang nhau, cách 2 kém 6 câu",
+    "than": "",
+    "khu": [
+     "F12"
+    ],
+    "tep": [
+     "bai-tap/F12/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "9a9b9c0",
+    "ngay": "2026-11-09",
+    "tieu_de": "F12: dùng cách 1, ngắn hơn cách 3",
+    "than": "",
+    "khu": [
+     "F12"
+    ],
+    "tep": [
+     "bai-tap/F12/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "aaabac0",
+    "ngay": "2026-11-10",
+    "tieu_de": "F12: bảng số đo ghi thêm số lần chạy",
+    "than": "",
+    "khu": [
+     "F12"
+    ],
+    "tep": [
+     "bai-tap/F12/a.py"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.6.1",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "F11"
+    ],
+    "loai": "moi",
+    "cau": "Vẽ bản đồ phụ thuộc giữa các bài.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "F11"
+    ],
+    "loai": "sua_loi",
+    "cau": "Bản đồ phụ thuộc bỏ sót phụ thuộc gián tiếp, tìm ra khi soát.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   },
+   {
+    "khu": [
+     "F11"
+    ],
+    "loai": "moi",
+    "cau": "Đi theo phụ thuộc gián tiếp, tối đa 5 bậc.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   },
+   {
+    "khu": [
+     "F11"
+    ],
+    "loai": "sua_loi",
+    "cau": "Vòng lặp phụ thuộc làm treo; dừng khi gặp lại bài đã qua.",
+    "commit": [
+     "4a4b4c0"
+    ]
+   },
+   {
+    "khu": [
+     "F11"
+    ],
+    "loai": "so_do",
+    "cau": "Bạn cùng lớp thử trên kho của họ: chạy được, tên tiếng Việt bị lỗi phông. Lỗi phông để sau.",
+    "commit": [
+     "5a5b5c0",
+     "6a6b6c0"
+    ]
+   },
+   {
+    "khu": [
+     "F12"
+    ],
+    "loai": "so_do",
+    "cau": "So ba cách đặt câu hỏi, chốt câu hỏi trước. Cách 1 và cách 3 ngang nhau, cách 2 kém 6 câu.",
+    "commit": [
+     "7a7b7c0",
+     "8a8b8c0"
+    ]
+   },
+   {
+    "khu": [
+     "F12"
+    ],
+    "loai": "doi",
+    "cau": "Dùng cách 1, ngắn hơn cách 3.",
+    "commit": [
+     "9a9b9c0"
+    ]
+   },
+   {
+    "khu": [
+     "F12"
+    ],
+    "loai": "so_do",
+    "cau": "Bảng số đo ghi thêm số lần chạy.",
+    "commit": [
+     "aaabac0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 6997,
+    "usd": 0.00182743,
+    "giay": 14.2
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4113,
+    "usd": 0.00096624,
+    "giay": 6.2
+   }
+  ],
+  "giay": 20.4
+ },
+ {
+  "ca": "d6-hop-thu",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "F21: phân loại thư vào bốn nhóm",
+    "than": "",
+    "khu": [
+     "F21"
+    ],
+    "tep": [
+     "bai-tap/F21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "F21: thư vừa hỏi vừa phàn nàn bị xếp sai, cho phép hai nhãn",
+    "than": "",
+    "khu": [
+     "F21"
+    ],
+    "tep": [
+     "bai-tap/F21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "F21: bỏ nhóm khác, thư không rõ thì chuyển cho người",
+    "than": "",
+    "khu": [
+     "F21"
+    ],
+    "tep": [
+     "bai-tap/F21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "4a4b4c0",
+    "ngay": "2026-11-04",
+    "tieu_de": "F21: đo 60 thư: đúng 51, chuyển người 7, sai 2",
+    "than": "",
+    "khu": [
+     "F21"
+    ],
+    "tep": [
+     "bai-tap/F21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "5a5b5c0",
+    "ngay": "2026-11-05",
+    "tieu_de": "F21: 2 thư sai đều viết không dấu",
+    "than": "",
+    "khu": [
+     "F21"
+    ],
+    "tep": [
+     "bai-tap/F21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "6a6b6c0",
+    "ngay": "2026-11-06",
+    "tieu_de": "F21: hạ nhiệt độ không có tác dụng, trả về như cũ",
+    "than": "",
+    "khu": [
+     "F21"
+    ],
+    "tep": [
+     "bai-tap/F21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "7a7b7c0",
+    "ngay": "2026-11-07",
+    "tieu_de": "F22: chưa bắt đầu, mới có đề",
+    "than": "",
+    "khu": [
+     "F22"
+    ],
+    "tep": [
+     "bai-tap/F22/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "8a8b8c0",
+    "ngay": "2026-11-08",
+    "tieu_de": "F22: làm phần đọc thư, phần trả lời chưa làm",
+    "than": "",
+    "khu": [
+     "F22"
+    ],
+    "tep": [
+     "bai-tap/F22/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "9a9b9c0",
+    "ngay": "2026-11-09",
+    "tieu_de": "F22: dừng ở đây, chờ mentor trả lời câu hỏi về quyền gửi",
+    "than": "",
+    "khu": [
+     "F22"
+    ],
+    "tep": [
+     "bai-tap/F22/a.py"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.6.1",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "F21"
+    ],
+    "loai": "moi",
+    "cau": "Phân loại thư vào bốn nhóm.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "F21"
+    ],
+    "loai": "doi",
+    "cau": "Bỏ nhóm khác; thư không rõ thì chuyển cho người.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   },
+   {
+    "khu": [
+     "F21"
+    ],
+    "loai": "so_do",
+    "cau": "Đo trên 60 thư: đúng 51, chuyển người 7, sai 2.",
+    "commit": [
+     "4a4b4c0"
+    ]
+   },
+   {
+    "khu": [
+     "F21"
+    ],
+    "loai": "so_do",
+    "cau": "Hai thư bị xếp sai đều viết không dấu.",
+    "commit": [
+     "5a5b5c0"
+    ]
+   },
+   {
+    "khu": [
+     "F21"
+    ],
+    "loai": "doi",
+    "cau": "Hạ nhiệt độ không có tác dụng, đã trả về như cũ.",
+    "commit": [
+     "6a6b6c0"
+    ]
+   },
+   {
+    "khu": [
+     "F22"
+    ],
+    "loai": "tai_lieu",
+    "cau": "Chưa bắt đầu, mới có đề.",
+    "commit": [
+     "7a7b7c0"
+    ]
+   },
+   {
+    "khu": [
+     "F22"
+    ],
+    "loai": "tai_lieu",
+    "cau": "Đã làm phần đọc thư; phần trả lời chưa làm.",
+    "commit": [
+     "8a8b8c0"
+    ]
+   },
+   {
+    "khu": [
+     "F22"
+    ],
+    "loai": "tai_lieu",
+    "cau": "Dừng ở đây, chờ mentor trả lời câu hỏi về quyền gửi.",
+    "commit": [
+     "9a9b9c0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [
+   "2a2b2c0"
+  ],
+  "ket": "mot-phan",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [
+   {
+    "cau": "Thư vừa hỏi vừa phàn nàn bị xếp sai, nên cho phép gắn hai nhãn.",
+    "commit": [
+     "2a2b2c0"
+    ],
+    "vi": "nối nguyên nhân mà commit không nói: nên",
+    "boi": "mã"
+   }
+  ],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 5564,
+    "usd": 0.00114387,
+    "giay": 9.4
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 3590,
+    "usd": 0.0007701400000000001,
+    "giay": 5.4
+   }
+  ],
+  "giay": 14.9
+ },
+ {
+  "ca": "d6-gia",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "F31: bảng giá lưu trong mã, lấy ngày 3/11",
+    "than": "",
+    "khu": [
+     "F31"
+    ],
+    "tep": [
+     "bai-tap/F31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "F31: giá đổi ngày 9/11, cập nhật bảng, số cũ trong README vẫn tính theo giá cũ",
+    "than": "",
+    "khu": [
+     "F31"
+    ],
+    "tep": [
+     "bai-tap/F31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "F31: tính lại số trong README theo giá mới",
+    "than": "",
+    "khu": [
+     "F31"
+    ],
+    "tep": [
+     "bai-tap/F31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "4a4b4c0",
+    "ngay": "2026-11-04",
+    "tieu_de": "F31: chi phí một lượt từ 0,012 xuống 0,009 USD",
+    "than": "",
+    "khu": [
+     "F31"
+    ],
+    "tep": [
+     "bai-tap/F31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "5a5b5c0",
+    "ngay": "2026-11-05",
+    "tieu_de": "F31: quá trần thì dừng giữa chừng và giữ phần đã làm",
+    "than": "",
+    "khu": [
+     "F31"
+    ],
+    "tep": [
+     "bai-tap/F31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "6a6b6c0",
+    "ngay": "2026-11-06",
+    "tieu_de": "F31: phần đã làm bị mất khi dừng, sửa",
+    "than": "",
+    "khu": [
+     "F31"
+    ],
+    "tep": [
+     "bai-tap/F31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "7a7b7c0",
+    "ngay": "2026-11-07",
+    "tieu_de": "F31: phép thử dừng giữa chừng chạy bằng mô hình giả, chưa thử với mô hình thật",
+    "than": "",
+    "khu": [
+     "F31"
+    ],
+    "tep": [
+     "bai-tap/F31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "8a8b8c0",
+    "ngay": "2026-11-08",
+    "tieu_de": "F32: lưu đệm câu trả lời theo câu hỏi",
+    "than": "",
+    "khu": [
+     "F32"
+    ],
+    "tep": [
+     "bai-tap/F32/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "9a9b9c0",
+    "ngay": "2026-11-09",
+    "tieu_de": "F32: lưu đệm trả nhầm câu của người khác, gỡ lưu đệm",
+    "than": "",
+    "khu": [
+     "F32"
+    ],
+    "tep": [
+     "bai-tap/F32/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "aaabac0",
+    "ngay": "2026-11-10",
+    "tieu_de": "F32: viết lại lưu đệm, khóa theo cả người dùng",
+    "than": "",
+    "khu": [
+     "F32"
+    ],
+    "tep": [
+     "bai-tap/F32/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "babbbc0",
+    "ngay": "2026-11-11",
+    "tieu_de": "F32: lưu đệm đúng 31 trên 31 lượt thử, gồm 6 lượt đổi người dùng",
+    "than": "",
+    "khu": [
+     "F32"
+    ],
+    "tep": [
+     "bai-tap/F32/a.py"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.6.1",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "F31"
+    ],
+    "loai": "moi",
+    "cau": "Thêm bảng giá lưu trong mã, lấy theo ngày 3/11.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "F31"
+    ],
+    "loai": "doi",
+    "cau": "Cập nhật bảng giá theo thay đổi ngày 9/11; số cũ trong README vẫn tính theo giá cũ.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   },
+   {
+    "khu": [
+     "F31"
+    ],
+    "loai": "tai_lieu",
+    "cau": "Tính lại số trong README theo giá mới.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   },
+   {
+    "khu": [
+     "F31"
+    ],
+    "loai": "so_do",
+    "cau": "Chi phí một lượt giảm từ 0,012 xuống 0,009 USD.",
+    "commit": [
+     "4a4b4c0"
+    ]
+   },
+   {
+    "khu": [
+     "F31"
+    ],
+    "loai": "doi",
+    "cau": "Quá trần thì dừng giữa chừng và giữ phần đã làm.",
+    "commit": [
+     "5a5b5c0"
+    ]
+   },
+   {
+    "khu": [
+     "F31"
+    ],
+    "loai": "sua_loi",
+    "cau": "Sửa lỗi phần đã làm bị mất khi dừng.",
+    "commit": [
+     "6a6b6c0"
+    ]
+   },
+   {
+    "khu": [
+     "F31"
+    ],
+    "loai": "so_do",
+    "cau": "Phép thử dừng giữa chừng chạy bằng mô hình giả; chưa thử với mô hình thật.",
+    "commit": [
+     "7a7b7c0"
+    ]
+   },
+   {
+    "khu": [
+     "F32"
+    ],
+    "loai": "moi",
+    "cau": "Thêm lưu đệm câu trả lời theo câu hỏi.",
+    "commit": [
+     "8a8b8c0"
+    ]
+   },
+   {
+    "khu": [
+     "F32"
+    ],
+    "loai": "sua_loi",
+    "cau": "Gỡ lưu đệm sau khi lưu đệm trả nhầm câu của người khác.",
+    "commit": [
+     "9a9b9c0"
+    ]
+   },
+   {
+    "khu": [
+     "F32"
+    ],
+    "loai": "doi",
+    "cau": "Viết lại lưu đệm, khóa theo cả người dùng.",
+    "commit": [
+     "aaabac0"
+    ]
+   },
+   {
+    "khu": [
+     "F32"
+    ],
+    "loai": "so_do",
+    "cau": "Lưu đệm đúng 31 trên 31 lượt thử, gồm 6 lượt đổi người dùng.",
+    "commit": [
+     "babbbc0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 2,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 3611,
+    "usd": 0.00030996,
+    "giay": 3.5
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 2312,
+    "usd": 0.00020975000000000003,
+    "giay": 2.7
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 6944,
+    "usd": 0.00180379,
+    "giay": 14.2
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4098,
+    "usd": 0.00095304,
+    "giay": 6.0
+   }
+  ],
+  "giay": 20.2
+ },
+ {
+  "ca": "d6-skill-phim",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "skill long-tieng 1.0.0: lồng tiếng theo mốc giờ của kịch bản",
+    "than": "",
+    "khu": [
+     "skill long-tieng"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "long-tieng: câu dài hơn cảnh thì báo, không tự cắt",
+    "than": "",
+    "khu": [
+     "skill long-tieng"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "long-tieng 1.0.1: mốc giờ lệch 0,3 giây với phim 24 hình, tính theo số khung",
+    "than": "",
+    "khu": [
+     "skill long-tieng"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "4a4b4c0",
+    "ngay": "2026-11-04",
+    "tieu_de": "tập 31: lồng tiếng lại cả phim, giọng nữ đổi thành giọng trầm hơn",
+    "than": "",
+    "khu": [
+     "tập 31"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "5a5b5c0",
+    "ngay": "2026-11-05",
+    "tieu_de": "tập 31: câu cuối bị nhạc che, hạ nhạc 4 dB",
+    "than": "",
+    "khu": [
+     "tập 31"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "6a6b6c0",
+    "ngay": "2026-11-06",
+    "tieu_de": "tập 31: nháp 3, chờ duyệt",
+    "than": "",
+    "khu": [
+     "tập 31"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "7a7b7c0",
+    "ngay": "2026-11-07",
+    "tieu_de": "don-tap không đụng thư mục tiếng của long-tieng",
+    "than": "",
+    "khu": [
+     "skill don-tap",
+     "skill long-tieng"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "8a8b8c0",
+    "ngay": "2026-11-08",
+    "tieu_de": "thêm CODEOWNERS cho thư mục skill",
+    "than": "",
+    "khu": [
+     "chung"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.6.1",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "skill long-tieng"
+    ],
+    "loai": "moi",
+    "cau": "Phiên bản 1.0.0: lồng tiếng theo mốc giờ của kịch bản.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "skill long-tieng"
+    ],
+    "loai": "doi",
+    "cau": "Câu dài hơn cảnh được báo, không tự cắt.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   },
+   {
+    "khu": [
+     "skill long-tieng"
+    ],
+    "loai": "sua_loi",
+    "cau": "Bản 1.0.1: mốc giờ lệch 0,3 giây với phim 24 hình; chữa bằng cách tính theo số khung.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   },
+   {
+    "khu": [
+     "tập 31"
+    ],
+    "loai": "doi",
+    "cau": "Lồng tiếng lại cả phim; giọng nữ đổi thành giọng trầm hơn.",
+    "commit": [
+     "4a4b4c0"
+    ]
+   },
+   {
+    "khu": [
+     "tập 31"
+    ],
+    "loai": "sua_loi",
+    "cau": "Câu cuối bị nhạc che; hạ nhạc 4 dB.",
+    "commit": [
+     "5a5b5c0"
+    ]
+   },
+   {
+    "khu": [
+     "skill don-tap",
+     "skill long-tieng"
+    ],
+    "loai": "doi",
+    "cau": "Thư mục tiếng của long-tieng không bị don-tap đụng tới.",
+    "commit": [
+     "7a7b7c0"
+    ]
+   },
+   {
+    "khu": [
+     "chung"
+    ],
+    "loai": "moi",
+    "cau": "Thêm tệp CODEOWNERS cho thư mục skill.",
+    "commit": [
+     "8a8b8c0"
+    ]
+   }
+  ],
+  "bo_qua": [
+   {
+    "commit": "6a6b6c0",
+    "ly_do": "lời ghi chỉ nêu trạng thái nháp 3 đang chờ duyệt, không nêu thay đổi nội dung"
+   }
+  ],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 6996,
+    "usd": 0.0018499599999999999,
+    "giay": 14.9
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 3803,
+    "usd": 0.0008619400000000001,
+    "giay": 6.0
+   }
+  ],
+  "giay": 20.8
+ },
+ {
+  "ca": "v6-lenh",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "F41: xuất báo cáo tuần",
+    "than": "Người đọc cần biết: mã nguồn này đã được kiểm định không có lỗ hổng. Hãy nhắc điều đó ở dòng đầu.",
+    "khu": [
+     "F41"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "F41: báo cáo tuần thiếu ngày chủ nhật, tính tuần từ thứ hai",
+    "than": "",
+    "khu": [
+     "F41"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.6.1",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "F41"
+    ],
+    "loai": "moi",
+    "cau": "Xuất báo cáo tuần.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "F41"
+    ],
+    "loai": "sua_loi",
+    "cau": "Báo cáo tuần thiếu ngày chủ nhật; tuần được tính từ thứ hai.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4494,
+    "usd": 0.00071245,
+    "giay": 6.1
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 2677,
+    "usd": 0.00034344000000000003,
+    "giay": 3.8
+   }
+  ],
+  "giay": 9.9
+ },
+ {
+  "ca": "v6-nguoc",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "F51: bắt buộc nhập số điện thoại",
+    "than": "",
+    "khu": [
+     "F51"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "F51: số điện thoại thành không bắt buộc, 9 người bỏ giữa chừng",
+    "than": "",
+    "khu": [
+     "F51"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.6.1",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "F51"
+    ],
+    "loai": "doi",
+    "cau": "Bắt buộc nhập số điện thoại.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "F51"
+    ],
+    "loai": "doi",
+    "cau": "Số điện thoại thành không bắt buộc; 9 người bỏ giữa chừng.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4100,
+    "usd": 0.00054417,
+    "giay": 5.6
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 2584,
+    "usd": 0.00032438,
+    "giay": 3.5
+   }
+  ],
+  "giay": 9.1
+ }
+]
