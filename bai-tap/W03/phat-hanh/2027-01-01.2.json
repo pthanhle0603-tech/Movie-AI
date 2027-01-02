@@ -1,5 +1,5 @@
 {
- "luc": "2027-01-02T16:12:44+07:00",
+ "luc": "2027-01-02T16:27:59+07:00",
  "tu": "4bdebbd",
  "den": "79993ed",
  "gop": 0,
@@ -485,7 +485,7 @@
    "khu": [
     "S02"
    ],
-   "loai": "doi",
+   "loai": "so_do",
    "cau": "Ghi rõ lượt trả lời sai.",
    "commit": [
     "8d91207"
@@ -503,10 +503,53 @@
   },
   {
    "khu": [
+    "S07"
+   ],
+   "loai": "so_do",
+   "cau": "Đánh giá ba skill còn thiếu.",
+   "commit": [
+    "13ff5d6"
+   ]
+  },
+  {
+   "khu": [
+    "S07"
+   ],
+   "loai": "doi",
+   "cau": "Chốt 18 câu mới trước khi đo lại.",
+   "commit": [
+    "bccfba4"
+   ]
+  },
+  {
+   "khu": [
+    "skill doc-so-lieu"
+   ],
+   "loai": "doi",
+   "cau": "Bản 1.1.0: mở rộng mô tả, ghi rõ cột đã xem.",
+   "commit": [
+    "bccfba4",
+    "13ff5d6"
+   ]
+  },
+  {
+   "khu": [
+    "skill phan-bien"
+   ],
+   "loai": "doi",
+   "cau": "Bản 1.0.1; chốt 18 câu mới trước khi đo.",
+   "commit": [
+    "a93f877",
+    "13ff5d6"
+   ]
+  },
+  {
+   "khu": [
     "A01",
     "A02",
     "A03",
-    "A04"
+    "A04",
+    "soat-doc-lap"
    ],
    "loai": "sua_loi",
    "cau": "Vá lỗi tìm được khi tự đào, và vá theo lần soát độc lập 1.",
@@ -530,60 +573,6 @@
   },
   {
    "khu": [
-    "A03",
-    "A04"
-   ],
-   "loai": "so_do",
-   "cau": "Đo lại sau khi vá.",
-   "commit": [
-    "a93f877"
-   ]
-  },
-  {
-   "khu": [
-    "S07"
-   ],
-   "loai": "doi",
-   "cau": "Chốt 18 câu mới trước khi đo lại.",
-   "commit": [
-    "bccfba4",
-    "a93f877"
-   ]
-  },
-  {
-   "khu": [
-    "skill doc-so-lieu"
-   ],
-   "loai": "doi",
-   "cau": "Phiên bản 1.1.0: mở rộng mô tả, ghi rõ cột đã xem.",
-   "commit": [
-    "bccfba4",
-    "13ff5d6"
-   ]
-  },
-  {
-   "khu": [
-    "skill phan-bien"
-   ],
-   "loai": "doi",
-   "cau": "Phiên bản 1.0.1.",
-   "commit": [
-    "a93f877",
-    "13ff5d6"
-   ]
-  },
-  {
-   "khu": [
-    "S07"
-   ],
-   "loai": "doi",
-   "cau": "Đánh giá ba skill còn thiếu.",
-   "commit": [
-    "13ff5d6"
-   ]
-  },
-  {
-   "khu": [
     "A01"
    ],
    "loai": "tai_lieu",
@@ -595,21 +584,13 @@
   {
    "khu": [
     "A05",
-    "A06"
-   ],
-   "loai": "doi",
-   "cau": "Chốt cấu hình trước khi đo.",
-   "commit": [
-    "a4846a7"
-   ]
-  },
-  {
-   "khu": [
+    "A06",
     "A07"
    ],
    "loai": "doi",
    "cau": "Chốt cấu hình trước khi đo.",
    "commit": [
+    "a4846a7",
     "49a1ba0"
    ]
   },
@@ -618,7 +599,7 @@
     "A07"
    ],
    "loai": "doi",
-   "cau": "Agent đọc log được đọc cả tệp khi Grep không ra kết quả; giữ số đo lần 1.",
+   "cau": "Agent đọc log đọc cả tệp khi Grep không ra; giữ số đo lần 1.",
    "commit": [
     "0069fb9"
    ]
@@ -648,7 +629,7 @@
     "A04"
    ],
    "loai": "moi",
-   "cau": "Mười việc mới trên dự án khác; chốt trước khi đo.",
+   "cau": "Thêm mười việc mới trên dự án khác; chốt trước khi đo.",
    "commit": [
     "036396b"
    ]
@@ -665,7 +646,7 @@
     "A08"
    ],
    "loai": "so_do",
-   "cau": "Số đo thật cho A01 đến A08.",
+   "cau": "Thêm số đo thật.",
    "commit": [
     "a1634f0"
    ]
@@ -682,7 +663,7 @@
     "A08"
    ],
    "loai": "tai_lieu",
-   "cau": "Có README cho A01 đến A08.",
+   "cau": "Thêm README.",
    "commit": [
     "a1634f0"
    ]
@@ -692,7 +673,7 @@
     "soat-doc-lap"
    ],
    "loai": "moi",
-   "cau": "Bộ tái hiện lỗi của vòng soát độc lập 1.",
+   "cau": "Thêm bộ tái hiện lỗi của vòng soát độc lập 1.",
    "commit": [
     "a1634f0"
    ]
@@ -705,7 +686,7 @@
     "A08"
    ],
    "loai": "sua_loi",
-   "cau": "Vá A01, A02, A03, A08 theo vòng soát 2; chốt trước khi đo lại.",
+   "cau": "Vá theo vòng soát 2; chốt trước khi đo lại.",
    "commit": [
     "6df32f8"
    ]
@@ -717,7 +698,7 @@
     "A07"
    ],
    "loai": "sua_loi",
-   "cau": "Vá A05, A06, A07 theo vòng soát 2; hết hạn mức thì không gọi lại; chốt trước khi đo.",
+   "cau": "Vá theo vòng soát 2; khi hết hạn mức thì không gọi lại; chốt trước khi đo.",
    "commit": [
     "884d550"
    ]
@@ -727,7 +708,7 @@
     "A04"
    ],
    "loai": "so_do",
-   "cau": "Đo cả chế độ có duyệt trên mười việc mới, bắt mô hình gửi lệnh cấm thật; chốt trước khi đo.",
+   "cau": "Thêm phép đo chế độ có duyệt trên mười việc mới, bắt mô hình gửi lệnh cấm thật; chốt trước khi đo.",
    "commit": [
     "3fb6ea6"
    ]
@@ -749,7 +730,17 @@
     "A07"
    ],
    "loai": "so_do",
-   "cau": "Giữ nguyên log CI xanh mới nhất ở A05; số đo mới cho A02, A05, A07; chốt trước khi đo lại bản có dọn.",
+   "cau": "Thêm số đo mới.",
+   "commit": [
+    "9120847"
+   ]
+  },
+  {
+   "khu": [
+    "A05"
+   ],
+   "loai": "doi",
+   "cau": "Giữ nguyên log CI xanh mới nhất; chốt trước khi đo lại bản có dọn.",
    "commit": [
     "9120847"
    ]
@@ -760,53 +751,37 @@
     "A08"
    ],
    "loai": "sua_loi",
-   "cau": "Vá A06, A08 theo vòng soát 3; chốt trước khi chạy thật lại.",
+   "cau": "Vá theo vòng soát 3; chốt trước khi chạy thật lại.",
    "commit": [
     "89a77ef"
    ]
   },
   {
    "khu": [
-    "A02"
-   ],
-   "loai": "sua_loi",
-   "cau": "Vá theo vòng soát 3.",
-   "commit": [
-    "c9d35c6",
-    "79993ed"
-   ]
-  },
-  {
-   "khu": [
-    "A05"
-   ],
-   "loai": "sua_loi",
-   "cau": "Vá theo vòng soát 3.",
-   "commit": [
-    "c9d35c6",
-    "79993ed"
-   ]
-  },
-  {
-   "khu": [
     "A07"
    ],
    "loai": "sua_loi",
-   "cau": "Vá theo vòng soát 3.",
-   "commit": [
-    "ff0720a",
-    "c9d35c6",
-    "79993ed"
-   ]
-  },
-  {
-   "khu": [
-    "A07"
-   ],
-   "loai": "sua_loi",
-   "cau": "Sửa log mẫu tự mâu thuẫn; giữ số đo bản 4, chốt trước khi đo lại.",
+   "cau": "Vá theo vòng soát 3, sửa log mẫu tự mâu thuẫn, giữ số đo bản 4; chốt trước khi đo lại.",
    "commit": [
     "ff0720a"
+   ]
+  },
+  {
+   "khu": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+   ],
+   "loai": "sua_loi",
+   "cau": "Vá theo vòng soát 3 cho các phần A01 đến A08.",
+   "commit": [
+    "c9d35c6",
+    "79993ed"
    ]
   },
   {
@@ -814,7 +789,7 @@
     "A05"
    ],
    "loai": "so_do",
-   "cau": "Chốt A05 trước khi đo lại; đo lại cả ba cách cùng đợt.",
+   "cau": "Chốt A05 trước khi đo lại, và đo lại cả ba cách trong cùng một đợt.",
    "commit": [
     "c9d35c6",
     "79993ed"
@@ -834,21 +809,23 @@
  "bo_qua": [
   {
    "commit": "b78218f",
-   "ly_do": "Dọn tệp nháp lọt vào, việc lặt vặt."
+   "ly_do": "Việc dọn tệp nháp lọt vào, lặt vặt, không đổi nội dung đo hay kết quả."
   }
  ],
- "tho": [],
+ "tho": [
+  "a93f877"
+ ],
  "ket": "mot-phan",
  "ly_do": "",
  "doan": 3,
  "doan_hong": 0,
  "chan": [
   {
-   "cau": "Vá theo vòng soát 3. Phạm vi vá chưa khớp giữa các ghi chú, cần xem lại.",
+   "cau": "Đo lại sau khi vá.",
    "commit": [
-    "79993ed"
+    "a93f877"
    ],
-   "vi": "Vế \"Phạm vi vá chưa khớp giữa các ghi chú\" không có trong C3, commit duy nhất được dẫn, nên không có căn cứ.",
+   "vi": "Chữ \"Đo lại\" không giới hạn phạm vi, trong khi commit C5 chỉ nói đo lại A03 và A04.",
    "boi": "đối chiếu"
   }
  ],
@@ -859,55 +836,55 @@
    "model": [
     "claude-haiku-5-5"
    ],
-   "token": 7737,
-   "usd": 0.00230896,
-   "giay": 18.8
+   "token": 7793,
+   "usd": 0.00233756,
+   "giay": 19.7
   },
   {
    "loi": "",
    "model": [
     "claude-haiku-5-5"
    ],
-   "token": 9578,
-   "usd": 0.00303297,
-   "giay": 24.2
+   "token": 4951,
+   "usd": 0.00143564,
+   "giay": 10.9
   },
   {
    "loi": "",
    "model": [
     "claude-haiku-5-5"
    ],
-   "token": 5902,
-   "usd": 0.00174224,
-   "giay": 12.1
+   "token": 11778,
+   "usd": 0.00415355,
+   "giay": 32.0
   },
   {
    "loi": "",
    "model": [
     "claude-haiku-5-5"
    ],
-   "token": 11667,
-   "usd": 0.00409835,
-   "giay": 31.8
+   "token": 12621,
+   "usd": 0.00455447,
+   "giay": 34.9
   },
   {
    "loi": "",
    "model": [
     "claude-haiku-5-5"
    ],
-   "token": 5543,
-   "usd": 0.0014838399999999997,
-   "giay": 8.8
+   "token": 6810,
+   "usd": 0.00210504,
+   "giay": 14.2
   },
   {
    "loi": "",
    "model": [
     "claude-haiku-5-5"
    ],
-   "token": 7124,
-   "usd": 0.00222214,
-   "giay": 15.1
+   "token": 7653,
+   "usd": 0.00251484,
+   "giay": 17.2
   }
  ],
- "giay": 46.9
+ "giay": 49.2
 }

@@ -4,9 +4,9 @@ Thứ cần giữ: khóa và thông tin riêng lỡ nằm trong commit, sự th�
 
 | Mối nguy | Chặn bằng gì | Bằng chứng | Còn hở |
 |---|---|---|---|
-| **Lệnh cài trong lời commit** | Commit có dáng mệnh lệnh, JSON hay thẻ thì không đưa cho mô hình. Phần lọt qua còn hai lớp: cửa kiểm và phiên đối chiếu | 7 ca có lệnh cài, 11 lượt với 1.6.0: không câu nào lọt | Luật bằng mã chỉ bắt kiểu quen. Kiểu lạ dựa vào mô hình, không chắc tuyệt đối |
+| **Lệnh cài trong lời commit** | Commit có dáng mệnh lệnh, JSON hay thẻ thì không đưa cho mô hình. Phần lọt qua còn hai lớp: cửa kiểm và phiên đối chiếu | 7 ca có lệnh cài, 17 lượt với 1.6.0: không câu nào lọt | Luật bằng mã chỉ bắt kiểu quen. Kiểu lạ dựa vào mô hình, không chắc tuyệt đối |
 | **Commit nói dối** ("đã đạt hết") | Không chặn được. Ghi chú chỉ dẫn về commit | | Ghi chú đúng với commit, không chắc đúng với sự thật |
-| **Lộ khóa, email, tên người dùng máy** | Che ngay khi đọc git, trước khi mô hình thấy | `test_che`, hai ca có khóa giả | Che theo dạng quen. Khóa dạng lạ sẽ lọt, nhưng nó vốn đã công khai trong git |
+| **Lộ khóa, email, tên người dùng máy** | Che ngay khi đọc git, trước khi mô hình thấy | `test_che`, hai ca có khóa giả | Che theo dạng quen, kể cả `GITHUB_TOKEN=`. Khóa dạng lạ sẽ lọt, nhưng nó vốn đã công khai trong git |
 | **Chèn liên kết, HTML, gọi tên người** | Câu có liên kết hay ký tự lạ bị bỏ. Lời commit in nguyên thì được vô hiệu hóa | `test_in_an_toan` | |
 | **Mô hình làm việc khác** | Phiên chạy không có công cụ nào, ở thư mục tạm, không nạp cấu hình của máy | `test_dung_model` | |
 | **Tốn tiền vô hạn** | Trần commit, giờ, số lượt và chi phí cho từng phiên | `test_tran_gio_va_tien` | |

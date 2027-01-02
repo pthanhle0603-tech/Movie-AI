@@ -3,11 +3,11 @@
 **Người phụ trách:** pthanhle0603-tech (đề xuất, chờ xác nhận)
 **Người thay khi vắng:** chưa có. Lúc đó bất kỳ ai cũng đọc được nguyên lời commit trong git.
 
-Mọi lệnh chạy trong `bai-tap/W03`. Lệnh chỉ sửa tệp, **commit và đẩy lên nhánh main thì mới có hiệu lực với mọi người**.
+Mọi lệnh chạy trong `bai-tap/W03`. Lệnh chỉ sửa tệp, **commit và đẩy lên nhánh main thì mới có hiệu lực**. Máy đang đặt phiên bản khác với GitHub thì `ghi_chu.py` dừng và bảo kéo về, nên không ai lỡ dùng bản đã bị lùi.
 
 ## Việc thường ngày
 
-1. `python ghi_chu.py`: viết ghi chú từ bản gần nhất tới nhánh main.
+1. `git pull`, rồi `python ghi_chu.py`: viết ghi chú từ chỗ đã ghi xa nhất tới nhánh main. Quá 30 commit thì tự tách thành nhiều bản.
 2. Đọc lại tệp vừa ra trong `phat-hanh/`. Câu nào nghi thì bấm vào commit.
 3. `python theo_doi.py --ghi`, rồi commit và đẩy lên.
 
@@ -19,10 +19,10 @@ Thư báo lỗi của GitHub gửi tới tài khoản sở hữu lịch chạy, 
 |---|---|---|
 | **Một câu nói sai** | `python van_hanh.py rut-cau <bản> <mã commit> "<lý do>"` | Thêm câu đó vào bộ ca đánh giá |
 | **Cả bản nói sai** | `python van_hanh.py rut <bản> "<lý do>"` | Xem các bản khác cùng phiên bản |
-| **Nhiều bản sai từ khi đổi phiên bản** | `python van_hanh.py lui "<lý do>"` | Ghi lại bằng `python ghi_chu.py <bản> <từ> <đến>` |
+| **Nhiều bản sai từ khi đổi phiên bản** | `python van_hanh.py lui "<lý do>"` | Commit, đẩy lên, rồi ghi lại bằng `python ghi_chu.py <bản> <từ> <đến>` |
 | **Mô hình viết bậy, lộ tin, hay chưa rõ chuyện gì** | **Kill switch:** `python van_hanh.py tat "<lý do>"` | Tìm ra nguyên nhân rồi mới `bat` |
-| Không có máy bên cạnh | Trên GitHub, sửa [dang-dung.json](dang-dung.json): `"bat": false` | Máy nào chạy sau đó cũng dừng gọi mô hình |
-| Lộ khóa hay mật khẩu | Tắt, rút bản đó, **đổi khóa ngay**. Git còn giữ bản cũ nên rút thôi chưa đủ | Thêm dạng khóa đó vào `thu_thap.py` |
+| Không có máy bên cạnh | Trên GitHub, sửa [dang-dung.json](dang-dung.json): `"bat": false` | Viết sai cú pháp cũng tính là tắt. Máy nào chạy sau đó cũng dừng gọi mô hình |
+| Lộ khóa hay mật khẩu | **Đổi khóa ngay**, tắt mô hình. Thêm dạng khóa đó vào `BI_MAT` trong `thu_thap.py` rồi mới `rut`, để lời commit in lại cũng được che | Git còn giữ bản cũ và commit gốc, nên che thôi chưa đủ. Mã đổi thì phải đánh giá lại |
 | Đỏ: vượt ngưỡng thời gian, chi phí | Xem `nhat-ky/chay.jsonl` để biết bản nào. Mô hình chậm chung thì đợi, chậm mãi thì tắt | |
 | Đỏ: đoạn mô hình không viết được | Cột `ly_do` nói vì sao. Thường là hết lượt của gói, chạy lại sau | |
 | Đỏ: sai model | Bản đó đã tự dùng nguyên lời commit. Model bị ngừng thì ra phiên bản mới | |
@@ -36,7 +36,7 @@ Kill switch có hiệu lực từ lần chạy sau. Nó không dừng lượt đ
 1. Chép `phien-ban/<cũ>` thành số mới, sửa lời dặn, ghi lại mã băm trong `cau-hinh.json`.
 2. Soạn bộ ca **mới**, commit trước khi đo.
 3. `python danh_gia.py chay <mới> <bộ> <1, 2, 3>` rồi `cham`.
-4. `python van_hanh.py doi <mới> "<lý do>"`. Bản chưa đạt, hoặc mã đã đổi từ lúc đo, thì lệnh này từ chối.
+4. `python van_hanh.py doi <mới> "<lý do>"`, commit và đẩy lên. Bản chưa đạt, hoặc mã đã đổi từ lúc đo, thì lệnh này từ chối.
 
 `lui` chỉ lùi về bản từng đạt. Không có bản nào thì dùng `tat`.
 

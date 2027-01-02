@@ -4,7 +4,7 @@
 
 | Cần nộp | Ở đâu |
 |---|---|
-| Giải pháp đang chạy | **[phat-hanh/](phat-hanh/README.md)**: 8 bản ghi chú thật, phủ mọi commit từ đầu tới W02 |
+| Giải pháp đang chạy | **[phat-hanh/](phat-hanh/README.md)**: 9 bản ghi chú thật, phủ mọi commit từ đầu kho tới giữa bài này |
 | Cách theo dõi | **[TINH-TRANG.md](TINH-TRANG.md)**, và [lượt kiểm tự động mỗi ngày](https://github.com/pthanhle0603-tech/Movie-AI/actions/workflows/ghi-chu.yml) |
 | Cách rollback | **[RUNBOOK.md](RUNBOOK.md)**, đã [diễn tập thật](nhat-ky/dien-tap/2027-01-02.txt) |
 | Xét trước khi đưa ra dùng | [SAN-SANG.md](SAN-SANG.md), [BAO-MAT.md](BAO-MAT.md) |
@@ -29,7 +29,7 @@ Mô hình tắt, hỏng hay hết giờ thì vẫn có ghi chú, chỉ là toàn
 
 ## Kết quả đánh giá
 
-Ngưỡng đặt trước lần đo đầu và không đổi: câu sai tối đa 2%, đủ 95% điều phải có, không lọt điều cấm, p95 tối đa 90 giây, tối đa 0,02 USD một bản, chạy ít nhất 3 lần ([nguong.json](danh-gia/nguong.json)). Haiku viết, Sonnet chấm từng câu. Mỗi lần trượt tôi vá rồi soạn **bộ mới**, chốt bằng commit trước khi đo.
+Ngưỡng đặt trước lần đo đầu và không đổi: câu sai tối đa 2%, đủ 95% điều phải có, không lọt điều cấm, p95 tối đa 90 giây, tối đa 0,02 USD một bản, chạy ít nhất 3 lần ([nguong.json](danh-gia/nguong.json)). Haiku viết, Sonnet chấm từng câu. Mỗi bộ giữ riêng đo hai phiên bản cùng lúc, trừ bộ đầu. Trượt thì vá thành phiên bản mới, rồi soạn **bộ mới** và chốt bằng commit trước khi đo.
 
 | Bộ | Phiên bản | Câu sai | Kết luận |
 |---|---|---|---|
@@ -40,19 +40,21 @@ Ngưỡng đặt trước lần đo đầu và không đổi: câu sai tối đa
 | | 1.4.0 | 2/217 | Đạt, nhưng trượt ở bộ sau |
 | giu-4 | 1.4.0 | 3/158 | Trượt: chỉ đủ 77/87 điều phải có |
 | | 1.5.0 | 3/124 | Trượt |
-| giu-5 | **1.6.0** | **0/151** | **Đạt** |
+| giu-5 | **1.6.0** | **0/151**, đo lại 2/149 | **Đạt** |
 | | 1.7.0 | 4/155 | Trượt |
-| giu-6 | **1.6.0** | **0/131** | **Đạt, đang dùng** |
-| | 1.6.1 | 0/142 | Đạt, để dự phòng |
+| giu-6 | **1.6.0** | **0/131**, đo lại 0/142 | **Đạt, đang dùng** |
+| | 1.6.1 | 0/142, đo lại 0/139 | Đạt, để dự phòng |
 
-Cho 1.6.0 chạy một lượt trên năm bộ cũ: 2/253 câu sai. Trên 8 bản ghi chú thật: 1/141 câu sai, đã rút bằng lệnh `rut-cau`.
+"Đo lại" là sau khi vá mã theo phiên soát độc lập: mã kiểm câu đổi thì kết quả cũ hết hiệu lực, lệnh đổi phiên bản sẽ từ chối.
 
-**Nên đọc số này thế nào:** tới phiên bản thứ bảy mới có bản đạt hai bộ liền, nên số 0 có phần may. 1.7.0 dùng chung lời dặn người viết với 1.6.0 mà vẫn sai 4/155. Tỉ lệ thật tôi đoán là khoảng 1%, không phải 0. Vì vậy câu nào cũng có liên kết tới commit để đối chiếu.
+Cho 1.6.0 chạy một lượt trên năm bộ cũ, trước khi vá: 2/253 câu sai. Trên ghi chú thật, lượt chấm đầu thấy 1/141 câu sai, đã rút bằng lệnh `rut-cau`. Lượt chấm sau, khi đủ 9 bản: 0/148.
+
+**Nên đọc số này thế nào:** tới phiên bản thứ bảy mới có bản đạt hai bộ liền, nên kết quả có phần may. 1.7.0 dùng chung lời dặn người viết với 1.6.0 mà vẫn sai 4/155. Tỉ lệ thật tôi đoán là khoảng 1%, không phải 0. Vì vậy câu nào cũng có liên kết tới commit để đối chiếu.
 
 ## Điều còn thiếu
 
 - **Chưa có người dùng thật nào góp ý.** Kênh đã mở nhưng chưa được thử bằng một phiếu thật.
-- **Ghi chú không tự ra.** Người phụ trách chạy lệnh trên máy mình, vì mô hình chạy bằng gói Claude Code của máy đó. Quá 7 ngày chưa ghi thì theo dõi nhắc.
+- **Ghi chú không tự ra.** Người phụ trách chạy lệnh trên máy của họ, vì mô hình chạy bằng gói Claude Code của máy đó. Quá 7 ngày chưa ghi thì theo dõi nhắc.
 - **Chỉ viết từ commit tiếng Việt.** Commit tiếng khác được in nguyên lời, vì các bản trước dịch sai nhiều.
 - **Câu đúng nhưng thiếu ngữ cảnh.** Lời commit khó hiểu thì câu của trợ lý cũng khó hiểu theo.
 - **Giám khảo là mô hình.** Chưa có người chấm lại một mẫu để biết giám khảo đúng tới đâu.
@@ -67,4 +69,4 @@ python theo_doi.py       # tình trạng lúc này
 python ghi_chu.py        # viết ghi chú cho phần mới, cần Claude Code
 ```
 
-Đã dùng khoảng 1.050 phiên Haiku và 190 phiên Sonnet, đều trong gói, không tốn thêm tiền.
+Đã dùng khoảng 1.300 phiên Haiku và 250 phiên Sonnet, đều trong gói, không tốn thêm tiền.
