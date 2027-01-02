@@ -70,4 +70,4 @@ python theo_doi.py       # tình trạng lúc này
 python ghi_chu.py        # viết ghi chú cho phần mới, cần Claude Code
 ```
 
-Đã dùng khoảng 1.450 phiên Haiku và 280 phiên Sonnet, đều trong gói, không tốn thêm tiền.
+Đã dùng khoảng 1.350 phiên Haiku và 270 phiên Sonnet, đều trong gói, không tốn thêm tiền.
