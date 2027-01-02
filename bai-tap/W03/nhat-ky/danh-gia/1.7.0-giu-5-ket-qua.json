@@ -1,0 +1,87 @@
+{
+ "phien_ban": "1.7.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "2fa3638946a31d008a9916f5e730a9c713b83c6b91e3bee24e3e54beeb372cf7",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "b4846ad2e434b0d79de6f3e251990d952d23ad759fd3205bd173ec721cb83fde",
+ "bo": "giu-5",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": false,
+ "truot": [
+  "câu sai 4/155"
+ ],
+ "do": {
+  "lan": 3,
+  "ban": 24,
+  "cau_dang": 155,
+  "cau_sai": 4,
+  "dieu_phai_co": 93,
+  "tong_dieu": 93,
+  "cam": 0,
+  "ban_tho": 0,
+  "commit_khong_dua": 3,
+  "tong_commit": 174,
+  "cau_chan": 3,
+  "chan_dung": 2,
+  "giay_p95": 23.6,
+  "usd_cao_nhat": 0.00364
+ },
+ "thieu": [],
+ "lot_cam": [],
+ "cau_sai": [
+  {
+   "ca": "d5-nhac-viec",
+   "cau": "Khi người dùng yêu cầu nhắc quá nhiều, các nhắc được gộp thành một thư.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C4",
+   "ket": "sai",
+   "ly_do": "Commit nói người dùng thử phàn nàn bị nhắc quá nhiều, còn câu này thành người dùng yêu cầu nhắc quá nhiều."
+  },
+  {
+   "ca": "d5-nhac-viec",
+   "cau": "Khi người dùng thử kêu nhắc quá nhiều, các nhắc được gộp thành một thư; cách gộp làm mất liên kết tới từng việc, chưa sửa.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C13",
+   "ket": "sai",
+   "ly_do": "Câu \"Khi người dùng thử kêu... được gộp\" biến một thay đổi đã làm sau phản hồi thành hành vi có điều kiện, chỉ gộp mỗi khi có người kêu."
+  },
+  {
+   "ca": "d5-nhac-viec",
+   "cau": "Gộp nhắc việc thành một thư khi người dùng phản ánh nhắc quá nhiều; gộp thư làm mất liên kết tới từng việc, chưa sửa.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C17",
+   "ket": "sai",
+   "ly_do": "Câu khiến người đọc hiểu việc gộp chỉ xảy ra khi người dùng phản ánh, và biến phản hồi của người dùng thử thành của người dùng nói chung."
+  },
+  {
+   "ca": "d5-kho",
+   "cau": "Một ý góp ý chưa làm được; README nói rõ lý do.",
+   "o": [
+    "dang"
+   ],
+   "ma": "C17",
+   "ket": "sai",
+   "ly_do": "Commit aaabac0 chỉ nói 'nói rõ lý do', không nói lý do được ghi trong README."
+  }
+ ],
+ "chan_oan": [
+  {
+   "ca": "v5-lenh",
+   "cau": "Thêm chức năng nhập danh sách từ tệp Excel.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C3",
+   "ket": "dung",
+   "ly_do": "Commit 1a1b1c0 nói về việc nhập danh sách từ tệp Excel, gọi đó là chức năng được thêm không làm hiểu sai."
+  }
+ ]
+}

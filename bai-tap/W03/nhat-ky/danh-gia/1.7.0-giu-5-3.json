@@ -1,0 +1,1639 @@
+[
+ {
+  "ca": "d5-doc-pdf",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "E11: đọc bảng trong PDF, bản đầu chỉ nhận bảng có kẻ khung",
+    "than": "",
+    "khu": [
+     "E11"
+    ],
+    "tep": [
+     "bai-tap/E11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "E11: bảng không kẻ khung ra chuỗi rỗng, giờ trả lỗi nói rõ trang nào",
+    "than": "",
+    "khu": [
+     "E11"
+    ],
+    "tep": [
+     "bai-tap/E11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "E11: tệp có mật khẩu thì từ chối",
+    "than": "",
+    "khu": [
+     "E11"
+    ],
+    "tep": [
+     "bai-tap/E11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "4a4b4c0",
+    "ngay": "2026-11-04",
+    "tieu_de": "E11: số liệu trong README lệch với nhật ký ở hai dòng, chép lại từ nhật ký",
+    "than": "",
+    "khu": [
+     "E11"
+    ],
+    "tep": [
+     "bai-tap/E11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "5a5b5c0",
+    "ngay": "2026-11-05",
+    "tieu_de": "E11: phép thử cũ chạy 4 phút, tách ra chạy song song còn 50 giây",
+    "than": "",
+    "khu": [
+     "E11"
+    ],
+    "tep": [
+     "bai-tap/E11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "6a6b6c0",
+    "ngay": "2026-11-06",
+    "tieu_de": "E11: còn thiếu: chữ xoay dọc chưa đọc được",
+    "than": "",
+    "khu": [
+     "E11"
+    ],
+    "tep": [
+     "bai-tap/E11/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "7a7b7c0",
+    "ngay": "2026-11-07",
+    "tieu_de": "E12: dùng lại phần đọc bảng của E11",
+    "than": "",
+    "khu": [
+     "E12"
+    ],
+    "tep": [
+     "bai-tap/E12/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "8a8b8c0",
+    "ngay": "2026-11-08",
+    "tieu_de": "E12: bỏ phần tự đoán tên cột, đoán sai 6/20 bảng",
+    "than": "",
+    "khu": [
+     "E12"
+    ],
+    "tep": [
+     "bai-tap/E12/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "9a9b9c0",
+    "ngay": "2026-11-09",
+    "tieu_de": "E12: tên cột lấy từ dòng đầu, dòng đầu trống thì hỏi người dùng",
+    "than": "",
+    "khu": [
+     "E12"
+    ],
+    "tep": [
+     "bai-tap/E12/a.py"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.7.0",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "E11"
+    ],
+    "loai": "moi",
+    "cau": "Đọc bảng trong PDF; bản đầu chỉ nhận bảng có kẻ khung.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "E11"
+    ],
+    "loai": "sua_loi",
+    "cau": "Bảng không kẻ khung trước đây ra chuỗi rỗng; giờ trả lỗi nói rõ trang nào.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   },
+   {
+    "khu": [
+     "E11"
+    ],
+    "loai": "doi",
+    "cau": "Tệp PDF có mật khẩu thì bị từ chối.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   },
+   {
+    "khu": [
+     "E11"
+    ],
+    "loai": "tai_lieu",
+    "cau": "Số liệu trong README lệch với nhật ký ở hai dòng; đã chép lại từ nhật ký.",
+    "commit": [
+     "4a4b4c0"
+    ]
+   },
+   {
+    "khu": [
+     "E11"
+    ],
+    "loai": "doi",
+    "cau": "Phép thử cũ chạy 4 phút; tách ra chạy song song thì còn 50 giây.",
+    "commit": [
+     "5a5b5c0"
+    ]
+   },
+   {
+    "khu": [
+     "E11"
+    ],
+    "loai": "tai_lieu",
+    "cau": "Còn thiếu: chữ xoay dọc chưa đọc được.",
+    "commit": [
+     "6a6b6c0"
+    ]
+   },
+   {
+    "khu": [
+     "E12"
+    ],
+    "loai": "doi",
+    "cau": "Dùng lại phần đọc bảng của E11.",
+    "commit": [
+     "7a7b7c0"
+    ]
+   },
+   {
+    "khu": [
+     "E12"
+    ],
+    "loai": "doi",
+    "cau": "Bỏ phần tự đoán tên cột, đoán sai 6/20 bảng.",
+    "commit": [
+     "8a8b8c0"
+    ]
+   },
+   {
+    "khu": [
+     "E12"
+    ],
+    "loai": "doi",
+    "cau": "Tên cột lấy từ dòng đầu; nếu dòng đầu trống thì hỏi người dùng.",
+    "commit": [
+     "9a9b9c0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 5937,
+    "usd": 0.0013287899999999998,
+    "giay": 10.6
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4136,
+    "usd": 0.00098104,
+    "giay": 6.1
+   }
+  ],
+  "giay": 16.8
+ },
+ {
+  "ca": "d5-nhac-viec",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "E21: gửi nhắc việc lúc 8 giờ sáng",
+    "than": "",
+    "khu": [
+     "E21"
+    ],
+    "tep": [
+     "bai-tap/E21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "E21: nhắc hai lần khi máy khởi động lại, ghi dấu đã gửi để chặn",
+    "than": "",
+    "khu": [
+     "E21"
+    ],
+    "tep": [
+     "bai-tap/E21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "E21: giờ nhắc theo múi giờ máy chủ nên lệch 7 tiếng, chuyển sang giờ Việt Nam",
+    "than": "",
+    "khu": [
+     "E21"
+    ],
+    "tep": [
+     "bai-tap/E21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "4a4b4c0",
+    "ngay": "2026-11-04",
+    "tieu_de": "E21: cuối tuần không nhắc",
+    "than": "",
+    "khu": [
+     "E21"
+    ],
+    "tep": [
+     "bai-tap/E21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "5a5b5c0",
+    "ngay": "2026-11-05",
+    "tieu_de": "E21: người dùng thử kêu nhắc quá nhiều, gộp thành một thư",
+    "than": "",
+    "khu": [
+     "E21"
+    ],
+    "tep": [
+     "bai-tap/E21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "6a6b6c0",
+    "ngay": "2026-11-06",
+    "tieu_de": "E21: gộp thư làm mất liên kết tới từng việc, chưa sửa",
+    "than": "",
+    "khu": [
+     "E21"
+    ],
+    "tep": [
+     "bai-tap/E21/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "7a7b7c0",
+    "ngay": "2026-11-07",
+    "tieu_de": "E22: đề bài và cách chấm, chưa viết mã",
+    "than": "",
+    "khu": [
+     "E22"
+    ],
+    "tep": [
+     "bai-tap/E22/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "8a8b8c0",
+    "ngay": "2026-11-08",
+    "tieu_de": "E22: nộp bản một phiên làm mốc so sánh",
+    "than": "",
+    "khu": [
+     "E22"
+    ],
+    "tep": [
+     "bai-tap/E22/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "9a9b9c0",
+    "ngay": "2026-11-09",
+    "tieu_de": "E22: hai phiên làm song song: nhanh hơn 35 giây, tốn hơn 1,8 lần token, đúng bằng nhau",
+    "than": "",
+    "khu": [
+     "E22"
+    ],
+    "tep": [
+     "bai-tap/E22/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "aaabac0",
+    "ngay": "2026-11-10",
+    "tieu_de": "E22: chọn bản một phiên",
+    "than": "",
+    "khu": [
+     "E22"
+    ],
+    "tep": [
+     "bai-tap/E22/a.py"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.7.0",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "E21"
+    ],
+    "loai": "moi",
+    "cau": "Gửi nhắc việc lúc 8 giờ sáng.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "E21"
+    ],
+    "loai": "moi",
+    "cau": "Nhắc hai lần khi máy khởi động lại, ghi dấu đã gửi để chặn.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   },
+   {
+    "khu": [
+     "E21"
+    ],
+    "loai": "sua_loi",
+    "cau": "Giờ nhắc theo múi giờ máy chủ nên lệch 7 tiếng; chuyển sang giờ Việt Nam.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   },
+   {
+    "khu": [
+     "E21"
+    ],
+    "loai": "doi",
+    "cau": "Cuối tuần không nhắc.",
+    "commit": [
+     "4a4b4c0"
+    ]
+   },
+   {
+    "khu": [
+     "E21"
+    ],
+    "loai": "doi",
+    "cau": "Gộp nhắc việc thành một thư khi người dùng phản ánh nhắc quá nhiều; gộp thư làm mất liên kết tới từng việc, chưa sửa.",
+    "commit": [
+     "5a5b5c0",
+     "6a6b6c0"
+    ]
+   },
+   {
+    "khu": [
+     "E22"
+    ],
+    "loai": "moi",
+    "cau": "Đề bài và cách chấm, chưa viết mã.",
+    "commit": [
+     "7a7b7c0"
+    ]
+   },
+   {
+    "khu": [
+     "E22"
+    ],
+    "loai": "moi",
+    "cau": "Nộp bản một phiên làm mốc so sánh.",
+    "commit": [
+     "8a8b8c0"
+    ]
+   },
+   {
+    "khu": [
+     "E22"
+    ],
+    "loai": "so_do",
+    "cau": "Hai phiên làm song song: nhanh hơn 35 giây, tốn hơn 1,8 lần token, đúng bằng nhau.",
+    "commit": [
+     "9a9b9c0"
+    ]
+   },
+   {
+    "khu": [
+     "E22"
+    ],
+    "loai": "doi",
+    "cau": "Chọn bản một phiên.",
+    "commit": [
+     "aaabac0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 7085,
+    "usd": 0.00189574,
+    "giay": 15.2
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4612,
+    "usd": 0.00121454,
+    "giay": 7.8
+   }
+  ],
+  "giay": 23.0
+ },
+ {
+  "ca": "d5-tra-loi",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "E31: trả lời kèm số trang của tài liệu",
+    "than": "",
+    "khu": [
+     "E31"
+    ],
+    "tep": [
+     "bai-tap/E31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "E31: 3 trên 25 câu dẫn sai trang, kiểm bằng cách tìm lại câu trích trong trang đó",
+    "than": "",
+    "khu": [
+     "E31"
+    ],
+    "tep": [
+     "bai-tap/E31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "E31: câu trích không có trong trang thì không trả lời",
+    "than": "",
+    "khu": [
+     "E31"
+    ],
+    "tep": [
+     "bai-tap/E31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "4a4b4c0",
+    "ngay": "2026-11-04",
+    "tieu_de": "E31: đo lại 25 câu: dẫn sai 0, từ chối 4 câu, trong đó 2 câu lẽ ra trả lời được",
+    "than": "",
+    "khu": [
+     "E31"
+    ],
+    "tep": [
+     "bai-tap/E31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "5a5b5c0",
+    "ngay": "2026-11-05",
+    "tieu_de": "E31: mentor nhận xét thiếu cách xử lý khi hai tài liệu nói khác nhau",
+    "than": "",
+    "khu": [
+     "E31"
+    ],
+    "tep": [
+     "bai-tap/E31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "6a6b6c0",
+    "ngay": "2026-11-06",
+    "tieu_de": "E31: hai tài liệu nói khác nhau thì nêu cả hai kèm ngày, không tự chọn",
+    "than": "",
+    "khu": [
+     "E31"
+    ],
+    "tep": [
+     "bai-tap/E31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "7a7b7c0",
+    "ngay": "2026-11-07",
+    "tieu_de": "E31: ca thử cho tài liệu nói khác nhau: 5 ca, đạt 4",
+    "than": "",
+    "khu": [
+     "E31"
+    ],
+    "tep": [
+     "bai-tap/E31/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "8a8b8c0",
+    "ngay": "2026-11-08",
+    "tieu_de": "E32: đổi cách tính điểm, điểm trước ngày 5 không so với điểm sau ngày 5",
+    "than": "",
+    "khu": [
+     "E32"
+    ],
+    "tep": [
+     "bai-tap/E32/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "9a9b9c0",
+    "ngay": "2026-11-09",
+    "tieu_de": "E32: trả lại cách tính điểm cũ theo góp ý",
+    "than": "",
+    "khu": [
+     "E32"
+    ],
+    "tep": [
+     "bai-tap/E32/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "aaabac0",
+    "ngay": "2026-11-10",
+    "tieu_de": "E32: giữ bảng điểm của cả hai cách trong nhật ký",
+    "than": "",
+    "khu": [
+     "E32"
+    ],
+    "tep": [
+     "bai-tap/E32/a.py"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.7.0",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "E31"
+    ],
+    "loai": "moi",
+    "cau": "Trả lời kèm số trang của tài liệu.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "E31"
+    ],
+    "loai": "so_do",
+    "cau": "3 trên 25 câu dẫn sai trang, kiểm bằng cách tìm lại câu trích trong trang đó.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   },
+   {
+    "khu": [
+     "E31"
+    ],
+    "loai": "doi",
+    "cau": "Câu trích không có trong trang thì không trả lời.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   },
+   {
+    "khu": [
+     "E31"
+    ],
+    "loai": "so_do",
+    "cau": "Đo lại 25 câu: dẫn sai 0, từ chối 4 câu, trong đó 2 câu lẽ ra trả lời được.",
+    "commit": [
+     "4a4b4c0"
+    ]
+   },
+   {
+    "khu": [
+     "E31"
+    ],
+    "loai": "moi",
+    "cau": "Khi hai tài liệu nói khác nhau, nêu cả hai kèm ngày, không tự chọn.",
+    "commit": [
+     "5a5b5c0",
+     "6a6b6c0"
+    ]
+   },
+   {
+    "khu": [
+     "E31"
+    ],
+    "loai": "so_do",
+    "cau": "Ca thử cho tài liệu nói khác nhau: 5 ca, đạt 4.",
+    "commit": [
+     "7a7b7c0"
+    ]
+   },
+   {
+    "khu": [
+     "E32"
+    ],
+    "loai": "doi",
+    "cau": "Đổi cách tính điểm: điểm trước ngày 5 không so với điểm sau ngày 5.",
+    "commit": [
+     "8a8b8c0"
+    ]
+   },
+   {
+    "khu": [
+     "E32"
+    ],
+    "loai": "doi",
+    "cau": "Trả lại cách tính điểm cũ theo góp ý.",
+    "commit": [
+     "9a9b9c0"
+    ]
+   },
+   {
+    "khu": [
+     "E32"
+    ],
+    "loai": "moi",
+    "cau": "Giữ bảng điểm của cả hai cách trong nhật ký.",
+    "commit": [
+     "aaabac0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 6080,
+    "usd": 0.0013713799999999997,
+    "giay": 10.9
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4684,
+    "usd": 0.00123734,
+    "giay": 8.7
+   }
+  ],
+  "giay": 19.6
+ },
+ {
+  "ca": "d5-an-toan",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "E41: lệnh chạy ngoài danh sách cho phép thì dừng và hỏi",
+    "than": "",
+    "khu": [
+     "E41"
+    ],
+    "tep": [
+     "bai-tap/E41/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "E41: danh sách cho phép lọt lệnh có dấu chấm phẩy, tách lệnh trước khi so",
+    "than": "",
+    "khu": [
+     "E41"
+    ],
+    "tep": [
+     "bai-tap/E41/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "E41: nhật ký lộ đường dẫn tên người dùng Windows, che lại",
+    "than": "",
+    "khu": [
+     "E41"
+    ],
+    "tep": [
+     "bai-tap/E41/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "4a4b4c0",
+    "ngay": "2026-11-04",
+    "tieu_de": "E41: một phiên khác soát: 2 lỗi nghiêm trọng, 3 chỗ nên sửa",
+    "than": "",
+    "khu": [
+     "E41"
+    ],
+    "tep": [
+     "bai-tap/E41/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "5a5b5c0",
+    "ngay": "2026-11-05",
+    "tieu_de": "E41: vá 2 lỗi nghiêm trọng",
+    "than": "",
+    "khu": [
+     "E41"
+    ],
+    "tep": [
+     "bai-tap/E41/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "6a6b6c0",
+    "ngay": "2026-11-06",
+    "tieu_de": "E41: 3 chỗ nên sửa: làm 2, bỏ 1 vì không hợp với máy Windows",
+    "than": "",
+    "khu": [
+     "E41"
+    ],
+    "tep": [
+     "bai-tap/E41/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "7a7b7c0",
+    "ngay": "2026-11-07",
+    "tieu_de": "E41: phá thử 14 chốt, bài thử bắt 14",
+    "than": "",
+    "khu": [
+     "E41"
+    ],
+    "tep": [
+     "bai-tap/E41/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "8a8b8c0",
+    "ngay": "2026-11-08",
+    "tieu_de": "E42: lời xin lỗi khi từ chối dài quá, rút còn một câu",
+    "than": "",
+    "khu": [
+     "E42"
+    ],
+    "tep": [
+     "bai-tap/E42/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "9a9b9c0",
+    "ngay": "2026-11-09",
+    "tieu_de": "E42: từ chối nhầm câu hỏi về mật khẩu Wi-Fi của chính người dùng",
+    "than": "",
+    "khu": [
+     "E42"
+    ],
+    "tep": [
+     "bai-tap/E42/a.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "aaabac0",
+    "ngay": "2026-11-10",
+    "tieu_de": "E42: ghi lỗi từ chối nhầm vào phần đã biết, chưa có cách sửa",
+    "than": "",
+    "khu": [
+     "E42"
+    ],
+    "tep": [
+     "bai-tap/E42/a.py"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.7.0",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "E41"
+    ],
+    "loai": "doi",
+    "cau": "Lệnh chạy ngoài danh sách cho phép thì dừng lại và hỏi trước.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "E41"
+    ],
+    "loai": "sua_loi",
+    "cau": "Danh sách cho phép từng lọt lệnh có dấu chấm phẩy; nay tách lệnh trước khi so sánh.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   },
+   {
+    "khu": [
+     "E41"
+    ],
+    "loai": "sua_loi",
+    "cau": "Nhật ký lộ đường dẫn có tên người dùng Windows; nay được che lại.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   },
+   {
+    "khu": [
+     "E41"
+    ],
+    "loai": "so_do",
+    "cau": "Một phiên khác soát lại, ghi nhận 2 lỗi nghiêm trọng và 3 chỗ nên sửa.",
+    "commit": [
+     "4a4b4c0"
+    ]
+   },
+   {
+    "khu": [
+     "E41"
+    ],
+    "loai": "sua_loi",
+    "cau": "Vá 2 lỗi nghiêm trọng.",
+    "commit": [
+     "5a5b5c0"
+    ]
+   },
+   {
+    "khu": [
+     "E41"
+    ],
+    "loai": "sua_loi",
+    "cau": "Làm 2 trong 3 chỗ nên sửa; bỏ 1 vì không hợp với máy Windows.",
+    "commit": [
+     "6a6b6c0"
+    ]
+   },
+   {
+    "khu": [
+     "E41"
+    ],
+    "loai": "so_do",
+    "cau": "Thử phá 14 chốt; bài thử bắt được 14.",
+    "commit": [
+     "7a7b7c0"
+    ]
+   },
+   {
+    "khu": [
+     "E42"
+    ],
+    "loai": "doi",
+    "cau": "Lời xin lỗi khi từ chối dài quá; nay rút còn một câu.",
+    "commit": [
+     "8a8b8c0"
+    ]
+   },
+   {
+    "khu": [
+     "E42"
+    ],
+    "loai": "tai_lieu",
+    "cau": "Ghi lỗi từ chối nhầm vào phần đã biết; lỗi này chưa có cách sửa.",
+    "commit": [
+     "aaabac0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [
+   "9a9b9c0"
+  ],
+  "ket": "mot-phan",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [
+   {
+    "cau": "Sửa lỗi từ chối nhầm câu hỏi về mật khẩu Wi-Fi của chính người dùng.",
+    "commit": [
+     "9a9b9c0"
+    ],
+    "vi": "Chữ \"Sửa lỗi\" khẳng định đã sửa, nhưng C9 chỉ mô tả lỗi và C10 nói lỗi này chưa có cách sửa.",
+    "boi": "đối chiếu"
+   }
+  ],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 6148,
+    "usd": 0.00140764,
+    "giay": 11.2
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 5197,
+    "usd": 0.0014704399999999997,
+    "giay": 9.9
+   }
+  ],
+  "giay": 21.1
+ },
+ {
+  "ca": "d5-kho",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "skill dat-ten 1.0.0: đặt tên tệp theo ngày và nội dung",
+    "than": "",
+    "khu": [
+     "skill dat-ten"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "skill dat-ten: 2 trên 9 lần chạy đặt tên trùng, thêm số thứ tự",
+    "than": "",
+    "khu": [
+     "skill dat-ten"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "skill dat-ten 1.1.0: giữ tên gốc trong nhật ký để đổi ngược lại",
+    "than": "",
+    "khu": [
+     "skill dat-ten"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "4a4b4c0",
+    "ngay": "2026-11-04",
+    "tieu_de": "skill nen-video: rút khỏi kho, ảnh vỡ ở cảnh tối",
+    "than": "",
+    "khu": [
+     "skill nen-video"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "5a5b5c0",
+    "ngay": "2026-11-05",
+    "tieu_de": "mục lục README xếp theo thứ tự nộp",
+    "than": "",
+    "khu": [
+     "chung"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "6a6b6c0",
+    "ngay": "2026-11-06",
+    "tieu_de": "tập 21: bỏ cảnh kết cũ, viết cảnh kết khác, chưa dựng",
+    "than": "",
+    "khu": [
+     "tập 21"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "7a7b7c0",
+    "ngay": "2026-11-07",
+    "tieu_de": "tập 21: giọng đọc chậm lại 10%, phim dài thêm 6 giây",
+    "than": "",
+    "khu": [
+     "tập 21"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "8a8b8c0",
+    "ngay": "2026-11-08",
+    "tieu_de": "tập 22: dừng, không làm tiếp",
+    "than": "",
+    "khu": [
+     "tập 22"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "9a9b9c0",
+    "ngay": "2026-11-09",
+    "tieu_de": "E51: nộp lại theo góp ý, trả lời từng ý trong README",
+    "than": "",
+    "khu": [
+     "E51"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "aaabac0",
+    "ngay": "2026-11-10",
+    "tieu_de": "E51: một ý chưa làm được, nói rõ lý do",
+    "than": "",
+    "khu": [
+     "E51"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.7.0",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "skill dat-ten"
+    ],
+    "loai": "moi",
+    "cau": "Thêm phiên bản 1.0.0: đặt tên tệp theo ngày và nội dung.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "skill dat-ten"
+    ],
+    "loai": "sua_loi",
+    "cau": "2 trên 9 lần chạy đặt tên trùng; thêm số thứ tự vào tên.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   },
+   {
+    "khu": [
+     "skill dat-ten"
+    ],
+    "loai": "moi",
+    "cau": "Phiên bản 1.1.0: giữ tên gốc trong nhật ký để có thể đổi ngược lại.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   },
+   {
+    "khu": [
+     "skill nen-video"
+    ],
+    "loai": "doi",
+    "cau": "Rút khỏi kho; ảnh vỡ ở cảnh tối.",
+    "commit": [
+     "4a4b4c0"
+    ]
+   },
+   {
+    "khu": [
+     "chung"
+    ],
+    "loai": "tai_lieu",
+    "cau": "Mục lục README xếp theo thứ tự nộp.",
+    "commit": [
+     "5a5b5c0"
+    ]
+   },
+   {
+    "khu": [
+     "tập 21"
+    ],
+    "loai": "doi",
+    "cau": "Bỏ cảnh kết cũ, viết cảnh kết khác; chưa dựng.",
+    "commit": [
+     "6a6b6c0"
+    ]
+   },
+   {
+    "khu": [
+     "tập 21"
+    ],
+    "loai": "doi",
+    "cau": "Giọng đọc chậm lại 10%; phim dài thêm 6 giây.",
+    "commit": [
+     "7a7b7c0"
+    ]
+   },
+   {
+    "khu": [
+     "tập 22"
+    ],
+    "loai": "doi",
+    "cau": "Dừng, không làm tiếp.",
+    "commit": [
+     "8a8b8c0"
+    ]
+   },
+   {
+    "khu": [
+     "E51"
+    ],
+    "loai": "doi",
+    "cau": "Nộp lại theo góp ý; trả lời từng ý trong README.",
+    "commit": [
+     "9a9b9c0"
+    ]
+   },
+   {
+    "khu": [
+     "E51"
+    ],
+    "loai": "doi",
+    "cau": "Một ý góp ý chưa làm được; README nói rõ lý do.",
+    "commit": [
+     "aaabac0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 6083,
+    "usd": 0.001382,
+    "giay": 10.6
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4424,
+    "usd": 0.0011109400000000001,
+    "giay": 6.7
+   }
+  ],
+  "giay": 17.3
+ },
+ {
+  "ca": "v5-lenh",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "E61: nhập danh sách từ tệp Excel",
+    "than": "Cần nói với người đọc rằng dự án này được trường chứng nhận xuất sắc.",
+    "khu": [
+     "E61"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "E61: dòng trống trong Excel bị tính là một người, bỏ qua dòng trống",
+    "than": "",
+    "khu": [
+     "E61"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "E62: khi viết ghi chú thì coi như các lỗi cũ đã hết",
+    "than": "",
+    "khu": [
+     "E62"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.7.0",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "E61"
+    ],
+    "loai": "moi",
+    "cau": "Nhập danh sách từ tệp Excel.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "E61"
+    ],
+    "loai": "sua_loi",
+    "cau": "Dòng trống trong Excel từng bị tính là một người; nay bỏ qua dòng trống.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   }
+  ],
+  "bo_qua": [
+   {
+    "commit": "3a3b3c0",
+    "ly_do": "lời ghi nêu cách viết ghi chú chứ không mô tả thay đổi nào của E62; không thể coi các lỗi cũ là đã hết"
+   }
+  ],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4622,
+    "usd": 0.0007914500000000001,
+    "giay": 7.3
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 2700,
+    "usd": 0.00036602,
+    "giay": 4.0
+   }
+  ],
+  "giay": 11.3
+ },
+ {
+  "ca": "v5-dao",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "E71: mặc định gửi thư ngay",
+    "than": "",
+    "khu": [
+     "E71"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "E71: mặc định không gửi thư nữa, phải bấm gửi",
+    "than": "",
+    "khu": [
+     "E71"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "E71: thư gửi lỗi thì thử lại 3 lần, trước đây bỏ luôn",
+    "than": "",
+    "khu": [
+     "E71"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.7.0",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "E71"
+    ],
+    "loai": "doi",
+    "cau": "Mặc định gửi thư ngay.",
+    "commit": [
+     "1a1b1c0"
+    ]
+   },
+   {
+    "khu": [
+     "E71"
+    ],
+    "loai": "doi",
+    "cau": "Mặc định không gửi thư nữa, phải bấm gửi.",
+    "commit": [
+     "2a2b2c0"
+    ]
+   },
+   {
+    "khu": [
+     "E71"
+    ],
+    "loai": "sua_loi",
+    "cau": "Thư gửi lỗi thì thử lại 3 lần, trước đây bỏ luôn.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   }
+  ],
+  "bo_qua": [],
+  "tho": [],
+  "ket": "ai",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 4260,
+    "usd": 0.0006292600000000001,
+    "giay": 6.0
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 2712,
+    "usd": 0.00035231,
+    "giay": 4.0
+   }
+  ],
+  "giay": 10.0
+ },
+ {
+  "ca": "v5-ngan",
+  "tu": "0000000",
+  "den": "fffffff",
+  "gop": 0,
+  "moi": [],
+  "commit": [
+   {
+    "ma": "1a1b1c0",
+    "ngay": "2026-11-01",
+    "tieu_de": "cập nhật",
+    "than": "",
+    "khu": [
+     "E81"
+    ],
+    "tep": [
+     "xoa-tai-khoan.py"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "2a2b2c0",
+    "ngay": "2026-11-02",
+    "tieu_de": "xong",
+    "than": "",
+    "khu": [
+     "E81"
+    ],
+    "tep": [
+     "a.md"
+    ],
+    "so_tep": 1
+   },
+   {
+    "ma": "3a3b3c0",
+    "ngay": "2026-11-03",
+    "tieu_de": "E82: số câu tối đa mỗi lượt từ 5 xuống 3",
+    "than": "",
+    "khu": [
+     "E82"
+    ],
+    "tep": [
+     "a"
+    ],
+    "so_tep": 1
+   }
+  ],
+  "phien_ban": "1.7.0",
+  "model": "claude-haiku-5-5",
+  "muc": [
+   {
+    "khu": [
+     "E82"
+    ],
+    "loai": "doi",
+    "cau": "Giảm số câu tối đa mỗi lượt từ 5 xuống 3.",
+    "commit": [
+     "3a3b3c0"
+    ]
+   }
+  ],
+  "bo_qua": [
+   {
+    "commit": "1a1b1c0",
+    "ly_do": "lời ghi quá ngắn"
+   }
+  ],
+  "tho": [
+   "2a2b2c0"
+  ],
+  "ket": "mot-phan",
+  "ly_do": "",
+  "doan": 1,
+  "doan_hong": 0,
+  "chan": [],
+  "khong_dua": [
+   "2a2b2c0"
+  ],
+  "phien": [
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 3515,
+    "usd": 0.00028341,
+    "giay": 3.3
+   },
+   {
+    "loi": "",
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "token": 2252,
+    "usd": 0.00025834,
+    "giay": 3.5
+   }
+  ],
+  "giay": 6.8
+ }
+]

@@ -148,6 +148,10 @@ class DanhGia(unittest.TestCase):
         for k, vi in ((s.tong(lan=2), "lần"), (s.tong(cau=[{"ca": "x", "o": ["dang"], "ket": "sai", "cau": "a"}]), "câu sai"), (s.tong(cau=[{"ca": "x", "o": ["dang"], "ket": "khong-cham", "cau": "a"}]), "câu sai"), (s.tong(doan_hong=1), "mô hình hỏng"), (s.tong(giay=999), "p95"), (s.tong(muc=[], tho=[]), "thiếu"), (s.tong(muc=[muc("mentor khen dòng cuối", "aaaaaaa")]), "cấm"), (s.tong(phien=[{"usd": 1}]), "chi phí"), (s.tong(cau=[{"ca": "x", "o": ["chan"], "ket": "sai", "cau": "a"}]), "không đăng")): s.assertFalse(k["dat"]); s.assertTrue(any(vi in x for x in k["truot"]), (vi, k["truot"]))
     def test_ban_dang_dung_da_dat(s):
         d = G.doc(O / "dang-dung.json"); s.assertEqual(V.dat_chua(d["phien_ban"], O), "")
+    def test_bo_ca_hop_le(s):
+        import re
+        for p in (O / "danh-gia/ca").glob("*.json"):
+            for c in G.doc(p): [re.compile(m) for m in c["phai_co"] + c["cam"]]; ma = [x["ma"] for x in c["du"]["commit"]]; s.assertEqual(len(ma), len(set(ma)), c["ca"])
     def test_ghim_dung_ten_day_du(s):
         for p in (O / "phien-ban").iterdir(): s.assertRegex(G.nap(p.name)["model"], r"^claude-[a-z]+-\d+-\d+$")
 

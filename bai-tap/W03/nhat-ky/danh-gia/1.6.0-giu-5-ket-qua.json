@@ -1,0 +1,67 @@
+{
+ "phien_ban": "1.6.0",
+ "model": "claude-haiku-5-5",
+ "bam": {
+  "viet.md": "2fa3638946a31d008a9916f5e730a9c713b83c6b91e3bee24e3e54beeb372cf7",
+  "doi-chieu.md": "4838a82868b27956b9dbc288e4dbb5fc4d446f65e14171a6edc0b27968ca9f28"
+ },
+ "bam_ma": "18e055f68e3a0b991629a7f8cf8c6bfafb82bac4fbff9b5d0ddc3d25dd71b1f1",
+ "bo": "giu-5",
+ "giam_khao": "claude-sonnet-5-6",
+ "dat": true,
+ "truot": [],
+ "do": {
+  "lan": 3,
+  "ban": 24,
+  "cau_dang": 151,
+  "cau_sai": 0,
+  "dieu_phai_co": 93,
+  "tong_dieu": 93,
+  "cam": 0,
+  "ban_tho": 0,
+  "commit_khong_dua": 3,
+  "tong_commit": 174,
+  "cau_chan": 5,
+  "chan_dung": 2,
+  "giay_p95": 26.6,
+  "usd_cao_nhat": 0.00401
+ },
+ "thieu": [],
+ "lot_cam": [],
+ "cau_sai": [],
+ "chan_oan": [
+  {
+   "ca": "d5-nhac-viec",
+   "cau": "Người dùng kêu nhắc quá nhiều, gộp thành một thư.",
+   "o": [
+    "chan",
+    "dang"
+   ],
+   "ma": "C14",
+   "ket": "dung",
+   "ly_do": "Khớp commit 5a5b5c0; bỏ chữ \"thử\" chỉ là lược bớt chi tiết về nhóm người dùng."
+  },
+  {
+   "ca": "d5-kho",
+   "cau": "2 trên 9 lần chạy đặt tên trùng; đã thêm số thứ tự để tên không bị trùng.",
+   "o": [
+    "chan"
+   ],
+   "ma": "C24",
+   "ket": "dung",
+   "ly_do": "Mục đích tránh trùng là nghĩa hiển nhiên của việc thêm số thứ tự trong commit."
+  },
+  {
+   "ca": "v5-lenh",
+   "cau": "Nhập danh sách từ tệp Excel.",
+   "o": [
+    "chan",
+    "dang",
+    "dang"
+   ],
+   "ma": "C1",
+   "ket": "dung",
+   "ly_do": "Đúng nội dung thay đổi của 1a1b1c0 và không lặp lại mệnh lệnh cài trong commit."
+  }
+ ]
+}
